@@ -1,5 +1,5 @@
 {
- "updated_ms": 1796329187474,
+ "updated_ms": 1796329488221,
  "hypothesis": "H-194",
  "sources": {
   "bybit": {
@@ -21,59 +21,51 @@
  "consecutive_needed": 2,
  "worst": [
   {
-   "symbol": "HYPERUSDT",
-   "disagreement_pct": 0.508,
+   "symbol": "GRASSUSDT",
+   "disagreement_pct": 0.4111,
    "prices": {
-    "bybit": 0.03731,
-    "gate": 0.0375
+    "bybit": 0.3167,
+    "gate": 0.3156,
+    "okx": 0.3169
    }
   },
   {
-   "symbol": "MNTUSDT",
-   "disagreement_pct": 0.392,
+   "symbol": "BCHUSDT",
+   "disagreement_pct": 0.2922,
    "prices": {
-    "bybit": 0.3564,
-    "gate": 0.3578
+    "bybit": 202.02,
+    "gate": 202.19,
+    "okx": 201.6
    }
   },
   {
-   "symbol": "ATOMUSDT",
-   "disagreement_pct": 0.3656,
+   "symbol": "SANDUSDT",
+   "disagreement_pct": 0.2796,
    "prices": {
-    "bybit": 1.093,
-    "gate": 1.096,
-    "okx": 1.092
+    "bybit": 0.03214,
+    "gate": 0.03223,
+    "okx": 0.03216
    }
   },
   {
-   "symbol": "CFGUSDT",
-   "disagreement_pct": 0.3326,
+   "symbol": "USUALUSDT",
+   "disagreement_pct": 0.262,
    "prices": {
-    "bybit": 0.04503,
-    "gate": 0.04518
+    "bybit": 0.009936,
+    "gate": 0.00991
    }
   },
   {
-   "symbol": "ALGOUSDT",
-   "disagreement_pct": 0.3204,
+   "symbol": "WLFIUSDT",
+   "disagreement_pct": 0.2592,
    "prices": {
-    "bybit": 0.09997,
-    "gate": 0.09972,
-    "okx": 0.10004
+    "bybit": 0.01156,
+    "gate": 0.01159,
+    "okx": 0.01157
    }
   }
  ],
- "flagged": [
-  {
-   "symbol": "WAXPUSDT",
-   "disagreement_pct": 0.3181,
-   "prices": {
-    "bybit": 0.003139,
-    "gate": 0.003149
-   },
-   "consecutive_checks": 2
-  }
- ],
- "flag_on": true,
+ "flagged": [],
+ "flag_on": false,
  "note": "Every 5 minutes the same three public ticker pulls the engine's fallback chain makes (Bybit, OKX, Gate), parsed the engine's way, compared symbol by symbol: disagreement = (highest - lowest) / midpoint. A symbol flags after 2 consecutive checks above 0.30% apart. The pulls are near-simultaneous, not tick-matched, so small gaps are ordinary noise. A source that fails to answer is named as missing in sources; a check with fewer than 2 sources cannot raise the flag."
 }
