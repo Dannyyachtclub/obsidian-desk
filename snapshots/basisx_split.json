@@ -1,0 +1,59 @@
+{
+ "ran_ms": 1796261513239,
+ "hypothesis": "H-158",
+ "live": {
+  "closes": 50,
+  "gap_close_pnl": 2.7907,
+  "residual_marks": -0.0592,
+  "gross": 2.7316,
+  "fees": 1.65,
+  "funding_booked": 0.0,
+  "net_full": 1.0816,
+  "recon_error_max": 0.0,
+  "gap_share_of_gross": 1.0217,
+  "funding_economic_memo": 0.0206,
+  "largest_funding_print": {
+   "rate": -0.00137353,
+   "usd_at_15": 0.0206,
+   "ts_ms": 1796227200000
+  },
+  "exp_net": 0.0216
+ },
+ "replay": {
+  "closes": 5515,
+  "gap_close_pnl": 193.0641,
+  "residual_marks": 0.0,
+  "gross": 193.0641,
+  "fees": 181.995,
+  "funding_booked": 0.0,
+  "net_full": 11.0691,
+  "recon_error_max": 0.0,
+  "gap_share_of_gross": 1.0,
+  "funding_economic_memo": -0.7018,
+  "largest_funding_print": {
+   "rate": -0.02,
+   "usd_at_15": 0.3,
+   "ts_ms": 1750953600000
+  },
+  "exp_net": 0.002,
+  "window": {
+   "start_ms": 1733162400000,
+   "end_ms": 1796230800000,
+   "symbols": 53
+  }
+ },
+ "worst_gap_widening_taken": {
+  "symbol": "HYPERUSDT",
+  "exc_bps": 1459.28,
+  "cost_at_15": 2.1889,
+  "opened_ms": 1752112800000
+ },
+ "worst_gap_widening_all_events": {
+  "symbol": "HYPERUSDT",
+  "exc_bps": 1459.28,
+  "cost_at_15": 2.1889,
+  "ts_ms": 1752112800000
+ },
+ "reading": "gap-close dominates the booked profit (funding booked is $0.00 by construction and the unbooked funding memo does not carry the record) \u2014 the risk is the tail gap event priced below, not a funding flip",
+ "note": "BASISX decomposed (H-158): gap-close = the entry-to-exit change in the basis itself at $15/leg; residual = gross - gap-close (mark noise: recorded bps rounded to 0.1, spot and perp sampled moments apart); funding BOOKED is $0.00 by construction \u2014 the engine's pair P&L in _basisx_update carries no funding term (verified in code); funding ECONOMIC is a memo only (Bybit prints inside each holding window, signed to the perp leg), never added to any total. The replay runs the identical rule on 1h closes from the deep + spot-deep tapes; its trigger percentile reads the trailing 2,016 samples (the live book's own distribution cap) at 1h sampling, where the live book samples every 5 minutes \u2014 the stated sampling difference. The worst gap-widening lines price the tail loss the live record has not yet taken, at $15/leg. No rule changed; the candidacy clock runs untouched."
+}

@@ -1,0 +1,197 @@
+{
+ "hypothesis": "H-163",
+ "ran_ms": 1796263984593,
+ "as_of": "after the Round 30 engine deploy (v1.47; COUNCIL-OKX deployed \u2014 its feed row is created at its first 4h boundary eval, so the census below is the fleet it joins)",
+ "census": {
+  "live_wallet_rows": 141,
+  "verdicts_incl_seat": {
+   "PROVEN": 0,
+   "UNPROVEN": 115,
+   "REFUTED": 26
+  },
+  "books_ever_fielded_noncontrol": 150,
+  "discovery_tax_z": 3.5879,
+  "gate_files": 111,
+  "gate_outcomes": {
+   "pass": 34,
+   "gated_out": 74,
+   "of_which_letter_pass": 0,
+   "screens_not_gates": 3
+  },
+  "hypotheses_registered": {
+   "sections": 151,
+   "highest_number": 162
+  },
+  "closes_audited": 9979,
+  "auditor_ok": true,
+  "auditor_mismatches": 0,
+  "auditor_wallets": 93,
+  "laws_on_the_books": [
+   "the constitution's five laws (proof standard, foundry protocol H-128, GATE + GATE-5 + GATE-4 on every new book)",
+   "proof-or-die (REFUTED challengers retire themselves)",
+   "the DD brake + the demotion law (the seat parked 2026-12-02 on its REFUTED verdict)",
+   "H-151 drawdown retirement + H-152 kill dates (shared fleet date 2027-03-02; new books first-seen + 90 days)",
+   "H-140 the exposure cap ($45 per symbol+direction; observe-only until 2026-12-09 22:59 UTC, then enforcing)",
+   "H-155 the breeding law + spawn tax (first applies at the generation-4 boundary; sunsets itself if the bred arm has not beaten its random control arm after three generations)"
+  ],
+  "retirement_today": {
+   "clause_a": [],
+   "clause_b": [],
+   "note": "who the engine's mortality check retires on its next pass under each clause, computed from the same state the check itself reads. At the law's first audit (2026-12-03) both lists were empty by measurement: the clause-(a) clocks had just started (nobody can already be 30 days braked \u2014 the brake is younger than that) and no live book stood at or under $80.00"
+  }
+ },
+ "money": {
+  "fleet_total": 13946.24,
+  "nothing_total": 14100.0,
+  "gap_vs_nothing": -153.76,
+  "nothing_plus_total_modelled": 14100.71,
+  "gap_vs_nothing_plus": -154.47,
+  "nothing_plus_note": "Nothing+ is MODELLED at a stated 4.5%/yr, not measured.",
+  "seat": {
+   "balance": "89.67947929364876059029342116",
+   "wins": 224,
+   "losses": 304,
+   "era_closes": 337,
+   "era_expectancy": -0.0171,
+   "verdict": "REFUTED",
+   "state": "PARKED in cash since 2026-12-02 (Round 9 demotion); the balance has not moved since and is verified byte-identical at every build"
+  },
+  "cost_lab": {
+   "scored_closes": 5160,
+   "stated_exp": -0.01632,
+   "true_exp": -0.015462,
+   "total_slippage": -4.4265,
+   "reading": "the fleet's stated expectancy is honest \u2014 the tape's executable prices were a hair kinder than the assumed fills (H-157)"
+  },
+  "lazy_hurdle": {
+   "computable": 73,
+   "beats_lazy": 29,
+   "reading": "of the books that can be twin-tested, this many beat simply holding what they traded (H-125); the seat is not one of them"
+  }
+ },
+ "proof_ledger": {
+  "established": [
+   {
+    "claim": "the slow trend family is PORTFOLIO-POSITIVE at the standard bar",
+    "evidence": "H-161: 353 pooled gate-replay closes at +$0.9401/trade; the day-blocked interval [+$0.2018, +$1.6949] lies entirely above zero; the correlation tax is $0.9516 of interval width",
+    "artefact": "snapshots/trend_portfolio.json"
+   },
+   {
+    "claim": "the trend council REPLICATED on a second venue",
+    "evidence": "H-162: the identical rule on OKX's own 731 days at OKX taker fees made +$0.8308 (n=46) vs Bybit's +$0.8668, both eras positive, mc_p 0.049",
+    "artefact": "snapshots/gate/TRENDCOUNCILOKX.json"
+   },
+   {
+    "claim": "the fleet's fills are honest",
+    "evidence": "H-157 cost lab: stated -$0.0163 vs true -$0.0155 a trade over 5,160 tape-scored closes; measured slippage -$4.43 in total",
+    "artefact": "snapshots/costlab.json"
+   },
+   {
+    "claim": "the seat's 60-second momentum had no gross edge",
+    "evidence": "the seat era: 337 closes, expectancy -$0.0171 against a taker fee of $0.0165 a trade \u2014 the signal was worth ~zero before fees; verdict REFUTED, seat parked",
+    "artefact": "the seat's feed row + its ledger"
+   },
+   {
+    "claim": "the discovery tax at N=150",
+    "evidence": "H-156: with 150 non-control books ever fielded, the proof bar's edge widens from z=1.96 to z=3.59; proven under the wide bar: 0 (also 0 under the standard bar)",
+    "artefact": "snapshots/discovery_tax.json"
+   }
+  ],
+  "refuted": {
+   "count_live_rows": 26,
+   "names": [
+    "CALM",
+    "CAP",
+    "CARRY",
+    "CASCADE",
+    "COIN",
+    "CURDLE",
+    "ENSEMBLE",
+    "FADE",
+    "GEO",
+    "MAKER",
+    "MARKETMAKER",
+    "RAW",
+    "REALGATE",
+    "REALOKX",
+    "SCRATCH120",
+    "SCRATCH300",
+    "SCRATCH60",
+    "SEAT",
+    "SPOTMOM",
+    "SQUEEZE",
+    "T03-1",
+    "T03-11",
+    "T03-2",
+    "TEMPSIZE",
+    "THIN",
+    "TRAIL"
+   ],
+   "headline": "the seat's own strategy heads the list; the rest are the fleet's dead \u2014 every one retired or stamped by the standard, none hidden (constitution law 5)"
+  },
+  "open": [
+   {
+    "question": "BASISX's proof clock",
+    "state": "56 live closes at 0.0247 a trade (CI [0.0141, 0.0352]); UNPROVEN until 90 closes; the only candidacy never to decay on schedule; its tail is priced (one HYPER blowout = $2.19 at $15 a leg) and unguarded after H-160's fence failed its claim"
+   },
+   {
+    "question": "the portfolio at the wide bar",
+    "state": "NOT-YET: the discovery-tax-wide interval [-$0.2610, +$2.1412] still crosses zero; the weekly verdict job keeps accruing the read as gate files refresh"
+   },
+   {
+    "question": "the breeding law's 3-generation test",
+    "state": "first application is the generation-4 boundary (2026-12-03 07:00 UTC); the sunset test needs three generations under the law"
+   },
+   {
+    "question": "the mortality clocks",
+    "state": "POLYMAKE + SLOWREFLEX retire 2027-01-02 if still braked; the fleet's kill date is 2027-03-02 (the day-90 tripwire)"
+   },
+   {
+    "question": "exposure enforcement",
+    "state": "observe-only until 2026-12-09 22:59 UTC; would-be refusals counted in state (cap_shadow)"
+   },
+   {
+    "question": "COUNCIL-OKX's live trial",
+    "state": "deployed by this round (H-164); judged from zero live closes by the 90-close law"
+   }
+  ]
+ },
+ "gen4_boundary": {
+  "state": "ARMING \u2014 not fired at review time",
+  "report_generation": 3,
+  "report_day": "2026-12-02",
+  "fires": "2026-12-03 07:00 UTC (boundary job 07:20 UTC)",
+  "what_it_carries": "the breeding law's first generation (parents, pooled expectancy, spawn tax), ARENA-DEEP's first stillborns, LEAGUE POWER's first spawns",
+  "anti_council_first_sync": "the mirror syncs from the council's next post-stamp entry; at review time the council holds 3 positions that predate the stamp (not mirrored, by registration) and the mirror has 0 positions and 0 closes"
+ },
+ "scoreboard_rounds": [
+  "R1\u2013R3: recovery and foundations \u2014 the engine rebuilt, the terminal recovered, the desk trading paper again",
+  "R4: the recorder + the shadow auditor \u2014 every close independently recomputed from this round on",
+  "R5\u2013R6: the arena and the tournament take shape",
+  "R7: the one-time build \u2014 vault/casino envelopes, proof-or-die compiled in, the Nothing Book yardstick",
+  "R8: internal crossing + the netting board",
+  "R9: ANTI-FLEET gated in from 7,076 pooled closes; the seat demoted and PARKED at $89.68 on its REFUTED verdict",
+  "R10: Nothing+ (the modelled risk-free yardstick) + the oracle table",
+  "R11: PEG, the depeg watcher; THE GATE era begins",
+  "R12: the spot line (SPOTMOM + its coin yardstick)",
+  "R13: FUNDHIST \u2014 730 days of funding history; the fleet re-gated on the deep tape",
+  "R14: FUNDX3 + CARRY-MAX \u2014 the carry family on history",
+  "R15: GEO-ENSEMBLE passes (fragile) \u2014 the trend family's first meta-book",
+  "R16: TREND COUNCIL \u2014 the family's flagship (+$0.8668 rehearsal)",
+  "R17 + shelf two: COUNCILWEIGHT, TREND-2H, era stamps, TREND WEATHER, GEO4H-OKX armed, the autopsy + report card",
+  "R18: trend-gated momentum twins live as experiments; funding-checked trend = the council's own numbers",
+  "R19: the honesty round \u2014 GATE-5, the lazy hurdle (29 of 73 beat holding), the ceiling, shrunk headlines",
+  "R20: the FOUNDRY PROTOCOL becomes law; PYRAMID-2's dose-response holds; oracle-first twins; new sensors",
+  "R21: GATE-4 Monte Carlo \u2014 the funnel's six survivors are all slow trend; synthetic weather; the GHOST FLEET seeded",
+  "R22: VAULT-CARRY gated out at n=0; weather-sizing refuted by arithmetic; the EXPOSURE CAP live in observe-only",
+  "R23: COUNCIL-DRY passes \u2014 the family's best rehearsal (+$1.0358); VAULT-CARRY-2 gated out; SPOT-TREND fails",
+  "R24: ANTI-COUNCIL supports the council (its mirror bleeds -$0.8998); IV-RANK seller armed; the last-mile yardstick",
+  "R25: the EXIT ORACLE prices the family's exits (median $1.84 left behind, not collectable by a trailing exit); MARKET-MAKER live on a negative screen",
+  "R26: the mortality round \u2014 atomic state save (the old path tore 1,003 of 1,009 reads), drawdown retirement + kill dates (2027-03-02), weather insurance gated out",
+  "R27: COUNCIL-CALM's claim refuted; the BREEDING LAW + spawn tax; the DISCOVERY TAX published (N=150)",
+  "R28: the COST LAB (fills honest); BASISX decomposed (gap-closing is 102% of gross; the tail priced); COUNCIL-MAKER passes and goes live",
+  "R29: BASISX-TAILGUARD's claim refuted (the tail jumps, it does not gather); the PORTFOLIO VERDICT (positive at the standard bar, NOT-YET at the wide bar); the SECOND VENUE replicates the council",
+  "R30: this review; COUNCIL-OKX live on the second venue; the FORWARD PROGRAMME charter (H-165)"
+ ],
+ "note": "One-shot review artefact (H-163). Every number above was recomputed from the records named at build time; the dated copy programme_review_2026-12.json is the frozen record of this read."
+}

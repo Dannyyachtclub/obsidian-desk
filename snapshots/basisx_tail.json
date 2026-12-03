@@ -1,0 +1,76 @@
+{
+ "ran_ms": 1796274345457,
+ "hypothesis": "H-167",
+ "registry_hash": "7d1063c0a3186b94455f55095482363887eb5a758c19a6d3bd71a5157c3efdd7",
+ "window": {
+  "bar": "1h",
+  "start_ms": 1733162400000,
+  "end_ms": 1796234400000,
+  "days": 730.0,
+  "symbols": 53,
+  "note": "BASISX deep replay window (tape/deep + tape/spotdeep 1h closes), identical to H-158(ii)/H-160."
+ },
+ "unguarded_identity": {
+  "reproduced": true,
+  "n": 5515,
+  "exp": 0.002,
+  "features_replay_reproduced": true
+ },
+ "measurement": {
+  "events_total": 18130,
+  "events_closed": 18095,
+  "events_unclosed": 35,
+  "events_with_velocity": 18089,
+  "velocity_thr_top_tercile": 0.243303,
+  "terciles": [
+   {
+    "tercile": "bottom",
+    "n": 6029,
+    "velocity_min": -15.158871,
+    "velocity_max": 0.102977,
+    "mean_net": -0.0084,
+    "worst_exc_bps": 1309.09
+   },
+   {
+    "tercile": "middle",
+    "n": 6029,
+    "velocity_min": 0.102995,
+    "velocity_max": 0.243222,
+    "mean_net": -0.0071,
+    "worst_exc_bps": 584.56
+   },
+   {
+    "tercile": "top",
+    "n": 6030,
+    "velocity_min": 0.243303,
+    "velocity_max": 19.968972,
+    "mean_net": 0.0313,
+    "worst_exc_bps": 1459.28
+   }
+  ],
+  "worst_decile": {
+   "n": 1809,
+   "share_in_top_tercile": 0.0719,
+   "line": 0.5,
+   "line_met": false
+  },
+  "worst_decile_by_excursion": {
+   "n": 1809,
+   "share_in_top_tercile": 0.3322
+  },
+  "hyper_event": {
+   "symbol": "HYPERUSDT",
+   "ts_ms": 1752112800000,
+   "entry_bps": -129.57820970514456,
+   "velocity": 1.888727,
+   "in_top_tercile": true,
+   "pctile30d": 1.0,
+   "range_bound_bps": 5928.33,
+   "max_adv_bps": 1459.28,
+   "net_full": 0.1193
+  },
+  "line_met": false,
+  "verdict": "NO CONCENTRATION \u2014 trigger-time velocity does not see this tail at the corpus's resolution"
+ },
+ "note": "BASISX TRIGGER-TIME TAIL INSTRUMENT (H-167): features read AT the trigger print of every trigger event in the H-158(ii)/H-160 corpus (the union-clock event log inherited from those rounds \u2014 an event is logged at every union timestamp where the trigger test holds on the symbol's latest print). Velocity = sign(b)*(b - b_prev)/60 bps/min over the trigger HOUR: the corpus is 1h closes, so the 15-minute form of the live arm cannot be replayed \u2014 the registration's stated resolution limit. Outcomes are standalone (contention-free by registration): enter at the event, exit at |basis| < 5 bps or 24h on the symbol's own path, taker fees on all four legs. The concentration line was frozen at registration: >= 50% of the worst-decile outcomes (by net) in the top velocity tercile."
+}

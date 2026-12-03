@@ -1,0 +1,56 @@
+{
+ "ran_ms": 1796235060585,
+ "model": "regularised logistic regression, pure stdlib (L2 lambda=1.0, features standardised on the training window only) \u2014 choice stated in H-67",
+ "breakeven": 0.56,
+ "ledger": {
+  "n_oos": 4475,
+  "n_taken": 37,
+  "exp_with": -0.0155,
+  "exp_without": -0.0174,
+  "folds": 1,
+  "rows_total": 7877,
+  "note": "daily folds \u2014 the ledger history is days deep; labelled as such, never dressed up as weekly"
+ },
+ "apprentice_comparison": {
+  "n_taken": 477,
+  "exp": -0.0118,
+  "note": "the APPRENTICE bucket-table rule (pooled train-window context expectancy > 0 at n >= 20) scored on the SAME ledger folds"
+ },
+ "price_only": {
+  "n_oos": 158254,
+  "n_taken": 412,
+  "exp_with": -0.0216,
+  "exp_without": -0.0177,
+  "folds": 5,
+  "trades_total": 316507,
+  "coin_exp_deep": -0.0162,
+  "note": "seat-geometry momentum trades simulated on 1h deep bars; features are price-derived only"
+ },
+ "deployment_rule": "STUDENT-LIVE deploys only if the price-only variant improves OOS expectancy AND its taken expectancy beats deep COIN at the gate (H-67)",
+ "student2": {
+  "tau": 0.5265,
+  "tau_rule": "the 30th-largest fold-1 out-of-sample probability \u2014 the level that would have taken exactly 30 price-only trades in fold 1; computed and frozen 2026-12-02 (H-67 amendment) before any post-directive data was scored; it never weakens",
+  "post_directive_boundary": "test trades timestamped on/after 2026-12-03 00:00 UTC (the first full day after the directive)",
+  "post_directive_folds": 0,
+  "post_directive_oos": 0,
+  "with_model": {
+   "n_taken": 0,
+   "exp": null
+  },
+  "without_model": {
+   "n": 0,
+   "exp": null
+  },
+  "apprentice": {
+   "n_taken": 0,
+   "exp": null,
+   "rule": "price-only buckets (UTC 6h block x symbol class x direction); a bucket takes when its train-window expectancy > 0 at n >= 20"
+  },
+  "bar": "taken >= 30 AND with-model exp > without-model exp AND with-model exp > apprentice exp, all on post-directive folds",
+  "bar_met": false,
+  "state": "accruing \u2014 0 post-directive fold(s) so far; the bar needs >= 30 taken trades on post-directive folds (have 0)"
+ },
+ "improves_oos": false,
+ "gate_pass": false,
+ "verdict": "GATED OUT \u2014 the report is the deliverable; the book does not deploy"
+}

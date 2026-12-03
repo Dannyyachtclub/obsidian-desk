@@ -1,0 +1,95 @@
+{
+ "ran_ms": 1796248631551,
+ "rule": "H-126: hindsight-perfect expectancy on the deep tape; at each bar close take the better of the best long / best short exit inside the hold window, net of taker fees both legs on $15, or skip the bar if neither profits. One position at a time per symbol. Universe = the 30 deep-tape symbols with the deepest history (the gate universe), pooled.",
+ "universe": [
+  "1000BONKUSDT",
+  "1000PEPEUSDT",
+  "AAVEUSDT",
+  "ADAUSDT",
+  "ALGOUSDT",
+  "ARBUSDT",
+  "ATOMUSDT",
+  "AVAXUSDT",
+  "BCHUSDT",
+  "BNBUSDT",
+  "BTCUSDT",
+  "DASHUSDT",
+  "DOGEUSDT",
+  "DOTUSDT",
+  "ETCUSDT",
+  "ETHUSDT",
+  "FILUSDT",
+  "GALAUSDT",
+  "GRASSUSDT",
+  "HBARUSDT",
+  "JUPUSDT",
+  "LINKUSDT",
+  "LTCUSDT",
+  "ONDOUSDT",
+  "PAXGUSDT",
+  "RENDERUSDT",
+  "SANDUSDT",
+  "SHIB1000USDT",
+  "SOLUSDT",
+  "SPXUSDT"
+ ],
+ "cadences": {
+  "1h": {
+   "ceiling_exp": 0.7155,
+   "trades": 31967,
+   "bars_evaluated": 32025,
+   "bars_skipped": 58,
+   "skipped_share": 0.0018,
+   "net": 22872.54,
+   "hold_bars": 24,
+   "bar_hours": 1
+  },
+  "4h": {
+   "ceiling_exp": 2.0054,
+   "trades": 4826,
+   "bars_evaluated": 4829,
+   "bars_skipped": 3,
+   "skipped_share": 0.0006,
+   "net": 9678.28,
+   "hold_bars": 42,
+   "bar_hours": 4
+  },
+  "daily": {
+   "ceiling_exp": 3.8356,
+   "trades": 1170,
+   "bars_evaluated": 1173,
+   "bars_skipped": 3,
+   "skipped_share": 0.0026,
+   "net": 4487.6,
+   "hold_bars": 30,
+   "bar_hours": 24
+  }
+ },
+ "capture": [
+  {
+   "book": "FADE1H",
+   "cadence": "1h",
+   "gate_exp": -0.0159,
+   "ceiling_exp": 0.7155,
+   "capture_pct": -2.2,
+   "note": "gate expectancy from its own gate file (snapshots/gate/FADE1H.json), rehearsal on the same deep window"
+  },
+  {
+   "book": "GEO4H",
+   "cadence": "4h",
+   "gate_exp": 0.323,
+   "ceiling_exp": 2.0054,
+   "capture_pct": 16.1,
+   "note": "gate expectancy from its own gate file (snapshots/gate/GEO4H.json), rehearsal on the same deep window"
+  },
+  {
+   "book": "TRENDCOUNCIL",
+   "cadence": "daily",
+   "gate_exp": 0.8668,
+   "ceiling_exp": 3.8356,
+   "capture_pct": 22.6,
+   "note": "gate expectancy from its own gate file (snapshots/gate/TRENDCOUNCIL.json), rehearsal on the same deep window"
+  }
+ ],
+ "headline": "the ceiling: with perfect hindsight, the best possible trade was worth $0.7155 a trade at the hourly pace, $2.0054 at the 4-hour pace and $3.8356 at the daily pace, over the deep tape's two years (the perfect trader may skip bars \u2014 0.06% of 4-hour bars were not worth taking even with foresight). Our best 4-hour book, GEO4H, made $0.3230 a trade in rehearsal \u2014 16.1% of its ceiling. The ceiling is foresight, not a target: it prices the information in the tape, and a real book capturing a few percent of it is the expected shape."
+}

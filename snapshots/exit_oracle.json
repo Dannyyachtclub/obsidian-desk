@@ -1,0 +1,191 @@
+{
+ "ran_ms": 1796256200828,
+ "hypothesis": "H-147",
+ "study": "EXIT ORACLE \u2014 the trend family's exits against their best hindsight exits",
+ "method": "instrumented copies of the three gate sims (entry bucket + price recorded per close); faithfulness = each copy's realised column reproduces its gate file's book_n/book_exp/book_net to the digit (checked below, before any gap was read). Best exit = the most favourable 1h bar close strictly after the entry bucket's last 1h bar and no later than the exit bucket's last 1h bar; fees held constant, so the gap is the price difference x $15. The 1h search is an upper bound no 4h-cadence exit rule can fully capture.",
+ "faithfulness": {
+  "TRENDCOUNCIL": {
+   "copy_n": 44,
+   "copy_exp": 0.8668,
+   "copy_net": 38.1402,
+   "gate_n": 44,
+   "gate_exp": 0.8668,
+   "gate_net": 38.1402,
+   "match": true
+  },
+  "TRENDPYRAMID": {
+   "copy_n": 80,
+   "copy_exp": 0.9728,
+   "copy_net": 77.8279,
+   "gate_n": 80,
+   "gate_exp": 0.9728,
+   "gate_net": 77.8279,
+   "match": true
+  },
+  "COUNCILDRY": {
+   "copy_n": 36,
+   "copy_exp": 1.0358,
+   "copy_net": 37.2903,
+   "gate_n": 36,
+   "gate_exp": 1.0358,
+   "gate_net": 37.2903,
+   "match": true
+  }
+ },
+ "books": {
+  "TRENDCOUNCIL": {
+   "n": 44,
+   "mean_gap": 2.2111,
+   "median_gap": 1.8209,
+   "total_gap": 97.2877,
+   "by_duration": {
+    "<=24h": {
+     "n": 0,
+     "total_gap": 0,
+     "mean_gap": null
+    },
+    "24-72h": {
+     "n": 0,
+     "total_gap": 0,
+     "mean_gap": null
+    },
+    "72-168h": {
+     "n": 3,
+     "total_gap": 3.9164,
+     "mean_gap": 1.3055
+    },
+    ">168h": {
+     "n": 41,
+     "total_gap": 93.3713,
+     "mean_gap": 2.2773
+    }
+   },
+   "share_first_quarter": 0.2789,
+   "share_last_quarter": 0.1442,
+   "share_holds_le_24h": 0.0,
+   "share_holds_gt_7d": 0.9597,
+   "bad_windows": 0
+  },
+  "TRENDPYRAMID": {
+   "n": 80,
+   "mean_gap": 2.2501,
+   "median_gap": 1.8673,
+   "total_gap": 180.01,
+   "by_duration": {
+    "<=24h": {
+     "n": 0,
+     "total_gap": 0,
+     "mean_gap": null
+    },
+    "24-72h": {
+     "n": 0,
+     "total_gap": 0,
+     "mean_gap": null
+    },
+    "72-168h": {
+     "n": 4,
+     "total_gap": 4.6263,
+     "mean_gap": 1.1566
+    },
+    ">168h": {
+     "n": 76,
+     "total_gap": 175.3837,
+     "mean_gap": 2.3077
+    }
+   },
+   "share_first_quarter": 0.29,
+   "share_last_quarter": 0.1143,
+   "share_holds_le_24h": 0.0,
+   "share_holds_gt_7d": 0.9743,
+   "bad_windows": 0
+  },
+  "COUNCILDRY": {
+   "n": 36,
+   "mean_gap": 2.2605,
+   "median_gap": 1.8574,
+   "total_gap": 81.3791,
+   "by_duration": {
+    "<=24h": {
+     "n": 0,
+     "total_gap": 0,
+     "mean_gap": null
+    },
+    "24-72h": {
+     "n": 1,
+     "total_gap": 1.8321,
+     "mean_gap": 1.8321
+    },
+    "72-168h": {
+     "n": 1,
+     "total_gap": 1.8292,
+     "mean_gap": 1.8292
+    },
+    ">168h": {
+     "n": 34,
+     "total_gap": 77.7178,
+     "mean_gap": 2.2858
+    }
+   },
+   "share_first_quarter": 0.2549,
+   "share_last_quarter": 0.1724,
+   "share_holds_le_24h": 0.0,
+   "share_holds_gt_7d": 0.955,
+   "bad_windows": 0
+  }
+ },
+ "pooled": {
+  "n": 160,
+  "mean_gap": 2.2417,
+  "median_gap": 1.842,
+  "total_gap": 358.6768,
+  "by_duration": {
+   "<=24h": {
+    "n": 0,
+    "total_gap": 0,
+    "mean_gap": null
+   },
+   "24-72h": {
+    "n": 1,
+    "total_gap": 1.8321,
+    "mean_gap": 1.8321
+   },
+   "72-168h": {
+    "n": 8,
+    "total_gap": 10.3719,
+    "mean_gap": 1.2965
+   },
+   ">168h": {
+    "n": 151,
+    "total_gap": 346.4728,
+    "mean_gap": 2.2945
+   }
+  },
+  "share_first_quarter": 0.279,
+  "share_last_quarter": 0.1356,
+  "share_holds_le_24h": 0.0,
+  "share_holds_gt_7d": 0.966
+ },
+ "pattern_threshold_frozen": {
+  "median_gap_min": 0.15,
+  "segment_share_min": 0.6,
+  "segments": [
+   "first_quarter",
+   "last_quarter",
+   "holds_le_24h",
+   "holds_gt_7d"
+  ]
+ },
+ "pattern": {
+  "present": true,
+  "winning_segment": "holds_gt_7d",
+  "winning_share": 0.966,
+  "shares": {
+   "first_quarter": 0.279,
+   "last_quarter": 0.1356,
+   "holds_le_24h": 0.0,
+   "holds_gt_7d": 0.966
+  }
+ },
+ "learned_line": "Our exits leave about $1.84 of every trade's best outcome behind (median trade; $2.24 on average), and 97% of that left-behind money sits in holds longer than a week \u2014 a consistent pattern, so one exit variant is registered from it (H-148).",
+ "note": "A study, not a verdict: the gap measures what perfect hindsight would have added, not what any real exit rule can collect. H-148 exists only if the frozen pattern threshold above is met."
+}
