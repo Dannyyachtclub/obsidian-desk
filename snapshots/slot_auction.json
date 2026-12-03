@@ -1,0 +1,35 @@
+{
+ "updated_ms": 1796321067465,
+ "hypothesis": "H-203",
+ "registry_hash": "0fb7aa472527730e7ac09bc32cdbfff84ee1bf2202ee6de967d0c7d7c8dab1fb",
+ "rule": "Inside the taker pair books (BASISX, BASISX-WIDE, ANTI-WIDE), when more symbols qualify on one tick than the book has free slots, the widest gap wins the slot instead of the alphabetically-first symbol. When the candidates fit, nothing changes. The seat is never auctioned.",
+ "replay_evidence": {
+  "basis": "deep replay, 1h bars \u2014 the live tick is a 5-minute sample, so the live log below is the true rate",
+  "unfenced_basisx": {
+   "contention_bars": 3976,
+   "cap_blocked_candidates": 8396,
+   "auction_diff_bars": 770,
+   "entries_taken": 5519
+  },
+  "fenced_wide": {
+   "contention_bars": 419,
+   "cap_blocked_candidates": 687,
+   "auction_diff_bars": 75,
+   "entries_taken": 2463
+  },
+  "capped_antiwide": {
+   "contention_bars": 2699,
+   "cap_blocked_candidates": 5107,
+   "auction_diff_bars": 478,
+   "entries_taken": 5023
+  }
+ },
+ "kill_switch": "state key slot_auction_off \u2014 set truthy and every book reverts to legacy alphabetical order next tick",
+ "kill_switch_set": false,
+ "live": {
+  "contested_ticks": 0,
+  "auction_swaps": 0,
+  "events": []
+ },
+ "note": "THE SLOT AUCTION (H-203): the max-4 pair cap is per book; the contention is same-tick, same-book, and today it is settled by the alphabet. The auction settles it by the gap. The 30-day read decides whether contention was ever common enough to matter."
+}
