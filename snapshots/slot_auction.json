@@ -1,5 +1,5 @@
 {
- "updated_ms": 1796324400777,
+ "updated_ms": 1796328000353,
  "hypothesis": "H-203",
  "registry_hash": "0fb7aa472527730e7ac09bc32cdbfff84ee1bf2202ee6de967d0c7d7c8dab1fb",
  "rule": "Inside the taker pair books (BASISX, BASISX-WIDE, ANTI-WIDE), when more symbols qualify on one tick than the book has free slots, the widest gap wins the slot instead of the alphabetically-first symbol. When the candidates fit, nothing changes. The seat is never auctioned.",
@@ -27,8 +27,8 @@
  "kill_switch": "state key slot_auction_off \u2014 set truthy and every book reverts to legacy alphabetical order next tick",
  "kill_switch_set": false,
  "live": {
-  "contested_ticks": 3,
-  "auction_swaps": 2,
+  "contested_ticks": 7,
+  "auction_swaps": 4,
   "events": [
    {
     "ts_ms": 1796321823510,
@@ -103,6 +103,94 @@
     ],
     "winners": [
      "STXUSDT"
+    ]
+   },
+   {
+    "ts_ms": 1796324791721,
+    "book": "BASISX",
+    "free_slots": 1,
+    "candidates": [
+     {
+      "symbol": "BTCUSDT",
+      "bps": -12.0
+     },
+     {
+      "symbol": "STRKUSDT",
+      "bps": -39.2
+     }
+    ],
+    "winners": [
+     "STRKUSDT"
+    ]
+   },
+   {
+    "ts_ms": 1796325394479,
+    "book": "BASISXWIDE",
+    "free_slots": 1,
+    "candidates": [
+     {
+      "symbol": "VIRTUALUSDT",
+      "bps": -39.1
+     },
+     {
+      "symbol": "WIFUSDT",
+      "bps": -37.6
+     }
+    ],
+    "winners": [
+     "VIRTUALUSDT"
+    ]
+   },
+   {
+    "ts_ms": 1796327299170,
+    "book": "BASISX",
+    "free_slots": 1,
+    "candidates": [
+     {
+      "symbol": "ADAUSDT",
+      "bps": -29.0
+     },
+     {
+      "symbol": "AEROUSDT",
+      "bps": -47.3
+     },
+     {
+      "symbol": "ATOMUSDT",
+      "bps": -45.8
+     },
+     {
+      "symbol": "CRVUSDT",
+      "bps": -44.6
+     },
+     {
+      "symbol": "WIFUSDT",
+      "bps": -37.9
+     }
+    ],
+    "winners": [
+     "AEROUSDT"
+    ]
+   },
+   {
+    "ts_ms": 1796327299170,
+    "book": "BASISXWIDE",
+    "free_slots": 1,
+    "candidates": [
+     {
+      "symbol": "AEROUSDT",
+      "bps": -47.3
+     },
+     {
+      "symbol": "CRVUSDT",
+      "bps": -44.6
+     },
+     {
+      "symbol": "WIFUSDT",
+      "bps": -37.9
+     }
+    ],
+    "winners": [
+     "AEROUSDT"
     ]
    }
   ]
