@@ -16431,6 +16431,19 @@ window.__v635ChartScale = true;
    not-yet-live books show as collecting with 0 closes), and the
    proof reads from snapshots/basisxau.json +
    snapshots/gate/BASISXAU.json and snapshots/slowxau.json.
+   v6.47 REPAIRS (Round 46 completion, 2026-12-04, disclosed
+   in-place repairs inside this block only): (1) the FOREX panel
+   read fx_stream_state.json's symbols as an ARRAY; the artefact
+   publishes an OBJECT keyed by pair — the renderer now reads the
+   object form (array tolerated) and prints each pair's streamed
+   bid/ask, and the clones line now tells the stream's real story
+   (LIVE on the tradingview-public-ws route; first test needs 90
+   days of streamed prices, earliest March 4, 2027). (2) H-297
+   FLEET PARITY lines in all three panels, computed here from the
+   same book_tags.json + feed this block already fetches, plus
+   the registered prediction note in the PREDICTION panel. The
+   categorised RANKS switcher (H-223) ships as the append-only
+   v6.47 block below. No other block touched.
    NOTE ON THE NUMBER: the brief named this build v6.45, but v6.45
    was already live on the served page (Round 47, THE CLIMB,
    window.__v645) when this build started — reusing the guard
@@ -16460,6 +16473,13 @@ window.__v635ChartScale = true;
     var n = num(v);
     if (n === null) return "—";
     return n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  /* v6.47: pair prices keep the artefact's own precision — gold
+     to cents, yen pairs to 3 places, the majors to 5. */
+  function fmtFx(v) {
+    var n = num(v);
+    if (n === null) return "—";
+    return n.toFixed(n >= 1000 ? 2 : (n >= 100 ? 3 : 5));
   }
   function calgary(ms) {
     var n = num(ms);
@@ -16545,6 +16565,30 @@ window.__v635ChartScale = true;
         ") — collecting, 0 closes.";
     }).join("<br>");
   }
+  /* v6.47 (H-297 FLEET PARITY): books per market = every tagged
+     book (live + registered live:false); closes per market = the
+     sum over that market's LIVE tagged books in the feed. One
+     source — the same book_tags.json + feed the ranks read; the
+     crypto count is computed at render time, never hard-coded. */
+  function parityLine(market) {
+    if (!snaps.TAGS) return "";
+    var tags = snaps.TAGS.tags || {};
+    var books = ((lastFeed || {}).live_wallets || {}).books || {};
+    function count(m) {
+      var n = 0, cl = 0;
+      Object.keys(tags).forEach(function (k) {
+        var t = tags[k];
+        if (!t || t.market !== m) return;
+        n++;
+        if (t.live && books[k]) cl += (books[k].closes || 0);
+      });
+      return { n: n, cl: cl };
+    }
+    var mine = count(market), cry = count("crypto");
+    return "<br><br>Fleet so far: <b>" + mine.n + " books · " +
+      mine.cl + " closes</b>. Crypto\u2019s fleet is " + cry.n +
+      " books \u2014 this market is building toward the same.";
+  }
   function metalsHtml() {
     var d = snaps.MET;
     if (!d) return null;
@@ -16582,7 +16626,7 @@ window.__v635ChartScale = true;
       "waits until a gold family book passes its test.";
     var rowsB = bookRows("metals");
     if (rowsB) proof += "<br><br>" + rowsB;
-    return card("METALS", st, body + proof);
+    return card("METALS", st, body + proof + parityLine("metals"));
   }
   function forexHtml() {
     var d = snaps.FX;
@@ -16596,22 +16640,46 @@ window.__v635ChartScale = true;
     } else if ((d.stream || {}).detail) {
       body += esc(d.stream.detail) + "<br>";
     }
-    var syms = d.symbols || [];
-    if (syms.length) {
-      body += "<br>Pairs the stream will carry: <b>" +
-        syms.map(function (s) { return esc(String(s).replace("OANDA:", "")); }).join(", ") +
+    /* v6.47 repair: fx_stream_state.json publishes symbols as an
+       OBJECT keyed by pair ({EURUSD:{bid,ask,lp,ts_ms}, ...});
+       the v6.46 code read it as an array, so no pair ever printed.
+       Read the object form, tolerate the array form too, and
+       print each pair's streamed bid/ask (gold as XAUUSD). */
+    var syms = d.symbols || {};
+    var pairs = [];
+    if (Array.isArray(syms)) {
+      pairs = syms.map(function (s) {
+        return { name: String(s).replace("OANDA:", ""), q: null };
+      });
+    } else {
+      pairs = Object.keys(syms).sort().map(function (k) {
+        return { name: k, q: syms[k] };
+      });
+    }
+    var withPx = pairs.filter(function (p) {
+      return p.q && num(p.q.bid) !== null;
+    });
+    if (withPx.length) {
+      body += "<br>" + withPx.map(function (p) {
+        return "<b>" + esc(p.name) + "</b> \u2014 bid " + fmtFx(p.q.bid) +
+          " \u00b7 ask " + fmtFx(p.q.ask) + ".";
+      }).join("<br>");
+    } else if (pairs.length) {
+      body += "<br>Pairs the stream carries: <b>" +
+        pairs.map(function (p) { return esc(p.name); }).join(", ") +
         "</b>.";
     }
     body += "<br><br>The three forex clones — <b>FXSLOW</b>, " +
       "<b>FXCOUNCIL</b> and the <b>FXCOIN</b> control — are " +
-      "collecting. Their first test waits for the stream, then " +
-      "needs 90 days of streamed prices.";
+      "collecting on streamed prices. Their first test needs " +
+      "90 days of streamed prices (earliest March 4, 2027).";
     var rowsB = bookRows("forex");
     if (rowsB) body += "<br><br>" + rowsB;
     if (d.updated_ms) {
       body += '<div class="ar-note" style="margin-top:8px">Stream state as of ' +
         esc(calgary(d.updated_ms)) + ".</div>";
     }
+    body += parityLine("forex");
     return card("FOREX", st, body);
   }
   function predHtml() {
@@ -16632,6 +16700,10 @@ window.__v635ChartScale = true;
       "90 days of streamed prices are banked.";
     var rowsB = bookRows("prediction");
     if (rowsB) body += "<br><br>" + rowsB;
+    body += parityLine("prediction");
+    body += "<br><br>Prediction events settle slowly, so this " +
+      "fleet\u2019s verdicts build slower \u2014 the target is the " +
+      "same size, the clock is this market\u2019s own.";
     if (d.updated_ms) {
       body += '<div class="ar-note" style="margin-top:8px">Stream state as of ' +
         esc(calgary(d.updated_ms)) + ".</div>";
@@ -16676,6 +16748,249 @@ window.__v635ChartScale = true;
     loadSnaps();
     inject();
     setInterval(function () { loadSnaps(); inject(); }, 5 * 60 * 1000);
+  }
+  if (document.readyState === "loading") document.addEventListener(
+    "DOMContentLoaded", init);
+  else init();
+})();
+</script>
+
+
+<script>
+/* ===== Obsidian Desk v6.47 — Round 46 completion (H-223):
+   CATEGORISED RANKS. The ♛ RANKS surface gains a market switcher
+   (CRYPTO · METALS · FOREX · PREDICTION) in the app's own chip
+   grammar (.chiprow / .chip, aria-pressed), riding above the
+   leaderboard inside the ranks tab. CRYPTO is the default and
+   this block NEVER re-renders it: the board the owner lands on is
+   the arena block's buildLeaderboard output, byte for byte — the
+   switcher only sits above it, and switching back restores the
+   arena's own last render. The other boards are computed here
+   from the same feed + snapshots/book_tags.json (the H-223 tags),
+   under the same rules as buildLeaderboard (30+ closes to hold a
+   rank, expectancy order, the v6.44 own-record fallback, truthful
+   captions); sparklines are not reproduced here (the balance
+   series lives in the arena block). A market with no ranked books
+   shows its COLLECTING state: every tagged book of the market
+   (the registered live:false books included) listed under its
+   family with its closes counting up — never an empty void.
+   Append-only: own fetches, chained live patch, MutationObserver,
+   5-minute refresh. HOME and LIVE untouched. ===== */
+(function () {
+  if (window.__v647) return;
+  window.__v647 = true;
+  var MKTS = [["crypto", "CRYPTO"], ["metals", "METALS"],
+    ["forex", "FOREX"], ["prediction", "PREDICTION"]];
+  var LABELS = { metals: "METALS", forex: "FOREX", prediction: "PREDICTION" };
+  var sel = "crypto";
+  var tags = null;
+  var lastFeed = null;
+  var cryptoCache = null;
+  var appliedStamp = "";
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function num(v) { var n = parseFloat(v); return isFinite(n) ? n : null; }
+  function money(v) { var n = num(v); return n === null ? "—" : "$" + n.toFixed(2); }
+  function expFmt(v) { var n = num(v); if (n === null) return "—"; return (n >= 0 ? "+$" : "-$") + Math.abs(n).toFixed(4); }
+  function pctFmt(v, d) { var n = num(v); return n === null ? "—" : n.toFixed(d === undefined ? 1 : d) + "%"; }
+  function cls(v) { var n = num(v); return n === null ? "mut" : (n >= 0 ? "pos" : "neg"); }
+  function timeCal(ms) {
+    var n = num(ms); if (n === null) return "—";
+    try { return new Intl.DateTimeFormat("en-US", { timeZone: "America/Edmonton", hour: "numeric", minute: "2-digit", hour12: true }).format(new Date(n)); }
+    catch (e) { return "—"; }
+  }
+  function tileFor(name) {
+    var h = 0; for (var i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) % 360;
+    var ini = name.replace(/[^A-Za-z0-9]/g, "").slice(0, 2).toUpperCase() || "??";
+    return '<div class="ar-tile" style="background:linear-gradient(145deg,hsl(' + h + ',62%,46%),hsl(' + ((h + 40) % 360) + ',58%,30%))">' + esc(ini) + "</div>";
+  }
+  function proofTxt(p) {
+    if (!p) return "";
+    var ci = (p.ci_lo !== null && p.ci_lo !== undefined) ? " · 95% CI [" + expFmt(p.ci_lo) + ", " + expFmt(p.ci_hi) + "]" : "";
+    var vc = p.verdict === "PROVEN" ? "pos" : (p.verdict === "REFUTED" ? "neg" : "mut");
+    return ci + ' · <span class="' + vc + '"><b>' + esc(p.verdict || "UNPROVEN") + "</b></span>";
+  }
+  /* Row computation copied rule-for-rule from the arena block's
+     buildLeaderboard (challengers board, then tournament, then
+     the v6.44 own-record fallback). The crypto board itself is
+     never rendered from this copy — see the header note. */
+  function computeRows(feed) {
+    var lw = feed.live_wallets || {};
+    var chBooks = (feed.challengers && feed.challengers.books) || {};
+    var tAlive = {};
+    ((feed.tournament && feed.tournament.alive) || []).forEach(function (a) { tAlive[a.name] = a; });
+    var rows = [];
+    function pushRow(name, isSeat, deskLabel, w, stats) {
+      var closes = num(w && w.closes);
+      if (closes === null && w) closes = (num(w.wins) || 0) + (num(w.losses) || 0);
+      var exp = stats ? num(stats.exp) : null;
+      var wr = stats ? num(stats.wr) : null;
+      if (wr === null && w && closes) wr = (num(w.wins) || 0) / closes * 100;
+      rows.push({ name: name, isSeat: isSeat, desk: deskLabel, balance: w ? w.balance : null,
+        open: w ? num(w.open_positions) : null, closes: closes, exp: exp, wr: wr,
+        be: stats ? num(stats.be) : null, proof: (w && w.stats) ? w.stats : null });
+    }
+    if (lw.seat) {
+      var seatCloses = (num(lw.seat.wins) || 0) + (num(lw.seat.losses) || 0);
+      var seatExp = seatCloses ? num(feed.realised_pnl_usdt) / seatCloses : null;
+      var rawBe = chBooks.RAW ? num(chBooks.RAW.breakeven_winrate_pct) : null;
+      pushRow("SEAT", true, lw.seat.desk || "", lw.seat, { exp: seatExp, wr: null, be: rawBe });
+    }
+    var books = lw.books || {};
+    Object.keys(books).forEach(function (name) {
+      var st = null;
+      if (chBooks[name]) st = { exp: chBooks[name].expectancy_per_trade, wr: chBooks[name].winrate_pct, be: chBooks[name].breakeven_winrate_pct };
+      else if (tAlive[name]) st = { exp: tAlive[name].expectancy, wr: tAlive[name].winrate_pct, be: tAlive[name].breakeven_wr_pct };
+      else if (books[name] && books[name].stats) st = { exp: books[name].stats.exp, wr: books[name].stats.wr, be: books[name].stats.be };
+      pushRow(name, false, "", books[name], st);
+    });
+    return rows;
+  }
+  function rankedRowHtml(r, i) {
+    var wrTxt = pctFmt(r.wr) + " WR" + (r.be !== null ? ' vs <span class="' + (r.wr >= r.be ? "pos" : "neg") + '">' + pctFmt(r.be) + " BE</span>" : "");
+    return '<div class="ar-row' + (i === 0 ? " first" : "") + '">'
+      + '<div class="ar-rank">' + (i === 0 ? '<span class="ar-crown">♛</span>' : "") + (i + 1) + "</div>"
+      + tileFor(r.name)
+      + '<div class="ar-main"><div class="ar-name">' + esc(r.name)
+      + (r.isSeat ? '<span class="ar-tag seat">SEAT' + (r.desk ? " · " + esc(r.desk) : "") + "</span>" : "")
+      + '</div><div class="ar-stats">' + (r.closes || 0) + " closes · " + wrTxt + "<br>expectancy <span class=\"" + cls(r.exp) + "\">" + expFmt(r.exp) + "</span>/trade" + proofTxt(r.proof) + "</div></div>"
+      + '<div class="ar-bal">' + money(r.balance) + '<span class="ar-open">' + (r.open ? r.open + " open" : "flat") + "</span></div></div>";
+  }
+  function unrankedRowHtml(r) {
+    return '<div class="ar-row"><div class="ar-rank unranked">—</div>' + tileFor(r.name)
+      + '<div class="ar-main"><div class="ar-name">' + esc(r.name) + '<span class="ar-tag">UNRANKED</span></div>'
+      + '<div class="ar-stats">' + (r.closes !== null && r.closes >= 30 ? "earnings figure not published for this book yet · " + (r.closes || 0) + " closes" : "needs 30 closes to hold a rank · " + (r.closes || 0) + "/30 closes")
+      + (r.exp !== null ? " · expectancy so far <span class=\"" + cls(r.exp) + "\">" + expFmt(r.exp) + "</span>/trade" : "") + proofTxt(r.proof) + "</div></div>"
+      + '<div class="ar-bal">' + money(r.balance) + '<span class="ar-open">' + (r.open ? r.open + " open" : "flat") + "</span></div></div>";
+  }
+  function collectingHtml(market, feed, tg) {
+    var books = ((feed || {}).live_wallets || {}).books || {};
+    var names = Object.keys(tg || {}).filter(function (n) {
+      return tg[n] && tg[n].market === market;
+    }).sort(function (a, b) {
+      var fa = tg[a].family || "", fb = tg[b].family || "";
+      return fa === fb ? (a < b ? -1 : 1) : (fa < fb ? -1 : 1);
+    });
+    if (!names.length) return '<div class="ar-note">No books are registered in this market yet.</div>';
+    var html = '<div class="ar-note">No ranked books in this market yet — a book needs 30+ closes to hold a rank. This fleet is collecting:</div>';
+    var fam = null;
+    names.forEach(function (n) {
+      var t = tg[n];
+      if (t.family !== fam) {
+        fam = t.family;
+        html += '<div class="ar-sub" style="margin:10px 0 4px">' + esc(fam) + "</div>";
+      }
+      var w = books[n];
+      var cl = (t.live && w) ? (w.closes || 0) : 0;
+      html += '<div class="ar-list"><div class="ar-lrow"><span class="ar-lname">' + esc(n) + "</span><span>" + cl + " closes — counting up</span></div></div>";
+    });
+    return html;
+  }
+  /* One market's board body, under buildLeaderboard's rules. Pure
+     in (market, feed, tags) so the render harness can prove it. */
+  function buildMarketBoard(market, feed, tg) {
+    if (!feed || !feed.live_wallets) return '<div class="ar-note">The leaderboard is not in this snapshot yet — it rides the next engine feed.</div>';
+    tg = tg || {};
+    var rows = computeRows(feed).filter(function (r) {
+      if (r.isSeat) return false;
+      var t = tg[r.name];
+      return t && t.market === market;
+    });
+    var ranked = rows.filter(function (r) { return r.closes !== null && r.closes >= 30 && r.exp !== null; });
+    var unranked = rows.filter(function (r) { return ranked.indexOf(r) < 0; });
+    ranked.sort(function (a, b) { return b.exp - a.exp; });
+    unranked.sort(function (a, b) { return (b.closes || 0) - (a.closes || 0); });
+    if (!ranked.length) return collectingHtml(market, feed, tg);
+    var html = "";
+    ranked.forEach(function (r, i) { html += rankedRowHtml(r, i); });
+    unranked.forEach(function (r) { html += unrankedRowHtml(r); });
+    return html;
+  }
+  window.__v647Board = buildMarketBoard;
+  function marketHtml(market) {
+    var label = LABELS[market] || market.toUpperCase();
+    return '<div id="v647-board" data-mkt="' + market + '">'
+      + '<div class="ar-h">LEADERBOARD — ' + label + "</div>"
+      + '<div class="ar-sub">This market\u2019s fleet only, ranked by expectancy per trade after fees — the same rules as the crypto board. A book needs 30+ closes to hold a rank. Feed ' + esc(timeCal(lastFeed && lastFeed.heartbeat_ms)) + " Calgary.</div>"
+      + buildMarketBoard(market, lastFeed, tags)
+      + "</div>";
+  }
+  function chipsHtml() {
+    return '<div class="chiprow">' + MKTS.map(function (m) {
+      return '<button type="button" class="chip" data-v647mkt="' + m[0] + '" aria-pressed="' + (sel === m[0] ? "true" : "false") + '">' + m[1] + "</button>";
+    }).join("") + "</div>";
+  }
+  function apply() {
+    var root = document.getElementById("ranksRoot");
+    if (!root || !root.parentNode) return;
+    var sw = document.getElementById("v647-mkts");
+    if (!sw) {
+      sw = document.createElement("div");
+      sw.id = "v647-mkts";
+      sw.className = "ar-wrap";
+      sw.style.paddingBottom = "0";
+      root.parentNode.insertBefore(sw, root);
+    }
+    var ch = chipsHtml();
+    if (sw.innerHTML !== ch) sw.innerHTML = ch;
+    if (!lastFeed) return;
+    var hasBoard = root.innerHTML.indexOf('id="v647-board"') >= 0;
+    if (sel === "crypto") {
+      if (hasBoard && cryptoCache !== null) root.innerHTML = cryptoCache;
+      return;
+    }
+    if (!hasBoard) { cryptoCache = root.innerHTML; appliedStamp = ""; }
+    var stamp = sel + "|" + (lastFeed.heartbeat_ms || "") + "|" + (tags ? "1" : "0");
+    if (appliedStamp !== stamp) {
+      root.innerHTML = marketHtml(sel);
+      appliedStamp = stamp;
+    }
+  }
+  var sched = false;
+  function schedule() {
+    if (sched) return;
+    sched = true;
+    setTimeout(function () {
+      sched = false;
+      try { apply(); } catch (e) {}
+    }, 0);
+  }
+  function fetchTags() {
+    try {
+      fetch("snapshots/book_tags.json?v=" + Date.now()).then(function (r) {
+        return r.ok ? r.text() : null;
+      }).then(function (t) {
+        if (!t) return;
+        try { var j = JSON.parse(t); tags = j.tags || {}; apply(); } catch (e) {}
+      }).catch(function () {});
+    } catch (e) {}
+  }
+  function init() {
+    var orig = window.__obsidianLivePatch;
+    window.__obsidianLivePatch = function (feed) {
+      var r;
+      if (typeof orig === "function") { try { r = orig(feed); } catch (e) {} }
+      if (feed) { lastFeed = feed; setTimeout(apply, 60); }
+      return r;
+    };
+    try {
+      var baked = JSON.parse(document.getElementById("payload").textContent);
+      if (baked && baked.live_wallets) lastFeed = baked;
+    } catch (e) {}
+    document.addEventListener("click", function (e) {
+      var t = e.target;
+      var b = t && t.closest ? t.closest("[data-v647mkt]") : null;
+      if (!b) return;
+      var m = b.getAttribute("data-v647mkt");
+      if (m && m !== sel) { sel = m; try { apply(); } catch (err) {} }
+    });
+    if (window.MutationObserver && document.body) {
+      new MutationObserver(schedule).observe(document.body,
+        { childList: true, subtree: true });
+    }
+    fetchTags();
+    apply();
+    setInterval(function () { fetchTags(); apply(); }, 5 * 60 * 1000);
+    setInterval(apply, 1000);
   }
   if (document.readyState === "loading") document.addEventListener(
     "DOMContentLoaded", init);
