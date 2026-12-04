@@ -1,6 +1,6 @@
 {
  "hypothesis": "H-341",
- "updated_ms": 1796394609032,
+ "updated_ms": 1796394737700,
  "claim_tested": "no sizing path anywhere in the desk can average down into ruin: every book's staking rule is fixed, ladder, race-tested, or interval-scaled \u2014 none increases stake BECAUSE of losses beyond its registered rule",
  "verdict_table": [
   {
@@ -51,41 +51,6 @@
    "shape": "entries halt at -$7.50 live drawdown (default)",
    "verdict": "SAFE",
    "why": "losses stop trading; they never enlarge it"
-  },
-  {
-   "rule": "Stake-curve race \u2014 FLAT (H-197)",
-   "source": "stake_race.py",
-   "shape": "fixed $15 leg on mirrored BASISX closes",
-   "verdict": "SAFE",
-   "why": "the control curve; constant"
-  },
-  {
-   "rule": "Stake-curve race \u2014 PRESS (H-197)",
-   "source": "stake_race.py",
-   "shape": "step 0..3, leg $15(1+0.5s); win -> step up, loss -> reset to 0",
-   "verdict": "RULE-BOUND",
-   "why": "stake rises only after WINS, hard-capped at 2.5x, race-only shadow \u2014 no live stake reads it"
-  },
-  {
-   "rule": "Stake-curve race \u2014 ANTIMART (H-197)",
-   "source": "stake_race.py",
-   "shape": "step 0..3, leg $15(1+0.5s); loss -> step up, win -> reset to 0",
-   "verdict": "RULE-BOUND",
-   "why": "the one registered anti-martingale by design: loss-stepping is real but hard-capped at step 3 ($37.50 leg, 2.5x), resets on any win, and lives only on a race shadow wallet \u2014 no live book's stake reads this board (stake_race.py header, frozen in H-197). Bounded + registered + non-live = RULE-BOUND, not a violation; uncapping it or wiring it live would be one"
-  },
-  {
-   "rule": "Stake-curve race \u2014 KELLYF (H-197)",
-   "source": "stake_race.py",
-   "shape": "quarter-Kelly on own last-50 closes, clamped [$7.50, $45]",
-   "verdict": "RULE-BOUND",
-   "why": "sized by measured expectancy, clamped both ends, race-only; a negative edge floors at $7.50, it does not chase"
-  },
-  {
-   "rule": "Stake-curve race \u2014 THROTTLE (H-197)",
-   "source": "stake_race.py",
-   "shape": "$15 / $7.50 / $3.75 as own drawdown deepens past -2% / -5%",
-   "verdict": "SAFE",
-   "why": "drawdown only ever shrinks the stake"
   },
   {
    "rule": "COUNCILWEIGHT (H-108)",
@@ -142,11 +107,60 @@
    "shape": "inverse-vol weights capped 25% per book",
    "verdict": "SAFE",
    "why": "a judged index, not a trading book; no live stake reads it"
+  },
+  {
+   "rule": "Stake-curve race \u2014 FLAT",
+   "source": "stake_race.py / stake_race.json",
+   "shape": "fixed $15 leg on mirrored BASISX closes",
+   "verdict": "SAFE",
+   "why": "the control curve; constant"
+  },
+  {
+   "rule": "Stake-curve race \u2014 PRESS",
+   "source": "stake_race.py / stake_race.json",
+   "shape": "step 0..3, leg $15(1+0.5s); win -> step up, loss -> reset to 0",
+   "verdict": "RULE-BOUND",
+   "why": "stake rises only after WINS, hard-capped at 2.5x, race-only shadow \u2014 no live stake reads it"
+  },
+  {
+   "rule": "Stake-curve race \u2014 ANTIMART",
+   "source": "stake_race.py / stake_race.json",
+   "shape": "step 0..3, leg $15(1+0.5s); loss -> step up, win -> reset to 0",
+   "verdict": "RULE-BOUND",
+   "why": "the one registered anti-martingale by design: loss-stepping is real but hard-capped at step 3 ($37.50 leg, 2.5x), resets on any win, and lives only on a race shadow wallet \u2014 no live book's stake reads this board (stake_race.py header, frozen in H-197). Bounded + registered + non-live = RULE-BOUND, not a violation; uncapping it or wiring it live would be one"
+  },
+  {
+   "rule": "Stake-curve race \u2014 KELLYF",
+   "source": "stake_race.py / stake_race.json",
+   "shape": "quarter-Kelly on own last-50 closes, clamped [$7.50, $45]",
+   "verdict": "RULE-BOUND",
+   "why": "sized by measured expectancy, clamped both ends, race-only; a negative edge floors at $7.50, it does not chase"
+  },
+  {
+   "rule": "Stake-curve race \u2014 THROTTLE",
+   "source": "stake_race.py / stake_race.json",
+   "shape": "$15 / $7.50 / $3.75 as own drawdown deepens past -2% / -5%",
+   "verdict": "SAFE",
+   "why": "drawdown only ever shrinks the stake"
+  },
+  {
+   "rule": "Stake-curve race \u2014 CISCALE",
+   "source": "stake_race.py / stake_race.json",
+   "shape": "leg = $15 x fraction, fraction = own-history mean / the mean at which its 95% CI clears zero, clamped [0, 1] (H-337)",
+   "verdict": "SAFE",
+   "why": "continuous proof-sizing: stake is ZERO at or below zero expectancy and never exceeds the $15 base; losses only shrink the fraction. Race-only shadow"
+  },
+  {
+   "rule": "Stake-curve race \u2014 DDBASISX",
+   "source": "stake_race.py / stake_race.json",
+   "shape": "drawdown-shaped steps off own peak DD: < $3.75 -> $15, < $7.50 -> $7.50, at/past -> $3.75; restores on recovery (H-338)",
+   "verdict": "SAFE",
+   "why": "drawdown only ever shrinks the stake; race-only shadow"
   }
  ],
  "summary": {
-  "rules_traced": 20,
-  "safe": 14,
+  "rules_traced": 22,
+  "safe": 16,
   "rule_bound": 6,
   "violations": 0
  },
@@ -193,7 +207,7 @@
   }
  },
  "empirical_trace": {
-  "method": "per ledger book: stake per close (explicit notional; pair rows use recorded leg size; else qty x entry_price); mean stake after a loss vs after a win; longest strictly-rising stake run following consecutive losses. Registered variable-stake books (TEMPSIZE, COUNCILWEIGHT, GEOLOGIST2) are exempt from the flag because their stake is set by market state / votes, and their rows are printed for inspection",
+  "method": "per ledger book: stake per close (explicit notional; pair rows use recorded leg size; else qty x entry_price); mean stake after a loss vs after a win; longest strictly-rising stake run following consecutive losses. Registered variable-stake books (TEMPSIZE, COUNCILWEIGHT, GEOLOGIST2) are exempt from the flag because their stake is set by market state / votes, and their rows are printed for inspection. Stakes are rounded to cents before comparison (qty x price arithmetic noise is not a stake change). Books with 0 traced closes (e.g. COUNCILWEIGHT / GEOLOGIST2, whose first positions are still open) are judged on the code trace in the verdict table only",
   "books": {
    "ADV": {
     "closes_traced": 134,
@@ -204,7 +218,7 @@
     "mean_stake_after_win": 15.0,
     "after_loss_ratio": 1.0,
     "n_after_loss": 72,
-    "longest_rising_run_after_losses": 2
+    "longest_rising_run_after_losses": 0
    },
    "ADVLATE": {
     "closes_traced": 17,
@@ -240,7 +254,7 @@
     "mean_stake_after_win": 15.0,
     "after_loss_ratio": 1.0,
     "n_after_loss": 55,
-    "longest_rising_run_after_losses": 1
+    "longest_rising_run_after_losses": 0
    },
    "ANTIRAW": {
     "closes_traced": 32,
@@ -276,14 +290,14 @@
     "longest_rising_run_after_losses": 0
    },
    "BASISX": {
-    "closes_traced": 379,
+    "closes_traced": 381,
     "distinct_stakes": 1,
     "stake_min": 15.0,
     "stake_max": 15.0,
     "mean_stake_after_loss": 15.0,
     "mean_stake_after_win": 15.0,
     "after_loss_ratio": 1.0,
-    "n_after_loss": 134,
+    "n_after_loss": 135,
     "longest_rising_run_after_losses": 0
    },
    "BASISXMAKER": {
@@ -298,18 +312,18 @@
     "longest_rising_run_after_losses": 0
    },
    "BASISXSMALL": {
-    "closes_traced": 91,
+    "closes_traced": 93,
     "distinct_stakes": 1,
     "stake_min": 15.0,
     "stake_max": 15.0,
     "mean_stake_after_loss": 15.0,
     "mean_stake_after_win": 15.0,
     "after_loss_ratio": 1.0,
-    "n_after_loss": 32,
+    "n_after_loss": 33,
     "longest_rising_run_after_losses": 0
    },
    "BASISXWIDE": {
-    "closes_traced": 187,
+    "closes_traced": 189,
     "distinct_stakes": 1,
     "stake_min": 15.0,
     "stake_max": 15.0,
@@ -372,7 +386,7 @@
     "mean_stake_after_win": 15.0,
     "after_loss_ratio": 1.0,
     "n_after_loss": 117,
-    "longest_rising_run_after_losses": 1
+    "longest_rising_run_after_losses": 0
    },
    "CAP": {
     "closes_traced": 306,
@@ -383,7 +397,7 @@
     "mean_stake_after_win": 15.0,
     "after_loss_ratio": 1.0,
     "n_after_loss": 159,
-    "longest_rising_run_after_losses": 2
+    "longest_rising_run_after_losses": 0
    },
    "CARRY": {
     "closes_traced": 242,
@@ -394,7 +408,7 @@
     "mean_stake_after_win": 15.0,
     "after_loss_ratio": 1.0,
     "n_after_loss": 144,
-    "longest_rising_run_after_losses": 2
+    "longest_rising_run_after_losses": 0
    },
    "CARRYMAX": {
     "closes_traced": 2,
@@ -408,14 +422,14 @@
     "longest_rising_run_after_losses": 0
    },
    "CARRYSTACK": {
-    "closes_traced": 158,
+    "closes_traced": 159,
     "distinct_stakes": 1,
     "stake_min": 15.0,
     "stake_max": 15.0,
     "mean_stake_after_loss": 15.0,
     "mean_stake_after_win": 15.0,
     "after_loss_ratio": 1.0,
-    "n_after_loss": 83,
+    "n_after_loss": 84,
     "longest_rising_run_after_losses": 0
    },
    "CASCADE": {
@@ -427,7 +441,7 @@
     "mean_stake_after_win": 15.0,
     "after_loss_ratio": 1.0,
     "n_after_loss": 291,
-    "longest_rising_run_after_losses": 2
+    "longest_rising_run_after_losses": 0
    },
    "CBLEAD": {
     "closes_traced": 228,
@@ -463,7 +477,7 @@
     "mean_stake_after_win": 15.0,
     "after_loss_ratio": 1.0,
     "n_after_loss": 208,
-    "longest_rising_run_after_losses": 2
+    "longest_rising_run_after_losses": 0
    },
    "COUNCILDAILY": {
     "closes_traced": 0
@@ -489,7 +503,7 @@
     "mean_stake_after_win": 15.0,
     "after_loss_ratio": 1.0,
     "n_after_loss": 71,
-    "longest_rising_run_after_losses": 1
+    "longest_rising_run_after_losses": 0
    },
    "CYCLE": {
     "closes_traced": 0
@@ -517,7 +531,7 @@
     "mean_stake_after_win": 15.0,
     "after_loss_ratio": 1.0,
     "n_after_loss": 52,
-    "longest_rising_run_after_losses": 2
+    "longest_rising_run_after_losses": 0
    },
    "EXPIRY": {
     "closes_traced": 1,
@@ -539,7 +553,7 @@
     "mean_stake_after_win": 15.0,
     "after_loss_ratio": 1.0,
     "n_after_loss": 225,
-    "longest_rising_run_after_losses": 2
+    "longest_rising_run_after_losses": 0
    },
    "FADE1H": {
     "closes_traced": 188,
@@ -572,7 +586,7 @@
     "mean_stake_after_win": 15.0,
     "after_loss_ratio": 1.0,
     "n_after_loss": 63,
-    "longest_rising_run_after_losses": 2
+    "longest_rising_run_after_losses": 0
    },
    "FLOWETF": {
     "closes_traced": 50,
@@ -663,7 +677,7 @@
     "mean_stake_after_win": 15.0,
     "after_loss_ratio": 1.0,
     "n_after_loss": 211,
-    "longest_rising_run_after_losses": 2
+    "longest_rising_run_after_losses": 0
    },
    "GEO4H": {
     "closes_traced": 0
@@ -722,7 +736,7 @@
     "mean_stake_after_win": 15.0,
     "after_loss_ratio": 1.0,
     "n_after_loss": 141,
-    "longest_rising_run_after_losses": 1
+    "longest_rising_run_after_losses": 0
    },
    "INVEST": {
     "closes_traced": 41,
@@ -733,7 +747,7 @@
     "mean_stake_after_win": 15.0,
     "after_loss_ratio": 1.0,
     "n_after_loss": 28,
-    "longest_rising_run_after_losses": 1
+    "longest_rising_run_after_losses": 0
    },
    "LAG": {
     "closes_traced": 94,
@@ -744,7 +758,7 @@
     "mean_stake_after_win": 15.0,
     "after_loss_ratio": 1.0,
     "n_after_loss": 59,
-    "longest_rising_run_after_losses": 1
+    "longest_rising_run_after_losses": 0
    },
    "LIQ": {
     "closes_traced": 60,
@@ -788,7 +802,7 @@
     "mean_stake_after_win": 15.0,
     "after_loss_ratio": 1.0,
     "n_after_loss": 57,
-    "longest_rising_run_after_losses": 1
+    "longest_rising_run_after_losses": 0
    },
    "MAKER2": {
     "closes_traced": 118,
@@ -799,7 +813,7 @@
     "mean_stake_after_win": 15.0,
     "after_loss_ratio": 1.0,
     "n_after_loss": 67,
-    "longest_rising_run_after_losses": 2
+    "longest_rising_run_after_losses": 0
    },
    "MAKERWIDE": {
     "closes_traced": 11,
@@ -843,7 +857,7 @@
     "mean_stake_after_win": 15.0,
     "after_loss_ratio": 1.0,
     "n_after_loss": 302,
-    "longest_rising_run_after_losses": 2
+    "longest_rising_run_after_losses": 0
    },
    "MONKFUND": {
     "closes_traced": 414,
@@ -979,7 +993,7 @@
     "mean_stake_after_win": 15.0,
     "after_loss_ratio": 1.0,
     "n_after_loss": 28,
-    "longest_rising_run_after_losses": 1
+    "longest_rising_run_after_losses": 0
    },
    "POSITIONING": {
     "closes_traced": 438,
@@ -1024,7 +1038,7 @@
     "mean_stake_after_win": 15.0,
     "after_loss_ratio": 1.0,
     "n_after_loss": 328,
-    "longest_rising_run_after_losses": 2
+    "longest_rising_run_after_losses": 0
    },
    "REALGATE": {
     "closes_traced": 96,
@@ -1060,7 +1074,7 @@
     "mean_stake_after_win": 15.0,
     "after_loss_ratio": 1.0,
     "n_after_loss": 106,
-    "longest_rising_run_after_losses": 2
+    "longest_rising_run_after_losses": 0
    },
    "ROUTER": {
     "closes_traced": 609,
@@ -1093,7 +1107,7 @@
     "mean_stake_after_win": 15.0,
     "after_loss_ratio": 1.0,
     "n_after_loss": 73,
-    "longest_rising_run_after_losses": 1
+    "longest_rising_run_after_losses": 0
    },
    "SCRATCH300": {
     "closes_traced": 99,
@@ -1104,7 +1118,7 @@
     "mean_stake_after_win": 15.0,
     "after_loss_ratio": 1.0,
     "n_after_loss": 69,
-    "longest_rising_run_after_losses": 1
+    "longest_rising_run_after_losses": 0
    },
    "SCRATCH60": {
     "closes_traced": 96,
@@ -1115,10 +1129,10 @@
     "mean_stake_after_win": 15.0,
     "after_loss_ratio": 1.0,
     "n_after_loss": 82,
-    "longest_rising_run_after_losses": 2
+    "longest_rising_run_after_losses": 0
    },
    "SEAT": {
-    "closes_traced": 600,
+    "closes_traced": 601,
     "distinct_stakes": 1,
     "stake_min": 15.0,
     "stake_max": 15.0,
@@ -1126,10 +1140,10 @@
     "mean_stake_after_win": 15.0,
     "after_loss_ratio": 1.0,
     "n_after_loss": 269,
-    "longest_rising_run_after_losses": 2
+    "longest_rising_run_after_losses": 0
    },
    "SEAT_BASISX": {
-    "closes_traced": 263,
+    "closes_traced": 264,
     "distinct_stakes": 1,
     "stake_min": 15.0,
     "stake_max": 15.0,
@@ -1154,15 +1168,15 @@
     "closes_traced": 0
    },
    "SLOW": {
-    "closes_traced": 273,
+    "closes_traced": 274,
     "distinct_stakes": 1,
     "stake_min": 15.0,
     "stake_max": 15.0,
     "mean_stake_after_loss": 15.0,
     "mean_stake_after_win": 15.0,
     "after_loss_ratio": 1.0,
-    "n_after_loss": 145,
-    "longest_rising_run_after_losses": 2
+    "n_after_loss": 146,
+    "longest_rising_run_after_losses": 0
    },
    "SNIPER1H": {
     "closes_traced": 2,
@@ -1242,7 +1256,7 @@
     "mean_stake_after_win": 15.0,
     "after_loss_ratio": 1.0,
     "n_after_loss": 177,
-    "longest_rising_run_after_losses": 2
+    "longest_rising_run_after_losses": 0
    },
    "T01-2": {
     "closes_traced": 288,
@@ -1253,7 +1267,7 @@
     "mean_stake_after_win": 15.0,
     "after_loss_ratio": 1.0,
     "n_after_loss": 150,
-    "longest_rising_run_after_losses": 2
+    "longest_rising_run_after_losses": 0
    },
    "T01-3": {
     "closes_traced": 172,
@@ -1264,7 +1278,7 @@
     "mean_stake_after_win": 15.0,
     "after_loss_ratio": 1.0,
     "n_after_loss": 125,
-    "longest_rising_run_after_losses": 2
+    "longest_rising_run_after_losses": 0
    },
    "T01-4": {
     "closes_traced": 160,
@@ -1275,7 +1289,7 @@
     "mean_stake_after_win": 15.0,
     "after_loss_ratio": 1.0,
     "n_after_loss": 101,
-    "longest_rising_run_after_losses": 1
+    "longest_rising_run_after_losses": 0
    },
    "T01-5": {
     "closes_traced": 620,
@@ -1286,7 +1300,7 @@
     "mean_stake_after_win": 15.0,
     "after_loss_ratio": 1.0,
     "n_after_loss": 387,
-    "longest_rising_run_after_losses": 2
+    "longest_rising_run_after_losses": 0
    },
    "T01-6": {
     "closes_traced": 579,
@@ -1297,7 +1311,7 @@
     "mean_stake_after_win": 15.0,
     "after_loss_ratio": 1.0,
     "n_after_loss": 322,
-    "longest_rising_run_after_losses": 2
+    "longest_rising_run_after_losses": 0
    },
    "T02-1": {
     "closes_traced": 39,
@@ -1308,7 +1322,7 @@
     "mean_stake_after_win": 15.0,
     "after_loss_ratio": 1.0,
     "n_after_loss": 19,
-    "longest_rising_run_after_losses": 2
+    "longest_rising_run_after_losses": 0
    },
    "T02-2": {
     "closes_traced": 42,
@@ -1319,7 +1333,7 @@
     "mean_stake_after_win": 15.0,
     "after_loss_ratio": 1.0,
     "n_after_loss": 26,
-    "longest_rising_run_after_losses": 2
+    "longest_rising_run_after_losses": 0
    },
    "T02-3": {
     "closes_traced": 31,
@@ -1330,7 +1344,7 @@
     "mean_stake_after_win": 15.0,
     "after_loss_ratio": 1.0,
     "n_after_loss": 16,
-    "longest_rising_run_after_losses": 1
+    "longest_rising_run_after_losses": 0
    },
    "T02-4": {
     "closes_traced": 46,
@@ -1341,7 +1355,7 @@
     "mean_stake_after_win": 15.0,
     "after_loss_ratio": 1.0,
     "n_after_loss": 33,
-    "longest_rising_run_after_losses": 1
+    "longest_rising_run_after_losses": 0
    },
    "T02-5": {
     "closes_traced": 114,
@@ -1352,7 +1366,7 @@
     "mean_stake_after_win": 15.0,
     "after_loss_ratio": 1.0,
     "n_after_loss": 47,
-    "longest_rising_run_after_losses": 1
+    "longest_rising_run_after_losses": 0
    },
    "T02-6": {
     "closes_traced": 109,
@@ -1363,7 +1377,7 @@
     "mean_stake_after_win": 15.0,
     "after_loss_ratio": 1.0,
     "n_after_loss": 55,
-    "longest_rising_run_after_losses": 1
+    "longest_rising_run_after_losses": 0
    },
    "T03-1": {
     "closes_traced": 96,
@@ -1374,7 +1388,7 @@
     "mean_stake_after_win": 15.0,
     "after_loss_ratio": 1.0,
     "n_after_loss": 60,
-    "longest_rising_run_after_losses": 1
+    "longest_rising_run_after_losses": 0
    },
    "T03-10": {
     "closes_traced": 87,
@@ -1385,7 +1399,7 @@
     "mean_stake_after_win": 15.0,
     "after_loss_ratio": 1.0,
     "n_after_loss": 52,
-    "longest_rising_run_after_losses": 1
+    "longest_rising_run_after_losses": 0
    },
    "T03-11": {
     "closes_traced": 97,
@@ -1396,7 +1410,7 @@
     "mean_stake_after_win": 15.0,
     "after_loss_ratio": 1.0,
     "n_after_loss": 41,
-    "longest_rising_run_after_losses": 2
+    "longest_rising_run_after_losses": 0
    },
    "T03-12": {
     "closes_traced": 103,
@@ -1407,7 +1421,7 @@
     "mean_stake_after_win": 15.0,
     "after_loss_ratio": 1.0,
     "n_after_loss": 44,
-    "longest_rising_run_after_losses": 2
+    "longest_rising_run_after_losses": 0
    },
    "T03-2": {
     "closes_traced": 96,
@@ -1418,7 +1432,7 @@
     "mean_stake_after_win": 15.0,
     "after_loss_ratio": 1.0,
     "n_after_loss": 56,
-    "longest_rising_run_after_losses": 2
+    "longest_rising_run_after_losses": 0
    },
    "T03-3": {
     "closes_traced": 255,
@@ -1429,7 +1443,7 @@
     "mean_stake_after_win": 15.0,
     "after_loss_ratio": 1.0,
     "n_after_loss": 179,
-    "longest_rising_run_after_losses": 2
+    "longest_rising_run_after_losses": 0
    },
    "T03-4": {
     "closes_traced": 117,
@@ -1440,7 +1454,7 @@
     "mean_stake_after_win": 15.0,
     "after_loss_ratio": 1.0,
     "n_after_loss": 77,
-    "longest_rising_run_after_losses": 1
+    "longest_rising_run_after_losses": 0
    },
    "T03-5": {
     "closes_traced": 176,
@@ -1451,7 +1465,7 @@
     "mean_stake_after_win": 15.0,
     "after_loss_ratio": 1.0,
     "n_after_loss": 90,
-    "longest_rising_run_after_losses": 2
+    "longest_rising_run_after_losses": 0
    },
    "T03-6": {
     "closes_traced": 99,
@@ -1462,7 +1476,7 @@
     "mean_stake_after_win": 15.0,
     "after_loss_ratio": 1.0,
     "n_after_loss": 51,
-    "longest_rising_run_after_losses": 2
+    "longest_rising_run_after_losses": 0
    },
    "T03-7": {
     "closes_traced": 97,
@@ -1473,7 +1487,7 @@
     "mean_stake_after_win": 15.0,
     "after_loss_ratio": 1.0,
     "n_after_loss": 56,
-    "longest_rising_run_after_losses": 1
+    "longest_rising_run_after_losses": 0
    },
    "T03-8": {
     "closes_traced": 167,
@@ -1484,7 +1498,7 @@
     "mean_stake_after_win": 15.0,
     "after_loss_ratio": 1.0,
     "n_after_loss": 113,
-    "longest_rising_run_after_losses": 2
+    "longest_rising_run_after_losses": 0
    },
    "T03-9": {
     "closes_traced": 81,
@@ -1495,7 +1509,7 @@
     "mean_stake_after_win": 15.0,
     "after_loss_ratio": 1.0,
     "n_after_loss": 44,
-    "longest_rising_run_after_losses": 1
+    "longest_rising_run_after_losses": 0
    },
    "T04-1": {
     "closes_traced": 124,
@@ -1825,7 +1839,7 @@
     "mean_stake_after_win": 15.0,
     "after_loss_ratio": 1.0,
     "n_after_loss": 332,
-    "longest_rising_run_after_losses": 2
+    "longest_rising_run_after_losses": 0
    },
    "TREND2H": {
     "closes_traced": 0
@@ -1876,7 +1890,7 @@
     "longest_rising_run_after_losses": 0
    },
    "WHALEFOLLOW": {
-    "closes_traced": 343,
+    "closes_traced": 344,
     "distinct_stakes": 1,
     "stake_min": 15.0,
     "stake_max": 15.0,
@@ -1887,10 +1901,18 @@
     "longest_rising_run_after_losses": 0
    },
    "WIDEFENCE50": {
-    "closes_traced": 0
+    "closes_traced": 2,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": null,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": null,
+    "n_after_loss": 0,
+    "longest_rising_run_after_losses": 0
    },
    "WIDESMALL": {
-    "closes_traced": 86,
+    "closes_traced": 88,
     "distinct_stakes": 1,
     "stake_min": 15.0,
     "stake_max": 15.0,
@@ -1901,7 +1923,7 @@
     "longest_rising_run_after_losses": 0
    },
    "WIDESTAGED": {
-    "closes_traced": 86,
+    "closes_traced": 88,
     "distinct_stakes": 1,
     "stake_min": 15.0,
     "stake_max": 15.0,
@@ -1920,7 +1942,7 @@
     "mean_stake_after_win": 15.0,
     "after_loss_ratio": 1.0,
     "n_after_loss": 102,
-    "longest_rising_run_after_losses": 1
+    "longest_rising_run_after_losses": 0
    }
   },
   "violations": []
