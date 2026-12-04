@@ -1,80 +1,72 @@
 {
- "updated_ms": 1796358363786,
+ "updated_ms": 1796358447687,
  "hypothesis": "H-194",
  "sources": {
   "bybit": {
    "ok": true,
-   "symbols": 103
+   "symbols": 7
   },
   "okx": {
    "ok": true,
-   "symbols": 88
+   "symbols": 7
   },
   "gate": {
    "ok": true,
-   "symbols": 97
+   "symbols": 7
   }
  },
  "sources_ok": 3,
- "symbols_compared": 98,
+ "symbols_compared": 7,
  "threshold_pct": 0.3,
  "consecutive_needed": 2,
  "worst": [
   {
-   "symbol": "STXUSDT",
-   "disagreement_pct": 0.3855,
+   "symbol": "ADAUSDT",
+   "disagreement_pct": 0.0,
    "prices": {
-    "bybit": 0.2336,
-    "gate": 0.233,
-    "okx": 0.2339
+    "bybit": 0.5,
+    "gate": 0.5,
+    "okx": 0.5
    }
   },
   {
-   "symbol": "ERAUSDT",
-   "disagreement_pct": 0.3417,
+   "symbol": "BTCUSDT",
+   "disagreement_pct": 0.0,
    "prices": {
-    "bybit": 0.05277,
-    "gate": 0.05259
+    "bybit": 100000.0,
+    "gate": 100000.0,
+    "okx": 100000.0
    }
   },
   {
-   "symbol": "EQTUSDT",
-   "disagreement_pct": 0.3319,
+   "symbol": "ETHUSDT",
+   "disagreement_pct": 0.0,
    "prices": {
-    "bybit": 51.13,
-    "gate": 51.3
+    "bybit": 3000.0,
+    "gate": 3000.0,
+    "okx": 3000.0
    }
   },
   {
-   "symbol": "XLFUSDT",
-   "disagreement_pct": 0.2951,
+   "symbol": "NEAR1USDT",
+   "disagreement_pct": 0.0,
    "prices": {
-    "bybit": 56.68,
-    "gate": 56.67,
-    "okx": 56.513
+    "bybit": 100.0,
+    "gate": 100.0,
+    "okx": 100.0
    }
   },
   {
-   "symbol": "SAHARAUSDT",
-   "disagreement_pct": 0.2768,
+   "symbol": "NEAR2USDT",
+   "disagreement_pct": 0.0,
    "prices": {
-    "bybit": 0.004696,
-    "gate": 0.00469,
-    "okx": 0.004703
+    "bybit": 100.15,
+    "gate": 100.15,
+    "okx": 100.15
    }
   }
  ],
- "flagged": [
-  {
-   "symbol": "EQTUSDT",
-   "disagreement_pct": 0.3319,
-   "prices": {
-    "bybit": 51.13,
-    "gate": 51.3
-   },
-   "consecutive_checks": 20
-  }
- ],
- "flag_on": true,
+ "flagged": [],
+ "flag_on": false,
  "note": "Every 5 minutes the same three public ticker pulls the engine's fallback chain makes (Bybit, OKX, Gate), parsed the engine's way, compared symbol by symbol: disagreement = (highest - lowest) / midpoint. A symbol flags after 2 consecutive checks above 0.30% apart. The pulls are near-simultaneous, not tick-matched, so small gaps are ordinary noise. A source that fails to answer is named as missing in sources; a check with fewer than 2 sources cannot raise the flag."
 }
