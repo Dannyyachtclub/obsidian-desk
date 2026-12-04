@@ -1,56 +1,165 @@
 {
- "updated_ms": 1796392800188,
+ "updated_ms": 1796394487602,
  "hypothesis": "H-197",
  "registry_hash": "2957ad04041f61e5ae40826157fbc3ec5fe5582c81439f2780d423efd7368b5f",
- "closes_mirrored": 376,
+ "closes_mirrored": 379,
  "verdict_closes": 300,
  "leader": "PRESS",
  "clones": {
   "FLAT": {
-   "balance": 106.2926,
-   "net": 6.2926,
-   "exp_per_close": 0.0167,
+   "balance": 106.5464,
+   "net": 6.5464,
+   "exp_per_close": 0.0173,
    "max_dd_usd": 0.2256,
    "max_dd_pct": 0.23,
-   "closes": 376
+   "closes": 379
   },
   "PRESS": {
-   "balance": 111.8669,
-   "net": 11.8669,
-   "exp_per_close": 0.0316,
+   "balance": 112.141,
+   "net": 12.141,
+   "exp_per_close": 0.032,
    "max_dd_usd": 0.2904,
    "max_dd_pct": 0.29,
-   "closes": 376
+   "closes": 379
   },
   "ANTIMART": {
-   "balance": 107.4042,
-   "net": 7.4042,
-   "exp_per_close": 0.0197,
+   "balance": 107.8688,
+   "net": 7.8688,
+   "exp_per_close": 0.0208,
    "max_dd_usd": 0.4633,
    "max_dd_pct": 0.46,
-   "closes": 376
+   "closes": 379
   },
   "KELLYF": {
-   "balance": 105.841,
-   "net": 5.841,
-   "exp_per_close": 0.0155,
+   "balance": 106.0533,
+   "net": 6.0533,
+   "exp_per_close": 0.016,
    "max_dd_usd": 0.1604,
    "max_dd_pct": 0.16,
-   "closes": 376
+   "closes": 379
   },
   "THROTTLE": {
-   "balance": 106.2926,
-   "net": 6.2926,
-   "exp_per_close": 0.0167,
+   "balance": 106.5464,
+   "net": 6.5464,
+   "exp_per_close": 0.0173,
    "max_dd_usd": 0.2256,
    "max_dd_pct": 0.23,
-   "closes": 376
+   "closes": 379
+  },
+  "CISCALE": {
+   "balance": 106.5085,
+   "net": 6.5085,
+   "exp_per_close": 0.0172,
+   "max_dd_usd": 0.2256,
+   "max_dd_pct": 0.23,
+   "closes": 379,
+   "last_fraction": 1.0,
+   "last_stake": 15.0
+  },
+  "DDBASISX": {
+   "balance": 106.5464,
+   "net": 6.5464,
+   "exp_per_close": 0.0173,
+   "max_dd_usd": 0.2256,
+   "max_dd_pct": 0.23,
+   "closes": 379,
+   "brake": {
+    "replay_dd": null,
+    "source": "default",
+    "threshold_usd": -7.5
+   }
   }
  },
  "verdict": {
-  "closes": 376,
+  "closes": 379,
   "beaten": [],
   "line": "a curve below FLAT on both balance and drawdown at 300 mirrored closes is BEATEN"
  },
- "note": "Five shadow wallets, one trade stream: the shadow BASISX book's own closes, re-priced at five staking curves. Pair P&L is exactly proportional to leg size (H-158), so the re-pricing is arithmetic, not a model. Each clone started at $100.00 paper. Before 300 mirrored closes these are standings, not a verdict. Nothing live reads this board."
+ "proof_sizing": {
+  "hypothesis": "H-337",
+  "racer": "CISCALE",
+  "stream": "shadow BASISX closes (the race's frozen mirror)",
+  "rule": "leg = $15 x clamp(mean / (1.96*sd/sqrt(n)), 0, 1) over the racer's own prior unit closes; zero at/below zero expectancy, full at the proven bar",
+  "judged_against": "FLAT",
+  "verdict_closes": 300,
+  "closes": 379,
+  "judgement": {
+   "ciscale_balance": 106.5085,
+   "flat_balance": 106.5464,
+   "ciscale_exp_per_close": 0.0172,
+   "flat_exp_per_close": 0.0173,
+   "ahead_of_flat": false,
+   "line": "judged at 300 mirrored closes against FLAT; trailing FLAT at the judgement is the registered refutation"
+  }
+ },
+ "dd_shaped": {
+  "BASISX": {
+   "hypothesis": "H-338",
+   "flat_mirror": {
+    "balance": 106.5464,
+    "net": 6.5464,
+    "exp_per_close": 0.0173,
+    "max_dd_usd": 0.2256,
+    "max_dd_pct": 0.23,
+    "closes": 379
+   },
+   "dd_shaped": {
+    "balance": 106.5464,
+    "net": 6.5464,
+    "exp_per_close": 0.0173,
+    "max_dd_usd": 0.2256,
+    "max_dd_pct": 0.23,
+    "closes": 379,
+    "brake": {
+     "replay_dd": null,
+     "source": "default",
+     "threshold_usd": -7.5
+    }
+   },
+   "brake": {
+    "replay_dd": null,
+    "source": "default",
+    "threshold_usd": -7.5
+   },
+   "verdict_closes": 300,
+   "judgement": {
+    "max_dd_reduced": false,
+    "exp_at_least_95pct_of_flat": true,
+    "success": false,
+    "line": "success = max DD reduced AND expectancy >= 95% of flat's, at 300 mirrored closes"
+   }
+  },
+  "BASISX-WIDE": {
+   "hypothesis": "H-338",
+   "flat_mirror": {
+    "balance": 107.1845,
+    "net": 7.1845,
+    "exp_per_close": 0.0384,
+    "max_dd_usd": 0.1311,
+    "max_dd_pct": 0.13,
+    "closes": 187
+   },
+   "dd_shaped": {
+    "balance": 107.1845,
+    "net": 7.1845,
+    "exp_per_close": 0.0384,
+    "max_dd_usd": 0.1311,
+    "max_dd_pct": 0.13,
+    "closes": 187,
+    "brake": {
+     "replay_dd": -0.5398,
+     "source": "default",
+     "threshold_usd": -7.5
+    }
+   },
+   "brake": {
+    "replay_dd": -0.5398,
+    "source": "default",
+    "threshold_usd": -7.5
+   },
+   "verdict_closes": 300,
+   "judgement": null
+  }
+ },
+ "note": "Shadow wallets, one trade stream per book: the shadow BASISX book's own closes, re-priced at the staking curves. Pair P&L is exactly proportional to leg size (H-158), so the re-pricing is arithmetic, not a model. Each clone started at $100.00 paper. Before 300 mirrored closes these are standings, not a verdict. Wave 16 added CISCALE (H-337, CI-scaled proof-sizing, BASISX stream) and the DD-shaped racers (H-338: DDBASISX on the BASISX stream, DDBASISXWIDE on the BASISX-WIDE stream, each judged against its own flat mirror). Nothing live reads this board."
 }
