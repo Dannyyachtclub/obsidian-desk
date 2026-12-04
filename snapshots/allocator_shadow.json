@@ -1,0 +1,66 @@
+{
+ "artefact": "allocator_shadow",
+ "hypothesis": "H-375",
+ "generated_ms": 1796396742870,
+ "generated_at": "2026-12-04T15:05:42Z",
+ "status": "1 independent proven mechanism \u2014 allocator INACTIVE, shadow only",
+ "independent_proven_mechanism_count": 1,
+ "proven_books_counted": 5,
+ "mechanisms": [
+  {
+   "mechanism": "basis pairs",
+   "proven_books": [
+    {
+     "book": "BASISX",
+     "closes": 386,
+     "expectancy": 0.0175,
+     "capital_time_efficiency_exp_per_100_dollar_days": 6.1177,
+     "league_rank": 13
+    },
+    {
+     "book": "BASISXSMALL",
+     "closes": 98,
+     "expectancy": 0.0213,
+     "capital_time_efficiency_exp_per_100_dollar_days": 9.4709,
+     "league_rank": 8
+    },
+    {
+     "book": "BASISXWIDE",
+     "closes": 197,
+     "expectancy": 0.0388,
+     "capital_time_efficiency_exp_per_100_dollar_days": 16.954,
+     "league_rank": 5
+    },
+    {
+     "book": "WIDESMALL",
+     "closes": 96,
+     "expectancy": 0.0394,
+     "capital_time_efficiency_exp_per_100_dollar_days": 22.1671,
+     "league_rank": 3
+    },
+    {
+     "book": "WIDESTAGED",
+     "closes": 96,
+     "expectancy": 0.0394,
+     "capital_time_efficiency_exp_per_100_dollar_days": 22.1671,
+     "league_rank": 4
+    }
+   ],
+   "proven_book_count": 5,
+   "efficiency": 15.3754,
+   "efficiency_basis": "mean of member books' H-339 league exp_per_100_dollar_days",
+   "daily_net_days": 3
+  }
+ ],
+ "pairwise_daily_net_correlation": {},
+ "shadow_split_of_100": null,
+ "shadow_weights_pct": null,
+ "cap_pct": 70.0,
+ "seat_capital_modelled": 100.0,
+ "sources": [
+  "snapshots/verdicts.json (H-351 verdict service)",
+  "snapshots/capital_time_league.json (H-339 league)",
+  "engine ledgers via r38_common (daily nets)"
+ ],
+ "note": "SHADOW ONLY \u2014 no capital moves and nothing retires under this artefact. Basis children (WIDE, FENCE50, WIDESMALL, WIDESTAGED, BASISXSMALL, MAKER-WIDE...) are ONE mechanism, 'basis pairs'. A family that is only PORTFOLIO-POSITIVE (e.g. slow trend) is not a PROVEN book in the verdict service and does not count. Weights, when 2+ mechanisms stand PROVEN: proportional to capital-time efficiency, shrunk by (1 - worst pairwise |daily-net correlation|, floor 0.1), capped at 70% per mechanism."
+}
