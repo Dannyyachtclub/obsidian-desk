@@ -1,0 +1,46 @@
+{
+ "book": "FXC1-GBPUSD",
+ "hypothesis": "H-331",
+ "registry_hash": "f38e89d94d2809066e8e77b95a96b38197a00cef06b60106459766ffd1fcede9",
+ "spec": {
+  "rule": "FXC1 daily council (10/40, 20/80, 50/200 crosses on daily closes; >=2 views defined + strict majority); entry/exit at next day's open; stop -2.5% on closes; cap 10 days",
+  "corpus": "tape/forex_daily/GBPUSD.jsonl \u2014 2602 Yahoo daily bars (Phase A bank, cross-checked vs the house hourly seeds)",
+  "cost_model": "2 x median streamed half-spread for GBPUSD = 0.000008 of price -> $0.0002 per $15 trade (measured from tape/forex_stream/ at gate time)",
+  "gate_stack": "fleet (H-331/H-340): n>=90 support, book>coin, GATE-5, GATE-4 (mc 10000 shuffles, blocks of 5, seed 20261202), era halves both > 0"
+ },
+ "ran_ms": 1796395035184,
+ "window": {
+  "start_ms": 1480896000000,
+  "end_ms": 1796342400000
+ },
+ "gate": "fail",
+ "pass": false,
+ "verdict": "FAIL",
+ "reason": "gate failed: GATE-4 (mc_p=0.1866).",
+ "book_exp": 0.0097,
+ "book_n": 255,
+ "book_net": 2.4732,
+ "book_wr": 0.4902,
+ "book_max_dd": -2.9741,
+ "coin_exp": -0.0112,
+ "coin_n": 255,
+ "coin_net": -2.86,
+ "mc_p": 0.1866,
+ "mc_pass": false,
+ "mc_seed": 20261202,
+ "mc_n": 255,
+ "era": "computed",
+ "era_first_exp": 0.0201,
+ "era_first_n": 121,
+ "era_second_exp": 0.0003,
+ "era_second_n": 134,
+ "support_law": {
+  "min_closes": 90,
+  "closes": 255,
+  "met": true
+ },
+ "deployed": false,
+ "deployment_label": "replay citation for a book already fielded forward under H-327; PROVEN still requires the forward fixed-90 record",
+ "cost_per_trade": 0.000232,
+ "median_half_spread_frac": 7.735926415918611e-06
+}
