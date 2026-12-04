@@ -1,0 +1,6219 @@
+{
+ "artefact": "futility",
+ "hypothesis": "H-373",
+ "generated_at": "2026-12-04T15:05:04Z",
+ "generated_at_ms": 1796396704980,
+ "law": "Measurement only \u2014 this study retires NOTHING. Until the replay justifies a bound it publishes ADVISORY flags only; adoption, if justified, is a separate overseer act. The fixed-90 stamp and proof-or-die clocks are untouched either way (H-373 governance, frozen).",
+ "claim": "A retirement bound exists that, applied at an interim look (30 and 60 closes), would have retired books that never reached PROVEN \u2014 while killing ZERO books that eventually reached PROVEN on the record the desk holds.",
+ "frozen_grid": {
+  "form": "retire at look L if expectancy < -X AND 95% CI upper end < +Y",
+  "looks": [
+   30,
+   60
+  ],
+  "x": [
+   0.005,
+   0.01,
+   0.02
+  ],
+  "y": [
+   0,
+   0.005
+  ],
+  "admissibility": "kills ZERO eventual-PROVEN books AND retires >= 10 eventual-REFUTED/never-proven books at least 20 closes earlier than they actually died or stand",
+  "statistics": "engine _proof_stats verbatim: per-close native net values, expectancy = mean, 95% CI = mean +/- 1.96*sd/sqrt(n), sample variance"
+ },
+ "populations": {
+  "replay_books": 65,
+  "replay_proven": 5,
+  "replay_refuted": 52,
+  "replay_never_proven_completed": 8,
+  "advisory_only_accruing": 87,
+  "excluded": [
+   {
+    "name": "SEAT",
+    "reason": "the SEAT row of verdicts.json is the seat wallet, not a book; excluded from both the replay and the advisory flags"
+   },
+   {
+    "name": "FXCOUNCIL",
+    "reason": "no per-close ledger sequence found in the underlying ledgers/state for this book"
+   }
+  ],
+  "definition": "replay = verdict-reached (PROVEN/REFUTED in snapshots/verdicts.json) plus never-proven books with a completed history (retired, busted or halted); still-accruing never-proven books count only for the advisory flags, never for the justification replay"
+ },
+ "sequence_audit": {
+  "alignment": "each assembled ledger sequence is truncated to the closes count published in verdicts.json (ledgers are append-only; the artefact is republished every 5 minutes, so a live ledger may hold a few unstamped closes). A book whose aligned prefix does not reproduce the published expectancy within 0.001 is excluded and named.",
+  "books_checked": 152,
+  "all_match": true,
+  "rows": [
+   {
+    "name": "ADV",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 134,
+    "sequence_closes": 134,
+    "verdicts_closes": 134,
+    "closes_match": true,
+    "sequence_exp": -0.014071,
+    "verdicts_exp": -0.0141,
+    "exp_abs_diff": 2.9e-05
+   },
+   {
+    "name": "ADVLATE",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 17,
+    "sequence_closes": 17,
+    "verdicts_closes": 17,
+    "closes_match": true,
+    "sequence_exp": -0.003991,
+    "verdicts_exp": -0.004,
+    "exp_abs_diff": 9e-06
+   },
+   {
+    "name": "ADVNOW",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 29,
+    "sequence_closes": 29,
+    "verdicts_closes": 29,
+    "closes_match": true,
+    "sequence_exp": 0.002678,
+    "verdicts_exp": 0.0027,
+    "exp_abs_diff": 2.2e-05
+   },
+   {
+    "name": "ANTICOUNCIL",
+    "sequence_source": "state.json:anticouncil",
+    "sequence_closes_raw": 0,
+    "sequence_closes": 0,
+    "verdicts_closes": 0,
+    "closes_match": true,
+    "sequence_exp": null,
+    "verdicts_exp": null,
+    "exp_abs_diff": null
+   },
+   {
+    "name": "ANTIFLEET",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 94,
+    "sequence_closes": 94,
+    "verdicts_closes": 94,
+    "closes_match": true,
+    "sequence_exp": -0.02188,
+    "verdicts_exp": -0.0219,
+    "exp_abs_diff": 2e-05
+   },
+   {
+    "name": "ANTIRAW",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 32,
+    "sequence_closes": 32,
+    "verdicts_closes": 32,
+    "closes_match": true,
+    "sequence_exp": 0.000284,
+    "verdicts_exp": 0.0003,
+    "exp_abs_diff": 1.6e-05
+   },
+   {
+    "name": "ANTIWIDE",
+    "sequence_source": "state.json:antiwide",
+    "sequence_closes_raw": 92,
+    "sequence_closes": 92,
+    "verdicts_closes": 92,
+    "closes_match": true,
+    "sequence_exp": -0.009563,
+    "verdicts_exp": -0.0096,
+    "exp_abs_diff": 3.7e-05
+   },
+   {
+    "name": "APPRENTICE",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 94,
+    "sequence_closes": 94,
+    "verdicts_closes": 94,
+    "closes_match": true,
+    "sequence_exp": -0.020792,
+    "verdicts_exp": -0.0208,
+    "exp_abs_diff": 8e-06
+   },
+   {
+    "name": "BASISX",
+    "sequence_source": "state.json:basisx",
+    "sequence_closes_raw": 386,
+    "sequence_closes": 386,
+    "verdicts_closes": 386,
+    "closes_match": true,
+    "sequence_exp": 0.017518,
+    "verdicts_exp": 0.0175,
+    "exp_abs_diff": 1.8e-05
+   },
+   {
+    "name": "BASISXMAKER",
+    "sequence_source": "state.json:basisxmaker",
+    "sequence_closes_raw": 34,
+    "sequence_closes": 34,
+    "verdicts_closes": 34,
+    "closes_match": true,
+    "sequence_exp": 0.031117,
+    "verdicts_exp": 0.0311,
+    "exp_abs_diff": 1.7e-05
+   },
+   {
+    "name": "BASISXSMALL",
+    "sequence_source": "state.json:basisxsmall",
+    "sequence_closes_raw": 98,
+    "sequence_closes": 98,
+    "verdicts_closes": 98,
+    "closes_match": true,
+    "sequence_exp": 0.021258,
+    "verdicts_exp": 0.0213,
+    "exp_abs_diff": 4.2e-05
+   },
+   {
+    "name": "BASISXWIDE",
+    "sequence_source": "state.json:basisxwide",
+    "sequence_closes_raw": 197,
+    "sequence_closes": 197,
+    "verdicts_closes": 197,
+    "closes_match": true,
+    "sequence_exp": 0.038844,
+    "verdicts_exp": 0.0388,
+    "exp_abs_diff": 4.4e-05
+   },
+   {
+    "name": "BASKET",
+    "sequence_source": "state.json:basket",
+    "sequence_closes_raw": 12,
+    "sequence_closes": 12,
+    "verdicts_closes": 12,
+    "closes_match": true,
+    "sequence_exp": -0.090228,
+    "verdicts_exp": -0.0902,
+    "exp_abs_diff": 2.8e-05
+   },
+   {
+    "name": "BELLFADE",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 4,
+    "sequence_closes": 4,
+    "verdicts_closes": 4,
+    "closes_match": true,
+    "sequence_exp": 0.003326,
+    "verdicts_exp": 0.0033,
+    "exp_abs_diff": 2.6e-05
+   },
+   {
+    "name": "BIGPRINTFADE",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 103,
+    "sequence_closes": 103,
+    "verdicts_closes": 103,
+    "closes_match": true,
+    "sequence_exp": -0.020953,
+    "verdicts_exp": -0.021,
+    "exp_abs_diff": 4.7e-05
+   },
+   {
+    "name": "BIGPRINTFOLLOW",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 334,
+    "sequence_closes": 334,
+    "verdicts_closes": 334,
+    "closes_match": true,
+    "sequence_exp": -0.010167,
+    "verdicts_exp": -0.0102,
+    "exp_abs_diff": 3.3e-05
+   },
+   {
+    "name": "CALM",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 207,
+    "sequence_closes": 207,
+    "verdicts_closes": 207,
+    "closes_match": true,
+    "sequence_exp": -0.018337,
+    "verdicts_exp": -0.0183,
+    "exp_abs_diff": 3.7e-05
+   },
+   {
+    "name": "CAP",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 306,
+    "sequence_closes": 306,
+    "verdicts_closes": 306,
+    "closes_match": true,
+    "sequence_exp": -0.012375,
+    "verdicts_exp": -0.0124,
+    "exp_abs_diff": 2.5e-05
+   },
+   {
+    "name": "CARRY",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 242,
+    "sequence_closes": 242,
+    "verdicts_closes": 242,
+    "closes_match": true,
+    "sequence_exp": -0.024562,
+    "verdicts_exp": -0.0246,
+    "exp_abs_diff": 3.8e-05
+   },
+   {
+    "name": "CARRYMAX",
+    "sequence_source": "state.json:carrymax",
+    "sequence_closes_raw": 2,
+    "sequence_closes": 2,
+    "verdicts_closes": 2,
+    "closes_match": true,
+    "sequence_exp": 0.052759,
+    "verdicts_exp": 0.0528,
+    "exp_abs_diff": 4.1e-05
+   },
+   {
+    "name": "CARRYSTACK",
+    "sequence_source": "state.json:carrystack",
+    "sequence_closes_raw": 159,
+    "sequence_closes": 159,
+    "verdicts_closes": 159,
+    "closes_match": true,
+    "sequence_exp": 0.002528,
+    "verdicts_exp": 0.0025,
+    "exp_abs_diff": 2.8e-05
+   },
+   {
+    "name": "CASCADE",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 443,
+    "sequence_closes": 443,
+    "verdicts_closes": 443,
+    "closes_match": true,
+    "sequence_exp": -0.018866,
+    "verdicts_exp": -0.0189,
+    "exp_abs_diff": 3.4e-05
+   },
+   {
+    "name": "CBLEAD",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 228,
+    "sequence_closes": 228,
+    "verdicts_closes": 228,
+    "closes_match": true,
+    "sequence_exp": -0.013077,
+    "verdicts_exp": -0.0131,
+    "exp_abs_diff": 2.3e-05
+   },
+   {
+    "name": "CHOIR",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 36,
+    "sequence_closes": 36,
+    "verdicts_closes": 36,
+    "closes_match": true,
+    "sequence_exp": 0.012565,
+    "verdicts_exp": 0.0126,
+    "exp_abs_diff": 3.5e-05
+   },
+   {
+    "name": "CMEGAP",
+    "sequence_source": "state.json:cmegap",
+    "sequence_closes_raw": 0,
+    "sequence_closes": 0,
+    "verdicts_closes": 0,
+    "closes_match": true,
+    "sequence_exp": null,
+    "verdicts_exp": null,
+    "exp_abs_diff": null
+   },
+   {
+    "name": "COIN",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 358,
+    "sequence_closes": 358,
+    "verdicts_closes": 358,
+    "closes_match": true,
+    "sequence_exp": -0.021898,
+    "verdicts_exp": -0.0219,
+    "exp_abs_diff": 2e-06
+   },
+   {
+    "name": "COUNCILDAILY",
+    "sequence_source": "state.json:councildaily",
+    "sequence_closes_raw": 0,
+    "sequence_closes": 0,
+    "verdicts_closes": 0,
+    "closes_match": true,
+    "sequence_exp": null,
+    "verdicts_exp": null,
+    "exp_abs_diff": null
+   },
+   {
+    "name": "COUNCILDRY",
+    "sequence_source": "state.json:councildry",
+    "sequence_closes_raw": 0,
+    "sequence_closes": 0,
+    "verdicts_closes": 0,
+    "closes_match": true,
+    "sequence_exp": null,
+    "verdicts_exp": null,
+    "exp_abs_diff": null
+   },
+   {
+    "name": "COUNCILMAKER",
+    "sequence_source": "state.json:councilmaker",
+    "sequence_closes_raw": 0,
+    "sequence_closes": 0,
+    "verdicts_closes": 0,
+    "closes_match": true,
+    "sequence_exp": null,
+    "verdicts_exp": null,
+    "exp_abs_diff": null
+   },
+   {
+    "name": "COUNCILOKX",
+    "sequence_source": "state.json:councilokx",
+    "sequence_closes_raw": 0,
+    "sequence_closes": 0,
+    "verdicts_closes": 0,
+    "closes_match": true,
+    "sequence_exp": null,
+    "verdicts_exp": null,
+    "exp_abs_diff": null
+   },
+   {
+    "name": "COUNCILWEIGHT",
+    "sequence_source": "state.json:councilweight",
+    "sequence_closes_raw": 0,
+    "sequence_closes": 0,
+    "verdicts_closes": 0,
+    "closes_match": true,
+    "sequence_exp": null,
+    "verdicts_exp": null,
+    "exp_abs_diff": null
+   },
+   {
+    "name": "CURDLE",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 96,
+    "sequence_closes": 96,
+    "verdicts_closes": 96,
+    "closes_match": true,
+    "sequence_exp": -0.020958,
+    "verdicts_exp": -0.021,
+    "exp_abs_diff": 4.2e-05
+   },
+   {
+    "name": "CYCLE",
+    "sequence_source": "state.json:cycle",
+    "sequence_closes_raw": 0,
+    "sequence_closes": 0,
+    "verdicts_closes": 0,
+    "closes_match": true,
+    "sequence_exp": null,
+    "verdicts_exp": null,
+    "exp_abs_diff": null
+   },
+   {
+    "name": "DOMINANCE",
+    "sequence_source": "state.json:dominance",
+    "sequence_closes_raw": 0,
+    "sequence_closes": 0,
+    "verdicts_closes": 0,
+    "closes_match": true,
+    "sequence_exp": null,
+    "verdicts_exp": null,
+    "exp_abs_diff": null
+   },
+   {
+    "name": "ENSEMBLE",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 93,
+    "sequence_closes": 93,
+    "verdicts_closes": 93,
+    "closes_match": true,
+    "sequence_exp": -0.018254,
+    "verdicts_exp": -0.0183,
+    "exp_abs_diff": 4.6e-05
+   },
+   {
+    "name": "EXPIRY",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 1,
+    "sequence_closes": 1,
+    "verdicts_closes": 1,
+    "closes_match": true,
+    "sequence_exp": -0.109681,
+    "verdicts_exp": -0.1097,
+    "exp_abs_diff": 1.9e-05
+   },
+   {
+    "name": "FADE",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 415,
+    "sequence_closes": 415,
+    "verdicts_closes": 415,
+    "closes_match": true,
+    "sequence_exp": -0.017691,
+    "verdicts_exp": -0.0177,
+    "exp_abs_diff": 9e-06
+   },
+   {
+    "name": "FADE1H",
+    "sequence_source": "state.json:fade1h",
+    "sequence_closes_raw": 194,
+    "sequence_closes": 194,
+    "verdicts_closes": 194,
+    "closes_match": true,
+    "sequence_exp": -0.020282,
+    "verdicts_exp": -0.0203,
+    "exp_abs_diff": 1.8e-05
+   },
+   {
+    "name": "FEARGAUGE",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 6,
+    "sequence_closes": 6,
+    "verdicts_closes": 6,
+    "closes_match": true,
+    "sequence_exp": -0.030331,
+    "verdicts_exp": -0.0303,
+    "exp_abs_diff": 3.1e-05
+   },
+   {
+    "name": "FLIPX",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 94,
+    "sequence_closes": 94,
+    "verdicts_closes": 94,
+    "closes_match": true,
+    "sequence_exp": -0.033786,
+    "verdicts_exp": -0.0338,
+    "exp_abs_diff": 1.4e-05
+   },
+   {
+    "name": "FLOWETF",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 50,
+    "sequence_closes": 50,
+    "verdicts_closes": 50,
+    "closes_match": true,
+    "sequence_exp": 0.014288,
+    "verdicts_exp": 0.0143,
+    "exp_abs_diff": 1.2e-05
+   },
+   {
+    "name": "FLUSH",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 5,
+    "sequence_closes": 5,
+    "verdicts_closes": 5,
+    "closes_match": true,
+    "sequence_exp": 0.080421,
+    "verdicts_exp": 0.0804,
+    "exp_abs_diff": 2.1e-05
+   },
+   {
+    "name": "FUNDCHECK",
+    "sequence_source": "state.json:fundcheck",
+    "sequence_closes_raw": 0,
+    "sequence_closes": 0,
+    "verdicts_closes": 0,
+    "closes_match": true,
+    "sequence_exp": null,
+    "verdicts_exp": null,
+    "exp_abs_diff": null
+   },
+   {
+    "name": "FUNDDRIFT",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 6,
+    "sequence_closes": 6,
+    "verdicts_closes": 6,
+    "closes_match": true,
+    "sequence_exp": -0.036754,
+    "verdicts_exp": -0.0368,
+    "exp_abs_diff": 4.6e-05
+   },
+   {
+    "name": "FUNDTREND",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 19,
+    "sequence_closes": 19,
+    "verdicts_closes": 19,
+    "closes_match": true,
+    "sequence_exp": 0.002301,
+    "verdicts_exp": 0.0023,
+    "exp_abs_diff": 1e-06
+   },
+   {
+    "name": "FUNDX",
+    "sequence_source": "state.json:fundx",
+    "sequence_closes_raw": 94,
+    "sequence_closes": 94,
+    "verdicts_closes": 94,
+    "closes_match": true,
+    "sequence_exp": -0.030093,
+    "verdicts_exp": -0.0301,
+    "exp_abs_diff": 7e-06
+   },
+   {
+    "name": "FUNDX2",
+    "sequence_source": "state.json:fundx2",
+    "sequence_closes_raw": 20,
+    "sequence_closes": 20,
+    "verdicts_closes": 20,
+    "closes_match": true,
+    "sequence_exp": -0.000709,
+    "verdicts_exp": -0.0007,
+    "exp_abs_diff": 9e-06
+   },
+   {
+    "name": "FUNDX3",
+    "sequence_source": "state.json:fundx3",
+    "sequence_closes_raw": 5,
+    "sequence_closes": 5,
+    "verdicts_closes": 5,
+    "closes_match": true,
+    "sequence_exp": 0.030184,
+    "verdicts_exp": 0.0302,
+    "exp_abs_diff": 1.6e-05
+   },
+   {
+    "name": "GEO",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 297,
+    "sequence_closes": 297,
+    "verdicts_closes": 297,
+    "closes_match": true,
+    "sequence_exp": -0.026685,
+    "verdicts_exp": -0.0267,
+    "exp_abs_diff": 1.5e-05
+   },
+   {
+    "name": "GEO4H",
+    "sequence_source": "state.json:geo4h",
+    "sequence_closes_raw": 0,
+    "sequence_closes": 0,
+    "verdicts_closes": 0,
+    "closes_match": true,
+    "sequence_exp": null,
+    "verdicts_exp": null,
+    "exp_abs_diff": null
+   },
+   {
+    "name": "GEO4HOKX",
+    "sequence_source": "state.json:geo4hokx",
+    "sequence_closes_raw": 0,
+    "sequence_closes": 0,
+    "verdicts_closes": 0,
+    "closes_match": true,
+    "sequence_exp": null,
+    "verdicts_exp": null,
+    "exp_abs_diff": null
+   },
+   {
+    "name": "GEO4HTRAIL",
+    "sequence_source": "state.json:geo4htrail",
+    "sequence_closes_raw": 9,
+    "sequence_closes": 9,
+    "verdicts_closes": 9,
+    "closes_match": true,
+    "sequence_exp": 0.58435,
+    "verdicts_exp": 0.5843,
+    "exp_abs_diff": 5e-05
+   },
+   {
+    "name": "GEOENSEMBLE",
+    "sequence_source": "state.json:geoensemble",
+    "sequence_closes_raw": 0,
+    "sequence_closes": 0,
+    "verdicts_closes": 0,
+    "closes_match": true,
+    "sequence_exp": null,
+    "verdicts_exp": null,
+    "exp_abs_diff": null
+   },
+   {
+    "name": "GEOLOGIST",
+    "sequence_source": "state.json:geologist",
+    "sequence_closes_raw": 2,
+    "sequence_closes": 2,
+    "verdicts_closes": 2,
+    "closes_match": true,
+    "sequence_exp": -0.659401,
+    "verdicts_exp": -0.6594,
+    "exp_abs_diff": 1e-06
+   },
+   {
+    "name": "GEOLOGIST2",
+    "sequence_source": "state.json:geologist2",
+    "sequence_closes_raw": 0,
+    "sequence_closes": 0,
+    "verdicts_closes": 0,
+    "closes_match": true,
+    "sequence_exp": null,
+    "verdicts_exp": null,
+    "exp_abs_diff": null
+   },
+   {
+    "name": "GEOMAKER",
+    "sequence_source": "state.json:geomaker",
+    "sequence_closes_raw": 0,
+    "sequence_closes": 0,
+    "verdicts_closes": 0,
+    "closes_match": true,
+    "sequence_exp": null,
+    "verdicts_exp": null,
+    "exp_abs_diff": null
+   },
+   {
+    "name": "GHOSTDEAD",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 94,
+    "sequence_closes": 94,
+    "verdicts_closes": 94,
+    "closes_match": true,
+    "sequence_exp": -0.02501,
+    "verdicts_exp": -0.025,
+    "exp_abs_diff": 1e-05
+   },
+   {
+    "name": "GRAVEYARD",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 275,
+    "sequence_closes": 275,
+    "verdicts_closes": 275,
+    "closes_match": true,
+    "sequence_exp": -0.009762,
+    "verdicts_exp": -0.0098,
+    "exp_abs_diff": 3.8e-05
+   },
+   {
+    "name": "INVEST",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 41,
+    "sequence_closes": 41,
+    "verdicts_closes": 41,
+    "closes_match": true,
+    "sequence_exp": -0.086342,
+    "verdicts_exp": -0.0863,
+    "exp_abs_diff": 4.2e-05
+   },
+   {
+    "name": "IVRANK",
+    "sequence_source": "ivranksell_state.json",
+    "sequence_closes_raw": 0,
+    "sequence_closes": 0,
+    "verdicts_closes": 0,
+    "closes_match": true,
+    "sequence_exp": null,
+    "verdicts_exp": null,
+    "exp_abs_diff": null
+   },
+   {
+    "name": "LAG",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 94,
+    "sequence_closes": 94,
+    "verdicts_closes": 94,
+    "closes_match": true,
+    "sequence_exp": -0.026867,
+    "verdicts_exp": -0.0269,
+    "exp_abs_diff": 3.3e-05
+   },
+   {
+    "name": "LIQ",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 60,
+    "sequence_closes": 60,
+    "verdicts_closes": 60,
+    "closes_match": true,
+    "sequence_exp": 0.007371,
+    "verdicts_exp": 0.0074,
+    "exp_abs_diff": 2.9e-05
+   },
+   {
+    "name": "LIQRIDE",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 55,
+    "sequence_closes": 55,
+    "verdicts_closes": 55,
+    "closes_match": true,
+    "sequence_exp": -0.023019,
+    "verdicts_exp": -0.023,
+    "exp_abs_diff": 1.9e-05
+   },
+   {
+    "name": "MAGNET",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 49,
+    "sequence_closes": 49,
+    "verdicts_closes": 49,
+    "closes_match": true,
+    "sequence_exp": -0.006497,
+    "verdicts_exp": -0.0065,
+    "exp_abs_diff": 3e-06
+   },
+   {
+    "name": "MAKER",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 99,
+    "sequence_closes": 99,
+    "verdicts_closes": 99,
+    "closes_match": true,
+    "sequence_exp": -0.018277,
+    "verdicts_exp": -0.0183,
+    "exp_abs_diff": 2.3e-05
+   },
+   {
+    "name": "MAKER2",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 118,
+    "sequence_closes": 118,
+    "verdicts_closes": 118,
+    "closes_match": true,
+    "sequence_exp": -0.014366,
+    "verdicts_exp": -0.0144,
+    "exp_abs_diff": 3.4e-05
+   },
+   {
+    "name": "MAKERWIDE",
+    "sequence_source": "state.json:makerwide",
+    "sequence_closes_raw": 11,
+    "sequence_closes": 11,
+    "verdicts_closes": 11,
+    "closes_match": true,
+    "sequence_exp": 0.045734,
+    "verdicts_exp": 0.0457,
+    "exp_abs_diff": 3.4e-05
+   },
+   {
+    "name": "MARKETMAKER",
+    "sequence_source": "state.json:marketmaker",
+    "sequence_closes_raw": 94,
+    "sequence_closes": 94,
+    "verdicts_closes": 94,
+    "closes_match": true,
+    "sequence_exp": -0.046048,
+    "verdicts_exp": -0.046,
+    "exp_abs_diff": 4.8e-05
+   },
+   {
+    "name": "MICROXVENUE",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 92,
+    "sequence_closes": 92,
+    "verdicts_closes": 92,
+    "closes_match": true,
+    "sequence_exp": -0.019895,
+    "verdicts_exp": -0.0199,
+    "exp_abs_diff": 5e-06
+   },
+   {
+    "name": "MOGATE",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 601,
+    "sequence_closes": 601,
+    "verdicts_closes": 601,
+    "closes_match": true,
+    "sequence_exp": -0.006891,
+    "verdicts_exp": -0.0069,
+    "exp_abs_diff": 9e-06
+   },
+   {
+    "name": "MONKFUND",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 414,
+    "sequence_closes": 414,
+    "verdicts_closes": 414,
+    "closes_match": true,
+    "sequence_exp": -0.010239,
+    "verdicts_exp": -0.0102,
+    "exp_abs_diff": 3.9e-05
+   },
+   {
+    "name": "ONCHAIN",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 1,
+    "sequence_closes": 1,
+    "verdicts_closes": 1,
+    "closes_match": true,
+    "sequence_exp": 0.06637,
+    "verdicts_exp": 0.0664,
+    "exp_abs_diff": 3e-05
+   },
+   {
+    "name": "ORACLEANTFND",
+    "sequence_source": "state.json:oracleantfnd",
+    "sequence_closes_raw": 17,
+    "sequence_closes": 17,
+    "verdicts_closes": 17,
+    "closes_match": true,
+    "sequence_exp": -0.044146,
+    "verdicts_exp": -0.0441,
+    "exp_abs_diff": 4.6e-05
+   },
+   {
+    "name": "ORACLEANTREV",
+    "sequence_source": "state.json:oracleantrev",
+    "sequence_closes_raw": 25,
+    "sequence_closes": 25,
+    "verdicts_closes": 25,
+    "closes_match": true,
+    "sequence_exp": 0.015144,
+    "verdicts_exp": 0.0151,
+    "exp_abs_diff": 4.4e-05
+   },
+   {
+    "name": "ORACLEBTCFND",
+    "sequence_source": "state.json:oraclebtcfnd",
+    "sequence_closes_raw": 28,
+    "sequence_closes": 28,
+    "verdicts_closes": 28,
+    "closes_match": true,
+    "sequence_exp": 0.060975,
+    "verdicts_exp": 0.061,
+    "exp_abs_diff": 2.5e-05
+   },
+   {
+    "name": "ORACLEHYPELEAD",
+    "sequence_source": "state.json:oraclehypelead",
+    "sequence_closes_raw": 34,
+    "sequence_closes": 34,
+    "verdicts_closes": 34,
+    "closes_match": true,
+    "sequence_exp": -0.076192,
+    "verdicts_exp": -0.0762,
+    "exp_abs_diff": 8e-06
+   },
+   {
+    "name": "ORACLEHYPELEADOF",
+    "sequence_source": "state.json:oraclehypeleadof",
+    "sequence_closes_raw": 0,
+    "sequence_closes": 0,
+    "verdicts_closes": 0,
+    "closes_match": true,
+    "sequence_exp": null,
+    "verdicts_exp": null,
+    "exp_abs_diff": null
+   },
+   {
+    "name": "ORACLEHYPEREV",
+    "sequence_source": "state.json:oraclehyperev",
+    "sequence_closes_raw": 35,
+    "sequence_closes": 35,
+    "verdicts_closes": 35,
+    "closes_match": true,
+    "sequence_exp": -0.067539,
+    "verdicts_exp": -0.0675,
+    "exp_abs_diff": 3.9e-05
+   },
+   {
+    "name": "ORACLEHYPEREV4",
+    "sequence_source": "state.json:oraclehyperev4",
+    "sequence_closes_raw": 35,
+    "sequence_closes": 35,
+    "verdicts_closes": 35,
+    "closes_match": true,
+    "sequence_exp": 0.008142,
+    "verdicts_exp": 0.0081,
+    "exp_abs_diff": 4.2e-05
+   },
+   {
+    "name": "ORACLEHYPEREV4OF",
+    "sequence_source": "state.json:oraclehyperev4of",
+    "sequence_closes_raw": 0,
+    "sequence_closes": 0,
+    "verdicts_closes": 0,
+    "closes_match": true,
+    "sequence_exp": null,
+    "verdicts_exp": null,
+    "exp_abs_diff": null
+   },
+   {
+    "name": "ORACLEHYPEREVOF",
+    "sequence_source": "state.json:oraclehyperevof",
+    "sequence_closes_raw": 0,
+    "sequence_closes": 0,
+    "verdicts_closes": 0,
+    "closes_match": true,
+    "sequence_exp": null,
+    "verdicts_exp": null,
+    "exp_abs_diff": null
+   },
+   {
+    "name": "ORACLEPEPEFND",
+    "sequence_source": "state.json:oraclepepefnd",
+    "sequence_closes_raw": 28,
+    "sequence_closes": 28,
+    "verdicts_closes": 28,
+    "closes_match": true,
+    "sequence_exp": -0.003146,
+    "verdicts_exp": -0.0031,
+    "exp_abs_diff": 4.6e-05
+   },
+   {
+    "name": "ORACLESNDKFND",
+    "sequence_source": "state.json:oraclesndkfnd",
+    "sequence_closes_raw": 0,
+    "sequence_closes": 0,
+    "verdicts_closes": 0,
+    "closes_match": true,
+    "sequence_exp": null,
+    "verdicts_exp": null,
+    "exp_abs_diff": null
+   },
+   {
+    "name": "ORACLEXRPFND",
+    "sequence_source": "state.json:oraclexrpfnd",
+    "sequence_closes_raw": 27,
+    "sequence_closes": 27,
+    "verdicts_closes": 27,
+    "closes_match": true,
+    "sequence_exp": 0.062022,
+    "verdicts_exp": 0.062,
+    "exp_abs_diff": 2.2e-05
+   },
+   {
+    "name": "PEG",
+    "sequence_source": "state.json:peg",
+    "sequence_closes_raw": 0,
+    "sequence_closes": 0,
+    "verdicts_closes": 0,
+    "closes_match": true,
+    "sequence_exp": null,
+    "verdicts_exp": null,
+    "exp_abs_diff": null
+   },
+   {
+    "name": "PILEUP",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 47,
+    "sequence_closes": 47,
+    "verdicts_closes": 47,
+    "closes_match": true,
+    "sequence_exp": -0.024948,
+    "verdicts_exp": -0.0249,
+    "exp_abs_diff": 4.8e-05
+   },
+   {
+    "name": "POLYMAKE",
+    "sequence_source": "polymake_state.json",
+    "sequence_closes_raw": 0,
+    "sequence_closes": 0,
+    "verdicts_closes": 0,
+    "closes_match": true,
+    "sequence_exp": null,
+    "verdicts_exp": null,
+    "exp_abs_diff": null
+   },
+   {
+    "name": "POLYSHORT",
+    "sequence_source": "polymake_state.json:polyshort",
+    "sequence_closes_raw": 1,
+    "sequence_closes": 1,
+    "verdicts_closes": 1,
+    "closes_match": true,
+    "sequence_exp": 0.8494,
+    "verdicts_exp": 0.8494,
+    "exp_abs_diff": 0.0
+   },
+   {
+    "name": "POLYXFIRE",
+    "sequence_source": "polymake_state.json:polyxfire",
+    "sequence_closes_raw": 0,
+    "sequence_closes": 0,
+    "verdicts_closes": 0,
+    "closes_match": true,
+    "sequence_exp": null,
+    "verdicts_exp": null,
+    "exp_abs_diff": null
+   },
+   {
+    "name": "POSITIONING",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 438,
+    "sequence_closes": 438,
+    "verdicts_closes": 438,
+    "closes_match": true,
+    "sequence_exp": -0.009165,
+    "verdicts_exp": -0.0092,
+    "exp_abs_diff": 3.5e-05
+   },
+   {
+    "name": "POWDER",
+    "sequence_source": "state.json:powder",
+    "sequence_closes_raw": 0,
+    "sequence_closes": 0,
+    "verdicts_closes": 0,
+    "closes_match": true,
+    "sequence_exp": null,
+    "verdicts_exp": null,
+    "exp_abs_diff": null
+   },
+   {
+    "name": "PRINTFADE",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 0,
+    "sequence_closes": 0,
+    "verdicts_closes": 0,
+    "closes_match": true,
+    "sequence_exp": null,
+    "verdicts_exp": null,
+    "exp_abs_diff": null
+   },
+   {
+    "name": "PRINTRIDE",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 0,
+    "sequence_closes": 0,
+    "verdicts_closes": 0,
+    "closes_match": true,
+    "sequence_exp": null,
+    "verdicts_exp": null,
+    "exp_abs_diff": null
+   },
+   {
+    "name": "PYRAMID2",
+    "sequence_source": "state.json:pyramid2",
+    "sequence_closes_raw": 0,
+    "sequence_closes": 0,
+    "verdicts_closes": 0,
+    "closes_match": true,
+    "sequence_exp": null,
+    "verdicts_exp": null,
+    "exp_abs_diff": null
+   },
+   {
+    "name": "RAW",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 565,
+    "sequence_closes": 565,
+    "verdicts_closes": 565,
+    "closes_match": true,
+    "sequence_exp": -0.020665,
+    "verdicts_exp": -0.0207,
+    "exp_abs_diff": 3.5e-05
+   },
+   {
+    "name": "REALGATE",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 96,
+    "sequence_closes": 96,
+    "verdicts_closes": 96,
+    "closes_match": true,
+    "sequence_exp": -0.023896,
+    "verdicts_exp": -0.0239,
+    "exp_abs_diff": 4e-06
+   },
+   {
+    "name": "REALOKX",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 104,
+    "sequence_closes": 104,
+    "verdicts_closes": 104,
+    "closes_match": true,
+    "sequence_exp": -0.016463,
+    "verdicts_exp": -0.0165,
+    "exp_abs_diff": 3.7e-05
+   },
+   {
+    "name": "REGIME",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 0,
+    "sequence_closes": 0,
+    "verdicts_closes": 0,
+    "closes_match": true,
+    "sequence_exp": null,
+    "verdicts_exp": null,
+    "exp_abs_diff": null
+   },
+   {
+    "name": "REVERT",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 177,
+    "sequence_closes": 177,
+    "verdicts_closes": 177,
+    "closes_match": true,
+    "sequence_exp": -0.020399,
+    "verdicts_exp": -0.0204,
+    "exp_abs_diff": 1e-06
+   },
+   {
+    "name": "ROUTER",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 609,
+    "sequence_closes": 609,
+    "verdicts_closes": 609,
+    "closes_match": true,
+    "sequence_exp": -0.007975,
+    "verdicts_exp": -0.008,
+    "exp_abs_diff": 2.5e-05
+   },
+   {
+    "name": "RVIV",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 19,
+    "sequence_closes": 19,
+    "verdicts_closes": 19,
+    "closes_match": true,
+    "sequence_exp": 0.014231,
+    "verdicts_exp": 0.0142,
+    "exp_abs_diff": 3.1e-05
+   },
+   {
+    "name": "SCRATCH120",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 96,
+    "sequence_closes": 96,
+    "verdicts_closes": 96,
+    "closes_match": true,
+    "sequence_exp": -0.016642,
+    "verdicts_exp": -0.0166,
+    "exp_abs_diff": 4.2e-05
+   },
+   {
+    "name": "SCRATCH300",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 99,
+    "sequence_closes": 99,
+    "verdicts_closes": 99,
+    "closes_match": true,
+    "sequence_exp": -0.01746,
+    "verdicts_exp": -0.0175,
+    "exp_abs_diff": 4e-05
+   },
+   {
+    "name": "SCRATCH60",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 96,
+    "sequence_closes": 96,
+    "verdicts_closes": 96,
+    "closes_match": true,
+    "sequence_exp": -0.020094,
+    "verdicts_exp": -0.0201,
+    "exp_abs_diff": 6e-06
+   },
+   {
+    "name": "SESSION",
+    "sequence_source": "state.json:session",
+    "sequence_closes_raw": 4,
+    "sequence_closes": 4,
+    "verdicts_closes": 4,
+    "closes_match": true,
+    "sequence_exp": -0.17332,
+    "verdicts_exp": -0.1733,
+    "exp_abs_diff": 2e-05
+   },
+   {
+    "name": "SKEWGATE",
+    "sequence_source": "state.json:skewgate",
+    "sequence_closes_raw": 0,
+    "sequence_closes": 0,
+    "verdicts_closes": 0,
+    "closes_match": true,
+    "sequence_exp": null,
+    "verdicts_exp": null,
+    "exp_abs_diff": null
+   },
+   {
+    "name": "SLOW",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 275,
+    "sequence_closes": 275,
+    "verdicts_closes": 275,
+    "closes_match": true,
+    "sequence_exp": 0.007085,
+    "verdicts_exp": 0.0071,
+    "exp_abs_diff": 1.5e-05
+   },
+   {
+    "name": "SLOWREFLEX",
+    "sequence_source": "polymake_state.json:slowreflex",
+    "sequence_closes_raw": 0,
+    "sequence_closes": 0,
+    "verdicts_closes": 0,
+    "closes_match": true,
+    "sequence_exp": null,
+    "verdicts_exp": null,
+    "exp_abs_diff": null
+   },
+   {
+    "name": "SNIPER1H",
+    "sequence_source": "state.json:sniper1h",
+    "sequence_closes_raw": 2,
+    "sequence_closes": 2,
+    "verdicts_closes": 2,
+    "closes_match": true,
+    "sequence_exp": -0.395897,
+    "verdicts_exp": -0.3959,
+    "exp_abs_diff": 3e-06
+   },
+   {
+    "name": "SPOTBASIS",
+    "sequence_source": "state.json:spotbasis",
+    "sequence_closes_raw": 68,
+    "sequence_closes": 68,
+    "verdicts_closes": 68,
+    "closes_match": true,
+    "sequence_exp": -0.125365,
+    "verdicts_exp": -0.1254,
+    "exp_abs_diff": 3.5e-05
+   },
+   {
+    "name": "SPOTCTRL",
+    "sequence_source": "state.json:spotctrl",
+    "sequence_closes_raw": 96,
+    "sequence_closes": 96,
+    "verdicts_closes": 96,
+    "closes_match": true,
+    "sequence_exp": -0.052001,
+    "verdicts_exp": -0.052,
+    "exp_abs_diff": 1e-06
+   },
+   {
+    "name": "SPOTMOM",
+    "sequence_source": "state.json:spotmom",
+    "sequence_closes_raw": 96,
+    "sequence_closes": 96,
+    "verdicts_closes": 96,
+    "closes_match": true,
+    "sequence_exp": -0.040078,
+    "verdicts_exp": -0.0401,
+    "exp_abs_diff": 2.2e-05
+   },
+   {
+    "name": "SPREADWATCH",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 0,
+    "sequence_closes": 0,
+    "verdicts_closes": 0,
+    "closes_match": true,
+    "sequence_exp": null,
+    "verdicts_exp": null,
+    "exp_abs_diff": null
+   },
+   {
+    "name": "SQUEEZE",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 90,
+    "sequence_closes": 90,
+    "verdicts_closes": 90,
+    "closes_match": true,
+    "sequence_exp": -0.024717,
+    "verdicts_exp": -0.0247,
+    "exp_abs_diff": 1.7e-05
+   },
+   {
+    "name": "SQUEEZE1H",
+    "sequence_source": "state.json:squeeze1h",
+    "sequence_closes_raw": 12,
+    "sequence_closes": 12,
+    "verdicts_closes": 12,
+    "closes_match": true,
+    "sequence_exp": 0.021797,
+    "verdicts_exp": 0.0218,
+    "exp_abs_diff": 3e-06
+   },
+   {
+    "name": "T06-1",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 103,
+    "sequence_closes": 103,
+    "verdicts_closes": 103,
+    "closes_match": true,
+    "sequence_exp": -0.013905,
+    "verdicts_exp": -0.0139,
+    "exp_abs_diff": 5e-06
+   },
+   {
+    "name": "T06-2",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 125,
+    "sequence_closes": 125,
+    "verdicts_closes": 125,
+    "closes_match": true,
+    "sequence_exp": -0.015521,
+    "verdicts_exp": -0.0155,
+    "exp_abs_diff": 2.1e-05
+   },
+   {
+    "name": "T06-3",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 109,
+    "sequence_closes": 109,
+    "verdicts_closes": 109,
+    "closes_match": true,
+    "sequence_exp": -0.01679,
+    "verdicts_exp": -0.0168,
+    "exp_abs_diff": 1e-05
+   },
+   {
+    "name": "T06-4",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 96,
+    "sequence_closes": 96,
+    "verdicts_closes": 96,
+    "closes_match": true,
+    "sequence_exp": -0.034863,
+    "verdicts_exp": -0.0349,
+    "exp_abs_diff": 3.7e-05
+   },
+   {
+    "name": "T06-5",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 112,
+    "sequence_closes": 112,
+    "verdicts_closes": 112,
+    "closes_match": true,
+    "sequence_exp": -0.010991,
+    "verdicts_exp": -0.011,
+    "exp_abs_diff": 9e-06
+   },
+   {
+    "name": "T06-6",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 96,
+    "sequence_closes": 96,
+    "verdicts_closes": 96,
+    "closes_match": true,
+    "sequence_exp": -0.020335,
+    "verdicts_exp": -0.0203,
+    "exp_abs_diff": 3.5e-05
+   },
+   {
+    "name": "T06-7",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 299,
+    "sequence_closes": 299,
+    "verdicts_closes": 299,
+    "closes_match": true,
+    "sequence_exp": -0.011673,
+    "verdicts_exp": -0.0117,
+    "exp_abs_diff": 2.7e-05
+   },
+   {
+    "name": "T06-8",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 96,
+    "sequence_closes": 96,
+    "verdicts_closes": 96,
+    "closes_match": true,
+    "sequence_exp": -0.017588,
+    "verdicts_exp": -0.0176,
+    "exp_abs_diff": 1.2e-05
+   },
+   {
+    "name": "T07-1",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 97,
+    "sequence_closes": 97,
+    "verdicts_closes": 97,
+    "closes_match": true,
+    "sequence_exp": -0.035504,
+    "verdicts_exp": -0.0355,
+    "exp_abs_diff": 4e-06
+   },
+   {
+    "name": "T07-2",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 110,
+    "sequence_closes": 110,
+    "verdicts_closes": 110,
+    "closes_match": true,
+    "sequence_exp": -0.026356,
+    "verdicts_exp": -0.0264,
+    "exp_abs_diff": 4.4e-05
+   },
+   {
+    "name": "T07-3",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 185,
+    "sequence_closes": 185,
+    "verdicts_closes": 185,
+    "closes_match": true,
+    "sequence_exp": -0.014641,
+    "verdicts_exp": -0.0146,
+    "exp_abs_diff": 4.1e-05
+   },
+   {
+    "name": "T07-4",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 97,
+    "sequence_closes": 97,
+    "verdicts_closes": 97,
+    "closes_match": true,
+    "sequence_exp": -0.028857,
+    "verdicts_exp": -0.0289,
+    "exp_abs_diff": 4.3e-05
+   },
+   {
+    "name": "TEMPSIZE",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 102,
+    "sequence_closes": 102,
+    "verdicts_closes": 102,
+    "closes_match": true,
+    "sequence_exp": -0.016288,
+    "verdicts_exp": -0.0163,
+    "exp_abs_diff": 1.2e-05
+   },
+   {
+    "name": "TERMSLOPE",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 2,
+    "sequence_closes": 2,
+    "verdicts_closes": 2,
+    "closes_match": true,
+    "sequence_exp": 0.013492,
+    "verdicts_exp": 0.0135,
+    "exp_abs_diff": 8e-06
+   },
+   {
+    "name": "TGM4H",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 96,
+    "sequence_closes": 96,
+    "verdicts_closes": 96,
+    "closes_match": true,
+    "sequence_exp": -0.022435,
+    "verdicts_exp": -0.0224,
+    "exp_abs_diff": 3.5e-05
+   },
+   {
+    "name": "TGMD",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 96,
+    "sequence_closes": 96,
+    "verdicts_closes": 96,
+    "closes_match": true,
+    "sequence_exp": -0.017263,
+    "verdicts_exp": -0.0173,
+    "exp_abs_diff": 3.7e-05
+   },
+   {
+    "name": "THIN",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 96,
+    "sequence_closes": 96,
+    "verdicts_closes": 96,
+    "closes_match": true,
+    "sequence_exp": -0.030327,
+    "verdicts_exp": -0.0303,
+    "exp_abs_diff": 2.7e-05
+   },
+   {
+    "name": "TRAIL",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 538,
+    "sequence_closes": 538,
+    "verdicts_closes": 538,
+    "closes_match": true,
+    "sequence_exp": -0.015211,
+    "verdicts_exp": -0.0152,
+    "exp_abs_diff": 1.1e-05
+   },
+   {
+    "name": "TREND2H",
+    "sequence_source": "state.json:trend2h",
+    "sequence_closes_raw": 0,
+    "sequence_closes": 0,
+    "verdicts_closes": 0,
+    "closes_match": true,
+    "sequence_exp": null,
+    "verdicts_exp": null,
+    "exp_abs_diff": null
+   },
+   {
+    "name": "TRENDCOUNCIL",
+    "sequence_source": "state.json:trendcouncil",
+    "sequence_closes_raw": 0,
+    "sequence_closes": 0,
+    "verdicts_closes": 0,
+    "closes_match": true,
+    "sequence_exp": null,
+    "verdicts_exp": null,
+    "exp_abs_diff": null
+   },
+   {
+    "name": "TRENDDIP",
+    "sequence_source": "state.json:trenddip",
+    "sequence_closes_raw": 95,
+    "sequence_closes": 95,
+    "verdicts_closes": 95,
+    "closes_match": true,
+    "sequence_exp": 0.005264,
+    "verdicts_exp": 0.0053,
+    "exp_abs_diff": 3.6e-05
+   },
+   {
+    "name": "TRENDPYRAMID",
+    "sequence_source": "state.json:trendpyramid",
+    "sequence_closes_raw": 0,
+    "sequence_closes": 0,
+    "verdicts_closes": 0,
+    "closes_match": true,
+    "sequence_exp": null,
+    "verdicts_exp": null,
+    "exp_abs_diff": null
+   },
+   {
+    "name": "TRENDUNIVERSE",
+    "sequence_source": "state.json:trenduniverse",
+    "sequence_closes_raw": 3,
+    "sequence_closes": 3,
+    "verdicts_closes": 3,
+    "closes_match": true,
+    "sequence_exp": -0.73784,
+    "verdicts_exp": -0.7378,
+    "exp_abs_diff": 4e-05
+   },
+   {
+    "name": "TRENDVOL",
+    "sequence_source": "state.json:trendvol",
+    "sequence_closes_raw": 0,
+    "sequence_closes": 0,
+    "verdicts_closes": 0,
+    "closes_match": true,
+    "sequence_exp": null,
+    "verdicts_exp": null,
+    "exp_abs_diff": null
+   },
+   {
+    "name": "VOLSELL",
+    "sequence_source": "volsell_state.json",
+    "sequence_closes_raw": 0,
+    "sequence_closes": 0,
+    "verdicts_closes": 0,
+    "closes_match": true,
+    "sequence_exp": null,
+    "verdicts_exp": null,
+    "exp_abs_diff": null
+   },
+   {
+    "name": "WEEKEND",
+    "sequence_source": "state.json:weekend",
+    "sequence_closes_raw": 0,
+    "sequence_closes": 0,
+    "verdicts_closes": 0,
+    "closes_match": true,
+    "sequence_exp": null,
+    "verdicts_exp": null,
+    "exp_abs_diff": null
+   },
+   {
+    "name": "WHALEFADE",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 91,
+    "sequence_closes": 91,
+    "verdicts_closes": 91,
+    "closes_match": true,
+    "sequence_exp": -0.027769,
+    "verdicts_exp": -0.0278,
+    "exp_abs_diff": 3.1e-05
+   },
+   {
+    "name": "WHALEFOLLOW",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 354,
+    "sequence_closes": 354,
+    "verdicts_closes": 354,
+    "closes_match": true,
+    "sequence_exp": -0.007519,
+    "verdicts_exp": -0.0075,
+    "exp_abs_diff": 1.9e-05
+   },
+   {
+    "name": "WIDEFENCE50",
+    "sequence_source": "state.json:widefence50",
+    "sequence_closes_raw": 6,
+    "sequence_closes": 6,
+    "verdicts_closes": 6,
+    "closes_match": true,
+    "sequence_exp": 0.061396,
+    "verdicts_exp": 0.0614,
+    "exp_abs_diff": 4e-06
+   },
+   {
+    "name": "WIDESMALL",
+    "sequence_source": "state.json:widesmall",
+    "sequence_closes_raw": 96,
+    "sequence_closes": 96,
+    "verdicts_closes": 96,
+    "closes_match": true,
+    "sequence_exp": 0.039376,
+    "verdicts_exp": 0.0394,
+    "exp_abs_diff": 2.4e-05
+   },
+   {
+    "name": "WIDESTAGED",
+    "sequence_source": "state.json:widestaged",
+    "sequence_closes_raw": 96,
+    "sequence_closes": 96,
+    "verdicts_closes": 96,
+    "closes_match": true,
+    "sequence_exp": 0.039376,
+    "verdicts_exp": 0.0394,
+    "exp_abs_diff": 2.4e-05
+   },
+   {
+    "name": "XVENUE",
+    "sequence_source": "state.json:shadow_books",
+    "sequence_closes_raw": 177,
+    "sequence_closes": 177,
+    "verdicts_closes": 177,
+    "closes_match": true,
+    "sequence_exp": -0.014487,
+    "verdicts_exp": -0.0145,
+    "exp_abs_diff": 1.3e-05
+   },
+   {
+    "name": "FXCOIN",
+    "sequence_source": "second_books_ledgers/FXCOIN.jsonl",
+    "sequence_closes_raw": 1,
+    "sequence_closes": 1,
+    "verdicts_closes": 1,
+    "closes_match": true,
+    "sequence_exp": 0.188634,
+    "verdicts_exp": 0.188634,
+    "exp_abs_diff": 0.0
+   },
+   {
+    "name": "FXSLOW",
+    "sequence_source": "second_books_ledgers/FXSLOW.jsonl",
+    "sequence_closes_raw": 2,
+    "sequence_closes": 2,
+    "verdicts_closes": 2,
+    "closes_match": true,
+    "sequence_exp": -0.002737,
+    "verdicts_exp": -0.002737,
+    "exp_abs_diff": 0.0
+   },
+   {
+    "name": "PREDCOIN",
+    "sequence_source": "second_books_ledgers/PREDCOIN.jsonl",
+    "sequence_closes_raw": 2,
+    "sequence_closes": 2,
+    "verdicts_closes": 2,
+    "closes_match": true,
+    "sequence_exp": -7.924374,
+    "verdicts_exp": -7.924374,
+    "exp_abs_diff": 0.0
+   },
+   {
+    "name": "PREDMAKER",
+    "sequence_source": "second_books_ledgers/PREDMAKER.jsonl",
+    "sequence_closes_raw": 8,
+    "sequence_closes": 8,
+    "verdicts_closes": 8,
+    "closes_match": true,
+    "sequence_exp": 0.150377,
+    "verdicts_exp": 0.150377,
+    "exp_abs_diff": 0.0
+   },
+   {
+    "name": "PREDMOM",
+    "sequence_source": "second_books_ledgers/PREDMOM.jsonl",
+    "sequence_closes_raw": 2996,
+    "sequence_closes": 2996,
+    "verdicts_closes": 2996,
+    "closes_match": true,
+    "sequence_exp": -14.687451,
+    "verdicts_exp": -14.687451,
+    "exp_abs_diff": 0.0
+   }
+  ]
+ },
+ "grid": [
+  {
+   "look": 30,
+   "x": 0.005,
+   "y": 0,
+   "proven_killed": 0,
+   "proven_killed_names": [],
+   "refuted_or_never_proven_retired_early": 19,
+   "total_closes_saved": 5562,
+   "admissible": true
+  },
+  {
+   "look": 30,
+   "x": 0.005,
+   "y": 0.005,
+   "proven_killed": 0,
+   "proven_killed_names": [],
+   "refuted_or_never_proven_retired_early": 26,
+   "total_closes_saved": 6873,
+   "admissible": true
+  },
+  {
+   "look": 30,
+   "x": 0.01,
+   "y": 0,
+   "proven_killed": 0,
+   "proven_killed_names": [],
+   "refuted_or_never_proven_retired_early": 19,
+   "total_closes_saved": 5562,
+   "admissible": true
+  },
+  {
+   "look": 30,
+   "x": 0.01,
+   "y": 0.005,
+   "proven_killed": 0,
+   "proven_killed_names": [],
+   "refuted_or_never_proven_retired_early": 26,
+   "total_closes_saved": 6873,
+   "admissible": true
+  },
+  {
+   "look": 30,
+   "x": 0.02,
+   "y": 0,
+   "proven_killed": 0,
+   "proven_killed_names": [],
+   "refuted_or_never_proven_retired_early": 18,
+   "total_closes_saved": 5500,
+   "admissible": true
+  },
+  {
+   "look": 30,
+   "x": 0.02,
+   "y": 0.005,
+   "proven_killed": 0,
+   "proven_killed_names": [],
+   "refuted_or_never_proven_retired_early": 23,
+   "total_closes_saved": 6679,
+   "admissible": true
+  },
+  {
+   "look": 60,
+   "x": 0.005,
+   "y": 0,
+   "proven_killed": 0,
+   "proven_killed_names": [],
+   "refuted_or_never_proven_retired_early": 21,
+   "total_closes_saved": 5606,
+   "admissible": true
+  },
+  {
+   "look": 60,
+   "x": 0.005,
+   "y": 0.005,
+   "proven_killed": 0,
+   "proven_killed_names": [],
+   "refuted_or_never_proven_retired_early": 32,
+   "total_closes_saved": 6381,
+   "admissible": true
+  },
+  {
+   "look": 60,
+   "x": 0.01,
+   "y": 0,
+   "proven_killed": 0,
+   "proven_killed_names": [],
+   "refuted_or_never_proven_retired_early": 21,
+   "total_closes_saved": 5606,
+   "admissible": true
+  },
+  {
+   "look": 60,
+   "x": 0.01,
+   "y": 0.005,
+   "proven_killed": 0,
+   "proven_killed_names": [],
+   "refuted_or_never_proven_retired_early": 32,
+   "total_closes_saved": 6381,
+   "admissible": true
+  },
+  {
+   "look": 60,
+   "x": 0.02,
+   "y": 0,
+   "proven_killed": 0,
+   "proven_killed_names": [],
+   "refuted_or_never_proven_retired_early": 20,
+   "total_closes_saved": 5574,
+   "admissible": true
+  },
+  {
+   "look": 60,
+   "x": 0.02,
+   "y": 0.005,
+   "proven_killed": 0,
+   "proven_killed_names": [],
+   "refuted_or_never_proven_retired_early": 24,
+   "total_closes_saved": 6077,
+   "admissible": true
+  }
+ ],
+ "grid_early_books": {
+  "30/0.005/0": [
+   {
+    "name": "ANTIWIDE",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 92,
+    "would_retire_at": 30,
+    "closes_saved": 62
+   },
+   {
+    "name": "CALM",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 207,
+    "would_retire_at": 30,
+    "closes_saved": 177
+   },
+   {
+    "name": "CAP",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 306,
+    "would_retire_at": 30,
+    "closes_saved": 276
+   },
+   {
+    "name": "CASCADE",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 443,
+    "would_retire_at": 30,
+    "closes_saved": 413
+   },
+   {
+    "name": "COIN",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 358,
+    "would_retire_at": 30,
+    "closes_saved": 328
+   },
+   {
+    "name": "FUNDX",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 94,
+    "would_retire_at": 30,
+    "closes_saved": 64
+   },
+   {
+    "name": "MARKETMAKER",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 94,
+    "would_retire_at": 30,
+    "closes_saved": 64
+   },
+   {
+    "name": "MICROXVENUE",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 92,
+    "would_retire_at": 30,
+    "closes_saved": 62
+   },
+   {
+    "name": "PREDMOM",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 2996,
+    "would_retire_at": 30,
+    "closes_saved": 2966
+   },
+   {
+    "name": "RAW",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 565,
+    "would_retire_at": 30,
+    "closes_saved": 535
+   },
+   {
+    "name": "SCRATCH60",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 30,
+    "closes_saved": 66
+   },
+   {
+    "name": "SPOTCTRL",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 30,
+    "closes_saved": 66
+   },
+   {
+    "name": "SPOTMOM",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 30,
+    "closes_saved": 66
+   },
+   {
+    "name": "T06-6",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 30,
+    "closes_saved": 66
+   },
+   {
+    "name": "T06-8",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 30,
+    "closes_saved": 66
+   },
+   {
+    "name": "T07-2",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 110,
+    "would_retire_at": 30,
+    "closes_saved": 80
+   },
+   {
+    "name": "T07-4",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 97,
+    "would_retire_at": 30,
+    "closes_saved": 67
+   },
+   {
+    "name": "TEMPSIZE",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 102,
+    "would_retire_at": 30,
+    "closes_saved": 72
+   },
+   {
+    "name": "THIN",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 30,
+    "closes_saved": 66
+   }
+  ],
+  "30/0.005/0.005": [
+   {
+    "name": "ADV",
+    "verdict": "UNPROVEN",
+    "died_or_stands_at": 134,
+    "would_retire_at": 30,
+    "closes_saved": 104
+   },
+   {
+    "name": "ANTIWIDE",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 92,
+    "would_retire_at": 30,
+    "closes_saved": 62
+   },
+   {
+    "name": "CALM",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 207,
+    "would_retire_at": 30,
+    "closes_saved": 177
+   },
+   {
+    "name": "CAP",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 306,
+    "would_retire_at": 30,
+    "closes_saved": 276
+   },
+   {
+    "name": "CARRY",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 242,
+    "would_retire_at": 30,
+    "closes_saved": 212
+   },
+   {
+    "name": "CASCADE",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 443,
+    "would_retire_at": 30,
+    "closes_saved": 413
+   },
+   {
+    "name": "COIN",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 358,
+    "would_retire_at": 30,
+    "closes_saved": 328
+   },
+   {
+    "name": "CURDLE",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 30,
+    "closes_saved": 66
+   },
+   {
+    "name": "FUNDX",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 94,
+    "would_retire_at": 30,
+    "closes_saved": 64
+   },
+   {
+    "name": "GEO",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 297,
+    "would_retire_at": 30,
+    "closes_saved": 267
+   },
+   {
+    "name": "MAKER2",
+    "verdict": "UNPROVEN",
+    "died_or_stands_at": 118,
+    "would_retire_at": 30,
+    "closes_saved": 88
+   },
+   {
+    "name": "MARKETMAKER",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 94,
+    "would_retire_at": 30,
+    "closes_saved": 64
+   },
+   {
+    "name": "MICROXVENUE",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 92,
+    "would_retire_at": 30,
+    "closes_saved": 62
+   },
+   {
+    "name": "PREDMOM",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 2996,
+    "would_retire_at": 30,
+    "closes_saved": 2966
+   },
+   {
+    "name": "RAW",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 565,
+    "would_retire_at": 30,
+    "closes_saved": 535
+   },
+   {
+    "name": "SCRATCH120",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 30,
+    "closes_saved": 66
+   },
+   {
+    "name": "SCRATCH60",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 30,
+    "closes_saved": 66
+   },
+   {
+    "name": "SPOTCTRL",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 30,
+    "closes_saved": 66
+   },
+   {
+    "name": "SPOTMOM",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 30,
+    "closes_saved": 66
+   },
+   {
+    "name": "T06-6",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 30,
+    "closes_saved": 66
+   },
+   {
+    "name": "T06-8",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 30,
+    "closes_saved": 66
+   },
+   {
+    "name": "T07-2",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 110,
+    "would_retire_at": 30,
+    "closes_saved": 80
+   },
+   {
+    "name": "T07-4",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 97,
+    "would_retire_at": 30,
+    "closes_saved": 67
+   },
+   {
+    "name": "TEMPSIZE",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 102,
+    "would_retire_at": 30,
+    "closes_saved": 72
+   },
+   {
+    "name": "THIN",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 30,
+    "closes_saved": 66
+   },
+   {
+    "name": "TRAIL",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 538,
+    "would_retire_at": 30,
+    "closes_saved": 508
+   }
+  ],
+  "30/0.01/0": [
+   {
+    "name": "ANTIWIDE",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 92,
+    "would_retire_at": 30,
+    "closes_saved": 62
+   },
+   {
+    "name": "CALM",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 207,
+    "would_retire_at": 30,
+    "closes_saved": 177
+   },
+   {
+    "name": "CAP",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 306,
+    "would_retire_at": 30,
+    "closes_saved": 276
+   },
+   {
+    "name": "CASCADE",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 443,
+    "would_retire_at": 30,
+    "closes_saved": 413
+   },
+   {
+    "name": "COIN",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 358,
+    "would_retire_at": 30,
+    "closes_saved": 328
+   },
+   {
+    "name": "FUNDX",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 94,
+    "would_retire_at": 30,
+    "closes_saved": 64
+   },
+   {
+    "name": "MARKETMAKER",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 94,
+    "would_retire_at": 30,
+    "closes_saved": 64
+   },
+   {
+    "name": "MICROXVENUE",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 92,
+    "would_retire_at": 30,
+    "closes_saved": 62
+   },
+   {
+    "name": "PREDMOM",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 2996,
+    "would_retire_at": 30,
+    "closes_saved": 2966
+   },
+   {
+    "name": "RAW",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 565,
+    "would_retire_at": 30,
+    "closes_saved": 535
+   },
+   {
+    "name": "SCRATCH60",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 30,
+    "closes_saved": 66
+   },
+   {
+    "name": "SPOTCTRL",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 30,
+    "closes_saved": 66
+   },
+   {
+    "name": "SPOTMOM",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 30,
+    "closes_saved": 66
+   },
+   {
+    "name": "T06-6",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 30,
+    "closes_saved": 66
+   },
+   {
+    "name": "T06-8",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 30,
+    "closes_saved": 66
+   },
+   {
+    "name": "T07-2",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 110,
+    "would_retire_at": 30,
+    "closes_saved": 80
+   },
+   {
+    "name": "T07-4",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 97,
+    "would_retire_at": 30,
+    "closes_saved": 67
+   },
+   {
+    "name": "TEMPSIZE",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 102,
+    "would_retire_at": 30,
+    "closes_saved": 72
+   },
+   {
+    "name": "THIN",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 30,
+    "closes_saved": 66
+   }
+  ],
+  "30/0.01/0.005": [
+   {
+    "name": "ADV",
+    "verdict": "UNPROVEN",
+    "died_or_stands_at": 134,
+    "would_retire_at": 30,
+    "closes_saved": 104
+   },
+   {
+    "name": "ANTIWIDE",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 92,
+    "would_retire_at": 30,
+    "closes_saved": 62
+   },
+   {
+    "name": "CALM",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 207,
+    "would_retire_at": 30,
+    "closes_saved": 177
+   },
+   {
+    "name": "CAP",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 306,
+    "would_retire_at": 30,
+    "closes_saved": 276
+   },
+   {
+    "name": "CARRY",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 242,
+    "would_retire_at": 30,
+    "closes_saved": 212
+   },
+   {
+    "name": "CASCADE",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 443,
+    "would_retire_at": 30,
+    "closes_saved": 413
+   },
+   {
+    "name": "COIN",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 358,
+    "would_retire_at": 30,
+    "closes_saved": 328
+   },
+   {
+    "name": "CURDLE",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 30,
+    "closes_saved": 66
+   },
+   {
+    "name": "FUNDX",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 94,
+    "would_retire_at": 30,
+    "closes_saved": 64
+   },
+   {
+    "name": "GEO",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 297,
+    "would_retire_at": 30,
+    "closes_saved": 267
+   },
+   {
+    "name": "MAKER2",
+    "verdict": "UNPROVEN",
+    "died_or_stands_at": 118,
+    "would_retire_at": 30,
+    "closes_saved": 88
+   },
+   {
+    "name": "MARKETMAKER",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 94,
+    "would_retire_at": 30,
+    "closes_saved": 64
+   },
+   {
+    "name": "MICROXVENUE",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 92,
+    "would_retire_at": 30,
+    "closes_saved": 62
+   },
+   {
+    "name": "PREDMOM",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 2996,
+    "would_retire_at": 30,
+    "closes_saved": 2966
+   },
+   {
+    "name": "RAW",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 565,
+    "would_retire_at": 30,
+    "closes_saved": 535
+   },
+   {
+    "name": "SCRATCH120",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 30,
+    "closes_saved": 66
+   },
+   {
+    "name": "SCRATCH60",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 30,
+    "closes_saved": 66
+   },
+   {
+    "name": "SPOTCTRL",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 30,
+    "closes_saved": 66
+   },
+   {
+    "name": "SPOTMOM",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 30,
+    "closes_saved": 66
+   },
+   {
+    "name": "T06-6",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 30,
+    "closes_saved": 66
+   },
+   {
+    "name": "T06-8",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 30,
+    "closes_saved": 66
+   },
+   {
+    "name": "T07-2",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 110,
+    "would_retire_at": 30,
+    "closes_saved": 80
+   },
+   {
+    "name": "T07-4",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 97,
+    "would_retire_at": 30,
+    "closes_saved": 67
+   },
+   {
+    "name": "TEMPSIZE",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 102,
+    "would_retire_at": 30,
+    "closes_saved": 72
+   },
+   {
+    "name": "THIN",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 30,
+    "closes_saved": 66
+   },
+   {
+    "name": "TRAIL",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 538,
+    "would_retire_at": 30,
+    "closes_saved": 508
+   }
+  ],
+  "30/0.02/0": [
+   {
+    "name": "CALM",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 207,
+    "would_retire_at": 30,
+    "closes_saved": 177
+   },
+   {
+    "name": "CAP",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 306,
+    "would_retire_at": 30,
+    "closes_saved": 276
+   },
+   {
+    "name": "CASCADE",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 443,
+    "would_retire_at": 30,
+    "closes_saved": 413
+   },
+   {
+    "name": "COIN",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 358,
+    "would_retire_at": 30,
+    "closes_saved": 328
+   },
+   {
+    "name": "FUNDX",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 94,
+    "would_retire_at": 30,
+    "closes_saved": 64
+   },
+   {
+    "name": "MARKETMAKER",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 94,
+    "would_retire_at": 30,
+    "closes_saved": 64
+   },
+   {
+    "name": "MICROXVENUE",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 92,
+    "would_retire_at": 30,
+    "closes_saved": 62
+   },
+   {
+    "name": "PREDMOM",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 2996,
+    "would_retire_at": 30,
+    "closes_saved": 2966
+   },
+   {
+    "name": "RAW",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 565,
+    "would_retire_at": 30,
+    "closes_saved": 535
+   },
+   {
+    "name": "SCRATCH60",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 30,
+    "closes_saved": 66
+   },
+   {
+    "name": "SPOTCTRL",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 30,
+    "closes_saved": 66
+   },
+   {
+    "name": "SPOTMOM",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 30,
+    "closes_saved": 66
+   },
+   {
+    "name": "T06-6",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 30,
+    "closes_saved": 66
+   },
+   {
+    "name": "T06-8",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 30,
+    "closes_saved": 66
+   },
+   {
+    "name": "T07-2",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 110,
+    "would_retire_at": 30,
+    "closes_saved": 80
+   },
+   {
+    "name": "T07-4",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 97,
+    "would_retire_at": 30,
+    "closes_saved": 67
+   },
+   {
+    "name": "TEMPSIZE",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 102,
+    "would_retire_at": 30,
+    "closes_saved": 72
+   },
+   {
+    "name": "THIN",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 30,
+    "closes_saved": 66
+   }
+  ],
+  "30/0.02/0.005": [
+   {
+    "name": "ADV",
+    "verdict": "UNPROVEN",
+    "died_or_stands_at": 134,
+    "would_retire_at": 30,
+    "closes_saved": 104
+   },
+   {
+    "name": "CALM",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 207,
+    "would_retire_at": 30,
+    "closes_saved": 177
+   },
+   {
+    "name": "CAP",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 306,
+    "would_retire_at": 30,
+    "closes_saved": 276
+   },
+   {
+    "name": "CARRY",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 242,
+    "would_retire_at": 30,
+    "closes_saved": 212
+   },
+   {
+    "name": "CASCADE",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 443,
+    "would_retire_at": 30,
+    "closes_saved": 413
+   },
+   {
+    "name": "COIN",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 358,
+    "would_retire_at": 30,
+    "closes_saved": 328
+   },
+   {
+    "name": "FUNDX",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 94,
+    "would_retire_at": 30,
+    "closes_saved": 64
+   },
+   {
+    "name": "GEO",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 297,
+    "would_retire_at": 30,
+    "closes_saved": 267
+   },
+   {
+    "name": "MAKER2",
+    "verdict": "UNPROVEN",
+    "died_or_stands_at": 118,
+    "would_retire_at": 30,
+    "closes_saved": 88
+   },
+   {
+    "name": "MARKETMAKER",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 94,
+    "would_retire_at": 30,
+    "closes_saved": 64
+   },
+   {
+    "name": "MICROXVENUE",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 92,
+    "would_retire_at": 30,
+    "closes_saved": 62
+   },
+   {
+    "name": "PREDMOM",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 2996,
+    "would_retire_at": 30,
+    "closes_saved": 2966
+   },
+   {
+    "name": "RAW",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 565,
+    "would_retire_at": 30,
+    "closes_saved": 535
+   },
+   {
+    "name": "SCRATCH60",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 30,
+    "closes_saved": 66
+   },
+   {
+    "name": "SPOTCTRL",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 30,
+    "closes_saved": 66
+   },
+   {
+    "name": "SPOTMOM",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 30,
+    "closes_saved": 66
+   },
+   {
+    "name": "T06-6",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 30,
+    "closes_saved": 66
+   },
+   {
+    "name": "T06-8",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 30,
+    "closes_saved": 66
+   },
+   {
+    "name": "T07-2",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 110,
+    "would_retire_at": 30,
+    "closes_saved": 80
+   },
+   {
+    "name": "T07-4",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 97,
+    "would_retire_at": 30,
+    "closes_saved": 67
+   },
+   {
+    "name": "TEMPSIZE",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 102,
+    "would_retire_at": 30,
+    "closes_saved": 72
+   },
+   {
+    "name": "THIN",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 30,
+    "closes_saved": 66
+   },
+   {
+    "name": "TRAIL",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 538,
+    "would_retire_at": 30,
+    "closes_saved": 508
+   }
+  ],
+  "60/0.005/0": [
+   {
+    "name": "ADV",
+    "verdict": "UNPROVEN",
+    "died_or_stands_at": 134,
+    "would_retire_at": 60,
+    "closes_saved": 74
+   },
+   {
+    "name": "ANTIWIDE",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 92,
+    "would_retire_at": 60,
+    "closes_saved": 32
+   },
+   {
+    "name": "CALM",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 207,
+    "would_retire_at": 60,
+    "closes_saved": 147
+   },
+   {
+    "name": "CAP",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 306,
+    "would_retire_at": 60,
+    "closes_saved": 246
+   },
+   {
+    "name": "CASCADE",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 443,
+    "would_retire_at": 60,
+    "closes_saved": 383
+   },
+   {
+    "name": "COIN",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 358,
+    "would_retire_at": 60,
+    "closes_saved": 298
+   },
+   {
+    "name": "FUNDX",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 94,
+    "would_retire_at": 60,
+    "closes_saved": 34
+   },
+   {
+    "name": "MARKETMAKER",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 94,
+    "would_retire_at": 60,
+    "closes_saved": 34
+   },
+   {
+    "name": "MICROXVENUE",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 92,
+    "would_retire_at": 60,
+    "closes_saved": 32
+   },
+   {
+    "name": "PREDMOM",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 2996,
+    "would_retire_at": 60,
+    "closes_saved": 2936
+   },
+   {
+    "name": "RAW",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 565,
+    "would_retire_at": 60,
+    "closes_saved": 505
+   },
+   {
+    "name": "SCRATCH60",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 60,
+    "closes_saved": 36
+   },
+   {
+    "name": "SPOTCTRL",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 60,
+    "closes_saved": 36
+   },
+   {
+    "name": "SPOTMOM",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 60,
+    "closes_saved": 36
+   },
+   {
+    "name": "T06-4",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 60,
+    "closes_saved": 36
+   },
+   {
+    "name": "T07-4",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 97,
+    "would_retire_at": 60,
+    "closes_saved": 37
+   },
+   {
+    "name": "TEMPSIZE",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 102,
+    "would_retire_at": 60,
+    "closes_saved": 42
+   },
+   {
+    "name": "THIN",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 60,
+    "closes_saved": 36
+   },
+   {
+    "name": "TRAIL",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 538,
+    "would_retire_at": 60,
+    "closes_saved": 478
+   },
+   {
+    "name": "WHALEFADE",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 91,
+    "would_retire_at": 60,
+    "closes_saved": 31
+   },
+   {
+    "name": "XVENUE",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 177,
+    "would_retire_at": 60,
+    "closes_saved": 117
+   }
+  ],
+  "60/0.005/0.005": [
+   {
+    "name": "ADV",
+    "verdict": "UNPROVEN",
+    "died_or_stands_at": 134,
+    "would_retire_at": 60,
+    "closes_saved": 74
+   },
+   {
+    "name": "ANTIFLEET",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 94,
+    "would_retire_at": 60,
+    "closes_saved": 34
+   },
+   {
+    "name": "ANTIWIDE",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 92,
+    "would_retire_at": 60,
+    "closes_saved": 32
+   },
+   {
+    "name": "CALM",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 207,
+    "would_retire_at": 60,
+    "closes_saved": 147
+   },
+   {
+    "name": "CAP",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 306,
+    "would_retire_at": 60,
+    "closes_saved": 246
+   },
+   {
+    "name": "CARRY",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 242,
+    "would_retire_at": 60,
+    "closes_saved": 182
+   },
+   {
+    "name": "CASCADE",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 443,
+    "would_retire_at": 60,
+    "closes_saved": 383
+   },
+   {
+    "name": "COIN",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 358,
+    "would_retire_at": 60,
+    "closes_saved": 298
+   },
+   {
+    "name": "CURDLE",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 60,
+    "closes_saved": 36
+   },
+   {
+    "name": "FUNDX",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 94,
+    "would_retire_at": 60,
+    "closes_saved": 34
+   },
+   {
+    "name": "GEO",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 297,
+    "would_retire_at": 60,
+    "closes_saved": 237
+   },
+   {
+    "name": "LAG",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 94,
+    "would_retire_at": 60,
+    "closes_saved": 34
+   },
+   {
+    "name": "MAKER2",
+    "verdict": "UNPROVEN",
+    "died_or_stands_at": 118,
+    "would_retire_at": 60,
+    "closes_saved": 58
+   },
+   {
+    "name": "MARKETMAKER",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 94,
+    "would_retire_at": 60,
+    "closes_saved": 34
+   },
+   {
+    "name": "MICROXVENUE",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 92,
+    "would_retire_at": 60,
+    "closes_saved": 32
+   },
+   {
+    "name": "PREDMOM",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 2996,
+    "would_retire_at": 60,
+    "closes_saved": 2936
+   },
+   {
+    "name": "RAW",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 565,
+    "would_retire_at": 60,
+    "closes_saved": 505
+   },
+   {
+    "name": "REALGATE",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 60,
+    "closes_saved": 36
+   },
+   {
+    "name": "SCRATCH120",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 60,
+    "closes_saved": 36
+   },
+   {
+    "name": "SCRATCH60",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 60,
+    "closes_saved": 36
+   },
+   {
+    "name": "SPOTCTRL",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 60,
+    "closes_saved": 36
+   },
+   {
+    "name": "SPOTMOM",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 60,
+    "closes_saved": 36
+   },
+   {
+    "name": "T06-4",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 60,
+    "closes_saved": 36
+   },
+   {
+    "name": "T06-6",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 60,
+    "closes_saved": 36
+   },
+   {
+    "name": "T06-8",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 60,
+    "closes_saved": 36
+   },
+   {
+    "name": "T07-2",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 110,
+    "would_retire_at": 60,
+    "closes_saved": 50
+   },
+   {
+    "name": "T07-4",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 97,
+    "would_retire_at": 60,
+    "closes_saved": 37
+   },
+   {
+    "name": "TEMPSIZE",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 102,
+    "would_retire_at": 60,
+    "closes_saved": 42
+   },
+   {
+    "name": "THIN",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 60,
+    "closes_saved": 36
+   },
+   {
+    "name": "TRAIL",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 538,
+    "would_retire_at": 60,
+    "closes_saved": 478
+   },
+   {
+    "name": "WHALEFADE",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 91,
+    "would_retire_at": 60,
+    "closes_saved": 31
+   },
+   {
+    "name": "XVENUE",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 177,
+    "would_retire_at": 60,
+    "closes_saved": 117
+   }
+  ],
+  "60/0.01/0": [
+   {
+    "name": "ADV",
+    "verdict": "UNPROVEN",
+    "died_or_stands_at": 134,
+    "would_retire_at": 60,
+    "closes_saved": 74
+   },
+   {
+    "name": "ANTIWIDE",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 92,
+    "would_retire_at": 60,
+    "closes_saved": 32
+   },
+   {
+    "name": "CALM",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 207,
+    "would_retire_at": 60,
+    "closes_saved": 147
+   },
+   {
+    "name": "CAP",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 306,
+    "would_retire_at": 60,
+    "closes_saved": 246
+   },
+   {
+    "name": "CASCADE",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 443,
+    "would_retire_at": 60,
+    "closes_saved": 383
+   },
+   {
+    "name": "COIN",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 358,
+    "would_retire_at": 60,
+    "closes_saved": 298
+   },
+   {
+    "name": "FUNDX",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 94,
+    "would_retire_at": 60,
+    "closes_saved": 34
+   },
+   {
+    "name": "MARKETMAKER",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 94,
+    "would_retire_at": 60,
+    "closes_saved": 34
+   },
+   {
+    "name": "MICROXVENUE",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 92,
+    "would_retire_at": 60,
+    "closes_saved": 32
+   },
+   {
+    "name": "PREDMOM",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 2996,
+    "would_retire_at": 60,
+    "closes_saved": 2936
+   },
+   {
+    "name": "RAW",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 565,
+    "would_retire_at": 60,
+    "closes_saved": 505
+   },
+   {
+    "name": "SCRATCH60",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 60,
+    "closes_saved": 36
+   },
+   {
+    "name": "SPOTCTRL",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 60,
+    "closes_saved": 36
+   },
+   {
+    "name": "SPOTMOM",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 60,
+    "closes_saved": 36
+   },
+   {
+    "name": "T06-4",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 60,
+    "closes_saved": 36
+   },
+   {
+    "name": "T07-4",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 97,
+    "would_retire_at": 60,
+    "closes_saved": 37
+   },
+   {
+    "name": "TEMPSIZE",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 102,
+    "would_retire_at": 60,
+    "closes_saved": 42
+   },
+   {
+    "name": "THIN",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 60,
+    "closes_saved": 36
+   },
+   {
+    "name": "TRAIL",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 538,
+    "would_retire_at": 60,
+    "closes_saved": 478
+   },
+   {
+    "name": "WHALEFADE",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 91,
+    "would_retire_at": 60,
+    "closes_saved": 31
+   },
+   {
+    "name": "XVENUE",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 177,
+    "would_retire_at": 60,
+    "closes_saved": 117
+   }
+  ],
+  "60/0.01/0.005": [
+   {
+    "name": "ADV",
+    "verdict": "UNPROVEN",
+    "died_or_stands_at": 134,
+    "would_retire_at": 60,
+    "closes_saved": 74
+   },
+   {
+    "name": "ANTIFLEET",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 94,
+    "would_retire_at": 60,
+    "closes_saved": 34
+   },
+   {
+    "name": "ANTIWIDE",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 92,
+    "would_retire_at": 60,
+    "closes_saved": 32
+   },
+   {
+    "name": "CALM",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 207,
+    "would_retire_at": 60,
+    "closes_saved": 147
+   },
+   {
+    "name": "CAP",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 306,
+    "would_retire_at": 60,
+    "closes_saved": 246
+   },
+   {
+    "name": "CARRY",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 242,
+    "would_retire_at": 60,
+    "closes_saved": 182
+   },
+   {
+    "name": "CASCADE",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 443,
+    "would_retire_at": 60,
+    "closes_saved": 383
+   },
+   {
+    "name": "COIN",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 358,
+    "would_retire_at": 60,
+    "closes_saved": 298
+   },
+   {
+    "name": "CURDLE",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 60,
+    "closes_saved": 36
+   },
+   {
+    "name": "FUNDX",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 94,
+    "would_retire_at": 60,
+    "closes_saved": 34
+   },
+   {
+    "name": "GEO",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 297,
+    "would_retire_at": 60,
+    "closes_saved": 237
+   },
+   {
+    "name": "LAG",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 94,
+    "would_retire_at": 60,
+    "closes_saved": 34
+   },
+   {
+    "name": "MAKER2",
+    "verdict": "UNPROVEN",
+    "died_or_stands_at": 118,
+    "would_retire_at": 60,
+    "closes_saved": 58
+   },
+   {
+    "name": "MARKETMAKER",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 94,
+    "would_retire_at": 60,
+    "closes_saved": 34
+   },
+   {
+    "name": "MICROXVENUE",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 92,
+    "would_retire_at": 60,
+    "closes_saved": 32
+   },
+   {
+    "name": "PREDMOM",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 2996,
+    "would_retire_at": 60,
+    "closes_saved": 2936
+   },
+   {
+    "name": "RAW",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 565,
+    "would_retire_at": 60,
+    "closes_saved": 505
+   },
+   {
+    "name": "REALGATE",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 60,
+    "closes_saved": 36
+   },
+   {
+    "name": "SCRATCH120",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 60,
+    "closes_saved": 36
+   },
+   {
+    "name": "SCRATCH60",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 60,
+    "closes_saved": 36
+   },
+   {
+    "name": "SPOTCTRL",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 60,
+    "closes_saved": 36
+   },
+   {
+    "name": "SPOTMOM",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 60,
+    "closes_saved": 36
+   },
+   {
+    "name": "T06-4",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 60,
+    "closes_saved": 36
+   },
+   {
+    "name": "T06-6",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 60,
+    "closes_saved": 36
+   },
+   {
+    "name": "T06-8",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 60,
+    "closes_saved": 36
+   },
+   {
+    "name": "T07-2",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 110,
+    "would_retire_at": 60,
+    "closes_saved": 50
+   },
+   {
+    "name": "T07-4",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 97,
+    "would_retire_at": 60,
+    "closes_saved": 37
+   },
+   {
+    "name": "TEMPSIZE",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 102,
+    "would_retire_at": 60,
+    "closes_saved": 42
+   },
+   {
+    "name": "THIN",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 60,
+    "closes_saved": 36
+   },
+   {
+    "name": "TRAIL",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 538,
+    "would_retire_at": 60,
+    "closes_saved": 478
+   },
+   {
+    "name": "WHALEFADE",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 91,
+    "would_retire_at": 60,
+    "closes_saved": 31
+   },
+   {
+    "name": "XVENUE",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 177,
+    "would_retire_at": 60,
+    "closes_saved": 117
+   }
+  ],
+  "60/0.02/0": [
+   {
+    "name": "ADV",
+    "verdict": "UNPROVEN",
+    "died_or_stands_at": 134,
+    "would_retire_at": 60,
+    "closes_saved": 74
+   },
+   {
+    "name": "CALM",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 207,
+    "would_retire_at": 60,
+    "closes_saved": 147
+   },
+   {
+    "name": "CAP",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 306,
+    "would_retire_at": 60,
+    "closes_saved": 246
+   },
+   {
+    "name": "CASCADE",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 443,
+    "would_retire_at": 60,
+    "closes_saved": 383
+   },
+   {
+    "name": "COIN",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 358,
+    "would_retire_at": 60,
+    "closes_saved": 298
+   },
+   {
+    "name": "FUNDX",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 94,
+    "would_retire_at": 60,
+    "closes_saved": 34
+   },
+   {
+    "name": "MARKETMAKER",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 94,
+    "would_retire_at": 60,
+    "closes_saved": 34
+   },
+   {
+    "name": "MICROXVENUE",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 92,
+    "would_retire_at": 60,
+    "closes_saved": 32
+   },
+   {
+    "name": "PREDMOM",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 2996,
+    "would_retire_at": 60,
+    "closes_saved": 2936
+   },
+   {
+    "name": "RAW",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 565,
+    "would_retire_at": 60,
+    "closes_saved": 505
+   },
+   {
+    "name": "SCRATCH60",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 60,
+    "closes_saved": 36
+   },
+   {
+    "name": "SPOTCTRL",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 60,
+    "closes_saved": 36
+   },
+   {
+    "name": "SPOTMOM",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 60,
+    "closes_saved": 36
+   },
+   {
+    "name": "T06-4",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 60,
+    "closes_saved": 36
+   },
+   {
+    "name": "T07-4",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 97,
+    "would_retire_at": 60,
+    "closes_saved": 37
+   },
+   {
+    "name": "TEMPSIZE",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 102,
+    "would_retire_at": 60,
+    "closes_saved": 42
+   },
+   {
+    "name": "THIN",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 60,
+    "closes_saved": 36
+   },
+   {
+    "name": "TRAIL",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 538,
+    "would_retire_at": 60,
+    "closes_saved": 478
+   },
+   {
+    "name": "WHALEFADE",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 91,
+    "would_retire_at": 60,
+    "closes_saved": 31
+   },
+   {
+    "name": "XVENUE",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 177,
+    "would_retire_at": 60,
+    "closes_saved": 117
+   }
+  ],
+  "60/0.02/0.005": [
+   {
+    "name": "ADV",
+    "verdict": "UNPROVEN",
+    "died_or_stands_at": 134,
+    "would_retire_at": 60,
+    "closes_saved": 74
+   },
+   {
+    "name": "CALM",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 207,
+    "would_retire_at": 60,
+    "closes_saved": 147
+   },
+   {
+    "name": "CAP",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 306,
+    "would_retire_at": 60,
+    "closes_saved": 246
+   },
+   {
+    "name": "CARRY",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 242,
+    "would_retire_at": 60,
+    "closes_saved": 182
+   },
+   {
+    "name": "CASCADE",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 443,
+    "would_retire_at": 60,
+    "closes_saved": 383
+   },
+   {
+    "name": "COIN",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 358,
+    "would_retire_at": 60,
+    "closes_saved": 298
+   },
+   {
+    "name": "FUNDX",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 94,
+    "would_retire_at": 60,
+    "closes_saved": 34
+   },
+   {
+    "name": "GEO",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 297,
+    "would_retire_at": 60,
+    "closes_saved": 237
+   },
+   {
+    "name": "LAG",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 94,
+    "would_retire_at": 60,
+    "closes_saved": 34
+   },
+   {
+    "name": "MARKETMAKER",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 94,
+    "would_retire_at": 60,
+    "closes_saved": 34
+   },
+   {
+    "name": "MICROXVENUE",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 92,
+    "would_retire_at": 60,
+    "closes_saved": 32
+   },
+   {
+    "name": "PREDMOM",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 2996,
+    "would_retire_at": 60,
+    "closes_saved": 2936
+   },
+   {
+    "name": "RAW",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 565,
+    "would_retire_at": 60,
+    "closes_saved": 505
+   },
+   {
+    "name": "SCRATCH60",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 60,
+    "closes_saved": 36
+   },
+   {
+    "name": "SPOTCTRL",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 60,
+    "closes_saved": 36
+   },
+   {
+    "name": "SPOTMOM",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 60,
+    "closes_saved": 36
+   },
+   {
+    "name": "T06-4",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 60,
+    "closes_saved": 36
+   },
+   {
+    "name": "T07-2",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 110,
+    "would_retire_at": 60,
+    "closes_saved": 50
+   },
+   {
+    "name": "T07-4",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 97,
+    "would_retire_at": 60,
+    "closes_saved": 37
+   },
+   {
+    "name": "TEMPSIZE",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 102,
+    "would_retire_at": 60,
+    "closes_saved": 42
+   },
+   {
+    "name": "THIN",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 96,
+    "would_retire_at": 60,
+    "closes_saved": 36
+   },
+   {
+    "name": "TRAIL",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 538,
+    "would_retire_at": 60,
+    "closes_saved": 478
+   },
+   {
+    "name": "WHALEFADE",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 91,
+    "would_retire_at": 60,
+    "closes_saved": 31
+   },
+   {
+    "name": "XVENUE",
+    "verdict": "REFUTED",
+    "died_or_stands_at": 177,
+    "would_retire_at": 60,
+    "closes_saved": 117
+   }
+  ]
+ },
+ "verdict": "ADMISSIBLE BOUND FOUND",
+ "admissible_bound": {
+  "look": 60,
+  "x": 0.005,
+  "y": 0.005,
+  "proven_killed": 0,
+  "refuted_or_never_proven_retired_early": 32,
+  "total_closes_saved": 6381,
+  "note": "the chosen admissible grid point (selection: most early retirements, then most closes saved, then earliest look, then gentlest X and Y); every admissible point is in the grid table. Adoption is a separate overseer act \u2014 this artefact adopts nothing."
+ },
+ "chosen_grid_point": {
+  "look": 60,
+  "x": 0.005,
+  "y": 0.005
+ },
+ "least_bad_grid_point_not_adopted": null,
+ "advisory_basis": "admissible bound (chosen grid point) - adoption is a separate overseer act, not taken by this study",
+ "advisory_flags": [
+  {
+   "name": "ADVLATE",
+   "verdict": "UNPROVEN",
+   "closes_now": 17,
+   "current_exp": -0.003991,
+   "current_ci_hi": 0.035318,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "ADVNOW",
+   "verdict": "UNPROVEN",
+   "closes_now": 29,
+   "current_exp": 0.002678,
+   "current_ci_hi": 0.032713,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "ANTICOUNCIL",
+   "verdict": "UNPROVEN",
+   "closes_now": 0,
+   "current_exp": null,
+   "current_ci_hi": null,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "ANTIRAW",
+   "verdict": "UNPROVEN",
+   "closes_now": 32,
+   "current_exp": 0.000284,
+   "current_ci_hi": 0.028598,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "BASISXMAKER",
+   "verdict": "UNPROVEN",
+   "closes_now": 34,
+   "current_exp": 0.031117,
+   "current_ci_hi": 0.050354,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "BASKET",
+   "verdict": "UNPROVEN",
+   "closes_now": 12,
+   "current_exp": -0.090228,
+   "current_ci_hi": 0.100844,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "BELLFADE",
+   "verdict": "UNPROVEN",
+   "closes_now": 4,
+   "current_exp": 0.003326,
+   "current_ci_hi": 0.15214,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "CARRYMAX",
+   "verdict": "UNPROVEN",
+   "closes_now": 2,
+   "current_exp": 0.052759,
+   "current_ci_hi": 0.094986,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "CARRYSTACK",
+   "verdict": "UNPROVEN",
+   "closes_now": 159,
+   "current_exp": 0.002528,
+   "current_ci_hi": 0.009543,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "CHOIR",
+   "verdict": "UNPROVEN",
+   "closes_now": 36,
+   "current_exp": 0.012565,
+   "current_ci_hi": 0.039161,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "CMEGAP",
+   "verdict": "UNPROVEN",
+   "closes_now": 0,
+   "current_exp": null,
+   "current_ci_hi": null,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "COUNCILDAILY",
+   "verdict": "UNPROVEN",
+   "closes_now": 0,
+   "current_exp": null,
+   "current_ci_hi": null,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "COUNCILDRY",
+   "verdict": "UNPROVEN",
+   "closes_now": 0,
+   "current_exp": null,
+   "current_ci_hi": null,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "COUNCILMAKER",
+   "verdict": "UNPROVEN",
+   "closes_now": 0,
+   "current_exp": null,
+   "current_ci_hi": null,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "COUNCILOKX",
+   "verdict": "UNPROVEN",
+   "closes_now": 0,
+   "current_exp": null,
+   "current_ci_hi": null,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "COUNCILWEIGHT",
+   "verdict": "UNPROVEN",
+   "closes_now": 0,
+   "current_exp": null,
+   "current_ci_hi": null,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "CYCLE",
+   "verdict": "UNPROVEN",
+   "closes_now": 0,
+   "current_exp": null,
+   "current_ci_hi": null,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "DOMINANCE",
+   "verdict": "UNPROVEN",
+   "closes_now": 0,
+   "current_exp": null,
+   "current_ci_hi": null,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "EXPIRY",
+   "verdict": "UNPROVEN",
+   "closes_now": 1,
+   "current_exp": -0.109681,
+   "current_ci_hi": null,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "FADE1H",
+   "verdict": "UNPROVEN",
+   "closes_now": 194,
+   "current_exp": -0.020282,
+   "current_ci_hi": 0.012587,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "FEARGAUGE",
+   "verdict": "UNPROVEN",
+   "closes_now": 6,
+   "current_exp": -0.030331,
+   "current_ci_hi": 0.067671,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "FLOWETF",
+   "verdict": "UNPROVEN",
+   "closes_now": 50,
+   "current_exp": 0.014288,
+   "current_ci_hi": 0.059786,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "FLUSH",
+   "verdict": "UNPROVEN",
+   "closes_now": 5,
+   "current_exp": 0.080421,
+   "current_ci_hi": 0.176865,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "FUNDCHECK",
+   "verdict": "UNPROVEN",
+   "closes_now": 0,
+   "current_exp": null,
+   "current_ci_hi": null,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "FUNDDRIFT",
+   "verdict": "UNPROVEN",
+   "closes_now": 6,
+   "current_exp": -0.036754,
+   "current_ci_hi": 0.070052,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "FUNDTREND",
+   "verdict": "UNPROVEN",
+   "closes_now": 19,
+   "current_exp": 0.002301,
+   "current_ci_hi": 0.059135,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "FUNDX2",
+   "verdict": "UNPROVEN",
+   "closes_now": 20,
+   "current_exp": -0.000709,
+   "current_ci_hi": 0.020116,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "FUNDX3",
+   "verdict": "UNPROVEN",
+   "closes_now": 5,
+   "current_exp": 0.030184,
+   "current_ci_hi": 0.062245,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "FXCOIN",
+   "verdict": "FORWARD",
+   "closes_now": 1,
+   "current_exp": 0.188634,
+   "current_ci_hi": null,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "FXSLOW",
+   "verdict": "FORWARD",
+   "closes_now": 2,
+   "current_exp": -0.002737,
+   "current_ci_hi": 0.330235,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "GEO4H",
+   "verdict": "UNPROVEN",
+   "closes_now": 0,
+   "current_exp": null,
+   "current_ci_hi": null,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "GEO4HOKX",
+   "verdict": "UNPROVEN",
+   "closes_now": 0,
+   "current_exp": null,
+   "current_ci_hi": null,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "GEO4HTRAIL",
+   "verdict": "UNPROVEN",
+   "closes_now": 9,
+   "current_exp": 0.58435,
+   "current_ci_hi": 1.044919,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "GEOENSEMBLE",
+   "verdict": "UNPROVEN",
+   "closes_now": 0,
+   "current_exp": null,
+   "current_ci_hi": null,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "GEOLOGIST",
+   "verdict": "UNPROVEN",
+   "closes_now": 2,
+   "current_exp": -0.659401,
+   "current_ci_hi": -0.64504,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "GEOLOGIST2",
+   "verdict": "UNPROVEN",
+   "closes_now": 0,
+   "current_exp": null,
+   "current_ci_hi": null,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "GEOMAKER",
+   "verdict": "UNPROVEN",
+   "closes_now": 0,
+   "current_exp": null,
+   "current_ci_hi": null,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "INVEST",
+   "verdict": "UNPROVEN",
+   "closes_now": 41,
+   "current_exp": -0.086342,
+   "current_ci_hi": 0.027445,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "IVRANK",
+   "verdict": "UNPROVEN",
+   "closes_now": 0,
+   "current_exp": null,
+   "current_ci_hi": null,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "LIQ",
+   "verdict": "UNPROVEN",
+   "closes_now": 60,
+   "current_exp": 0.007371,
+   "current_ci_hi": 0.04007,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "LIQRIDE",
+   "verdict": "UNPROVEN",
+   "closes_now": 55,
+   "current_exp": -0.023019,
+   "current_ci_hi": 0.010197,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "MAGNET",
+   "verdict": "UNPROVEN",
+   "closes_now": 49,
+   "current_exp": -0.006497,
+   "current_ci_hi": 0.012981,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "MAKERWIDE",
+   "verdict": "UNPROVEN",
+   "closes_now": 11,
+   "current_exp": 0.045734,
+   "current_ci_hi": 0.087208,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "ONCHAIN",
+   "verdict": "UNPROVEN",
+   "closes_now": 1,
+   "current_exp": 0.06637,
+   "current_ci_hi": null,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "ORACLEANTFND",
+   "verdict": "UNPROVEN",
+   "closes_now": 17,
+   "current_exp": -0.044146,
+   "current_ci_hi": 0.09849,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "ORACLEANTREV",
+   "verdict": "UNPROVEN",
+   "closes_now": 25,
+   "current_exp": 0.015144,
+   "current_ci_hi": 0.127154,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "ORACLEBTCFND",
+   "verdict": "UNPROVEN",
+   "closes_now": 28,
+   "current_exp": 0.060975,
+   "current_ci_hi": 0.168976,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "ORACLEHYPELEAD",
+   "verdict": "UNPROVEN",
+   "closes_now": 34,
+   "current_exp": -0.076192,
+   "current_ci_hi": 0.034254,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "ORACLEHYPELEADOF",
+   "verdict": "UNPROVEN",
+   "closes_now": 0,
+   "current_exp": null,
+   "current_ci_hi": null,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "ORACLEHYPEREV",
+   "verdict": "UNPROVEN",
+   "closes_now": 35,
+   "current_exp": -0.067539,
+   "current_ci_hi": 0.040725,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "ORACLEHYPEREV4",
+   "verdict": "UNPROVEN",
+   "closes_now": 35,
+   "current_exp": 0.008142,
+   "current_ci_hi": 0.117444,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "ORACLEHYPEREV4OF",
+   "verdict": "UNPROVEN",
+   "closes_now": 0,
+   "current_exp": null,
+   "current_ci_hi": null,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "ORACLEHYPEREVOF",
+   "verdict": "UNPROVEN",
+   "closes_now": 0,
+   "current_exp": null,
+   "current_ci_hi": null,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "ORACLEPEPEFND",
+   "verdict": "UNPROVEN",
+   "closes_now": 28,
+   "current_exp": -0.003146,
+   "current_ci_hi": 0.089227,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "ORACLESNDKFND",
+   "verdict": "UNPROVEN",
+   "closes_now": 0,
+   "current_exp": null,
+   "current_ci_hi": null,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "ORACLEXRPFND",
+   "verdict": "UNPROVEN",
+   "closes_now": 27,
+   "current_exp": 0.062022,
+   "current_ci_hi": 0.13561,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "PEG",
+   "verdict": "UNPROVEN",
+   "closes_now": 0,
+   "current_exp": null,
+   "current_ci_hi": null,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "PILEUP",
+   "verdict": "UNPROVEN",
+   "closes_now": 47,
+   "current_exp": -0.024948,
+   "current_ci_hi": -0.001098,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "POLYMAKE",
+   "verdict": "UNPROVEN",
+   "closes_now": 0,
+   "current_exp": null,
+   "current_ci_hi": null,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "POLYSHORT",
+   "verdict": "UNPROVEN",
+   "closes_now": 1,
+   "current_exp": 0.8494,
+   "current_ci_hi": null,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "POLYXFIRE",
+   "verdict": "UNPROVEN",
+   "closes_now": 0,
+   "current_exp": null,
+   "current_ci_hi": null,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "POWDER",
+   "verdict": "UNPROVEN",
+   "closes_now": 0,
+   "current_exp": null,
+   "current_ci_hi": null,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "PREDCOIN",
+   "verdict": "FORWARD",
+   "closes_now": 2,
+   "current_exp": -7.924374,
+   "current_ci_hi": 5.943851,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "PREDMAKER",
+   "verdict": "FORWARD",
+   "closes_now": 8,
+   "current_exp": 0.150377,
+   "current_ci_hi": 0.285736,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "PRINTFADE",
+   "verdict": "UNPROVEN",
+   "closes_now": 0,
+   "current_exp": null,
+   "current_ci_hi": null,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "PRINTRIDE",
+   "verdict": "UNPROVEN",
+   "closes_now": 0,
+   "current_exp": null,
+   "current_ci_hi": null,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "PYRAMID2",
+   "verdict": "UNPROVEN",
+   "closes_now": 0,
+   "current_exp": null,
+   "current_ci_hi": null,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "REGIME",
+   "verdict": "UNPROVEN",
+   "closes_now": 0,
+   "current_exp": null,
+   "current_ci_hi": null,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "RVIV",
+   "verdict": "UNPROVEN",
+   "closes_now": 19,
+   "current_exp": 0.014231,
+   "current_ci_hi": 0.052373,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "SESSION",
+   "verdict": "UNPROVEN",
+   "closes_now": 4,
+   "current_exp": -0.17332,
+   "current_ci_hi": -0.129476,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "SKEWGATE",
+   "verdict": "UNPROVEN",
+   "closes_now": 0,
+   "current_exp": null,
+   "current_ci_hi": null,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "SLOW",
+   "verdict": "UNPROVEN",
+   "closes_now": 275,
+   "current_exp": 0.007085,
+   "current_ci_hi": 0.026538,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "SNIPER1H",
+   "verdict": "UNPROVEN",
+   "closes_now": 2,
+   "current_exp": -0.395897,
+   "current_ci_hi": -0.208706,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "SPOTBASIS",
+   "verdict": "UNPROVEN",
+   "closes_now": 68,
+   "current_exp": -0.125365,
+   "current_ci_hi": -0.077232,
+   "flagged": true,
+   "flagged_at_look": 60,
+   "meaning": "ADVISORY ONLY \u2014 this flag retires nothing. Under the admissible bound this book's first-60-close record trips the futility bound."
+  },
+  {
+   "name": "SPREADWATCH",
+   "verdict": "UNPROVEN",
+   "closes_now": 0,
+   "current_exp": null,
+   "current_ci_hi": null,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "SQUEEZE1H",
+   "verdict": "UNPROVEN",
+   "closes_now": 12,
+   "current_exp": 0.021797,
+   "current_ci_hi": 0.156229,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "TERMSLOPE",
+   "verdict": "UNPROVEN",
+   "closes_now": 2,
+   "current_exp": 0.013492,
+   "current_ci_hi": 0.250378,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "TREND2H",
+   "verdict": "UNPROVEN",
+   "closes_now": 0,
+   "current_exp": null,
+   "current_ci_hi": null,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "TRENDCOUNCIL",
+   "verdict": "UNPROVEN",
+   "closes_now": 0,
+   "current_exp": null,
+   "current_ci_hi": null,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "TRENDDIP",
+   "verdict": "UNPROVEN",
+   "closes_now": 95,
+   "current_exp": 0.005264,
+   "current_ci_hi": 0.058734,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "TRENDPYRAMID",
+   "verdict": "UNPROVEN",
+   "closes_now": 0,
+   "current_exp": null,
+   "current_ci_hi": null,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "TRENDUNIVERSE",
+   "verdict": "UNPROVEN",
+   "closes_now": 3,
+   "current_exp": -0.73784,
+   "current_ci_hi": -0.438139,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "TRENDVOL",
+   "verdict": "UNPROVEN",
+   "closes_now": 0,
+   "current_exp": null,
+   "current_ci_hi": null,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "VOLSELL",
+   "verdict": "UNPROVEN",
+   "closes_now": 0,
+   "current_exp": null,
+   "current_ci_hi": null,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "WEEKEND",
+   "verdict": "UNPROVEN",
+   "closes_now": 0,
+   "current_exp": null,
+   "current_ci_hi": null,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "WHALEFOLLOW",
+   "verdict": "UNPROVEN",
+   "closes_now": 354,
+   "current_exp": -0.007519,
+   "current_ci_hi": 0.001777,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  },
+  {
+   "name": "WIDEFENCE50",
+   "verdict": "UNPROVEN",
+   "closes_now": 6,
+   "current_exp": 0.061396,
+   "current_ci_hi": 0.092211,
+   "flagged": false,
+   "flagged_at_look": null,
+   "meaning": "no advisory flag under the admissible bound"
+  }
+ ],
+ "advisory_flagged_names": [
+  "SPOTBASIS"
+ ],
+ "replay_detail_under_active_point": [
+  {
+   "name": "ADV",
+   "verdict": "UNPROVEN",
+   "died_or_stands_at": 134,
+   "retired": true,
+   "busted": false,
+   "fires_at_active_look": true,
+   "closes_saved": 74,
+   "look_stats": {
+    "30": {
+     "exp": -0.027295,
+     "ci_hi": 0.002409,
+     "fires_at_active_xy": true,
+     "is_active_look": false
+    },
+    "60": {
+     "exp": -0.025891,
+     "ci_hi": -0.005314,
+     "fires_at_active_xy": true,
+     "is_active_look": true
+    }
+   }
+  },
+  {
+   "name": "ANTIFLEET",
+   "verdict": "REFUTED",
+   "died_or_stands_at": 94,
+   "retired": true,
+   "busted": false,
+   "fires_at_active_look": true,
+   "closes_saved": 34,
+   "look_stats": {
+    "30": {
+     "exp": -0.014679,
+     "ci_hi": 0.015125,
+     "fires_at_active_xy": false,
+     "is_active_look": false
+    },
+    "60": {
+     "exp": -0.019117,
+     "ci_hi": 0.001147,
+     "fires_at_active_xy": true,
+     "is_active_look": true
+    }
+   }
+  },
+  {
+   "name": "ANTIWIDE",
+   "verdict": "REFUTED",
+   "died_or_stands_at": 92,
+   "retired": true,
+   "busted": false,
+   "fires_at_active_look": true,
+   "closes_saved": 32,
+   "look_stats": {
+    "30": {
+     "exp": -0.019058,
+     "ci_hi": -0.013118,
+     "fires_at_active_xy": true,
+     "is_active_look": false
+    },
+    "60": {
+     "exp": -0.011211,
+     "ci_hi": -0.007103,
+     "fires_at_active_xy": true,
+     "is_active_look": true
+    }
+   }
+  },
+  {
+   "name": "APPRENTICE",
+   "verdict": "REFUTED",
+   "died_or_stands_at": 94,
+   "retired": true,
+   "busted": false,
+   "fires_at_active_look": false,
+   "closes_saved": 0,
+   "look_stats": {
+    "30": {
+     "exp": 0.00428,
+     "ci_hi": 0.036262,
+     "fires_at_active_xy": false,
+     "is_active_look": false
+    },
+    "60": {
+     "exp": -0.002576,
+     "ci_hi": 0.020072,
+     "fires_at_active_xy": false,
+     "is_active_look": true
+    }
+   }
+  },
+  {
+   "name": "BASISX",
+   "verdict": "PROVEN",
+   "died_or_stands_at": 386,
+   "retired": false,
+   "busted": false,
+   "fires_at_active_look": false,
+   "closes_saved": 0,
+   "look_stats": {
+    "30": {
+     "exp": 0.022181,
+     "ci_hi": 0.027932,
+     "fires_at_active_xy": false,
+     "is_active_look": false
+    },
+    "60": {
+     "exp": 0.021941,
+     "ci_hi": 0.032136,
+     "fires_at_active_xy": false,
+     "is_active_look": true
+    }
+   }
+  },
+  {
+   "name": "BASISXSMALL",
+   "verdict": "PROVEN",
+   "died_or_stands_at": 98,
+   "retired": false,
+   "busted": false,
+   "fires_at_active_look": false,
+   "closes_saved": 0,
+   "look_stats": {
+    "30": {
+     "exp": 0.014672,
+     "ci_hi": 0.024063,
+     "fires_at_active_xy": false,
+     "is_active_look": false
+    },
+    "60": {
+     "exp": 0.015025,
+     "ci_hi": 0.022719,
+     "fires_at_active_xy": false,
+     "is_active_look": true
+    }
+   }
+  },
+  {
+   "name": "BASISXWIDE",
+   "verdict": "PROVEN",
+   "died_or_stands_at": 197,
+   "retired": false,
+   "busted": false,
+   "fires_at_active_look": false,
+   "closes_saved": 0,
+   "look_stats": {
+    "30": {
+     "exp": 0.031686,
+     "ci_hi": 0.047944,
+     "fires_at_active_xy": false,
+     "is_active_look": false
+    },
+    "60": {
+     "exp": 0.038154,
+     "ci_hi": 0.04961,
+     "fires_at_active_xy": false,
+     "is_active_look": true
+    }
+   }
+  },
+  {
+   "name": "BIGPRINTFADE",
+   "verdict": "REFUTED",
+   "died_or_stands_at": 103,
+   "retired": true,
+   "busted": false,
+   "fires_at_active_look": false,
+   "closes_saved": 0,
+   "look_stats": {
+    "30": {
+     "exp": -0.016633,
+     "ci_hi": 0.012088,
+     "fires_at_active_xy": false,
+     "is_active_look": false
+    },
+    "60": {
+     "exp": -0.012879,
+     "ci_hi": 0.00781,
+     "fires_at_active_xy": false,
+     "is_active_look": true
+    }
+   }
+  },
+  {
+   "name": "BIGPRINTFOLLOW",
+   "verdict": "REFUTED",
+   "died_or_stands_at": 334,
+   "retired": true,
+   "busted": false,
+   "fires_at_active_look": false,
+   "closes_saved": 0,
+   "look_stats": {
+    "30": {
+     "exp": -0.015594,
+     "ci_hi": 0.013182,
+     "fires_at_active_xy": false,
+     "is_active_look": false
+    },
+    "60": {
+     "exp": -0.01184,
+     "ci_hi": 0.009284,
+     "fires_at_active_xy": false,
+     "is_active_look": true
+    }
+   }
+  },
+  {
+   "name": "CALM",
+   "verdict": "REFUTED",
+   "died_or_stands_at": 207,
+   "retired": true,
+   "busted": false,
+   "fires_at_active_look": true,
+   "closes_saved": 147,
+   "look_stats": {
+    "30": {
+     "exp": -0.035535,
+     "ci_hi": -0.007853,
+     "fires_at_active_xy": true,
+     "is_active_look": false
+    },
+    "60": {
+     "exp": -0.034696,
+     "ci_hi": -0.015155,
+     "fires_at_active_xy": true,
+     "is_active_look": true
+    }
+   }
+  },
+  {
+   "name": "CAP",
+   "verdict": "REFUTED",
+   "died_or_stands_at": 306,
+   "retired": true,
+   "busted": false,
+   "fires_at_active_look": true,
+   "closes_saved": 246,
+   "look_stats": {
+    "30": {
+     "exp": -0.032661,
+     "ci_hi": -0.002459,
+     "fires_at_active_xy": true,
+     "is_active_look": false
+    },
+    "60": {
+     "exp": -0.025677,
+     "ci_hi": -0.005018,
+     "fires_at_active_xy": true,
+     "is_active_look": true
+    }
+   }
+  },
+  {
+   "name": "CARRY",
+   "verdict": "REFUTED",
+   "died_or_stands_at": 242,
+   "retired": true,
+   "busted": false,
+   "fires_at_active_look": true,
+   "closes_saved": 182,
+   "look_stats": {
+    "30": {
+     "exp": -0.028035,
+     "ci_hi": 0.004241,
+     "fires_at_active_xy": true,
+     "is_active_look": false
+    },
+    "60": {
+     "exp": -0.022896,
+     "ci_hi": 1.1e-05,
+     "fires_at_active_xy": true,
+     "is_active_look": true
+    }
+   }
+  },
+  {
+   "name": "CASCADE",
+   "verdict": "REFUTED",
+   "died_or_stands_at": 443,
+   "retired": true,
+   "busted": false,
+   "fires_at_active_look": true,
+   "closes_saved": 383,
+   "look_stats": {
+    "30": {
+     "exp": -0.050115,
+     "ci_hi": -0.017111,
+     "fires_at_active_xy": true,
+     "is_active_look": false
+    },
+    "60": {
+     "exp": -0.04902,
+     "ci_hi": -0.023702,
+     "fires_at_active_xy": true,
+     "is_active_look": true
+    }
+   }
+  },
+  {
+   "name": "CBLEAD",
+   "verdict": "REFUTED",
+   "died_or_stands_at": 228,
+   "retired": true,
+   "busted": false,
+   "fires_at_active_look": false,
+   "closes_saved": 0,
+   "look_stats": {
+    "30": {
+     "exp": 0.016739,
+     "ci_hi": 0.048173,
+     "fires_at_active_xy": false,
+     "is_active_look": false
+    },
+    "60": {
+     "exp": 0.020034,
+     "ci_hi": 0.043223,
+     "fires_at_active_xy": false,
+     "is_active_look": true
+    }
+   }
+  },
+  {
+   "name": "COIN",
+   "verdict": "REFUTED",
+   "died_or_stands_at": 358,
+   "retired": false,
+   "busted": false,
+   "fires_at_active_look": true,
+   "closes_saved": 298,
+   "look_stats": {
+    "30": {
+     "exp": -0.038374,
+     "ci_hi": -0.010067,
+     "fires_at_active_xy": true,
+     "is_active_look": false
+    },
+    "60": {
+     "exp": -0.028452,
+     "ci_hi": -0.007985,
+     "fires_at_active_xy": true,
+     "is_active_look": true
+    }
+   }
+  },
+  {
+   "name": "CURDLE",
+   "verdict": "REFUTED",
+   "died_or_stands_at": 96,
+   "retired": true,
+   "busted": false,
+   "fires_at_active_look": true,
+   "closes_saved": 36,
+   "look_stats": {
+    "30": {
+     "exp": -0.019773,
+     "ci_hi": 0.001277,
+     "fires_at_active_xy": true,
+     "is_active_look": false
+    },
+    "60": {
+     "exp": -0.012193,
+     "ci_hi": 0.003908,
+     "fires_at_active_xy": true,
+     "is_active_look": true
+    }
+   }
+  },
+  {
+   "name": "ENSEMBLE",
+   "verdict": "REFUTED",
+   "died_or_stands_at": 93,
+   "retired": true,
+   "busted": false,
+   "fires_at_active_look": false,
+   "closes_saved": 0,
+   "look_stats": {
+    "30": {
+     "exp": 0.000421,
+     "ci_hi": 0.030709,
+     "fires_at_active_xy": false,
+     "is_active_look": false
+    },
+    "60": {
+     "exp": -0.006587,
+     "ci_hi": 0.014144,
+     "fires_at_active_xy": false,
+     "is_active_look": true
+    }
+   }
+  },
+  {
+   "name": "FADE",
+   "verdict": "REFUTED",
+   "died_or_stands_at": 415,
+   "retired": true,
+   "busted": false,
+   "fires_at_active_look": false,
+   "closes_saved": 0,
+   "look_stats": {
+    "30": {
+     "exp": -0.003432,
+     "ci_hi": 0.027289,
+     "fires_at_active_xy": false,
+     "is_active_look": false
+    },
+    "60": {
+     "exp": -0.014511,
+     "ci_hi": 0.006733,
+     "fires_at_active_xy": false,
+     "is_active_look": true
+    }
+   }
+  },
+  {
+   "name": "FLIPX",
+   "verdict": "REFUTED",
+   "died_or_stands_at": 94,
+   "retired": true,
+   "busted": false,
+   "fires_at_active_look": false,
+   "closes_saved": 0,
+   "look_stats": {
+    "30": {
+     "exp": -0.01208,
+     "ci_hi": 0.032323,
+     "fires_at_active_xy": false,
+     "is_active_look": false
+    },
+    "60": {
+     "exp": -0.005215,
+     "ci_hi": 0.025809,
+     "fires_at_active_xy": false,
+     "is_active_look": true
+    }
+   }
+  },
+  {
+   "name": "FUNDX",
+   "verdict": "REFUTED",
+   "died_or_stands_at": 94,
+   "retired": true,
+   "busted": false,
+   "fires_at_active_look": true,
+   "closes_saved": 34,
+   "look_stats": {
+    "30": {
+     "exp": -0.032283,
+     "ci_hi": -0.026017,
+     "fires_at_active_xy": true,
+     "is_active_look": false
+    },
+    "60": {
+     "exp": -0.027814,
+     "ci_hi": -0.023026,
+     "fires_at_active_xy": true,
+     "is_active_look": true
+    }
+   }
+  },
+  {
+   "name": "GEO",
+   "verdict": "REFUTED",
+   "died_or_stands_at": 297,
+   "retired": true,
+   "busted": false,
+   "fires_at_active_look": true,
+   "closes_saved": 237,
+   "look_stats": {
+    "30": {
+     "exp": -0.032628,
+     "ci_hi": 0.002322,
+     "fires_at_active_xy": true,
+     "is_active_look": false
+    },
+    "60": {
+     "exp": -0.023834,
+     "ci_hi": 0.001637,
+     "fires_at_active_xy": true,
+     "is_active_look": true
+    }
+   }
+  },
+  {
+   "name": "GHOSTDEAD",
+   "verdict": "REFUTED",
+   "died_or_stands_at": 94,
+   "retired": true,
+   "busted": false,
+   "fires_at_active_look": false,
+   "closes_saved": 0,
+   "look_stats": {
+    "30": {
+     "exp": -0.007263,
+     "ci_hi": 0.02522,
+     "fires_at_active_xy": false,
+     "is_active_look": false
+    },
+    "60": {
+     "exp": -0.019101,
+     "ci_hi": 0.006329,
+     "fires_at_active_xy": false,
+     "is_active_look": true
+    }
+   }
+  },
+  {
+   "name": "GRAVEYARD",
+   "verdict": "UNPROVEN",
+   "died_or_stands_at": 275,
+   "retired": true,
+   "busted": false,
+   "fires_at_active_look": false,
+   "closes_saved": 0,
+   "look_stats": {
+    "30": {
+     "exp": -0.008418,
+     "ci_hi": 0.020927,
+     "fires_at_active_xy": false,
+     "is_active_look": false
+    },
+    "60": {
+     "exp": -0.007928,
+     "ci_hi": 0.012403,
+     "fires_at_active_xy": false,
+     "is_active_look": true
+    }
+   }
+  },
+  {
+   "name": "LAG",
+   "verdict": "REFUTED",
+   "died_or_stands_at": 94,
+   "retired": true,
+   "busted": false,
+   "fires_at_active_look": true,
+   "closes_saved": 34,
+   "look_stats": {
+    "30": {
+     "exp": -0.001619,
+     "ci_hi": 0.041395,
+     "fires_at_active_xy": false,
+     "is_active_look": false
+    },
+    "60": {
+     "exp": -0.025939,
+     "ci_hi": 0.003909,
+     "fires_at_active_xy": true,
+     "is_active_look": true
+    }
+   }
+  },
+  {
+   "name": "MAKER",
+   "verdict": "REFUTED",
+   "died_or_stands_at": 99,
+   "retired": true,
+   "busted": false,
+   "fires_at_active_look": false,
+   "closes_saved": 0,
+   "look_stats": {
+    "30": {
+     "exp": -0.00927,
+     "ci_hi": 0.020074,
+     "fires_at_active_xy": false,
+     "is_active_look": false
+    },
+    "60": {
+     "exp": -0.006516,
+     "ci_hi": 0.014054,
+     "fires_at_active_xy": false,
+     "is_active_look": true
+    }
+   }
+  },
+  {
+   "name": "MAKER2",
+   "verdict": "UNPROVEN",
+   "died_or_stands_at": 118,
+   "retired": true,
+   "busted": false,
+   "fires_at_active_look": true,
+   "closes_saved": 58,
+   "look_stats": {
+    "30": {
+     "exp": -0.024058,
+     "ci_hi": 0.003875,
+     "fires_at_active_xy": true,
+     "is_active_look": false
+    },
+    "60": {
+     "exp": -0.016432,
+     "ci_hi": 0.003674,
+     "fires_at_active_xy": true,
+     "is_active_look": true
+    }
+   }
+  },
+  {
+   "name": "MARKETMAKER",
+   "verdict": "REFUTED",
+   "died_or_stands_at": 94,
+   "retired": true,
+   "busted": false,
+   "fires_at_active_look": true,
+   "closes_saved": 34,
+   "look_stats": {
+    "30": {
+     "exp": -0.0504,
+     "ci_hi": -0.020482,
+     "fires_at_active_xy": true,
+     "is_active_look": false
+    },
+    "60": {
+     "exp": -0.043202,
+     "ci_hi": -0.026047,
+     "fires_at_active_xy": true,
+     "is_active_look": true
+    }
+   }
+  },
+  {
+   "name": "MICROXVENUE",
+   "verdict": "REFUTED",
+   "died_or_stands_at": 92,
+   "retired": true,
+   "busted": false,
+   "fires_at_active_look": true,
+   "closes_saved": 32,
+   "look_stats": {
+    "30": {
+     "exp": -0.034971,
+     "ci_hi": -0.004836,
+     "fires_at_active_xy": true,
+     "is_active_look": false
+    },
+    "60": {
+     "exp": -0.023449,
+     "ci_hi": -0.001179,
+     "fires_at_active_xy": true,
+     "is_active_look": true
+    }
+   }
+  },
+  {
+   "name": "MOGATE",
+   "verdict": "UNPROVEN",
+   "died_or_stands_at": 601,
+   "retired": true,
+   "busted": false,
+   "fires_at_active_look": false,
+   "closes_saved": 0,
+   "look_stats": {
+    "30": {
+     "exp": 0.000564,
+     "ci_hi": 0.031297,
+     "fires_at_active_xy": false,
+     "is_active_look": false
+    },
+    "60": {
+     "exp": 0.003999,
+     "ci_hi": 0.024799,
+     "fires_at_active_xy": false,
+     "is_active_look": true
+    }
+   }
+  },
+  {
+   "name": "MONKFUND",
+   "verdict": "REFUTED",
+   "died_or_stands_at": 414,
+   "retired": true,
+   "busted": false,
+   "fires_at_active_look": false,
+   "closes_saved": 0,
+   "look_stats": {
+    "30": {
+     "exp": -0.014741,
+     "ci_hi": 0.015639,
+     "fires_at_active_xy": false,
+     "is_active_look": false
+    },
+    "60": {
+     "exp": -0.013249,
+     "ci_hi": 0.008487,
+     "fires_at_active_xy": false,
+     "is_active_look": true
+    }
+   }
+  },
+  {
+   "name": "POSITIONING",
+   "verdict": "REFUTED",
+   "died_or_stands_at": 438,
+   "retired": true,
+   "busted": false,
+   "fires_at_active_look": false,
+   "closes_saved": 0,
+   "look_stats": {
+    "30": {
+     "exp": 0.005864,
+     "ci_hi": 0.035861,
+     "fires_at_active_xy": false,
+     "is_active_look": false
+    },
+    "60": {
+     "exp": -0.00929,
+     "ci_hi": 0.011556,
+     "fires_at_active_xy": false,
+     "is_active_look": true
+    }
+   }
+  },
+  {
+   "name": "PREDMOM",
+   "verdict": "REFUTED",
+   "died_or_stands_at": 2996,
+   "retired": false,
+   "busted": true,
+   "fires_at_active_look": true,
+   "closes_saved": 2936,
+   "look_stats": {
+    "30": {
+     "exp": -2.47767,
+     "ci_hi": -0.922216,
+     "fires_at_active_xy": true,
+     "is_active_look": false
+    },
+    "60": {
+     "exp": -8.738835,
+     "ci_hi": -6.964818,
+     "fires_at_active_xy": true,
+     "is_active_look": true
+    }
+   }
+  },
+  {
+   "name": "RAW",
+   "verdict": "REFUTED",
+   "died_or_stands_at": 565,
+   "retired": false,
+   "busted": false,
+   "fires_at_active_look": true,
+   "closes_saved": 505,
+   "look_stats": {
+    "30": {
+     "exp": -0.036063,
+     "ci_hi": -0.007007,
+     "fires_at_active_xy": true,
+     "is_active_look": false
+    },
+    "60": {
+     "exp": -0.028917,
+     "ci_hi": -0.008545,
+     "fires_at_active_xy": true,
+     "is_active_look": true
+    }
+   }
+  },
+  {
+   "name": "REALGATE",
+   "verdict": "REFUTED",
+   "died_or_stands_at": 96,
+   "retired": true,
+   "busted": false,
+   "fires_at_active_look": true,
+   "closes_saved": 36,
+   "look_stats": {
+    "30": {
+     "exp": -0.016445,
+     "ci_hi": 0.013172,
+     "fires_at_active_xy": false,
+     "is_active_look": false
+    },
+    "60": {
+     "exp": -0.018677,
+     "ci_hi": 0.002505,
+     "fires_at_active_xy": true,
+     "is_active_look": true
+    }
+   }
+  },
+  {
+   "name": "REALOKX",
+   "verdict": "REFUTED",
+   "died_or_stands_at": 104,
+   "retired": true,
+   "busted": false,
+   "fires_at_active_look": false,
+   "closes_saved": 0,
+   "look_stats": {
+    "30": {
+     "exp": -0.006983,
+     "ci_hi": 0.021794,
+     "fires_at_active_xy": false,
+     "is_active_look": false
+    },
+    "60": {
+     "exp": -0.014229,
+     "ci_hi": 0.006548,
+     "fires_at_active_xy": false,
+     "is_active_look": true
+    }
+   }
+  },
+  {
+   "name": "REVERT",
+   "verdict": "REFUTED",
+   "died_or_stands_at": 177,
+   "retired": true,
+   "busted": false,
+   "fires_at_active_look": false,
+   "closes_saved": 0,
+   "look_stats": {
+    "30": {
+     "exp": -0.021927,
+     "ci_hi": 0.021308,
+     "fires_at_active_xy": false,
+     "is_active_look": false
+    },
+    "60": {
+     "exp": -0.013309,
+     "ci_hi": 0.017644,
+     "fires_at_active_xy": false,
+     "is_active_look": true
+    }
+   }
+  },
+  {
+   "name": "ROUTER",
+   "verdict": "REFUTED",
+   "died_or_stands_at": 609,
+   "retired": true,
+   "busted": false,
+   "fires_at_active_look": false,
+   "closes_saved": 0,
+   "look_stats": {
+    "30": {
+     "exp": -0.012171,
+     "ci_hi": 0.016781,
+     "fires_at_active_xy": false,
+     "is_active_look": false
+    },
+    "60": {
+     "exp": -0.012628,
+     "ci_hi": 0.008182,
+     "fires_at_active_xy": false,
+     "is_active_look": true
+    }
+   }
+  },
+  {
+   "name": "SCRATCH120",
+   "verdict": "REFUTED",
+   "died_or_stands_at": 96,
+   "retired": true,
+   "busted": false,
+   "fires_at_active_look": true,
+   "closes_saved": 36,
+   "look_stats": {
+    "30": {
+     "exp": -0.014589,
+     "ci_hi": 0.003888,
+     "fires_at_active_xy": true,
+     "is_active_look": false
+    },
+    "60": {
+     "exp": -0.010904,
+     "ci_hi": 0.003533,
+     "fires_at_active_xy": true,
+     "is_active_look": true
+    }
+   }
+  },
+  {
+   "name": "SCRATCH300",
+   "verdict": "REFUTED",
+   "died_or_stands_at": 99,
+   "retired": true,
+   "busted": false,
+   "fires_at_active_look": false,
+   "closes_saved": 0,
+   "look_stats": {
+    "30": {
+     "exp": -0.008031,
+     "ci_hi": 0.01677,
+     "fires_at_active_xy": false,
+     "is_active_look": false
+    },
+    "60": {
+     "exp": -0.009135,
+     "ci_hi": 0.008576,
+     "fires_at_active_xy": false,
+     "is_active_look": true
+    }
+   }
+  },
+  {
+   "name": "SCRATCH60",
+   "verdict": "REFUTED",
+   "died_or_stands_at": 96,
+   "retired": true,
+   "busted": false,
+   "fires_at_active_look": true,
+   "closes_saved": 36,
+   "look_stats": {
+    "30": {
+     "exp": -0.036275,
+     "ci_hi": -0.027372,
+     "fires_at_active_xy": true,
+     "is_active_look": false
+    },
+    "60": {
+     "exp": -0.028825,
+     "ci_hi": -0.018005,
+     "fires_at_active_xy": true,
+     "is_active_look": true
+    }
+   }
+  },
+  {
+   "name": "SLOWREFLEX",
+   "verdict": "UNPROVEN",
+   "died_or_stands_at": 0,
+   "retired": true,
+   "busted": false,
+   "fires_at_active_look": false,
+   "closes_saved": 0,
+   "look_stats": {}
+  },
+  {
+   "name": "SPOTCTRL",
+   "verdict": "REFUTED",
+   "died_or_stands_at": 96,
+   "retired": true,
+   "busted": false,
+   "fires_at_active_look": true,
+   "closes_saved": 36,
+   "look_stats": {
+    "30": {
+     "exp": -0.076235,
+     "ci_hi": -0.051104,
+     "fires_at_active_xy": true,
+     "is_active_look": false
+    },
+    "60": {
+     "exp": -0.065798,
+     "ci_hi": -0.044348,
+     "fires_at_active_xy": true,
+     "is_active_look": true
+    }
+   }
+  },
+  {
+   "name": "SPOTMOM",
+   "verdict": "REFUTED",
+   "died_or_stands_at": 96,
+   "retired": true,
+   "busted": false,
+   "fires_at_active_look": true,
+   "closes_saved": 36,
+   "look_stats": {
+    "30": {
+     "exp": -0.042185,
+     "ci_hi": -0.010408,
+     "fires_at_active_xy": true,
+     "is_active_look": false
+    },
+    "60": {
+     "exp": -0.05168,
+     "ci_hi": -0.028333,
+     "fires_at_active_xy": true,
+     "is_active_look": true
+    }
+   }
+  },
+  {
+   "name": "SQUEEZE",
+   "verdict": "REFUTED",
+   "died_or_stands_at": 90,
+   "retired": true,
+   "busted": false,
+   "fires_at_active_look": false,
+   "closes_saved": 0,
+   "look_stats": {
+    "30": {
+     "exp": -0.024172,
+     "ci_hi": 0.017921,
+     "fires_at_active_xy": false,
+     "is_active_look": false
+    },
+    "60": {
+     "exp": -0.024533,
+     "ci_hi": 0.005568,
+     "fires_at_active_xy": false,
+     "is_active_look": true
+    }
+   }
+  },
+  {
+   "name": "T06-1",
+   "verdict": "UNPROVEN",
+   "died_or_stands_at": 103,
+   "retired": true,
+   "busted": false,
+   "fires_at_active_look": false,
+   "closes_saved": 0,
+   "look_stats": {
+    "30": {
+     "exp": 0.002493,
+     "ci_hi": 0.035213,
+     "fires_at_active_xy": false,
+     "is_active_look": false
+    },
+    "60": {
+     "exp": -0.010647,
+     "ci_hi": 0.010672,
+     "fires_at_active_xy": false,
+     "is_active_look": true
+    }
+   }
+  },
+  {
+   "name": "T06-2",
+   "verdict": "UNPROVEN",
+   "died_or_stands_at": 125,
+   "retired": true,
+   "busted": false,
+   "fires_at_active_look": false,
+   "closes_saved": 0,
+   "look_stats": {
+    "30": {
+     "exp": 0.014251,
+     "ci_hi": 0.055214,
+     "fires_at_active_xy": false,
+     "is_active_look": false
+    },
+    "60": {
+     "exp": -0.014301,
+     "ci_hi": 0.014281,
+     "fires_at_active_xy": false,
+     "is_active_look": true
+    }
+   }
+  },
+  {
+   "name": "T06-3",
+   "verdict": "REFUTED",
+   "died_or_stands_at": 109,
+   "retired": true,
+   "busted": false,
+   "fires_at_active_look": false,
+   "closes_saved": 0,
+   "look_stats": {
+    "30": {
+     "exp": -0.002062,
+     "ci_hi": 0.03143,
+     "fires_at_active_xy": false,
+     "is_active_look": false
+    },
+    "60": {
+     "exp": -0.003866,
+     "ci_hi": 0.019366,
+     "fires_at_active_xy": false,
+     "is_active_look": true
+    }
+   }
+  },
+  {
+   "name": "T06-4",
+   "verdict": "REFUTED",
+   "died_or_stands_at": 96,
+   "retired": true,
+   "busted": false,
+   "fires_at_active_look": true,
+   "closes_saved": 36,
+   "look_stats": {
+    "30": {
+     "exp": -0.019224,
+     "ci_hi": 0.00574,
+     "fires_at_active_xy": false,
+     "is_active_look": false
+    },
+    "60": {
+     "exp": -0.032389,
+     "ci_hi": -0.014963,
+     "fires_at_active_xy": true,
+     "is_active_look": true
+    }
+   }
+  },
+  {
+   "name": "T06-5",
+   "verdict": "UNPROVEN",
+   "died_or_stands_at": 112,
+   "retired": true,
+   "busted": false,
+   "fires_at_active_look": false,
+   "closes_saved": 0,
+   "look_stats": {
+    "30": {
+     "exp": -0.012702,
+     "ci_hi": 0.008877,
+     "fires_at_active_xy": false,
+     "is_active_look": false
+    },
+    "60": {
+     "exp": -0.005164,
+     "ci_hi": 0.01077,
+     "fires_at_active_xy": false,
+     "is_active_look": true
+    }
+   }
+  },
+  {
+   "name": "T06-6",
+   "verdict": "REFUTED",
+   "died_or_stands_at": 96,
+   "retired": true,
+   "busted": false,
+   "fires_at_active_look": true,
+   "closes_saved": 36,
+   "look_stats": {
+    "30": {
+     "exp": -0.048355,
+     "ci_hi": -0.025289,
+     "fires_at_active_xy": true,
+     "is_active_look": false
+    },
+    "60": {
+     "exp": -0.01988,
+     "ci_hi": 0.000791,
+     "fires_at_active_xy": true,
+     "is_active_look": true
+    }
+   }
+  },
+  {
+   "name": "T06-7",
+   "verdict": "REFUTED",
+   "died_or_stands_at": 299,
+   "retired": true,
+   "busted": false,
+   "fires_at_active_look": false,
+   "closes_saved": 0,
+   "look_stats": {
+    "30": {
+     "exp": 0.0283,
+     "ci_hi": 0.057475,
+     "fires_at_active_xy": false,
+     "is_active_look": false
+    },
+    "60": {
+     "exp": -0.000267,
+     "ci_hi": 0.021679,
+     "fires_at_active_xy": false,
+     "is_active_look": true
+    }
+   }
+  },
+  {
+   "name": "T06-8",
+   "verdict": "REFUTED",
+   "died_or_stands_at": 96,
+   "retired": true,
+   "busted": false,
+   "fires_at_active_look": true,
+   "closes_saved": 36,
+   "look_stats": {
+    "30": {
+     "exp": -0.033774,
+     "ci_hi": -0.003632,
+     "fires_at_active_xy": true,
+     "is_active_look": false
+    },
+    "60": {
+     "exp": -0.018648,
+     "ci_hi": 0.00318,
+     "fires_at_active_xy": true,
+     "is_active_look": true
+    }
+   }
+  },
+  {
+   "name": "T07-1",
+   "verdict": "REFUTED",
+   "died_or_stands_at": 97,
+   "retired": true,
+   "busted": false,
+   "fires_at_active_look": false,
+   "closes_saved": 0,
+   "look_stats": {
+    "30": {
+     "exp": 0.013503,
+     "ci_hi": 0.053489,
+     "fires_at_active_xy": false,
+     "is_active_look": false
+    },
+    "60": {
+     "exp": -0.013325,
+     "ci_hi": 0.013896,
+     "fires_at_active_xy": false,
+     "is_active_look": true
+    }
+   }
+  },
+  {
+   "name": "T07-2",
+   "verdict": "REFUTED",
+   "died_or_stands_at": 110,
+   "retired": true,
+   "busted": false,
+   "fires_at_active_look": true,
+   "closes_saved": 50,
+   "look_stats": {
+    "30": {
+     "exp": -0.059159,
+     "ci_hi": -0.024044,
+     "fires_at_active_xy": true,
+     "is_active_look": false
+    },
+    "60": {
+     "exp": -0.027047,
+     "ci_hi": 0.00069,
+     "fires_at_active_xy": true,
+     "is_active_look": true
+    }
+   }
+  },
+  {
+   "name": "T07-3",
+   "verdict": "REFUTED",
+   "died_or_stands_at": 185,
+   "retired": true,
+   "busted": false,
+   "fires_at_active_look": false,
+   "closes_saved": 0,
+   "look_stats": {
+    "30": {
+     "exp": 0.02336,
+     "ci_hi": 0.053293,
+     "fires_at_active_xy": false,
+     "is_active_look": false
+    },
+    "60": {
+     "exp": -0.008951,
+     "ci_hi": 0.013197,
+     "fires_at_active_xy": false,
+     "is_active_look": true
+    }
+   }
+  },
+  {
+   "name": "T07-4",
+   "verdict": "REFUTED",
+   "died_or_stands_at": 97,
+   "retired": true,
+   "busted": false,
+   "fires_at_active_look": true,
+   "closes_saved": 37,
+   "look_stats": {
+    "30": {
+     "exp": -0.034109,
+     "ci_hi": -0.00399,
+     "fires_at_active_xy": true,
+     "is_active_look": false
+    },
+    "60": {
+     "exp": -0.023619,
+     "ci_hi": -0.002299,
+     "fires_at_active_xy": true,
+     "is_active_look": true
+    }
+   }
+  },
+  {
+   "name": "TEMPSIZE",
+   "verdict": "REFUTED",
+   "died_or_stands_at": 102,
+   "retired": true,
+   "busted": false,
+   "fires_at_active_look": true,
+   "closes_saved": 42,
+   "look_stats": {
+    "30": {
+     "exp": -0.039713,
+     "ci_hi": -0.0122,
+     "fires_at_active_xy": true,
+     "is_active_look": false
+    },
+    "60": {
+     "exp": -0.022653,
+     "ci_hi": -0.002121,
+     "fires_at_active_xy": true,
+     "is_active_look": true
+    }
+   }
+  },
+  {
+   "name": "TGM4H",
+   "verdict": "REFUTED",
+   "died_or_stands_at": 96,
+   "retired": true,
+   "busted": false,
+   "fires_at_active_look": false,
+   "closes_saved": 0,
+   "look_stats": {
+    "30": {
+     "exp": 0.017247,
+     "ci_hi": 0.046569,
+     "fires_at_active_xy": false,
+     "is_active_look": false
+    },
+    "60": {
+     "exp": -0.002783,
+     "ci_hi": 0.019233,
+     "fires_at_active_xy": false,
+     "is_active_look": true
+    }
+   }
+  },
+  {
+   "name": "TGMD",
+   "verdict": "REFUTED",
+   "died_or_stands_at": 96,
+   "retired": true,
+   "busted": false,
+   "fires_at_active_look": false,
+   "closes_saved": 0,
+   "look_stats": {
+    "30": {
+     "exp": 0.014618,
+     "ci_hi": 0.043099,
+     "fires_at_active_xy": false,
+     "is_active_look": false
+    },
+    "60": {
+     "exp": -0.015425,
+     "ci_hi": 0.005304,
+     "fires_at_active_xy": false,
+     "is_active_look": true
+    }
+   }
+  },
+  {
+   "name": "THIN",
+   "verdict": "REFUTED",
+   "died_or_stands_at": 96,
+   "retired": true,
+   "busted": false,
+   "fires_at_active_look": true,
+   "closes_saved": 36,
+   "look_stats": {
+    "30": {
+     "exp": -0.033678,
+     "ci_hi": -0.003006,
+     "fires_at_active_xy": true,
+     "is_active_look": false
+    },
+    "60": {
+     "exp": -0.037712,
+     "ci_hi": -0.017591,
+     "fires_at_active_xy": true,
+     "is_active_look": true
+    }
+   }
+  },
+  {
+   "name": "TRAIL",
+   "verdict": "REFUTED",
+   "died_or_stands_at": 538,
+   "retired": true,
+   "busted": false,
+   "fires_at_active_look": true,
+   "closes_saved": 478,
+   "look_stats": {
+    "30": {
+     "exp": -0.025568,
+     "ci_hi": 0.003331,
+     "fires_at_active_xy": true,
+     "is_active_look": false
+    },
+    "60": {
+     "exp": -0.022805,
+     "ci_hi": -0.00364,
+     "fires_at_active_xy": true,
+     "is_active_look": true
+    }
+   }
+  },
+  {
+   "name": "WHALEFADE",
+   "verdict": "REFUTED",
+   "died_or_stands_at": 91,
+   "retired": true,
+   "busted": false,
+   "fires_at_active_look": true,
+   "closes_saved": 31,
+   "look_stats": {
+    "30": {
+     "exp": -0.016351,
+     "ci_hi": 0.013679,
+     "fires_at_active_xy": false,
+     "is_active_look": false
+    },
+    "60": {
+     "exp": -0.0235,
+     "ci_hi": -0.002711,
+     "fires_at_active_xy": true,
+     "is_active_look": true
+    }
+   }
+  },
+  {
+   "name": "WIDESMALL",
+   "verdict": "PROVEN",
+   "died_or_stands_at": 96,
+   "retired": false,
+   "busted": false,
+   "fires_at_active_look": false,
+   "closes_saved": 0,
+   "look_stats": {
+    "30": {
+     "exp": 0.028362,
+     "ci_hi": 0.035743,
+     "fires_at_active_xy": false,
+     "is_active_look": false
+    },
+    "60": {
+     "exp": 0.03476,
+     "ci_hi": 0.044602,
+     "fires_at_active_xy": false,
+     "is_active_look": true
+    }
+   }
+  },
+  {
+   "name": "WIDESTAGED",
+   "verdict": "PROVEN",
+   "died_or_stands_at": 96,
+   "retired": false,
+   "busted": false,
+   "fires_at_active_look": false,
+   "closes_saved": 0,
+   "look_stats": {
+    "30": {
+     "exp": 0.028362,
+     "ci_hi": 0.035743,
+     "fires_at_active_xy": false,
+     "is_active_look": false
+    },
+    "60": {
+     "exp": 0.03476,
+     "ci_hi": 0.044602,
+     "fires_at_active_xy": false,
+     "is_active_look": true
+    }
+   }
+  },
+  {
+   "name": "XVENUE",
+   "verdict": "REFUTED",
+   "died_or_stands_at": 177,
+   "retired": true,
+   "busted": false,
+   "fires_at_active_look": true,
+   "closes_saved": 117,
+   "look_stats": {
+    "30": {
+     "exp": -0.019529,
+     "ci_hi": 0.011135,
+     "fires_at_active_xy": false,
+     "is_active_look": false
+    },
+    "60": {
+     "exp": -0.026359,
+     "ci_hi": -0.00474,
+     "fires_at_active_xy": true,
+     "is_active_look": true
+    }
+   }
+  }
+ ],
+ "forward_refutation_watch": "H-373 refutation, forward arm: if the zero-kill property fails on the first 20 forward books the advisory flags, the bound is withdrawn in the record.",
+ "sources": {
+  "verdicts": "/opt/obsidian-engine/repo/snapshots/verdicts.json",
+  "ledgers": "state.json (shadow_books + own-state ledgers), polymake_state.json, volsell_state.json, ivranksell_state.json, second_books_ledgers/, fleet_books_ledgers/"
+ }
+}
