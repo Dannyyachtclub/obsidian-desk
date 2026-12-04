@@ -1,0 +1,1930 @@
+{
+ "hypothesis": "H-341",
+ "updated_ms": 1796394609032,
+ "claim_tested": "no sizing path anywhere in the desk can average down into ruin: every book's staking rule is fixed, ladder, race-tested, or interval-scaled \u2014 none increases stake BECAUSE of losses beyond its registered rule",
+ "verdict_table": [
+  {
+   "rule": "Seat (TD-001) perp entries",
+   "source": "engine.py NOTIONAL",
+   "shape": "fixed $15; GOVERNOR (H-54) halves to $7.50 on governed days",
+   "verdict": "SAFE",
+   "why": "stake never reads prior outcomes; the only variation reduces it"
+  },
+  {
+   "rule": "Seat era basis pairs (seat_basisx / BASISXWIDE rule, H-209)",
+   "source": "engine.py _basisx_core",
+   "shape": "fixed $15/leg",
+   "verdict": "SAFE",
+   "why": "leg size is a constant at every open site"
+  },
+  {
+   "rule": "Generic shadow books",
+   "source": "engine.py shadow entry path",
+   "shape": "fixed $15 (pair books $15/leg; small variants $7.50/leg)",
+   "verdict": "SAFE",
+   "why": "one constant per book, set at registration"
+  },
+  {
+   "rule": "TEMPSIZE (H-32)",
+   "source": "engine.py temp_sized",
+   "shape": "interval-scaled $15/$10/$5 by the symbol's storm pressure at entry",
+   "verdict": "RULE-BOUND",
+   "why": "stake is set by market state, never by the book's outcomes; hotter = smaller"
+  },
+  {
+   "rule": "GOVERNOR fleet thermostat (H-54)",
+   "source": "engine.py governor_active",
+   "shape": "halves every entry notional on regime days",
+   "verdict": "SAFE",
+   "why": "reduction only, driven by fleet vol/correlation, not by any book's losses"
+  },
+  {
+   "rule": "Seat degradation ladder (v1.20)",
+   "source": "engine.py degradation",
+   "shape": "last-150 expectancy < -$0.02/trade cuts seat slots 6 -> 3",
+   "verdict": "SAFE",
+   "why": "proven bleed REDUCES exposure \u2014 the anti-martingale direction"
+  },
+  {
+   "rule": "DD brake (per book)",
+   "source": "engine.py dd_brake",
+   "shape": "entries halt at -$7.50 live drawdown (default)",
+   "verdict": "SAFE",
+   "why": "losses stop trading; they never enlarge it"
+  },
+  {
+   "rule": "Stake-curve race \u2014 FLAT (H-197)",
+   "source": "stake_race.py",
+   "shape": "fixed $15 leg on mirrored BASISX closes",
+   "verdict": "SAFE",
+   "why": "the control curve; constant"
+  },
+  {
+   "rule": "Stake-curve race \u2014 PRESS (H-197)",
+   "source": "stake_race.py",
+   "shape": "step 0..3, leg $15(1+0.5s); win -> step up, loss -> reset to 0",
+   "verdict": "RULE-BOUND",
+   "why": "stake rises only after WINS, hard-capped at 2.5x, race-only shadow \u2014 no live stake reads it"
+  },
+  {
+   "rule": "Stake-curve race \u2014 ANTIMART (H-197)",
+   "source": "stake_race.py",
+   "shape": "step 0..3, leg $15(1+0.5s); loss -> step up, win -> reset to 0",
+   "verdict": "RULE-BOUND",
+   "why": "the one registered anti-martingale by design: loss-stepping is real but hard-capped at step 3 ($37.50 leg, 2.5x), resets on any win, and lives only on a race shadow wallet \u2014 no live book's stake reads this board (stake_race.py header, frozen in H-197). Bounded + registered + non-live = RULE-BOUND, not a violation; uncapping it or wiring it live would be one"
+  },
+  {
+   "rule": "Stake-curve race \u2014 KELLYF (H-197)",
+   "source": "stake_race.py",
+   "shape": "quarter-Kelly on own last-50 closes, clamped [$7.50, $45]",
+   "verdict": "RULE-BOUND",
+   "why": "sized by measured expectancy, clamped both ends, race-only; a negative edge floors at $7.50, it does not chase"
+  },
+  {
+   "rule": "Stake-curve race \u2014 THROTTLE (H-197)",
+   "source": "stake_race.py",
+   "shape": "$15 / $7.50 / $3.75 as own drawdown deepens past -2% / -5%",
+   "verdict": "SAFE",
+   "why": "drawdown only ever shrinks the stake"
+  },
+  {
+   "rule": "COUNCILWEIGHT (H-108)",
+   "source": "engine.py _council_weight_eval",
+   "shape": "stake by council agreement count: 3 -> $10, 4 -> $15, 5 -> $25",
+   "verdict": "RULE-BOUND",
+   "why": "stake is set by vote agreement at entry, fixed for the position's life, never by outcomes"
+  },
+  {
+   "rule": "GEOLOGIST2 weekly ensemble (H-88)",
+   "source": "engine.py _geologist2_eval",
+   "shape": "$7.50 per agreeing vote, capped at $15",
+   "verdict": "RULE-BOUND",
+   "why": "vote-scaled, capped, outcome-blind"
+  },
+  {
+   "rule": "Trend council books (TRENDCOUNCIL / COUNCILDAILY / COUNCILMAKER / COUNCILOKX / ANTICOUNCIL)",
+   "source": "engine.py council sections",
+   "shape": "fixed $15",
+   "verdict": "SAFE",
+   "why": "the council votes direction only; size is the generic constant"
+  },
+  {
+   "rule": "Second-market books \u2014 FXSLOW / FXCOUNCIL / FXCOIN (H-305)",
+   "source": "second_books.py NOTIONAL",
+   "shape": "fixed $15",
+   "verdict": "SAFE",
+   "why": "one module-level constant at every open funnel"
+  },
+  {
+   "rule": "Second-market books \u2014 PREDMAKER / PREDMOM / PREDCOIN (H-305)",
+   "source": "second_books.py NOTIONAL",
+   "shape": "fixed $15",
+   "verdict": "SAFE",
+   "why": "on the martingale axis: stake never varied. PREDMOM's blow-up was an entry-price defect (buying at the 1.00 ceiling), already filed and contained under D-PREDMOM-1/2 + the H-298 wallet-bust law \u2014 not a sizing path"
+  },
+  {
+   "rule": "Pair books \u2014 BASISX family / FUNDX family / CARRYSTACK / WIDEFENCE50 (H-324)",
+   "source": "engine.py pair cores",
+   "shape": "fixed $15/leg ($7.50/leg small variants)",
+   "verdict": "SAFE",
+   "why": "leg size constant; WIDESTAGED stages EXITS (closes half), never enlarges entries"
+  },
+  {
+   "rule": "Slot auction (H-203)",
+   "source": "engine.py slot_auction",
+   "shape": "chooses which qualifying book takes a free pair slot",
+   "verdict": "SAFE",
+   "why": "allocates slots, never sizes stakes"
+  },
+  {
+   "rule": "ALLOCATOR index (H-55)",
+   "source": "allocator.py",
+   "shape": "inverse-vol weights capped 25% per book",
+   "verdict": "SAFE",
+   "why": "a judged index, not a trading book; no live stake reads it"
+  }
+ ],
+ "summary": {
+  "rules_traced": 20,
+  "safe": 14,
+  "rule_bound": 6,
+  "violations": 0
+ },
+ "race_record_read": {
+  "hypothesis": "H-197",
+  "closes_mirrored": 379,
+  "leader": "PRESS",
+  "clones": {
+   "FLAT": {
+    "balance": 106.5464,
+    "closes": 379,
+    "max_dd_pct": 0.23
+   },
+   "PRESS": {
+    "balance": 112.141,
+    "closes": 379,
+    "max_dd_pct": 0.29
+   },
+   "ANTIMART": {
+    "balance": 107.8688,
+    "closes": 379,
+    "max_dd_pct": 0.46
+   },
+   "KELLYF": {
+    "balance": 106.0533,
+    "closes": 379,
+    "max_dd_pct": 0.16
+   },
+   "THROTTLE": {
+    "balance": 106.5464,
+    "closes": 379,
+    "max_dd_pct": 0.23
+   },
+   "CISCALE": {
+    "balance": 106.5085,
+    "closes": 379,
+    "max_dd_pct": 0.23
+   },
+   "DDBASISX": {
+    "balance": 106.5464,
+    "closes": 379,
+    "max_dd_pct": 0.23
+   }
+  }
+ },
+ "empirical_trace": {
+  "method": "per ledger book: stake per close (explicit notional; pair rows use recorded leg size; else qty x entry_price); mean stake after a loss vs after a win; longest strictly-rising stake run following consecutive losses. Registered variable-stake books (TEMPSIZE, COUNCILWEIGHT, GEOLOGIST2) are exempt from the flag because their stake is set by market state / votes, and their rows are printed for inspection",
+  "books": {
+   "ADV": {
+    "closes_traced": 134,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 72,
+    "longest_rising_run_after_losses": 2
+   },
+   "ADVLATE": {
+    "closes_traced": 17,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 7,
+    "longest_rising_run_after_losses": 0
+   },
+   "ADVNOW": {
+    "closes_traced": 29,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 12,
+    "longest_rising_run_after_losses": 0
+   },
+   "ANTICOUNCIL": {
+    "closes_traced": 0
+   },
+   "ANTIFLEET": {
+    "closes_traced": 94,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 55,
+    "longest_rising_run_after_losses": 1
+   },
+   "ANTIRAW": {
+    "closes_traced": 32,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 15,
+    "longest_rising_run_after_losses": 0
+   },
+   "ANTIWIDE": {
+    "closes_traced": 92,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 61,
+    "longest_rising_run_after_losses": 0
+   },
+   "APPRENTICE": {
+    "closes_traced": 94,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 50,
+    "longest_rising_run_after_losses": 0
+   },
+   "BASISX": {
+    "closes_traced": 379,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 134,
+    "longest_rising_run_after_losses": 0
+   },
+   "BASISXMAKER": {
+    "closes_traced": 34,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 10,
+    "longest_rising_run_after_losses": 0
+   },
+   "BASISXSMALL": {
+    "closes_traced": 91,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 32,
+    "longest_rising_run_after_losses": 0
+   },
+   "BASISXWIDE": {
+    "closes_traced": 187,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 6,
+    "longest_rising_run_after_losses": 0
+   },
+   "BASKET": {
+    "closes_traced": 12,
+    "distinct_stakes": 1,
+    "stake_min": 7.5,
+    "stake_max": 7.5,
+    "mean_stake_after_loss": 7.5,
+    "mean_stake_after_win": 7.5,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 10,
+    "longest_rising_run_after_losses": 0
+   },
+   "BELLFADE": {
+    "closes_traced": 4,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 2,
+    "longest_rising_run_after_losses": 0
+   },
+   "BIGPRINTFADE": {
+    "closes_traced": 103,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 58,
+    "longest_rising_run_after_losses": 0
+   },
+   "BIGPRINTFOLLOW": {
+    "closes_traced": 334,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 176,
+    "longest_rising_run_after_losses": 0
+   },
+   "CALM": {
+    "closes_traced": 207,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 117,
+    "longest_rising_run_after_losses": 1
+   },
+   "CAP": {
+    "closes_traced": 306,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 159,
+    "longest_rising_run_after_losses": 2
+   },
+   "CARRY": {
+    "closes_traced": 242,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 144,
+    "longest_rising_run_after_losses": 2
+   },
+   "CARRYMAX": {
+    "closes_traced": 2,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": null,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": null,
+    "n_after_loss": 0,
+    "longest_rising_run_after_losses": 0
+   },
+   "CARRYSTACK": {
+    "closes_traced": 158,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 83,
+    "longest_rising_run_after_losses": 0
+   },
+   "CASCADE": {
+    "closes_traced": 443,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 291,
+    "longest_rising_run_after_losses": 2
+   },
+   "CBLEAD": {
+    "closes_traced": 228,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 126,
+    "longest_rising_run_after_losses": 0
+   },
+   "CHOIR": {
+    "closes_traced": 36,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 12,
+    "longest_rising_run_after_losses": 0
+   },
+   "CMEGAP": {
+    "closes_traced": 0
+   },
+   "COIN": {
+    "closes_traced": 358,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 208,
+    "longest_rising_run_after_losses": 2
+   },
+   "COUNCILDAILY": {
+    "closes_traced": 0
+   },
+   "COUNCILDRY": {
+    "closes_traced": 0
+   },
+   "COUNCILMAKER": {
+    "closes_traced": 0
+   },
+   "COUNCILOKX": {
+    "closes_traced": 0
+   },
+   "COUNCILWEIGHT": {
+    "closes_traced": 0
+   },
+   "CURDLE": {
+    "closes_traced": 96,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 71,
+    "longest_rising_run_after_losses": 1
+   },
+   "CYCLE": {
+    "closes_traced": 0
+   },
+   "DOMINANCE": {
+    "closes_traced": 0
+   },
+   "DRIFT": {
+    "closes_traced": 93,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 48,
+    "longest_rising_run_after_losses": 0
+   },
+   "ENSEMBLE": {
+    "closes_traced": 93,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 52,
+    "longest_rising_run_after_losses": 2
+   },
+   "EXPIRY": {
+    "closes_traced": 1,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": null,
+    "mean_stake_after_win": null,
+    "after_loss_ratio": null,
+    "n_after_loss": 0,
+    "longest_rising_run_after_losses": 0
+   },
+   "FADE": {
+    "closes_traced": 415,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 225,
+    "longest_rising_run_after_losses": 2
+   },
+   "FADE1H": {
+    "closes_traced": 188,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 101,
+    "longest_rising_run_after_losses": 0
+   },
+   "FEARGAUGE": {
+    "closes_traced": 6,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 4,
+    "longest_rising_run_after_losses": 0
+   },
+   "FLIPX": {
+    "closes_traced": 94,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 63,
+    "longest_rising_run_after_losses": 2
+   },
+   "FLOWETF": {
+    "closes_traced": 50,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 24,
+    "longest_rising_run_after_losses": 0
+   },
+   "FLUSH": {
+    "closes_traced": 5,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": null,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": null,
+    "n_after_loss": 0,
+    "longest_rising_run_after_losses": 0
+   },
+   "FUNDCHECK": {
+    "closes_traced": 0
+   },
+   "FUNDDRIFT": {
+    "closes_traced": 6,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 3,
+    "longest_rising_run_after_losses": 0
+   },
+   "FUNDTREND": {
+    "closes_traced": 19,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 10,
+    "longest_rising_run_after_losses": 0
+   },
+   "FUNDX": {
+    "closes_traced": 94,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 89,
+    "longest_rising_run_after_losses": 0
+   },
+   "FUNDX2": {
+    "closes_traced": 20,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 11,
+    "longest_rising_run_after_losses": 0
+   },
+   "FUNDX3": {
+    "closes_traced": 5,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 1,
+    "longest_rising_run_after_losses": 0
+   },
+   "GEO": {
+    "closes_traced": 297,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 211,
+    "longest_rising_run_after_losses": 2
+   },
+   "GEO4H": {
+    "closes_traced": 0
+   },
+   "GEO4HOKX": {
+    "closes_traced": 0
+   },
+   "GEO4HTRAIL": {
+    "closes_traced": 9,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 2,
+    "longest_rising_run_after_losses": 0
+   },
+   "GEOENSEMBLE": {
+    "closes_traced": 0
+   },
+   "GEOLOGIST": {
+    "closes_traced": 2,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": null,
+    "after_loss_ratio": null,
+    "n_after_loss": 1,
+    "longest_rising_run_after_losses": 0
+   },
+   "GEOLOGIST2": {
+    "closes_traced": 0
+   },
+   "GEOMAKER": {
+    "closes_traced": 0
+   },
+   "GHOSTDEAD": {
+    "closes_traced": 94,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 54,
+    "longest_rising_run_after_losses": 0
+   },
+   "GRAVEYARD": {
+    "closes_traced": 275,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 141,
+    "longest_rising_run_after_losses": 1
+   },
+   "INVEST": {
+    "closes_traced": 41,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 28,
+    "longest_rising_run_after_losses": 1
+   },
+   "LAG": {
+    "closes_traced": 94,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 59,
+    "longest_rising_run_after_losses": 1
+   },
+   "LIQ": {
+    "closes_traced": 60,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 31,
+    "longest_rising_run_after_losses": 0
+   },
+   "LIQRIDE": {
+    "closes_traced": 55,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 34,
+    "longest_rising_run_after_losses": 0
+   },
+   "MAGNET": {
+    "closes_traced": 48,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 25,
+    "longest_rising_run_after_losses": 0
+   },
+   "MAKER": {
+    "closes_traced": 99,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 57,
+    "longest_rising_run_after_losses": 1
+   },
+   "MAKER2": {
+    "closes_traced": 118,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 67,
+    "longest_rising_run_after_losses": 2
+   },
+   "MAKERWIDE": {
+    "closes_traced": 11,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 3,
+    "longest_rising_run_after_losses": 0
+   },
+   "MARKETMAKER": {
+    "closes_traced": 94,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": null,
+    "after_loss_ratio": null,
+    "n_after_loss": 93,
+    "longest_rising_run_after_losses": 0
+   },
+   "MICROXVENUE": {
+    "closes_traced": 92,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 53,
+    "longest_rising_run_after_losses": 0
+   },
+   "MOGATE": {
+    "closes_traced": 601,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 302,
+    "longest_rising_run_after_losses": 2
+   },
+   "MONKFUND": {
+    "closes_traced": 414,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 203,
+    "longest_rising_run_after_losses": 0
+   },
+   "ONCHAIN": {
+    "closes_traced": 1,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": null,
+    "mean_stake_after_win": null,
+    "after_loss_ratio": null,
+    "n_after_loss": 0,
+    "longest_rising_run_after_losses": 0
+   },
+   "ORACLEANTFND": {
+    "closes_traced": 16,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 7,
+    "longest_rising_run_after_losses": 0
+   },
+   "ORACLEANTREV": {
+    "closes_traced": 24,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 12,
+    "longest_rising_run_after_losses": 0
+   },
+   "ORACLEBTCFND": {
+    "closes_traced": 27,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 9,
+    "longest_rising_run_after_losses": 0
+   },
+   "ORACLEHYPELEAD": {
+    "closes_traced": 33,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 20,
+    "longest_rising_run_after_losses": 0
+   },
+   "ORACLEHYPELEADOF": {
+    "closes_traced": 0
+   },
+   "ORACLEHYPEREV": {
+    "closes_traced": 34,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 20,
+    "longest_rising_run_after_losses": 0
+   },
+   "ORACLEHYPEREV4": {
+    "closes_traced": 34,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 17,
+    "longest_rising_run_after_losses": 0
+   },
+   "ORACLEHYPEREV4OF": {
+    "closes_traced": 0
+   },
+   "ORACLEHYPEREVOF": {
+    "closes_traced": 0
+   },
+   "ORACLEPEPEFND": {
+    "closes_traced": 27,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 11,
+    "longest_rising_run_after_losses": 0
+   },
+   "ORACLESNDKFND": {
+    "closes_traced": 0
+   },
+   "ORACLEXRPFND": {
+    "closes_traced": 26,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 8,
+    "longest_rising_run_after_losses": 0
+   },
+   "PEG": {
+    "closes_traced": 0
+   },
+   "PILEUP": {
+    "closes_traced": 47,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 28,
+    "longest_rising_run_after_losses": 1
+   },
+   "POSITIONING": {
+    "closes_traced": 438,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 225,
+    "longest_rising_run_after_losses": 0
+   },
+   "POWDER": {
+    "closes_traced": 0
+   },
+   "PRINTFADE": {
+    "closes_traced": 0
+   },
+   "PRINTRIDE": {
+    "closes_traced": 0
+   },
+   "PULSE": {
+    "closes_traced": 93,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 48,
+    "longest_rising_run_after_losses": 0
+   },
+   "PYRAMID2": {
+    "closes_traced": 0
+   },
+   "RAW": {
+    "closes_traced": 565,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 328,
+    "longest_rising_run_after_losses": 2
+   },
+   "REALGATE": {
+    "closes_traced": 96,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 59,
+    "longest_rising_run_after_losses": 0
+   },
+   "REALOKX": {
+    "closes_traced": 104,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 59,
+    "longest_rising_run_after_losses": 0
+   },
+   "REGIME": {
+    "closes_traced": 0
+   },
+   "REVERT": {
+    "closes_traced": 177,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 106,
+    "longest_rising_run_after_losses": 2
+   },
+   "ROUTER": {
+    "closes_traced": 609,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 311,
+    "longest_rising_run_after_losses": 0
+   },
+   "RVIV": {
+    "closes_traced": 19,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 6,
+    "longest_rising_run_after_losses": 0
+   },
+   "SCRATCH120": {
+    "closes_traced": 96,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 73,
+    "longest_rising_run_after_losses": 1
+   },
+   "SCRATCH300": {
+    "closes_traced": 99,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 69,
+    "longest_rising_run_after_losses": 1
+   },
+   "SCRATCH60": {
+    "closes_traced": 96,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 82,
+    "longest_rising_run_after_losses": 2
+   },
+   "SEAT": {
+    "closes_traced": 600,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 269,
+    "longest_rising_run_after_losses": 2
+   },
+   "SEAT_BASISX": {
+    "closes_traced": 263,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 80,
+    "longest_rising_run_after_losses": 0
+   },
+   "SESSION": {
+    "closes_traced": 2,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": null,
+    "after_loss_ratio": null,
+    "n_after_loss": 1,
+    "longest_rising_run_after_losses": 0
+   },
+   "SKEWGATE": {
+    "closes_traced": 0
+   },
+   "SLOW": {
+    "closes_traced": 273,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 145,
+    "longest_rising_run_after_losses": 2
+   },
+   "SNIPER1H": {
+    "closes_traced": 2,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": null,
+    "after_loss_ratio": null,
+    "n_after_loss": 1,
+    "longest_rising_run_after_losses": 0
+   },
+   "SPOTBASIS": {
+    "closes_traced": 68,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 58,
+    "longest_rising_run_after_losses": 0
+   },
+   "SPOTCTRL": {
+    "closes_traced": 96,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 61,
+    "longest_rising_run_after_losses": 0
+   },
+   "SPOTMOM": {
+    "closes_traced": 96,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 56,
+    "longest_rising_run_after_losses": 0
+   },
+   "SPREADWATCH": {
+    "closes_traced": 0
+   },
+   "SQUEEZE": {
+    "closes_traced": 90,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 61,
+    "longest_rising_run_after_losses": 0
+   },
+   "SQUEEZE1H": {
+    "closes_traced": 12,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 8,
+    "longest_rising_run_after_losses": 0
+   },
+   "T01-1": {
+    "closes_traced": 303,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 177,
+    "longest_rising_run_after_losses": 2
+   },
+   "T01-2": {
+    "closes_traced": 288,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 150,
+    "longest_rising_run_after_losses": 2
+   },
+   "T01-3": {
+    "closes_traced": 172,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 125,
+    "longest_rising_run_after_losses": 2
+   },
+   "T01-4": {
+    "closes_traced": 160,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 101,
+    "longest_rising_run_after_losses": 1
+   },
+   "T01-5": {
+    "closes_traced": 620,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 387,
+    "longest_rising_run_after_losses": 2
+   },
+   "T01-6": {
+    "closes_traced": 579,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 322,
+    "longest_rising_run_after_losses": 2
+   },
+   "T02-1": {
+    "closes_traced": 39,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 19,
+    "longest_rising_run_after_losses": 2
+   },
+   "T02-2": {
+    "closes_traced": 42,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 26,
+    "longest_rising_run_after_losses": 2
+   },
+   "T02-3": {
+    "closes_traced": 31,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 16,
+    "longest_rising_run_after_losses": 1
+   },
+   "T02-4": {
+    "closes_traced": 46,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 33,
+    "longest_rising_run_after_losses": 1
+   },
+   "T02-5": {
+    "closes_traced": 114,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 47,
+    "longest_rising_run_after_losses": 1
+   },
+   "T02-6": {
+    "closes_traced": 109,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 55,
+    "longest_rising_run_after_losses": 1
+   },
+   "T03-1": {
+    "closes_traced": 96,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 60,
+    "longest_rising_run_after_losses": 1
+   },
+   "T03-10": {
+    "closes_traced": 87,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 52,
+    "longest_rising_run_after_losses": 1
+   },
+   "T03-11": {
+    "closes_traced": 97,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 41,
+    "longest_rising_run_after_losses": 2
+   },
+   "T03-12": {
+    "closes_traced": 103,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 44,
+    "longest_rising_run_after_losses": 2
+   },
+   "T03-2": {
+    "closes_traced": 96,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 56,
+    "longest_rising_run_after_losses": 2
+   },
+   "T03-3": {
+    "closes_traced": 255,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 179,
+    "longest_rising_run_after_losses": 2
+   },
+   "T03-4": {
+    "closes_traced": 117,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 77,
+    "longest_rising_run_after_losses": 1
+   },
+   "T03-5": {
+    "closes_traced": 176,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 90,
+    "longest_rising_run_after_losses": 2
+   },
+   "T03-6": {
+    "closes_traced": 99,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 51,
+    "longest_rising_run_after_losses": 2
+   },
+   "T03-7": {
+    "closes_traced": 97,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 56,
+    "longest_rising_run_after_losses": 1
+   },
+   "T03-8": {
+    "closes_traced": 167,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 113,
+    "longest_rising_run_after_losses": 2
+   },
+   "T03-9": {
+    "closes_traced": 81,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 44,
+    "longest_rising_run_after_losses": 1
+   },
+   "T04-1": {
+    "closes_traced": 124,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 62,
+    "longest_rising_run_after_losses": 0
+   },
+   "T04-11": {
+    "closes_traced": 137,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 74,
+    "longest_rising_run_after_losses": 0
+   },
+   "T04-12": {
+    "closes_traced": 290,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 154,
+    "longest_rising_run_after_losses": 0
+   },
+   "T04-13": {
+    "closes_traced": 96,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 57,
+    "longest_rising_run_after_losses": 0
+   },
+   "T04-2": {
+    "closes_traced": 428,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 214,
+    "longest_rising_run_after_losses": 0
+   },
+   "T04-5": {
+    "closes_traced": 96,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 60,
+    "longest_rising_run_after_losses": 0
+   },
+   "T04-6": {
+    "closes_traced": 94,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 61,
+    "longest_rising_run_after_losses": 0
+   },
+   "T04-7": {
+    "closes_traced": 96,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 69,
+    "longest_rising_run_after_losses": 0
+   },
+   "T05-1": {
+    "closes_traced": 484,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 355,
+    "longest_rising_run_after_losses": 0
+   },
+   "T05-4": {
+    "closes_traced": 99,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 58,
+    "longest_rising_run_after_losses": 0
+   },
+   "T05-5": {
+    "closes_traced": 112,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 63,
+    "longest_rising_run_after_losses": 0
+   },
+   "T05-6": {
+    "closes_traced": 96,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 54,
+    "longest_rising_run_after_losses": 0
+   },
+   "T06-1": {
+    "closes_traced": 103,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 83,
+    "longest_rising_run_after_losses": 0
+   },
+   "T06-2": {
+    "closes_traced": 125,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 71,
+    "longest_rising_run_after_losses": 0
+   },
+   "T06-3": {
+    "closes_traced": 109,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 80,
+    "longest_rising_run_after_losses": 0
+   },
+   "T06-4": {
+    "closes_traced": 96,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 55,
+    "longest_rising_run_after_losses": 0
+   },
+   "T06-5": {
+    "closes_traced": 112,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 59,
+    "longest_rising_run_after_losses": 0
+   },
+   "T06-6": {
+    "closes_traced": 96,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 69,
+    "longest_rising_run_after_losses": 0
+   },
+   "T06-7": {
+    "closes_traced": 299,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 161,
+    "longest_rising_run_after_losses": 0
+   },
+   "T06-8": {
+    "closes_traced": 96,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 54,
+    "longest_rising_run_after_losses": 0
+   },
+   "T07-1": {
+    "closes_traced": 97,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 72,
+    "longest_rising_run_after_losses": 0
+   },
+   "T07-2": {
+    "closes_traced": 110,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 65,
+    "longest_rising_run_after_losses": 0
+   },
+   "T07-3": {
+    "closes_traced": 185,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 101,
+    "longest_rising_run_after_losses": 0
+   },
+   "T07-4": {
+    "closes_traced": 97,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 60,
+    "longest_rising_run_after_losses": 0
+   },
+   "TEMPSIZE": {
+    "closes_traced": 102,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 57,
+    "longest_rising_run_after_losses": 0
+   },
+   "TERMSLOPE": {
+    "closes_traced": 2,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": null,
+    "after_loss_ratio": null,
+    "n_after_loss": 1,
+    "longest_rising_run_after_losses": 0
+   },
+   "TGM4H": {
+    "closes_traced": 96,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 57,
+    "longest_rising_run_after_losses": 0
+   },
+   "TGMD": {
+    "closes_traced": 96,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 54,
+    "longest_rising_run_after_losses": 0
+   },
+   "THIN": {
+    "closes_traced": 96,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 60,
+    "longest_rising_run_after_losses": 0
+   },
+   "TRAIL": {
+    "closes_traced": 538,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 332,
+    "longest_rising_run_after_losses": 2
+   },
+   "TREND2H": {
+    "closes_traced": 0
+   },
+   "TRENDCOUNCIL": {
+    "closes_traced": 0
+   },
+   "TRENDDIP": {
+    "closes_traced": 91,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 48,
+    "longest_rising_run_after_losses": 0
+   },
+   "TRENDPYRAMID": {
+    "closes_traced": 0
+   },
+   "TRENDUNIVERSE": {
+    "closes_traced": 3,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": null,
+    "after_loss_ratio": null,
+    "n_after_loss": 2,
+    "longest_rising_run_after_losses": 0
+   },
+   "TRENDVOL": {
+    "closes_traced": 0
+   },
+   "WEEKEND": {
+    "closes_traced": 0
+   },
+   "WHALEFADE": {
+    "closes_traced": 91,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 57,
+    "longest_rising_run_after_losses": 0
+   },
+   "WHALEFOLLOW": {
+    "closes_traced": 343,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 169,
+    "longest_rising_run_after_losses": 0
+   },
+   "WIDEFENCE50": {
+    "closes_traced": 0
+   },
+   "WIDESMALL": {
+    "closes_traced": 86,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 3,
+    "longest_rising_run_after_losses": 0
+   },
+   "WIDESTAGED": {
+    "closes_traced": 86,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 3,
+    "longest_rising_run_after_losses": 0
+   },
+   "XVENUE": {
+    "closes_traced": 177,
+    "distinct_stakes": 1,
+    "stake_min": 15.0,
+    "stake_max": 15.0,
+    "mean_stake_after_loss": 15.0,
+    "mean_stake_after_win": 15.0,
+    "after_loss_ratio": 1.0,
+    "n_after_loss": 102,
+    "longest_rising_run_after_losses": 1
+   }
+  },
+  "violations": []
+ },
+ "defects_filed": [],
+ "note": "Measurement only (H-341). The audit cannot fail; it can only find. No sizing rule was changed by this job."
+}

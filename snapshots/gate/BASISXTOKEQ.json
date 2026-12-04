@@ -1,1 +1,355 @@
-{"book":"BASISXTOKEQ","spec":{"hypothesis":"H-333"},"ran_ms":1796394514310,"window":{"bar":"1h","start_ms":1733162400000,"end_ms":1796234400000,"days":730.0,"symbols":1,"note":"BASISX deep replay window (tape/deep + tape/spotdeep 1h closes), identical corpus to H-158(ii), RESTRICTED to the admitted tokenised-equity/ETF symbols: SPXUSDT. Identity on the full universe reproduced first (house n=5515 exp=0.002; wide copy fence-off n=5515 exp=0.002). Tokenised names present in tape/deep but with no spotdeep series cannot form a basis and are listed in tokenised_enumeration with shared_samples=0."},"gate":"pass","pass":true,"fragile":false,"letter_pass":false,"gate5_floor":-0.005,"gate4_blocked":false,"mc_p":0.0,"mc_pass":true,"mc_seed":20261202,"mc_shuffles":10000,"mc_block":5,"mc_n":153,"book_exp":0.0145,"book_n":153,"book_net":2.2136,"book_wr":0.8105,"book_max_dd":-0.0571,"coin_exp":-0.037,"coin_n":153,"coin_net":-5.657,"coin_own_geo_exp":-0.037,"coin_own_geo_n":153,"rule":"pass = candidate expectancy > COIN expectancy on identical tape (COIN at the live COIN book's spec: coin-flip entries, seat geometry, taker fees). coin_own_geo is COIN re-run at the candidate's own TP/STOP, shown for fairness; the rule reads the primary line. GATE-2 (round 13): a pass whose replay max drawdown is worse than -$3.00 on the $100 wallet scale is stamped fragile (book_max_dd). GATE-5 (round 19): a pass ALSO requires candidate expectancy > -$0.005 a trade; beating the coin at or under that floor is a letter-pass (letter_pass true) and does NOT deploy. GATE-4 (round 21): when the run supplies the replay ledger, a pass ALSO requires mc_pass \u2014 the book's expectancy must beat 95% of 10,000 block-bootstrap shuffles (blocks of 5 trades, seed 20261202) of its own trade sequence; failing the shuffle with the old tests passed stamps gate4_blocked and does NOT deploy. GATE-3 (round 17): era halves are the replay expectancy split at the window midpoint; a pass with a negative second half is stamped era_fragile, a pass negative-then-positive era_concentrated \u2014 labels only; no live behaviour reads them.","reason":null,"era":"computed","era_first_exp":0.0152,"era_first_n":43,"era_second_exp":0.0142,"era_second_n":110,"era_fragile":false,"era_concentrated":false,"floor_bps":30.0,"fence_refusals":199,"gate5_pass":true,"gate4_mc_p":0.0,"support_n":153,"support_pass":true,"support_read":"support law (H-333): 153 pooled replay closes vs the 90-close floor \u2014 support met","court_verdict":"PASS","deployed":false}
+{
+ "book": "BASISXTOKEQ",
+ "spec": {
+  "hypothesis": "H-333",
+  "rule": "BASISX-WIDE's exact rule (H-200: trailing-2,016-sample p98 trigger, floor 10 bps, max 4 pairs, 1h cooldown, exit at |basis| < 5 bps or 24h, taker fees on all four legs, $15 per leg) PLUS the 30 bps fence, restricted to the tokenised-equity/ETF symbols admitted by the deep corpus (perp and spot series sharing > 200 hourly samples). Exits never filtered.",
+  "fence": "|entry basis| >= 30 bps (BASISX-WIDE's frozen fence, unchanged)",
+  "coin": "the same trigger events on the same schedule in the restricted universe, sides hashed (sha256 of 'trimcoin:{symbol}:{ts}'), the fence applied identically",
+  "identity_checks": {
+   "house_replay_reproduced": true,
+   "house_n": 5515,
+   "house_exp": 0.002,
+   "wide_copy_reproduced": true,
+   "wide_copy_n": 5515,
+   "wide_copy_exp": 0.002,
+   "reference": "H-158(ii): n=5,515, exp +$0.0020 +/- $0.0002, full universe, run BEFORE the restriction was applied"
+  },
+  "support_law": "pooled replay closes < 90 = INSUFFICIENT DATA (parked to accrue, not buried, not passed) \u2014 H-333's registered refutation line",
+  "discovery_tax_live": {
+   "n_books": 150,
+   "z_factor": 3.5879,
+   "rows_counted": 140,
+   "source": "snapshots/discovery_tax.json read live at gate time (H-156)"
+  }
+ },
+ "ran_ms": 1796394627425,
+ "window": {
+  "bar": "1h",
+  "start_ms": 1733162400000,
+  "end_ms": 1796234400000,
+  "days": 730.0,
+  "symbols": 1,
+  "note": "BASISX deep replay window (tape/deep + tape/spotdeep 1h closes), identical corpus to H-158(ii), RESTRICTED to the admitted tokenised-equity/ETF symbols: SPXUSDT. Identity on the full universe reproduced first (house n=5515 exp=0.002; wide copy fence-off n=5515 exp=0.002). Tokenised names present in tape/deep but with no spotdeep series cannot form a basis and are listed in tokenised_enumeration with shared_samples=0."
+ },
+ "gate": "pass",
+ "pass": true,
+ "fragile": false,
+ "letter_pass": false,
+ "gate5_floor": -0.005,
+ "gate4_blocked": false,
+ "mc_p": 0.0,
+ "mc_pass": true,
+ "mc_seed": 20261202,
+ "mc_shuffles": 10000,
+ "mc_block": 5,
+ "mc_n": 153,
+ "book_exp": 0.0145,
+ "book_n": 153,
+ "book_net": 2.2136,
+ "book_wr": 0.8105,
+ "book_max_dd": -0.0571,
+ "coin_exp": -0.037,
+ "coin_n": 153,
+ "coin_net": -5.657,
+ "coin_own_geo_exp": -0.037,
+ "coin_own_geo_n": 153,
+ "rule": "pass = candidate expectancy > COIN expectancy on identical tape (COIN at the live COIN book's spec: coin-flip entries, seat geometry, taker fees). coin_own_geo is COIN re-run at the candidate's own TP/STOP, shown for fairness; the rule reads the primary line. GATE-2 (round 13): a pass whose replay max drawdown is worse than -$3.00 on the $100 wallet scale is stamped fragile (book_max_dd). GATE-5 (round 19): a pass ALSO requires candidate expectancy > -$0.005 a trade; beating the coin at or under that floor is a letter-pass (letter_pass true) and does NOT deploy. GATE-4 (round 21): when the run supplies the replay ledger, a pass ALSO requires mc_pass \u2014 the book's expectancy must beat 95% of 10,000 block-bootstrap shuffles (blocks of 5 trades, seed 20261202) of its own trade sequence; failing the shuffle with the old tests passed stamps gate4_blocked and does NOT deploy. GATE-3 (round 17): era halves are the replay expectancy split at the window midpoint; a pass with a negative second half is stamped era_fragile, a pass negative-then-positive era_concentrated \u2014 labels only; no live behaviour reads them.",
+ "reason": null,
+ "era": "computed",
+ "era_first_exp": 0.0152,
+ "era_first_n": 43,
+ "era_second_exp": 0.0142,
+ "era_second_n": 110,
+ "era_fragile": false,
+ "era_concentrated": false,
+ "floor_bps": 30.0,
+ "fence_refusals": 199,
+ "gate5_pass": true,
+ "gate4_mc_p": 0.0,
+ "support_n": 153,
+ "support_pass": true,
+ "support_read": "support law (H-333): 153 pooled replay closes vs the 90-close floor \u2014 support met",
+ "court_verdict": "PASS",
+ "deployed": false,
+ "tokenised_enumeration": {
+  "classified_tokenised_equity_etf": [
+   "AAPLUSDT",
+   "AMDSTOCKUSDT",
+   "ARMUSDT",
+   "CBRSUSDT",
+   "COINUSDT",
+   "COSTUSDT",
+   "CRCLUSDT",
+   "CRWVUSDT",
+   "DELLUSDT",
+   "DRAMUSDT",
+   "EQTUSDT",
+   "GOOGLUSDT",
+   "INTCUSDT",
+   "METAUSDT",
+   "MRVLUSDT",
+   "MSFTUSDT",
+   "MSTRUSDT",
+   "MUUSDT",
+   "ORCLUSDT",
+   "PLTRUSDT",
+   "SAMSUNGUSDT",
+   "SKHYUSDT",
+   "SNDKUSDT",
+   "SPCXUSDT",
+   "TSLAUSDT",
+   "UNITREEUSDT",
+   "EWYUSDT",
+   "QQQUSDT",
+   "SPYUSDT",
+   "SQQQUSDT",
+   "TQQQUSDT",
+   "UVXYUSDT",
+   "XLFUSDT",
+   "SPXUSDT"
+  ],
+  "present_in_deep_corpus": [
+   "AAPLUSDT",
+   "AMDSTOCKUSDT",
+   "ARMUSDT",
+   "CBRSUSDT",
+   "COINUSDT",
+   "COSTUSDT",
+   "CRCLUSDT",
+   "CRWVUSDT",
+   "DELLUSDT",
+   "DRAMUSDT",
+   "EQTUSDT",
+   "GOOGLUSDT",
+   "INTCUSDT",
+   "METAUSDT",
+   "MRVLUSDT",
+   "MSFTUSDT",
+   "MSTRUSDT",
+   "MUUSDT",
+   "ORCLUSDT",
+   "PLTRUSDT",
+   "SAMSUNGUSDT",
+   "SKHYUSDT",
+   "SNDKUSDT",
+   "SPCXUSDT",
+   "TSLAUSDT",
+   "UNITREEUSDT",
+   "EWYUSDT",
+   "QQQUSDT",
+   "SPYUSDT",
+   "SQQQUSDT",
+   "TQQQUSDT",
+   "UVXYUSDT",
+   "XLFUSDT",
+   "SPXUSDT"
+  ],
+  "absent_from_deep_corpus": [],
+  "per_symbol": {
+   "AAPLUSDT": {
+    "shared_samples": 0,
+    "in_spotdeep": false,
+    "admitted": false
+   },
+   "AMDSTOCKUSDT": {
+    "shared_samples": 0,
+    "in_spotdeep": false,
+    "admitted": false
+   },
+   "ARMUSDT": {
+    "shared_samples": 0,
+    "in_spotdeep": false,
+    "admitted": false
+   },
+   "CBRSUSDT": {
+    "shared_samples": 0,
+    "in_spotdeep": false,
+    "admitted": false
+   },
+   "COINUSDT": {
+    "shared_samples": 0,
+    "in_spotdeep": false,
+    "admitted": false
+   },
+   "COSTUSDT": {
+    "shared_samples": 0,
+    "in_spotdeep": false,
+    "admitted": false
+   },
+   "CRCLUSDT": {
+    "shared_samples": 0,
+    "in_spotdeep": false,
+    "admitted": false
+   },
+   "CRWVUSDT": {
+    "shared_samples": 0,
+    "in_spotdeep": false,
+    "admitted": false
+   },
+   "DELLUSDT": {
+    "shared_samples": 0,
+    "in_spotdeep": false,
+    "admitted": false
+   },
+   "DRAMUSDT": {
+    "shared_samples": 0,
+    "in_spotdeep": false,
+    "admitted": false
+   },
+   "EQTUSDT": {
+    "shared_samples": 0,
+    "in_spotdeep": false,
+    "admitted": false
+   },
+   "GOOGLUSDT": {
+    "shared_samples": 0,
+    "in_spotdeep": false,
+    "admitted": false
+   },
+   "INTCUSDT": {
+    "shared_samples": 0,
+    "in_spotdeep": false,
+    "admitted": false
+   },
+   "METAUSDT": {
+    "shared_samples": 0,
+    "in_spotdeep": false,
+    "admitted": false
+   },
+   "MRVLUSDT": {
+    "shared_samples": 0,
+    "in_spotdeep": false,
+    "admitted": false
+   },
+   "MSFTUSDT": {
+    "shared_samples": 0,
+    "in_spotdeep": false,
+    "admitted": false
+   },
+   "MSTRUSDT": {
+    "shared_samples": 0,
+    "in_spotdeep": false,
+    "admitted": false
+   },
+   "MUUSDT": {
+    "shared_samples": 0,
+    "in_spotdeep": false,
+    "admitted": false
+   },
+   "ORCLUSDT": {
+    "shared_samples": 0,
+    "in_spotdeep": false,
+    "admitted": false
+   },
+   "PLTRUSDT": {
+    "shared_samples": 0,
+    "in_spotdeep": false,
+    "admitted": false
+   },
+   "SAMSUNGUSDT": {
+    "shared_samples": 0,
+    "in_spotdeep": false,
+    "admitted": false
+   },
+   "SKHYUSDT": {
+    "shared_samples": 0,
+    "in_spotdeep": false,
+    "admitted": false
+   },
+   "SNDKUSDT": {
+    "shared_samples": 0,
+    "in_spotdeep": false,
+    "admitted": false
+   },
+   "SPCXUSDT": {
+    "shared_samples": 0,
+    "in_spotdeep": false,
+    "admitted": false
+   },
+   "TSLAUSDT": {
+    "shared_samples": 0,
+    "in_spotdeep": false,
+    "admitted": false
+   },
+   "UNITREEUSDT": {
+    "shared_samples": 0,
+    "in_spotdeep": false,
+    "admitted": false
+   },
+   "EWYUSDT": {
+    "shared_samples": 0,
+    "in_spotdeep": false,
+    "admitted": false
+   },
+   "QQQUSDT": {
+    "shared_samples": 0,
+    "in_spotdeep": false,
+    "admitted": false
+   },
+   "SPYUSDT": {
+    "shared_samples": 0,
+    "in_spotdeep": false,
+    "admitted": false
+   },
+   "SQQQUSDT": {
+    "shared_samples": 0,
+    "in_spotdeep": false,
+    "admitted": false
+   },
+   "TQQQUSDT": {
+    "shared_samples": 0,
+    "in_spotdeep": false,
+    "admitted": false
+   },
+   "UVXYUSDT": {
+    "shared_samples": 0,
+    "in_spotdeep": false,
+    "admitted": false
+   },
+   "XLFUSDT": {
+    "shared_samples": 0,
+    "in_spotdeep": false,
+    "admitted": false
+   },
+   "SPXUSDT": {
+    "shared_samples": 17520,
+    "in_spotdeep": true,
+    "admitted": true
+   }
+  },
+  "admitted_universe": [
+   "SPXUSDT"
+  ],
+  "excluded_classes": "crypto-native tokens (incl. SAHARAUSDT), commodity tokens (XAU/XAG/XAUT/PAXG, BZ/CL \u2014 BASISXAU ground), unclassified ambiguous tickers"
+ },
+ "per_symbol_closes": {
+  "SPXUSDT": {
+   "n": 153,
+   "net": 2.2136,
+   "exp": 0.0145
+  }
+ },
+ "buckets_descriptive": [
+  {
+   "bucket": "30-40 bps",
+   "n": 121,
+   "net": 1.136,
+   "exp": 0.0094,
+   "wr": 0.7769
+  },
+  {
+   "bucket": "40-50 bps",
+   "n": 25,
+   "net": 0.6934,
+   "exp": 0.0277,
+   "wr": 0.92
+  },
+  {
+   "bucket": "50+ bps",
+   "n": 7,
+   "net": 0.3841,
+   "exp": 0.0549,
+   "wr": 1.0
+  }
+ ]
+}

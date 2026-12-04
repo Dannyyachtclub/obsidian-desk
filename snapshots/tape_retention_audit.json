@@ -1,0 +1,356 @@
+{
+ "hypothesis": "H-346",
+ "ran_ms": 1796394604940,
+ "hits": [
+  {
+   "file": "deribit_watch.py",
+   "line": 238,
+   "text": "os.remove(src)",
+   "class": "TAPE_TRANSFORM",
+   "what": "gzip_yesterdays_chain: compresses yesterday's tape/chain-*.jsonl to .gz, then removes the uncompressed file. Content retained losslessly; not a deletion of record."
+  },
+  {
+   "file": "engine.py",
+   "line": 1386,
+   "text": "os.remove(_up)  # one-shot: consumed whether honoured or stale",
+   "class": "NON_TAPE",
+   "what": "Consumes one-shot overseer unpark flag files (state, not tape)."
+  },
+  {
+   "file": "engine.py",
+   "line": 11588,
+   "text": "os.remove(_rp)  # one-shot: consumed whether honoured or stale",
+   "class": "NON_TAPE",
+   "what": "Consumes one-shot overseer_rotate.json flag files (state, not tape)."
+  },
+  {
+   "file": "engine_v153.py",
+   "line": 1359,
+   "text": "os.remove(_up)  # one-shot: consumed whether honoured or stale",
+   "class": "UNCLASSIFIED",
+   "what": "NEW deletion primitive \u2014 unclassified; overseer must classify."
+  },
+  {
+   "file": "engine_v155.py",
+   "line": 1376,
+   "text": "os.remove(_up)  # one-shot: consumed whether honoured or stale",
+   "class": "UNCLASSIFIED",
+   "what": "NEW deletion primitive \u2014 unclassified; overseer must classify."
+  },
+  {
+   "file": "engine_v155.py",
+   "line": 11309,
+   "text": "os.remove(_rp)  # one-shot: consumed whether honoured or stale",
+   "class": "UNCLASSIFIED",
+   "what": "NEW deletion primitive \u2014 unclassified; overseer must classify."
+  },
+  {
+   "file": "export_display.py",
+   "line": 162,
+   "text": "shutil.rmtree(dst)",
+   "class": "NON_TAPE",
+   "what": "Rebuilds the staging-display tree (display copies only)."
+  },
+  {
+   "file": "ownerhalt_sync.sh",
+   "line": 13,
+   "text": "rm -f \"$TMP\"",
+   "class": "NON_TAPE",
+   "what": "Removes its own temp file ($TMP) after use."
+  },
+  {
+   "file": "poison_drill.py",
+   "line": 54,
+   "text": "os.remove(p)",
+   "class": "NON_TAPE",
+   "what": "Test drill: removes its own planted overseer_heartbeat.json in a scratch cwd."
+  },
+  {
+   "file": "poison_drill.py",
+   "line": 203,
+   "text": "shutil.rmtree(scratch, ignore_errors=True)",
+   "class": "NON_TAPE",
+   "what": "Test drill: removes its own scratch sandbox tree."
+  },
+  {
+   "file": "push_feeds.sh",
+   "line": 34,
+   "text": "rsync -a --delete --exclude='.git' \"$STAGE/\" \"$REPO/\"",
+   "class": "UNCLASSIFIED",
+   "what": "NEW deletion primitive \u2014 unclassified; overseer must classify."
+  },
+  {
+   "file": "push_system_full.sh",
+   "line": 30,
+   "text": "rsync -a --delete --include='*.py' --include='*.sh' --include='symbols.json' --include='auditor_checkpoint.json' --include='apprentice_model.json' --include='st",
+   "class": "UNCLASSIFIED",
+   "what": "NEW deletion primitive \u2014 unclassified; overseer must classify."
+  },
+  {
+   "file": "push_system_full.sh",
+   "line": 31,
+   "text": "rsync -a --delete \"$SRC_REPO/snapshots\" \"$SYS/records/\"",
+   "class": "UNCLASSIFIED",
+   "what": "NEW deletion primitive \u2014 unclassified; overseer must classify."
+  },
+  {
+   "file": "recorder.py",
+   "line": 195,
+   "text": "os.remove(os.path.join(MICRO_DIR, files.pop(0)))",
+   "class": "TAPE_DELETE",
+   "what": "DEFECT D-TAPE-1 (found + disabled 2026-12-04, H-346): micro_rotate() deleted microscope/events-*.jsonl day files (recorded stream/BBO event tape, only copy) over a 500 MB cap. Deletion disabled the same day; rotation is now log-only."
+  },
+  {
+   "file": "tape_backup.sh",
+   "line": 15,
+   "text": "ls \"$DST\"/tape-*.tar.gz 2>/dev/null | sort | head -n -14 | xargs -r rm -f",
+   "class": "TAPE_COPY_ROTATE",
+   "what": "14-day rotation of repo/snapshots/tape/tape-*.tar.gz BACKUP COPIES. The primary tape store (/opt/obsidian-engine/tape) is never touched by this script. Flagged for overseer ruling under the law's artefact-rotation clause."
+  },
+  {
+   "file": "tape_retention_audit.py",
+   "line": 13,
+   "text": "units \u2014 for deletion primitives (os.remove, os.unlink, os.rmdir,",
+   "class": "UNCLASSIFIED",
+   "what": "NEW deletion primitive \u2014 unclassified; overseer must classify."
+  },
+  {
+   "file": "tape_retention_audit.py",
+   "line": 14,
+   "text": "shutil.rmtree, Path.unlink, rm in shell, find -delete), and",
+   "class": "UNCLASSIFIED",
+   "what": "NEW deletion primitive \u2014 unclassified; overseer must classify."
+  },
+  {
+   "file": "tape_retention_audit.py",
+   "line": 43,
+   "text": "PAT = re.compile(r\"os\\.remove|os\\.unlink|os\\.rmdir|shutil\\.rmtree|\\.unlink\\(|-delete|(^|\\s)rm\\s+-\")",
+   "class": "UNCLASSIFIED",
+   "what": "NEW deletion primitive \u2014 unclassified; overseer must classify."
+  },
+  {
+   "file": "tape_retention_audit.py",
+   "line": 48,
+   "text": "(\"recorder.py\", \"os.remove(os.path.join(MICRO_DIR\"): (",
+   "class": "UNCLASSIFIED",
+   "what": "NEW deletion primitive \u2014 unclassified; overseer must classify."
+  },
+  {
+   "file": "tape_retention_audit.py",
+   "line": 53,
+   "text": "(\"deribit_watch.py\", \"os.remove(src)\"): (",
+   "class": "UNCLASSIFIED",
+   "what": "NEW deletion primitive \u2014 unclassified; overseer must classify."
+  },
+  {
+   "file": "tape_retention_audit.py",
+   "line": 62,
+   "text": "(\"witness.py\", \"os.remove(os.path.join(WITNESS_DIR\"): (",
+   "class": "UNCLASSIFIED",
+   "what": "NEW deletion primitive \u2014 unclassified; overseer must classify."
+  },
+  {
+   "file": "tape_retention_audit.py",
+   "line": 67,
+   "text": "(\"export_display.py\", \"shutil.rmtree(dst)\"): (",
+   "class": "UNCLASSIFIED",
+   "what": "NEW deletion primitive \u2014 unclassified; overseer must classify."
+  },
+  {
+   "file": "tape_retention_audit.py",
+   "line": 69,
+   "text": "(\"engine.py\", \"os.remove(_up)\"): (",
+   "class": "UNCLASSIFIED",
+   "what": "NEW deletion primitive \u2014 unclassified; overseer must classify."
+  },
+  {
+   "file": "tape_retention_audit.py",
+   "line": 71,
+   "text": "(\"engine.py\", \"os.remove(_rp)\"): (",
+   "class": "UNCLASSIFIED",
+   "what": "NEW deletion primitive \u2014 unclassified; overseer must classify."
+  },
+  {
+   "file": "tape_retention_audit.py",
+   "line": 73,
+   "text": "(\"poison_drill.py\", \"os.remove(p)\"): (",
+   "class": "UNCLASSIFIED",
+   "what": "NEW deletion primitive \u2014 unclassified; overseer must classify."
+  },
+  {
+   "file": "tape_retention_audit.py",
+   "line": 75,
+   "text": "(\"poison_drill.py\", \"shutil.rmtree(scratch\"): (",
+   "class": "UNCLASSIFIED",
+   "what": "NEW deletion primitive \u2014 unclassified; overseer must classify."
+  },
+  {
+   "file": "tape_retention_audit.py",
+   "line": 77,
+   "text": "(\"test_r23.py\", \"os.remove(p)\"): (",
+   "class": "UNCLASSIFIED",
+   "what": "NEW deletion primitive \u2014 unclassified; overseer must classify."
+  },
+  {
+   "file": "test_r23.py",
+   "line": 111,
+   "text": "os.remove(p)",
+   "class": "NON_TAPE",
+   "what": "Unit test: removes its own temp file."
+  },
+  {
+   "file": "witness.py",
+   "line": 162,
+   "text": "os.remove(os.path.join(WITNESS_DIR, n))",
+   "class": "NON_TAPE",
+   "what": "Prunes witness-*.jsonl integrity logs at 14 days / 500 MB. Witness files are a derived ledger-integrity artefact, not recorded market tape (none of the law's categories: price/BBO/funding/OI/options/stream/gate). Listed for transparency."
+  },
+  {
+   "file": "witness.py",
+   "line": 180,
+   "text": "os.remove(os.path.join(WITNESS_DIR, n))",
+   "class": "NON_TAPE",
+   "what": "Prunes witness-*.jsonl integrity logs at 14 days / 500 MB. Witness files are a derived ledger-integrity artefact, not recorded market tape (none of the law's categories: price/BBO/funding/OI/options/stream/gate). Listed for transparency."
+  }
+ ],
+ "n_hits": 30,
+ "unknown": [
+  {
+   "file": "engine_v153.py",
+   "line": 1359,
+   "text": "os.remove(_up)  # one-shot: consumed whether honoured or stale",
+   "class": "UNCLASSIFIED",
+   "what": "NEW deletion primitive \u2014 unclassified; overseer must classify."
+  },
+  {
+   "file": "engine_v155.py",
+   "line": 1376,
+   "text": "os.remove(_up)  # one-shot: consumed whether honoured or stale",
+   "class": "UNCLASSIFIED",
+   "what": "NEW deletion primitive \u2014 unclassified; overseer must classify."
+  },
+  {
+   "file": "engine_v155.py",
+   "line": 11309,
+   "text": "os.remove(_rp)  # one-shot: consumed whether honoured or stale",
+   "class": "UNCLASSIFIED",
+   "what": "NEW deletion primitive \u2014 unclassified; overseer must classify."
+  },
+  {
+   "file": "push_feeds.sh",
+   "line": 34,
+   "text": "rsync -a --delete --exclude='.git' \"$STAGE/\" \"$REPO/\"",
+   "class": "UNCLASSIFIED",
+   "what": "NEW deletion primitive \u2014 unclassified; overseer must classify."
+  },
+  {
+   "file": "push_system_full.sh",
+   "line": 30,
+   "text": "rsync -a --delete --include='*.py' --include='*.sh' --include='symbols.json' --include='auditor_checkpoint.json' --include='apprentice_model.json' --include='st",
+   "class": "UNCLASSIFIED",
+   "what": "NEW deletion primitive \u2014 unclassified; overseer must classify."
+  },
+  {
+   "file": "push_system_full.sh",
+   "line": 31,
+   "text": "rsync -a --delete \"$SRC_REPO/snapshots\" \"$SYS/records/\"",
+   "class": "UNCLASSIFIED",
+   "what": "NEW deletion primitive \u2014 unclassified; overseer must classify."
+  },
+  {
+   "file": "tape_retention_audit.py",
+   "line": 13,
+   "text": "units \u2014 for deletion primitives (os.remove, os.unlink, os.rmdir,",
+   "class": "UNCLASSIFIED",
+   "what": "NEW deletion primitive \u2014 unclassified; overseer must classify."
+  },
+  {
+   "file": "tape_retention_audit.py",
+   "line": 14,
+   "text": "shutil.rmtree, Path.unlink, rm in shell, find -delete), and",
+   "class": "UNCLASSIFIED",
+   "what": "NEW deletion primitive \u2014 unclassified; overseer must classify."
+  },
+  {
+   "file": "tape_retention_audit.py",
+   "line": 43,
+   "text": "PAT = re.compile(r\"os\\.remove|os\\.unlink|os\\.rmdir|shutil\\.rmtree|\\.unlink\\(|-delete|(^|\\s)rm\\s+-\")",
+   "class": "UNCLASSIFIED",
+   "what": "NEW deletion primitive \u2014 unclassified; overseer must classify."
+  },
+  {
+   "file": "tape_retention_audit.py",
+   "line": 48,
+   "text": "(\"recorder.py\", \"os.remove(os.path.join(MICRO_DIR\"): (",
+   "class": "UNCLASSIFIED",
+   "what": "NEW deletion primitive \u2014 unclassified; overseer must classify."
+  },
+  {
+   "file": "tape_retention_audit.py",
+   "line": 53,
+   "text": "(\"deribit_watch.py\", \"os.remove(src)\"): (",
+   "class": "UNCLASSIFIED",
+   "what": "NEW deletion primitive \u2014 unclassified; overseer must classify."
+  },
+  {
+   "file": "tape_retention_audit.py",
+   "line": 62,
+   "text": "(\"witness.py\", \"os.remove(os.path.join(WITNESS_DIR\"): (",
+   "class": "UNCLASSIFIED",
+   "what": "NEW deletion primitive \u2014 unclassified; overseer must classify."
+  },
+  {
+   "file": "tape_retention_audit.py",
+   "line": 67,
+   "text": "(\"export_display.py\", \"shutil.rmtree(dst)\"): (",
+   "class": "UNCLASSIFIED",
+   "what": "NEW deletion primitive \u2014 unclassified; overseer must classify."
+  },
+  {
+   "file": "tape_retention_audit.py",
+   "line": 69,
+   "text": "(\"engine.py\", \"os.remove(_up)\"): (",
+   "class": "UNCLASSIFIED",
+   "what": "NEW deletion primitive \u2014 unclassified; overseer must classify."
+  },
+  {
+   "file": "tape_retention_audit.py",
+   "line": 71,
+   "text": "(\"engine.py\", \"os.remove(_rp)\"): (",
+   "class": "UNCLASSIFIED",
+   "what": "NEW deletion primitive \u2014 unclassified; overseer must classify."
+  },
+  {
+   "file": "tape_retention_audit.py",
+   "line": 73,
+   "text": "(\"poison_drill.py\", \"os.remove(p)\"): (",
+   "class": "UNCLASSIFIED",
+   "what": "NEW deletion primitive \u2014 unclassified; overseer must classify."
+  },
+  {
+   "file": "tape_retention_audit.py",
+   "line": 75,
+   "text": "(\"poison_drill.py\", \"shutil.rmtree(scratch\"): (",
+   "class": "UNCLASSIFIED",
+   "what": "NEW deletion primitive \u2014 unclassified; overseer must classify."
+  },
+  {
+   "file": "tape_retention_audit.py",
+   "line": 77,
+   "text": "(\"test_r23.py\", \"os.remove(p)\"): (",
+   "class": "UNCLASSIFIED",
+   "what": "NEW deletion primitive \u2014 unclassified; overseer must classify."
+  }
+ ],
+ "tape_delete_paths": [
+  {
+   "file": "recorder.py",
+   "line": 195,
+   "text": "os.remove(os.path.join(MICRO_DIR, files.pop(0)))",
+   "class": "TAPE_DELETE",
+   "what": "DEFECT D-TAPE-1 (found + disabled 2026-12-04, H-346): micro_rotate() deleted microscope/events-*.jsonl day files (recorded stream/BBO event tape, only copy) over a 500 MB cap. Deletion disabled the same day; rotation is now log-only."
+  }
+ ],
+ "law": "No desk-owned job/script/cleanup may delete recorded market tape (price, BBO, funding, OI, options, stream, gate corpora). Artefacts and state may rotate under their own rules; tape is permanent. Disk pressure is answered with storage, never deletion.",
+ "scope_note": "Desk-owned = /opt/obsidian-engine scripts + obsidian-* systemd units. DI/betbot jobs on the shared box are out of scope and were not audited or touched."
+}
