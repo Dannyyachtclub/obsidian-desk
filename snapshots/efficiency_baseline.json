@@ -3,35 +3,49 @@
  "hypothesis": "H-362",
  "wave17_item": 29,
  "scope": "BASELINE FIGURE ONLY (trending starts once the registry runs)",
- "generated_at": "2026-12-04T14:47:45Z",
+ "generated_at": "2026-12-04T17:36:46Z",
  "inputs": {
-  "decisions_per_day_estimate": 819360,
-  "decisions_source": "ESTIMATE: repo/terminal_feed.json decisions_per_min (569) x 1440 min/day",
-  "artefact_producing_jobs": 210,
+  "decisions_per_day_estimate": 684000,
+  "decisions_source": "ESTIMATE: repo/terminal_feed.json decisions_per_min (475) x 1440 min/day",
+  "artefact_producing_jobs": 227,
   "artefact_jobs_source": "job_registry.json counts.artefact_producing_jobs (jobs with >=1 discoverable snapshot output)",
-  "total_memory_max_gb": 37.5566,
-  "memory_source": "job_registry.json counts.total_memory_max_gb \u2014 sum of MemoryMax caps across all obsidian units that set one (132 of 254 units capped)",
-  "paper_capital_usd": -28810.9935,
+  "total_memory_max_gb": 41.0566,
+  "memory_source": "job_registry.json counts.total_memory_max_gb \u2014 sum of MemoryMax caps across all obsidian units that set one (145 of 279 units capped)",
+  "paper_capital_usd": 15088.2015,
   "paper_capital_parts": {
    "terminal_feed_live_wallets": {
-    "usd": 14592.0725,
+    "usd": 14602.6055,
     "source": "repo/terminal_feed.json live_wallets.seat.balance + live_wallets.books[*].balance (147 books + seat)"
    },
    "second_market_wallets": {
-    "usd": -43403.066,
-    "source": "repo/snapshots/second_market_wallets.json books[*].balance (6 books)"
+    "usd": 485.596,
+    "source": "repo/snapshots/second_market_wallets.json books[*].balance (6 books, voided books excluded and named under \"voids\")",
+    "voided_excluded": [
+     {
+      "name": "PREDMOM",
+      "balance": -43905.0367
+     }
+    ]
    }
   }
  },
  "composite": {
   "definition": "decisions per day per GB of capped RAM per $1,000 paper capital",
   "formula": "decisions_per_day / total_memory_max_gb / (paper_capital_usd / 1000)",
-  "value": -757.2343
+  "value": 1104.1692
  },
- "anomalies": [
-  "second-market book PREDMOM balance -43888.603433"
+ "anomalies": [],
+ "anomaly_note": "The composite is computed on the sums exactly as published, with ONE named exception: wallets voided by owner directive (see \"voids\") are excluded from the sums and named, never silently absorbed. Any other anomalies listed still dominate the paper-capital input and the composite's sign/magnitude exactly as published \u2014 no other wallet was excluded or adjusted.",
+ "voids": [
+  {
+   "name": "PREDMOM",
+   "balance_excluded": -43905.0367,
+   "reason": "Voided by owner directive 2026-12-04: trades invalid under H-298 wallet law (no balance check; buys on settled markets); not a strategy record.",
+   "directive": "owner directive, voice call 2026-12-04 ~11:28 AM Calgary"
+  }
  ],
- "anomaly_note": "The composite is computed on the sums exactly as published. If anomalies are listed, they dominate the paper-capital input and the composite's sign/magnitude reflects the published source, not a cleaned figure \u2014 no wallet was excluded or adjusted.",
+ "void_note": "Paper capital as published before the void (2026-12-04T14:47:45Z) was -$28,810.9935 with the voided balance inside; this run's pre-void sum is -28816.8352. The change in the baseline is the void and nothing else.",
+ "paper_capital_before_void_usd": -28816.8352,
  "exclusions": [],
  "read_only": true,
  "units_modified_or_restarted": 0
