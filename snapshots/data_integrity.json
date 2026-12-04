@@ -1,5 +1,5 @@
 {
- "updated_ms": 1796372821321,
+ "updated_ms": 1796373123851,
  "hypothesis": "H-194",
  "sources": {
   "bybit": {
@@ -22,49 +22,58 @@
  "worst": [
   {
    "symbol": "WAXPUSDT",
-   "disagreement_pct": 0.7185,
+   "disagreement_pct": 0.8169,
    "prices": {
-    "bybit": 0.003051,
+    "bybit": 0.003048,
     "gate": 0.003073
    }
   },
   {
-   "symbol": "HYPEUSDT",
-   "disagreement_pct": 0.3033,
-   "prices": {
-    "bybit": 62.031,
-    "gate": 62.083,
-    "okx": 61.895
-   }
-  },
-  {
    "symbol": "XLFUSDT",
-   "disagreement_pct": 0.2542,
+   "disagreement_pct": 0.3775,
    "prices": {
-    "bybit": 56.73,
+    "bybit": 56.8,
     "gate": 56.67,
     "okx": 56.586
    }
   },
   {
-   "symbol": "EQTUSDT",
-   "disagreement_pct": 0.2537,
+   "symbol": "HYPERUSDT",
+   "disagreement_pct": 0.3365,
    "prices": {
-    "bybit": 51.17,
-    "gate": 51.3
+    "bybit": 0.03572,
+    "gate": 0.0356
    }
   },
   {
-   "symbol": "VIRTUALUSDT",
-   "disagreement_pct": 0.2523,
+   "symbol": "SAHARAUSDT",
+   "disagreement_pct": 0.2693,
    "prices": {
-    "bybit": 0.3167,
-    "gate": 0.3175,
-    "okx": 0.3169
+    "bybit": 0.004459,
+    "gate": 0.00445,
+    "okx": 0.004462
+   }
+  },
+  {
+   "symbol": "ERAUSDT",
+   "disagreement_pct": 0.2574,
+   "prices": {
+    "bybit": 0.05057,
+    "gate": 0.05044
    }
   }
  ],
- "flagged": [],
- "flag_on": false,
+ "flagged": [
+  {
+   "symbol": "WAXPUSDT",
+   "disagreement_pct": 0.8169,
+   "prices": {
+    "bybit": 0.003048,
+    "gate": 0.003073
+   },
+   "consecutive_checks": 2
+  }
+ ],
+ "flag_on": true,
  "note": "Every 5 minutes the same three public ticker pulls the engine's fallback chain makes (Bybit, OKX, Gate), parsed the engine's way, compared symbol by symbol: disagreement = (highest - lowest) / midpoint. A symbol flags after 2 consecutive checks above 0.30% apart. The pulls are near-simultaneous, not tick-matched, so small gaps are ordinary noise. A source that fails to answer is named as missing in sources; a check with fewer than 2 sources cannot raise the flag."
 }
