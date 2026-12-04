@@ -1,0 +1,5695 @@
+{
+ "artefact": "job_registry",
+ "hypothesis": "H-357",
+ "wave17_item": 11,
+ "generated_at": "2026-12-04T14:47:45Z",
+ "definition": "one job per unit file /etc/systemd/system/obsidian-*.service or obsidian-*.timer (names ending exactly in .service/.timer; *.bak-* backup files excluded)",
+ "read_only": true,
+ "units_modified_or_restarted": 0,
+ "systemctl_show_error": null,
+ "counts": {
+  "total_obsidian_units": 254,
+  "by_kind": {
+   "service": 134,
+   "timer": 120
+  },
+  "with_memory_cap": 132,
+  "outputs_unknown": 44,
+  "artefact_producing_jobs": 210,
+  "total_memory_max_bytes": 40326135808,
+  "total_memory_max_gb": 37.5566
+ },
+ "sanity_units": {
+  "obsidian-engine.service": true,
+  "obsidian-push.timer": true,
+  "obsidian-secondbooks.service": true,
+  "obsidian-factorymill.timer": true,
+  "obsidian-witness.service": true
+ },
+ "output_heuristic": "literal snapshots/*.json(.jsonl) paths appearing in the ExecStart script's text (for timers, the ExecStart script of the companion service the timer activates); jobs with none are UNKNOWN, never guessed",
+ "engine_budget": {
+  "source": "repo/terminal_feed.json (live point, read 2026-12-04T14:47:45Z)",
+  "current": {
+   "decisions_per_min": 569,
+   "evaluations_per_min": 569,
+   "loop_hz": 0.092,
+   "engine_tick_ms": 5842.48,
+   "engine_latency_ms": 5842,
+   "heartbeat_ms": 1796395619285
+  },
+  "history": {
+   "points": 1,
+   "label": "BASELINE OF ONE POINT \u2014 no published time series of decisions_per_min / evaluations_per_min / loop_hz / engine_tick_ms exists on this box (the other terminal_feed.json copies are mirrors of the same live feed, not history). Drift reporting starts from this point.",
+   "series": [
+    {
+     "ts": "2026-12-04T14:47:45Z",
+     "decisions_per_min": 569,
+     "evaluations_per_min": 569,
+     "loop_hz": 0.092,
+     "engine_tick_ms": 5842.48,
+     "engine_latency_ms": 5842,
+     "heartbeat_ms": 1796395619285
+    }
+   ]
+  },
+  "proposed_floor": {
+   "status": "PROPOSAL ONLY \u2014 baseline-derived, not an alarm, no engine touch (Wave 17 item 17 is measurement only)",
+   "basis": "50% of the baseline point for rates; 200% of the baseline point for tick time",
+   "decisions_per_min_floor": 284.5,
+   "evaluations_per_min_floor": 284.5,
+   "loop_hz_floor": 0.046,
+   "engine_tick_ms_ceiling": 11684.96
+  }
+ },
+ "jobs": [
+  {
+   "unit": "obsidian-actions.service",
+   "kind": "service",
+   "description": "Obsidian Desk - actions board artefact (R44 item 13)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/actions_board.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/actions_board.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 14:00:00 UTC",
+   "outputs": [
+    "repo/snapshots/overseer_actions.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-actions.timer",
+   "kind": "timer",
+   "description": "Actions board artefact (hourly)",
+   "schedule": {
+    "OnCalendar": [
+     "hourly"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/actions_board.py",
+   "exec_start_note": "ExecStart of companion service obsidian-actions.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/actions_board.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 14:00:00 UTC",
+   "outputs": [
+    "repo/snapshots/overseer_actions.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-adversary.service",
+   "kind": "service",
+   "description": "Obsidian Desk \u2014 THE HOUSE ADVERSARY monthly scoreboard (shelf-two #45)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/adversary.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/adversary.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Wed 2026-12-02 21:06:28 UTC",
+   "outputs": [
+    "snapshots/house_adversary.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-adversary.timer",
+   "kind": "timer",
+   "description": "Run THE HOUSE ADVERSARY on the 1st, 07:40 UTC",
+   "schedule": {
+    "OnCalendar": [
+     "*-*-01 07:40:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/adversary.py",
+   "exec_start_note": "ExecStart of companion service obsidian-adversary.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/adversary.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "UNKNOWN",
+   "outputs": [
+    "snapshots/house_adversary.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-allocator.service",
+   "kind": "service",
+   "description": "Obsidian allocator index (weekly)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "268435456 (from systemctl show \u2014 set by a drop-in, not the unit file)",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/allocator.py weekly",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/allocator.py",
+   "working_directory": null,
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Wed 2026-12-02 16:59:25 UTC",
+   "outputs": [
+    "snapshots/allocator.json",
+    "snapshots/allocator_ew.json",
+    "snapshots/balances.json",
+    "snapshots/shadowhedge.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-allocator.timer",
+   "kind": "timer",
+   "description": "Obsidian allocator index (timer)",
+   "schedule": {
+    "OnCalendar": [
+     "Mon *-*-* 06:10:00"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/allocator.py weekly",
+   "exec_start_note": "ExecStart of companion service obsidian-allocator.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/allocator.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "UNKNOWN",
+   "outputs": [
+    "snapshots/allocator.json",
+    "snapshots/allocator_ew.json",
+    "snapshots/balances.json",
+    "snapshots/shadowhedge.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-antifleetnet.service",
+   "kind": "service",
+   "description": "Obsidian Desk - anti-fleet-net lean accrual (H-199)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/antifleetnet.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/antifleetnet.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 14:00:00 UTC",
+   "outputs": [
+    "snapshots/antifleetnet.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-antifleetnet.timer",
+   "kind": "timer",
+   "description": "Anti-fleet-net accrual (hourly)",
+   "schedule": {
+    "OnCalendar": [
+     "hourly"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/antifleetnet.py",
+   "exec_start_note": "ExecStart of companion service obsidian-antifleetnet.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/antifleetnet.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 14:00:00 UTC",
+   "outputs": [
+    "snapshots/antifleetnet.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-antiwide.service",
+   "kind": "service",
+   "description": "Obsidian Desk - Anti-wide card refresh (H-202)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/antiwide_refresh.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/antiwide_refresh.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 14:00:00 UTC",
+   "outputs": [
+    "snapshots/anti_wide.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-antiwide.timer",
+   "kind": "timer",
+   "description": "Anti-wide card refresh (H-202) (hourly)",
+   "schedule": {
+    "OnCalendar": [
+     "hourly"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/antiwide_refresh.py",
+   "exec_start_note": "ExecStart of companion service obsidian-antiwide.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/antiwide_refresh.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 14:00:00 UTC",
+   "outputs": [
+    "snapshots/anti_wide.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-apprentice.service",
+   "kind": "service",
+   "description": "Obsidian Desk APPRENTICE trainer (daily fleet-ledger learning)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "268435456 (from systemctl show \u2014 set by a drop-in, not the unit file)",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/apprentice_train.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/apprentice_train.py",
+   "working_directory": null,
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 04:15:01 UTC",
+   "outputs": "UNKNOWN",
+   "outputs_unknown": true
+  },
+  {
+   "unit": "obsidian-apprentice.timer",
+   "kind": "timer",
+   "description": "Retrain the APPRENTICE context model daily",
+   "schedule": {
+    "OnCalendar": [
+     "*-*-* 04:15:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/apprentice_train.py",
+   "exec_start_note": "ExecStart of companion service obsidian-apprentice.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/apprentice_train.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 04:15:01 UTC",
+   "outputs": "UNKNOWN",
+   "outputs_unknown": true
+  },
+  {
+   "unit": "obsidian-arenadeep.service",
+   "kind": "service",
+   "description": "Obsidian arenadeep (round 14)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/arena_deep_gate.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/arena_deep_gate.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 05:35:02 UTC",
+   "outputs": [
+    "repo/snapshots/gate/arena_deep.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-arenadeep.timer",
+   "kind": "timer",
+   "description": "Daily arenadeep",
+   "schedule": {
+    "OnCalendar": [
+     "*-*-* 05:35:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/arena_deep_gate.py",
+   "exec_start_note": "ExecStart of companion service obsidian-arenadeep.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/arena_deep_gate.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 05:35:02 UTC",
+   "outputs": [
+    "repo/snapshots/gate/arena_deep.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-auditor.service",
+   "kind": "service",
+   "description": "Obsidian Desk shadow auditor (independent ledger recompute)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "268435456 (from systemctl show \u2014 set by a drop-in, not the unit file)",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/auditor.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/auditor.py",
+   "working_directory": null,
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 14:47:26 UTC",
+   "outputs": "UNKNOWN",
+   "outputs_unknown": true
+  },
+  {
+   "unit": "obsidian-auditor.timer",
+   "kind": "timer",
+   "description": "Run the shadow auditor every 5 minutes",
+   "schedule": {
+    "OnUnitActiveSec": [
+     "5min"
+    ],
+    "OnBootSec": [
+     "2min"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/auditor.py",
+   "exec_start_note": "ExecStart of companion service obsidian-auditor.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/auditor.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 14:47:26 UTC",
+   "outputs": "UNKNOWN",
+   "outputs_unknown": true
+  },
+  {
+   "unit": "obsidian-autopsy.service",
+   "kind": "service",
+   "description": "Obsidian Desk \u2014 AUTOPSY-TO-TWIN LOOP weekly (H-225, Round 47; analysis + twin registration drafts only)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/autopsy_loop.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/autopsy_loop.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Wed 2026-12-02 21:06:37 UTC",
+   "outputs": "UNKNOWN",
+   "outputs_unknown": true
+  },
+  {
+   "unit": "obsidian-autopsy.timer",
+   "kind": "timer",
+   "description": "Run AUTOPSY-TO-TWIN LOOP (H-225) Mondays 08:20 UTC",
+   "schedule": {
+    "OnCalendar": [
+     "Mon *-*-* 08:20:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/autopsy_loop.py",
+   "exec_start_note": "ExecStart of companion service obsidian-autopsy.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/autopsy_loop.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "UNKNOWN",
+   "outputs": "UNKNOWN",
+   "outputs_unknown": true
+  },
+  {
+   "unit": "obsidian-bandit.service",
+   "kind": "service",
+   "description": "Obsidian Desk - the bandit allocator board (H-174)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/bandit.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/bandit.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 07:35:00 UTC",
+   "outputs": [
+    "snapshots/bandit.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-bandit.timer",
+   "kind": "timer",
+   "description": "Daily bandit (07:35 UTC)",
+   "schedule": {
+    "OnCalendar": [
+     "*-*-* 07:35:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/bandit.py",
+   "exec_start_note": "ExecStart of companion service obsidian-bandit.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/bandit.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 07:35:00 UTC",
+   "outputs": [
+    "snapshots/bandit.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-baredge.service",
+   "kind": "service",
+   "description": "Obsidian Desk \u2014 BAR-EDGE TIMING STUDY weekly replay (shelf-two #43, study only)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/bar_edge.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/bar_edge.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Wed 2026-12-02 21:07:36 UTC",
+   "outputs": [
+    "snapshots/bar_edge.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-baredge.timer",
+   "kind": "timer",
+   "description": "Run BAR-EDGE TIMING STUDY Mondays 07:10 UTC",
+   "schedule": {
+    "OnCalendar": [
+     "Mon *-*-* 07:10:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/bar_edge.py",
+   "exec_start_note": "ExecStart of companion service obsidian-baredge.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/bar_edge.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "UNKNOWN",
+   "outputs": [
+    "snapshots/bar_edge.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-basiscreen.service",
+   "kind": "service",
+   "description": "Obsidian Desk \u2014 BASISCREEN weekly analysis (round 15 #10)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "268435456 (from systemctl show \u2014 set by a drop-in, not the unit file)",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/basiscreen.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/basiscreen.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "UNKNOWN",
+   "outputs": [
+    "snapshots/basiscreen.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-basiscreen.timer",
+   "kind": "timer",
+   "description": "Run BASISCREEN weekly (Mon 06:35 UTC)",
+   "schedule": {
+    "OnCalendar": [
+     "Mon *-*-* 06:35:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/basiscreen.py",
+   "exec_start_note": "ExecStart of companion service obsidian-basiscreen.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/basiscreen.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "UNKNOWN",
+   "outputs": [
+    "snapshots/basiscreen.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-basisxsplit.service",
+   "kind": "service",
+   "description": "Obsidian Desk \u2014 BASISX decomposed (H-158)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/basisx_split.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/basisx_split.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 07:55:00 UTC",
+   "outputs": [
+    "snapshots/basisx_split.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-basisxsplit.timer",
+   "kind": "timer",
+   "description": "Daily BASISX decomposition (07:55 UTC)",
+   "schedule": {
+    "OnCalendar": [
+     "*-*-* 07:55:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/basisx_split.py",
+   "exec_start_note": "ExecStart of companion service obsidian-basisxsplit.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/basisx_split.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 07:55:00 UTC",
+   "outputs": [
+    "snapshots/basisx_split.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-basisxwide.service",
+   "kind": "service",
+   "description": "Obsidian Desk - basisx-wide card refresh (H-200)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/basisxwide_refresh.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/basisxwide_refresh.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 14:00:00 UTC",
+   "outputs": [
+    "snapshots/basisx_wide.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-basisxwide.timer",
+   "kind": "timer",
+   "description": "Basisx-wide card refresh (hourly)",
+   "schedule": {
+    "OnCalendar": [
+     "hourly"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/basisxwide_refresh.py",
+   "exec_start_note": "ExecStart of companion service obsidian-basisxwide.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/basisxwide_refresh.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 14:00:00 UTC",
+   "outputs": [
+    "snapshots/basisx_wide.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-bbo.service",
+   "kind": "service",
+   "description": "Obsidian tick tape (cross-venue BBO dislocations)",
+   "schedule": "long-running (Restart=always)",
+   "memory_max": "268435456 (from systemctl show \u2014 set by a drop-in, not the unit file)",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/ticktape.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/ticktape.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "active",
+   "sub_state": "running",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 06:26:16 UTC",
+   "outputs": "UNKNOWN",
+   "outputs_unknown": true
+  },
+  {
+   "unit": "obsidian-booksbet.service",
+   "kind": "service",
+   "description": "Obsidian books-bet weekly league",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "268435456 (from systemctl show \u2014 set by a drop-in, not the unit file)",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/books_bet.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/books_bet.py",
+   "working_directory": null,
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "UNKNOWN",
+   "outputs": [
+    "snapshots/predictions.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-booksbet.timer",
+   "kind": "timer",
+   "description": "Weekly books-bet, Mondays 05:50 UTC",
+   "schedule": {
+    "OnCalendar": [
+     "Mon *-*-* 05:50:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/books_bet.py",
+   "exec_start_note": "ExecStart of companion service obsidian-booksbet.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/books_bet.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "UNKNOWN",
+   "outputs": [
+    "snapshots/predictions.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-booktags.service",
+   "kind": "service",
+   "description": "Obsidian Desk - Book tags artefact (H-223)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/book_tags.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/book_tags.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 14:41:42 UTC",
+   "outputs": [
+    "repo/snapshots/book_tags.json",
+    "snapshots/book_tags.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-booktags.timer",
+   "kind": "timer",
+   "description": "Book tags artefact (H-223) (hourly)",
+   "schedule": {
+    "OnCalendar": [
+     "hourly"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/book_tags.py",
+   "exec_start_note": "ExecStart of companion service obsidian-booktags.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/book_tags.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 14:00:00 UTC",
+   "outputs": [
+    "repo/snapshots/book_tags.json",
+    "snapshots/book_tags.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-borrow.service",
+   "kind": "service",
+   "description": "Obsidian borrow-rate recorder",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "268435456 (from systemctl show \u2014 set by a drop-in, not the unit file)",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/borrow.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/borrow.py",
+   "working_directory": null,
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 14:25:00 UTC",
+   "outputs": [
+    "repo/snapshots/borrow.json",
+    "snapshots/borrow.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-borrow.timer",
+   "kind": "timer",
+   "description": "Obsidian borrow-rate recorder (timer)",
+   "schedule": {
+    "OnCalendar": [
+     "*-*-* *:25:00"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/borrow.py",
+   "exec_start_note": "ExecStart of companion service obsidian-borrow.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/borrow.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 14:25:00 UTC",
+   "outputs": [
+    "repo/snapshots/borrow.json",
+    "snapshots/borrow.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-boundary.service",
+   "kind": "service",
+   "description": "Obsidian Desk \u2014 BOUNDARY REPORT daily (round 16 #6)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/boundary.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/boundary.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 07:20:00 UTC",
+   "outputs": [
+    "snapshots/boundary_report.json",
+    "snapshots/boundary_reports.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-boundary.timer",
+   "kind": "timer",
+   "description": "Run BOUNDARY REPORT daily (07:20 UTC)",
+   "schedule": {
+    "OnCalendar": [
+     "*-*-* 07:20:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/boundary.py",
+   "exec_start_note": "ExecStart of companion service obsidian-boundary.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/boundary.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 07:20:00 UTC",
+   "outputs": [
+    "snapshots/boundary_report.json",
+    "snapshots/boundary_reports.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-briefing.service",
+   "kind": "service",
+   "description": "Obsidian daily briefing, 12:30 UTC",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "536870912 (from systemctl show \u2014 set by a drop-in, not the unit file)",
+   "memory_max_bytes": 536870912,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/briefing.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/briefing.py",
+   "working_directory": null,
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 12:30:00 UTC",
+   "outputs": [
+    "snapshots/briefing.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-briefing.timer",
+   "kind": "timer",
+   "description": "Obsidian daily briefing, 12:30 UTC",
+   "schedule": {
+    "OnCalendar": [
+     "*-*-* 12:30:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/briefing.py",
+   "exec_start_note": "ExecStart of companion service obsidian-briefing.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/briefing.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 12:30:00 UTC",
+   "outputs": [
+    "snapshots/briefing.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-capitalmeasure.service",
+   "kind": "service",
+   "description": "Obsidian Desk - capital measurement: capital-time league + idle sweep (H-339), per-mechanism risk budgets (H-340), anti-martingale audit (H-341). Measurement/publish only.",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/capital_measure.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/capital_measure.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 14:32:17 UTC",
+   "outputs": [
+    "snapshots/antimartingale_audit.json",
+    "snapshots/capital_time_league.json",
+    "snapshots/risk_budgets.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-capitalmeasure.timer",
+   "kind": "timer",
+   "description": "Capital measurement (daily 07:40 UTC)",
+   "schedule": {
+    "OnCalendar": [
+     "*-*-* 07:40:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/capital_measure.py",
+   "exec_start_note": "ExecStart of companion service obsidian-capitalmeasure.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/capital_measure.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "UNKNOWN",
+   "outputs": [
+    "snapshots/antimartingale_audit.json",
+    "snapshots/capital_time_league.json",
+    "snapshots/risk_budgets.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-capsules.service",
+   "kind": "service",
+   "description": "Obsidian sealed predictions, daily 06:40 UTC",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "268435456 (from systemctl show \u2014 set by a drop-in, not the unit file)",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/capsules.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/capsules.py",
+   "working_directory": null,
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 06:40:00 UTC",
+   "outputs": [
+    "snapshots/capsules/chain.json",
+    "snapshots/capsules_opened.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-capsules.timer",
+   "kind": "timer",
+   "description": "Obsidian sealed predictions, daily 06:40 UTC",
+   "schedule": {
+    "OnCalendar": [
+     "*-*-* 06:40:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/capsules.py",
+   "exec_start_note": "ExecStart of companion service obsidian-capsules.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/capsules.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 06:40:00 UTC",
+   "outputs": [
+    "snapshots/capsules/chain.json",
+    "snapshots/capsules_opened.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-ceiling.service",
+   "kind": "service",
+   "description": "Obsidian Desk \u2014 the ceiling (weekly)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/ceiling.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/ceiling.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Wed 2026-12-02 21:57:09 UTC",
+   "outputs": [
+    "snapshots/ceiling.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-ceiling.timer",
+   "kind": "timer",
+   "description": "Weekly ceiling (Mon 07:25 UTC)",
+   "schedule": {
+    "OnCalendar": [
+     "Mon *-*-* 07:25:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/ceiling.py",
+   "exec_start_note": "ExecStart of companion service obsidian-ceiling.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/ceiling.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "UNKNOWN",
+   "outputs": [
+    "snapshots/ceiling.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-challenger.service",
+   "kind": "service",
+   "description": "Obsidian Desk - challenger comparison artefact (H-342)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/challenger_comparison.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/challenger_comparison.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "UNKNOWN",
+   "outputs": "UNKNOWN",
+   "outputs_unknown": true
+  },
+  {
+   "unit": "obsidian-challenger.timer",
+   "kind": "timer",
+   "description": "Run the challenger comparison Mondays",
+   "schedule": {
+    "OnCalendar": [
+     "Mon 08:50 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/challenger_comparison.py",
+   "exec_start_note": "ExecStart of companion service obsidian-challenger.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/challenger_comparison.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "UNKNOWN",
+   "outputs": "UNKNOWN",
+   "outputs_unknown": true
+  },
+  {
+   "unit": "obsidian-cme.service",
+   "kind": "service",
+   "description": "Obsidian CME Friday close record (round 12)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "268435456 (from systemctl show \u2014 set by a drop-in, not the unit file)",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/cme_record.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/cme_record.py",
+   "working_directory": null,
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Thu 2026-12-03 23:40:00 UTC",
+   "outputs": "UNKNOWN",
+   "outputs_unknown": true
+  },
+  {
+   "unit": "obsidian-cme.timer",
+   "kind": "timer",
+   "description": "Obsidian CME Friday close record (round 12) timer",
+   "schedule": {
+    "OnCalendar": [
+     "*-*-* 23:40:00"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/cme_record.py",
+   "exec_start_note": "ExecStart of companion service obsidian-cme.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/cme_record.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Thu 2026-12-03 23:40:00 UTC",
+   "outputs": "UNKNOWN",
+   "outputs_unknown": true
+  },
+  {
+   "unit": "obsidian-corralarm.service",
+   "kind": "service",
+   "description": "Obsidian Desk - corralarm (round 37)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/correlation_alarm.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/correlation_alarm.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 07:50:00 UTC",
+   "outputs": [
+    "snapshots/correlation_alarm.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-corralarm.timer",
+   "kind": "timer",
+   "description": "Round 37 timer - corralarm",
+   "schedule": {
+    "OnCalendar": [
+     "*-*-* 07:50:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/correlation_alarm.py",
+   "exec_start_note": "ExecStart of companion service obsidian-corralarm.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/correlation_alarm.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 07:50:00 UTC",
+   "outputs": [
+    "snapshots/correlation_alarm.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-costlab.service",
+   "kind": "service",
+   "description": "Obsidian Desk \u2014 the cost-and-fill laboratory (H-157)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/costlab.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/costlab.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 07:50:00 UTC",
+   "outputs": [
+    "snapshots/costlab.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-costlab.timer",
+   "kind": "timer",
+   "description": "Daily cost laboratory (07:50 UTC)",
+   "schedule": {
+    "OnCalendar": [
+     "*-*-* 07:50:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/costlab.py",
+   "exec_start_note": "ExecStart of companion service obsidian-costlab.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/costlab.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 07:50:00 UTC",
+   "outputs": [
+    "snapshots/costlab.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-crossing.service",
+   "kind": "service",
+   "description": "Obsidian Desk - internal crossing measurement (H-191)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/crossing.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/crossing.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 14:47:26 UTC",
+   "outputs": [
+    "snapshots/crossing.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-crossing.timer",
+   "kind": "timer",
+   "description": "Internal crossing (every 5 min)",
+   "schedule": {
+    "OnUnitActiveSec": [
+     "5min"
+    ],
+    "OnBootSec": [
+     "2min"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/crossing.py",
+   "exec_start_note": "ExecStart of companion service obsidian-crossing.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/crossing.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 14:47:26 UTC",
+   "outputs": [
+    "snapshots/crossing.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-cycle.service",
+   "kind": "service",
+   "description": "Obsidian CYCLE data recorder (CoinMetrics MVRV, H-82)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/cycle.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/cycle.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 07:10:00 UTC",
+   "outputs": [
+    "repo/snapshots/cycle.json",
+    "snapshots/cycle.json",
+    "snapshots/cycle_recent.json",
+    "snapshots/gate/CYCLE.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-cycle.timer",
+   "kind": "timer",
+   "description": "Daily CYCLE MVRV pull",
+   "schedule": {
+    "OnCalendar": [
+     "*-*-* 07:10:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/cycle.py",
+   "exec_start_note": "ExecStart of companion service obsidian-cycle.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/cycle.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 07:10:00 UTC",
+   "outputs": [
+    "repo/snapshots/cycle.json",
+    "snapshots/cycle.json",
+    "snapshots/cycle_recent.json",
+    "snapshots/gate/CYCLE.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-dataintegrity.service",
+   "kind": "service",
+   "description": "Obsidian Desk - data-integrity cross-check (H-194)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/data_integrity.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/data_integrity.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 14:47:26 UTC",
+   "outputs": [
+    "snapshots/data_integrity.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-dataintegrity.timer",
+   "kind": "timer",
+   "description": "Data-integrity cross-check (every 5 min)",
+   "schedule": {
+    "OnUnitActiveSec": [
+     "5min"
+    ],
+    "OnBootSec": [
+     "2min"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/data_integrity.py",
+   "exec_start_note": "ExecStart of companion service obsidian-dataintegrity.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/data_integrity.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 14:47:26 UTC",
+   "outputs": [
+    "snapshots/data_integrity.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-daytype.service",
+   "kind": "service",
+   "description": "Obsidian day type classifier (round 12)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "268435456 (from systemctl show \u2014 set by a drop-in, not the unit file)",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/daytype.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/daytype.py",
+   "working_directory": null,
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 06:05:00 UTC",
+   "outputs": [
+    "snapshots/daytypes.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-daytype.timer",
+   "kind": "timer",
+   "description": "Obsidian day type classifier (round 12) timer",
+   "schedule": {
+    "OnCalendar": [
+     "*-*-* 06:05:00"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/daytype.py",
+   "exec_start_note": "ExecStart of companion service obsidian-daytype.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/daytype.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 06:05:00 UTC",
+   "outputs": [
+    "snapshots/daytypes.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-deep.service",
+   "kind": "service",
+   "description": "Obsidian deep tape top-up (round 12)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "268435456 (from systemctl show \u2014 set by a drop-in, not the unit file)",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/deep_backfill.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/deep_backfill.py",
+   "working_directory": null,
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "UNKNOWN",
+   "outputs": "UNKNOWN",
+   "outputs_unknown": true
+  },
+  {
+   "unit": "obsidian-deep.timer",
+   "kind": "timer",
+   "description": "Obsidian deep tape top-up (round 12) timer",
+   "schedule": {
+    "OnCalendar": [
+     "Mon *-*-* 05:30:00"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/deep_backfill.py",
+   "exec_start_note": "ExecStart of companion service obsidian-deep.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/deep_backfill.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "UNKNOWN",
+   "outputs": "UNKNOWN",
+   "outputs_unknown": true
+  },
+  {
+   "unit": "obsidian-deepaudit.service",
+   "kind": "service",
+   "description": "Obsidian deep tape audit (round 13 TAPE-2)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/deepaudit.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/deepaudit.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "UNKNOWN",
+   "outputs": [
+    "repo/snapshots/deep_audit.json",
+    "snapshots/deep_audit.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-deepaudit.timer",
+   "kind": "timer",
+   "description": "Weekly deep tape audit (after the Monday top-up)",
+   "schedule": {
+    "OnCalendar": [
+     "Mon *-*-* 05:45:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/deepaudit.py",
+   "exec_start_note": "ExecStart of companion service obsidian-deepaudit.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/deepaudit.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "UNKNOWN",
+   "outputs": [
+    "repo/snapshots/deep_audit.json",
+    "snapshots/deep_audit.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-delisting.service",
+   "kind": "service",
+   "description": "Obsidian Desk - Delisting radar (H-236, log-only)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/delisting_radar.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/delisting_radar.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 06:33:00 UTC",
+   "outputs": [
+    "opt/obsidian-engine/repo/snapshots/delisting_radar.json",
+    "snapshots/delisting_radar.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-delisting.timer",
+   "kind": "timer",
+   "description": "Delisting radar (H-236) (daily 06:33 UTC)",
+   "schedule": {
+    "OnCalendar": [
+     "*-*-* 06:33:00"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/delisting_radar.py",
+   "exec_start_note": "ExecStart of companion service obsidian-delisting.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/delisting_radar.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 06:33:00 UTC",
+   "outputs": [
+    "opt/obsidian-engine/repo/snapshots/delisting_radar.json",
+    "snapshots/delisting_radar.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-deploygrades.service",
+   "kind": "service",
+   "description": "Obsidian Desk - deployment journal grader (H-196)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/deployment_grades.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/deployment_grades.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "UNKNOWN",
+   "outputs": [
+    "snapshots/deployment_grades.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-deploygrades.timer",
+   "kind": "timer",
+   "description": "Deployment journal grading (Mondays 08:10 UTC)",
+   "schedule": {
+    "OnCalendar": [
+     "Mon 08:10:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/deployment_grades.py",
+   "exec_start_note": "ExecStart of companion service obsidian-deploygrades.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/deployment_grades.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "UNKNOWN",
+   "outputs": [
+    "snapshots/deployment_grades.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-deribit.service",
+   "kind": "service",
+   "description": "Obsidian Deribit options block-flow watcher",
+   "schedule": "long-running (Restart=always)",
+   "memory_max": "209715200 (from systemctl show \u2014 set by a drop-in, not the unit file)",
+   "memory_max_bytes": 209715200,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/deribit_watch.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/deribit_watch.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "running",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 06:26:16 UTC",
+   "outputs": "UNKNOWN",
+   "outputs_unknown": true
+  },
+  {
+   "unit": "obsidian-discoverytax.service",
+   "kind": "service",
+   "description": "Obsidian Desk \u2014 the discovery tax (H-156)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/discoverytax.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/discoverytax.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "UNKNOWN",
+   "outputs": [
+    "snapshots/discovery_tax.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-discoverytax.timer",
+   "kind": "timer",
+   "description": "Weekly discovery tax (Mon 07:45 UTC)",
+   "schedule": {
+    "OnCalendar": [
+     "Mon *-*-* 07:45:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/discoverytax.py",
+   "exec_start_note": "ExecStart of companion service obsidian-discoverytax.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/discoverytax.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "UNKNOWN",
+   "outputs": [
+    "snapshots/discovery_tax.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-doctor.service",
+   "kind": "service",
+   "description": "Obsidian Desk Execution Doctor (H-207, twin pair heal: complete/flatten)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/execution_doctor.py --once",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/execution_doctor.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 14:44:58 UTC",
+   "outputs": "UNKNOWN",
+   "outputs_unknown": true
+  },
+  {
+   "unit": "obsidian-doctor.timer",
+   "kind": "timer",
+   "description": "Run the Execution Doctor every 5 minutes",
+   "schedule": {
+    "OnUnitActiveSec": [
+     "5min"
+    ],
+    "OnBootSec": [
+     "2min"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/execution_doctor.py --once",
+   "exec_start_note": "ExecStart of companion service obsidian-doctor.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/execution_doctor.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 14:44:58 UTC",
+   "outputs": "UNKNOWN",
+   "outputs_unknown": true
+  },
+  {
+   "unit": "obsidian-dominance.service",
+   "kind": "service",
+   "description": "Obsidian BTC dominance record (round 12)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "268435456 (from systemctl show \u2014 set by a drop-in, not the unit file)",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/dominance.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/dominance.py",
+   "working_directory": null,
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Thu 2026-12-03 23:35:02 UTC",
+   "outputs": [
+    "snapshots/dominance.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-dominance.timer",
+   "kind": "timer",
+   "description": "Obsidian BTC dominance record (round 12) timer",
+   "schedule": {
+    "OnCalendar": [
+     "*-*-* 23:35:00"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/dominance.py",
+   "exec_start_note": "ExecStart of companion service obsidian-dominance.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/dominance.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Thu 2026-12-03 23:35:02 UTC",
+   "outputs": [
+    "snapshots/dominance.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-doubtindex.service",
+   "kind": "service",
+   "description": "Obsidian Desk - doubt index / proof sprint (H-242)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/doubt_index.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/doubt_index.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "UNKNOWN",
+   "outputs": [
+    "repo/snapshots/doubt_index.json",
+    "repo/snapshots/slot_auction.json",
+    "snapshots/slot_auction.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-doubtindex.timer",
+   "kind": "timer",
+   "description": "Doubt index / proof sprint (Mondays 07:25 UTC, after edge ageing 07:20)",
+   "schedule": {
+    "OnCalendar": [
+     "Mon 07:25:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/doubt_index.py",
+   "exec_start_note": "ExecStart of companion service obsidian-doubtindex.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/doubt_index.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "UNKNOWN",
+   "outputs": [
+    "repo/snapshots/doubt_index.json",
+    "repo/snapshots/slot_auction.json",
+    "snapshots/slot_auction.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-edgeageing.service",
+   "kind": "service",
+   "description": "Obsidian Desk - edge ageing / half-life (H-192)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/edge_ageing.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/edge_ageing.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "UNKNOWN",
+   "outputs": [
+    "snapshots/edge_ageing.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-edgeageing.timer",
+   "kind": "timer",
+   "description": "Edge ageing (Mondays 07:20 UTC)",
+   "schedule": {
+    "OnCalendar": [
+     "Mon 07:20:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/edge_ageing.py",
+   "exec_start_note": "ExecStart of companion service obsidian-edgeageing.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/edge_ageing.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "UNKNOWN",
+   "outputs": [
+    "snapshots/edge_ageing.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-engine.service",
+   "kind": "service",
+   "description": "Obsidian Desk standalone paper-trading engine (rebuilt v1)",
+   "schedule": "long-running (Restart=always)",
+   "memory_max": "419430400 (from systemctl show \u2014 set by a drop-in, not the unit file)",
+   "memory_max_bytes": 419430400,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/engine.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/engine.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "active",
+   "sub_state": "running",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 14:29:05 UTC",
+   "outputs": [
+    "repo/snapshots/trend_weather.json",
+    "snapshots/borrow.json",
+    "snapshots/cycle_recent.json",
+    "snapshots/daytypes.json",
+    "snapshots/gate/BASISXWIDE.json",
+    "snapshots/gate/MAKERWIDE.json",
+    "snapshots/gate/WIDEFENCE50.json",
+    "snapshots/gate/WIDESMALL.json",
+    "snapshots/gate/fleet.json",
+    "snapshots/oracle.json",
+    "snapshots/tail.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-estate.service",
+   "kind": "service",
+   "description": "Obsidian Desk dead-man's estate check (H-208, log-only, report only)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/estate.py --check-real",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/estate.py",
+   "working_directory": null,
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "UNKNOWN",
+   "outputs": "UNKNOWN",
+   "outputs_unknown": true
+  },
+  {
+   "unit": "obsidian-estate.timer",
+   "kind": "timer",
+   "description": "Run the dead-man's estate check daily",
+   "schedule": {
+    "OnCalendar": [
+     "daily"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/estate.py --check-real",
+   "exec_start_note": "ExecStart of companion service obsidian-estate.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/estate.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "UNKNOWN",
+   "outputs": "UNKNOWN",
+   "outputs_unknown": true
+  },
+  {
+   "unit": "obsidian-estatenotice.service",
+   "kind": "service",
+   "description": "Obsidian Desk - estate notice wire (H-349, notice only)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/estate_notice.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/estate_notice.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "UNKNOWN",
+   "outputs": [
+    "snapshots/estate_notices.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-estatenotice.timer",
+   "kind": "timer",
+   "description": "Run the estate notice wire hourly",
+   "schedule": {
+    "OnCalendar": [
+     "hourly"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/estate_notice.py",
+   "exec_start_note": "ExecStart of companion service obsidian-estatenotice.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/estate_notice.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "UNKNOWN",
+   "outputs": [
+    "snapshots/estate_notices.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-etf.service",
+   "kind": "service",
+   "description": "Obsidian ETF flow recorder",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "268435456 (from systemctl show \u2014 set by a drop-in, not the unit file)",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/etf_flows.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/etf_flows.py",
+   "working_directory": null,
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Thu 2026-12-03 23:30:00 UTC",
+   "outputs": [
+    "repo/snapshots/etf_flows.json",
+    "snapshots/etf_flows.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-etf.timer",
+   "kind": "timer",
+   "description": "Obsidian ETF flow recorder (timer)",
+   "schedule": {
+    "OnCalendar": [
+     "*-*-* 23:30:00"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/etf_flows.py",
+   "exec_start_note": "ExecStart of companion service obsidian-etf.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/etf_flows.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Thu 2026-12-03 23:30:00 UTC",
+   "outputs": [
+    "repo/snapshots/etf_flows.json",
+    "snapshots/etf_flows.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-eventcal.service",
+   "kind": "service",
+   "description": "Obsidian H-345 event calendar feed",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/event_calendar.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/event_calendar.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 14:30:50 UTC",
+   "outputs": [
+    "repo/snapshots/event_calendar.json",
+    "repo/snapshots/time_capsule.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-eventcal.timer",
+   "kind": "timer",
+   "description": "Obsidian H-345 event calendar feed (timer)",
+   "schedule": {
+    "OnCalendar": [
+     "*-*-* 05:40:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/event_calendar.py",
+   "exec_start_note": "ExecStart of companion service obsidian-eventcal.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/event_calendar.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "UNKNOWN",
+   "outputs": [
+    "repo/snapshots/event_calendar.json",
+    "repo/snapshots/time_capsule.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-exitliquidity.service",
+   "kind": "service",
+   "description": "Obsidian Desk - exit-liquidity score (H-195)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/exit_liquidity.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/exit_liquidity.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 07:25:00 UTC",
+   "outputs": [
+    "snapshots/exit_liquidity.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-exitliquidity.timer",
+   "kind": "timer",
+   "description": "Exit-liquidity score (daily 07:25 UTC)",
+   "schedule": {
+    "OnCalendar": [
+     "*-*-* 07:25:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/exit_liquidity.py",
+   "exec_start_note": "ExecStart of companion service obsidian-exitliquidity.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/exit_liquidity.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 07:25:00 UTC",
+   "outputs": [
+    "snapshots/exit_liquidity.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-exitoracle.service",
+   "kind": "service",
+   "description": "Obsidian Desk \u2014 EXIT ORACLE weekly study (H-147, study only)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/exit_oracle.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/exit_oracle.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "UNKNOWN",
+   "outputs": [
+    "snapshots/exit_oracle.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-exitoracle.timer",
+   "kind": "timer",
+   "description": "Run EXIT ORACLE Mondays 07:35 UTC",
+   "schedule": {
+    "OnCalendar": [
+     "Mon *-*-* 07:35:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/exit_oracle.py",
+   "exec_start_note": "ExecStart of companion service obsidian-exitoracle.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/exit_oracle.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "UNKNOWN",
+   "outputs": [
+    "snapshots/exit_oracle.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-explain.service",
+   "kind": "service",
+   "description": "Obsidian Desk - Explain-this-trade (H-237)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/explain_trades.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/explain_trades.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 14:00:00 UTC",
+   "outputs": [
+    "opt/obsidian-engine/repo/snapshots/explain_trades.json",
+    "snapshots/explain_trades.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-explain.timer",
+   "kind": "timer",
+   "description": "Explain-this-trade (H-237) (hourly)",
+   "schedule": {
+    "OnCalendar": [
+     "hourly"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/explain_trades.py",
+   "exec_start_note": "ExecStart of companion service obsidian-explain.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/explain_trades.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 14:00:00 UTC",
+   "outputs": [
+    "opt/obsidian-engine/repo/snapshots/explain_trades.json",
+    "snapshots/explain_trades.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-factorycourt.service",
+   "kind": "service",
+   "description": "Obsidian Desk - the Factory gate court (H-306)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "512M",
+   "memory_max_bytes": 536870912,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/factory_court.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/factory_court.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "UNKNOWN",
+   "outputs": [
+    "snapshots/discovery_tax.json",
+    "snapshots/factory_court.json",
+    "snapshots/gate_queue.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-factorycourt.timer",
+   "kind": "timer",
+   "description": "the Factory gate court (H-306) - weekly sitting",
+   "schedule": {
+    "OnCalendar": [
+     "Mon *-*-* 09:00:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/factory_court.py",
+   "exec_start_note": "ExecStart of companion service obsidian-factorycourt.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/factory_court.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "UNKNOWN",
+   "outputs": [
+    "snapshots/discovery_tax.json",
+    "snapshots/factory_court.json",
+    "snapshots/gate_queue.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-factorymill.service",
+   "kind": "service",
+   "description": "Obsidian Desk - the idea mill (H-306, Factory Charter)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/factory_mill.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/factory_mill.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "UNKNOWN",
+   "outputs": [
+    "repo/snapshots/autopsy_loop.json",
+    "repo/snapshots/experiment_ledger.json",
+    "repo/snapshots/feature_foundry.json",
+    "repo/snapshots/gate_queue.json",
+    "repo/snapshots/mirrors.json",
+    "repo/snapshots/quarterly_basis.json",
+    "repo/snapshots/second_market_wallets.json",
+    "repo/snapshots/whopays.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-factorymill.timer",
+   "kind": "timer",
+   "description": "the idea mill (H-306, Factory Charter)",
+   "schedule": {
+    "OnCalendar": [
+     "*-*-* 08:20:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/factory_mill.py",
+   "exec_start_note": "ExecStart of companion service obsidian-factorymill.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/factory_mill.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "UNKNOWN",
+   "outputs": [
+    "repo/snapshots/autopsy_loop.json",
+    "repo/snapshots/experiment_ledger.json",
+    "repo/snapshots/feature_foundry.json",
+    "repo/snapshots/gate_queue.json",
+    "repo/snapshots/mirrors.json",
+    "repo/snapshots/quarterly_basis.json",
+    "repo/snapshots/second_market_wallets.json",
+    "repo/snapshots/whopays.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-factoryscore.service",
+   "kind": "service",
+   "description": "Obsidian Desk - the factory scoreboard (H-306)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/factory_scoreboard.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/factory_scoreboard.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 14:03:38 UTC",
+   "outputs": [
+    "repo/snapshots/factory_scoreboard.json",
+    "repo/snapshots/trend_portfolio.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-factoryscore.timer",
+   "kind": "timer",
+   "description": "the factory scoreboard (H-306)",
+   "schedule": {
+    "OnCalendar": [
+     "*-*-* 08:35:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/factory_scoreboard.py",
+   "exec_start_note": "ExecStart of companion service obsidian-factoryscore.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/factory_scoreboard.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "UNKNOWN",
+   "outputs": [
+    "repo/snapshots/factory_scoreboard.json",
+    "repo/snapshots/trend_portfolio.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-featurefoundry.service",
+   "kind": "service",
+   "description": "Obsidian Desk - The Feature Foundry (H-287) close stamping + coverage",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/feature_foundry.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/feature_foundry.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 14:00:00 UTC",
+   "outputs": [
+    "snapshots/experiment_ledger.json",
+    "snapshots/feature_foundry.json",
+    "snapshots/graveyard_index.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-featurefoundry.timer",
+   "kind": "timer",
+   "description": "Hourly - Feature Foundry (H-287)",
+   "schedule": {
+    "OnCalendar": [
+     "hourly"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/feature_foundry.py",
+   "exec_start_note": "ExecStart of companion service obsidian-featurefoundry.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/feature_foundry.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 14:00:00 UTC",
+   "outputs": [
+    "snapshots/experiment_ledger.json",
+    "snapshots/feature_foundry.json",
+    "snapshots/graveyard_index.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-fillquality.service",
+   "kind": "service",
+   "description": "Obsidian Desk - fill-quality forensics (H-189)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/fill_quality.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/fill_quality.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 07:15:01 UTC",
+   "outputs": [
+    "snapshots/fill_quality.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-fillquality.timer",
+   "kind": "timer",
+   "description": "fill-quality forensics (H-189)",
+   "schedule": {
+    "OnCalendar": [
+     "*-*-* 07:15:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/fill_quality.py",
+   "exec_start_note": "ExecStart of companion service obsidian-fillquality.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/fill_quality.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 07:15:01 UTC",
+   "outputs": [
+    "snapshots/fill_quality.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-fleetbooks.service",
+   "kind": "service",
+   "description": "Obsidian Desk parity fleet books (Round 54, H-327)",
+   "schedule": "long-running (Restart=always)",
+   "memory_max": "512M",
+   "memory_max_bytes": 536870912,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/fleet_books.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/fleet_books.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "active",
+   "sub_state": "running",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 14:40:40 UTC",
+   "outputs": [
+    "snapshots/fleet_wallets.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-fundingoi.service",
+   "kind": "service",
+   "description": "Obsidian H-343 funding/OI 5-minute bank",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/funding_oi_bank.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/funding_oi_bank.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 14:45:00 UTC",
+   "outputs": [
+    "repo/snapshots/funding_oi_bank.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-fundingoi.timer",
+   "kind": "timer",
+   "description": "Obsidian H-343 funding/OI 5-minute bank (timer)",
+   "schedule": {
+    "OnCalendar": [
+     "*-*-* *:0/5:00"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/funding_oi_bank.py",
+   "exec_start_note": "ExecStart of companion service obsidian-fundingoi.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/funding_oi_bank.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 14:45:00 UTC",
+   "outputs": [
+    "repo/snapshots/funding_oi_bank.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-funnel.service",
+   "kind": "service",
+   "description": "Obsidian Desk \u2014 THE REFRESHED GATE FUNNEL (H-169)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "1G",
+   "memory_max_bytes": 1073741824,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/funnel.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/funnel.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "UNKNOWN",
+   "outputs": [
+    "snapshots/gate_funnel.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-funnel.timer",
+   "kind": "timer",
+   "description": "Run THE REFRESHED GATE FUNNEL on the 1st, 08:10 UTC",
+   "schedule": {
+    "OnCalendar": [
+     "*-*-01 08:10:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/funnel.py",
+   "exec_start_note": "ExecStart of companion service obsidian-funnel.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/funnel.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "UNKNOWN",
+   "outputs": [
+    "snapshots/gate_funnel.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-fx.service",
+   "kind": "service",
+   "description": "Obsidian forex bar pull (round 12)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "268435456 (from systemctl show \u2014 set by a drop-in, not the unit file)",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/fx_pull.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/fx_pull.py",
+   "working_directory": null,
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 14:05:00 UTC",
+   "outputs": "UNKNOWN",
+   "outputs_unknown": true
+  },
+  {
+   "unit": "obsidian-fx.timer",
+   "kind": "timer",
+   "description": "Obsidian forex bar pull (round 12) timer",
+   "schedule": {
+    "OnCalendar": [
+     "*-*-* *:05:00"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/fx_pull.py",
+   "exec_start_note": "ExecStart of companion service obsidian-fx.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/fx_pull.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 14:05:00 UTC",
+   "outputs": "UNKNOWN",
+   "outputs_unknown": true
+  },
+  {
+   "unit": "obsidian-fxstream.service",
+   "kind": "service",
+   "description": "Obsidian Desk \u2014 FOREX live stream recorder (Finnhub websocket, H-222)",
+   "schedule": "long-running (Restart=always)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/fx_stream.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/fx_stream.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "active",
+   "sub_state": "running",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 14:23:55 UTC",
+   "outputs": [
+    "repo/snapshots/fx_stream_state.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-ghost.service",
+   "kind": "service",
+   "description": "Obsidian Desk GHOST engine \u2014 untouched clone (round 9 #19)",
+   "schedule": "long-running (Restart=always)",
+   "memory_max": "419430400 (from systemctl show \u2014 set by a drop-in, not the unit file)",
+   "memory_max_bytes": 419430400,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/engine.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/engine.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "active",
+   "sub_state": "running",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 06:26:17 UTC",
+   "outputs": [
+    "repo/snapshots/trend_weather.json",
+    "snapshots/borrow.json",
+    "snapshots/cycle_recent.json",
+    "snapshots/daytypes.json",
+    "snapshots/gate/BASISXWIDE.json",
+    "snapshots/gate/MAKERWIDE.json",
+    "snapshots/gate/WIDEFENCE50.json",
+    "snapshots/gate/WIDESMALL.json",
+    "snapshots/gate/fleet.json",
+    "snapshots/oracle.json",
+    "snapshots/tail.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-ghostfleet-monthly.service",
+   "kind": "service",
+   "description": "Obsidian Desk GHOST FLEET monthly clone + divergence (H-136, round 21)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/ghostfleet.py both",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/ghostfleet.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "UNKNOWN",
+   "outputs": [
+    "snapshots/ghostfleet.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-ghostfleet.service",
+   "kind": "service",
+   "description": "Obsidian Desk GHOST FLEET engine \u2014 frozen monthly clone (H-136, round 21)",
+   "schedule": "long-running (Restart=always)",
+   "memory_max": "400M",
+   "memory_max_bytes": 419430400,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/ghostfleet/2026-12/engine.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/ghostfleet/2026-12/engine.py",
+   "working_directory": "/opt/obsidian-engine/ghostfleet/2026-12",
+   "active_state": "active",
+   "sub_state": "running",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 06:26:17 UTC",
+   "outputs": [
+    "snapshots/borrow.json",
+    "snapshots/cycle_recent.json",
+    "snapshots/daytypes.json",
+    "snapshots/gate/fleet.json",
+    "snapshots/oracle.json",
+    "snapshots/tail.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-ghostfleet.timer",
+   "kind": "timer",
+   "description": "Monthly ghost fleet clone (1st 07:50 UTC)",
+   "schedule": {
+    "OnCalendar": [
+     "*-*-01 07:50:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/ghostfleet.py both",
+   "exec_start_note": "ExecStart of companion service obsidian-ghostfleet-monthly.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/ghostfleet.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "UNKNOWN",
+   "outputs": [
+    "snapshots/ghostfleet.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-ghoststatus.service",
+   "kind": "service",
+   "description": "Obsidian ghost status, daily 06:45 UTC",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "536870912 (from systemctl show \u2014 set by a drop-in, not the unit file)",
+   "memory_max_bytes": 536870912,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/ghost_status.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/ghost_status.py",
+   "working_directory": null,
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 06:45:00 UTC",
+   "outputs": [
+    "snapshots/ghost.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-ghoststatus.timer",
+   "kind": "timer",
+   "description": "Obsidian ghost status, daily 06:45 UTC",
+   "schedule": {
+    "OnCalendar": [
+     "*-*-* 06:45:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/ghost_status.py",
+   "exec_start_note": "ExecStart of companion service obsidian-ghoststatus.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/ghost_status.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 06:45:00 UTC",
+   "outputs": [
+    "snapshots/ghost.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-gitgc.service",
+   "kind": "service",
+   "description": "Obsidian Desk \u2014 scheduled git gc for both push repos (H-347)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "1073741824",
+   "memory_max_bytes": 1073741824,
+   "exec_start": "/opt/obsidian-engine/git_gc.sh",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/git_gc.sh",
+   "working_directory": null,
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 14:38:00 UTC",
+   "outputs": "UNKNOWN",
+   "outputs_unknown": true
+  },
+  {
+   "unit": "obsidian-gitgc.timer",
+   "kind": "timer",
+   "description": "Obsidian Desk \u2014 hourly git gc for both push repos (H-347)",
+   "schedule": {
+    "OnCalendar": [
+     "*-*-* *:08,38:00"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/opt/obsidian-engine/git_gc.sh",
+   "exec_start_note": "ExecStart of companion service obsidian-gitgc.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/git_gc.sh",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 14:38:00 UTC",
+   "outputs": "UNKNOWN",
+   "outputs_unknown": true
+  },
+  {
+   "unit": "obsidian-graveyard.service",
+   "kind": "service",
+   "description": "Obsidian Desk - the graveyard audit (H-186)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/graveyard.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/graveyard.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 07:05:00 UTC",
+   "outputs": [
+    "snapshots/graveyard.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-graveyard.timer",
+   "kind": "timer",
+   "description": "the graveyard audit (H-186)",
+   "schedule": {
+    "OnCalendar": [
+     "*-*-* 07:05:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/graveyard.py",
+   "exec_start_note": "ExecStart of companion service obsidian-graveyard.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/graveyard.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 07:05:00 UTC",
+   "outputs": [
+    "snapshots/graveyard.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-halflife.service",
+   "kind": "service",
+   "description": "Obsidian Desk - half-life map (H-233)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/halflife.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/halflife.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 08:12:00 UTC",
+   "outputs": [
+    "repo/snapshots/half_life.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-halflife.timer",
+   "kind": "timer",
+   "description": "Daily half-life map (08:12 UTC)",
+   "schedule": {
+    "OnCalendar": [
+     "*-*-* 08:12:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/halflife.py",
+   "exec_start_note": "ExecStart of companion service obsidian-halflife.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/halflife.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 08:12:00 UTC",
+   "outputs": [
+    "repo/snapshots/half_life.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-hashchain.service",
+   "kind": "service",
+   "description": "Obsidian Desk hash-chained daily record",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "268435456 (from systemctl show \u2014 set by a drop-in, not the unit file)",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/hashchain.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/hashchain.py",
+   "working_directory": null,
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 06:10:00 UTC",
+   "outputs": [
+    "snapshots/hashchain.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-hashchain.timer",
+   "kind": "timer",
+   "description": "Daily hash chain for Obsidian Desk",
+   "schedule": {
+    "OnCalendar": [
+     "*-*-* 06:10:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/hashchain.py",
+   "exec_start_note": "ExecStart of companion service obsidian-hashchain.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/hashchain.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 06:10:00 UTC",
+   "outputs": [
+    "snapshots/hashchain.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-hyperliquid.service",
+   "kind": "service",
+   "description": "Obsidian Desk - hyperliquid (round 37)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/hyperliquid_watch.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/hyperliquid_watch.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 12:15:00 UTC",
+   "outputs": [
+    "snapshots/hyperliquid.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-hyperliquid.timer",
+   "kind": "timer",
+   "description": "Round 37 timer - hyperliquid",
+   "schedule": {
+    "OnCalendar": [
+     "*-*-* 00,04,08,12,16,20:15:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/hyperliquid_watch.py",
+   "exec_start_note": "ExecStart of companion service obsidian-hyperliquid.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/hyperliquid_watch.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 12:15:00 UTC",
+   "outputs": [
+    "snapshots/hyperliquid.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-intakefeed.service",
+   "kind": "service",
+   "description": "Obsidian Desk - home page alive builder: intake feed, sources board, edges forming (site v6.51)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/intake_feed.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/intake_feed.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 14:47:07 UTC",
+   "outputs": [
+    "repo/snapshots/intake_feed.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-intakefeed.timer",
+   "kind": "timer",
+   "description": "Home page alive builder (every 1 min)",
+   "schedule": {
+    "OnUnitActiveSec": [
+     "1min"
+    ],
+    "OnBootSec": [
+     "1min"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/intake_feed.py",
+   "exec_start_note": "ExecStart of companion service obsidian-intakefeed.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/intake_feed.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 14:47:07 UTC",
+   "outputs": [
+    "repo/snapshots/intake_feed.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-ivranksell.service",
+   "kind": "service",
+   "description": "Obsidian IV-rank vol seller (round 24, H-145)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/ivranksell.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/ivranksell.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 07:10:00 UTC",
+   "outputs": [
+    "repo/snapshots/volindex.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-ivranksell.timer",
+   "kind": "timer",
+   "description": "Daily IV-rank vol seller",
+   "schedule": {
+    "OnCalendar": [
+     "*-*-* 07:10:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/ivranksell.py",
+   "exec_start_note": "ExecStart of companion service obsidian-ivranksell.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/ivranksell.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 07:10:00 UTC",
+   "outputs": [
+    "repo/snapshots/volindex.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-lastmile.service",
+   "kind": "service",
+   "description": "Obsidian last-mile prediction ledger (round 24, H-146)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/lastmile.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/lastmile.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 06:50:01 UTC",
+   "outputs": [
+    "repo/snapshots/lastmile.json",
+    "snapshots/lastmile.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-lastmile.timer",
+   "kind": "timer",
+   "description": "Daily last-mile prediction",
+   "schedule": {
+    "OnCalendar": [
+     "*-*-* 06:50:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/lastmile.py",
+   "exec_start_note": "ExecStart of companion service obsidian-lastmile.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/lastmile.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 06:50:01 UTC",
+   "outputs": [
+    "repo/snapshots/lastmile.json",
+    "snapshots/lastmile.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-lazy.service",
+   "kind": "service",
+   "description": "Obsidian Desk \u2014 the lazy hurdle (weekly)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/lazy.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/lazy.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Wed 2026-12-02 21:57:15 UTC",
+   "outputs": [
+    "snapshots/lazy.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-lazy.timer",
+   "kind": "timer",
+   "description": "Weekly lazy hurdle (Mon 07:15 UTC)",
+   "schedule": {
+    "OnCalendar": [
+     "Mon *-*-* 07:15:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/lazy.py",
+   "exec_start_note": "ExecStart of companion service obsidian-lazy.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/lazy.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "UNKNOWN",
+   "outputs": [
+    "snapshots/lazy.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-leadlag.service",
+   "kind": "service",
+   "description": "Obsidian lead-lag map, daily 06:35 UTC",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "536870912 (from systemctl show \u2014 set by a drop-in, not the unit file)",
+   "memory_max_bytes": 536870912,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/leadlag.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/leadlag.py",
+   "working_directory": null,
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 06:35:04 UTC",
+   "outputs": [
+    "snapshots/leadlag.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-leadlag.timer",
+   "kind": "timer",
+   "description": "Obsidian lead-lag map, daily 06:35 UTC",
+   "schedule": {
+    "OnCalendar": [
+     "*-*-* 06:35:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/leadlag.py",
+   "exec_start_note": "ExecStart of companion service obsidian-leadlag.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/leadlag.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 06:35:04 UTC",
+   "outputs": [
+    "snapshots/leadlag.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-liq2.service",
+   "kind": "service",
+   "description": "Obsidian Desk - the rebuilt liquidation measurement (H-176)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/liq2.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/liq2.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 07:30:00 UTC",
+   "outputs": [
+    "snapshots/gate/LIQ2.json",
+    "snapshots/liq2.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-liq2.timer",
+   "kind": "timer",
+   "description": "Daily liq2 (07:30 UTC)",
+   "schedule": {
+    "OnCalendar": [
+     "*-*-* 07:30:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/liq2.py",
+   "exec_start_note": "ExecStart of companion service obsidian-liq2.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/liq2.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 07:30:00 UTC",
+   "outputs": [
+    "snapshots/gate/LIQ2.json",
+    "snapshots/liq2.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-magnet.service",
+   "kind": "service",
+   "description": "Obsidian magnet level builder",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "268435456 (from systemctl show \u2014 set by a drop-in, not the unit file)",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/magnet.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/magnet.py",
+   "working_directory": null,
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 06:15:00 UTC",
+   "outputs": "UNKNOWN",
+   "outputs_unknown": true
+  },
+  {
+   "unit": "obsidian-magnet.timer",
+   "kind": "timer",
+   "description": "Obsidian magnet level builder (timer)",
+   "schedule": {
+    "OnCalendar": [
+     "*-*-* 06:15:00"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/magnet.py",
+   "exec_start_note": "ExecStart of companion service obsidian-magnet.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/magnet.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 06:15:00 UTC",
+   "outputs": "UNKNOWN",
+   "outputs_unknown": true
+  },
+  {
+   "unit": "obsidian-makerfill.service",
+   "kind": "service",
+   "description": "Obsidian Desk - maker fill-reality audit (H-240)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/maker_fill_reality.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/maker_fill_reality.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 06:52:00 UTC",
+   "outputs": [
+    "repo/snapshots/maker_fill_reality.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-makerfill.timer",
+   "kind": "timer",
+   "description": "Maker fill-reality audit (daily 06:52 UTC)",
+   "schedule": {
+    "OnCalendar": [
+     "*-*-* 06:52:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/maker_fill_reality.py",
+   "exec_start_note": "ExecStart of companion service obsidian-makerfill.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/maker_fill_reality.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 06:52:00 UTC",
+   "outputs": [
+    "repo/snapshots/maker_fill_reality.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-makerwide.service",
+   "kind": "service",
+   "description": "Obsidian Desk - Maker-wide card refresh (H-201)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/makerwide_refresh.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/makerwide_refresh.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 14:00:00 UTC",
+   "outputs": [
+    "snapshots/maker_wide.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-makerwide.timer",
+   "kind": "timer",
+   "description": "Maker-wide card refresh (H-201) (hourly)",
+   "schedule": {
+    "OnCalendar": [
+     "hourly"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/makerwide_refresh.py",
+   "exec_start_note": "ExecStart of companion service obsidian-makerwide.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/makerwide_refresh.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 14:00:00 UTC",
+   "outputs": [
+    "snapshots/maker_wide.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-metalsstream.service",
+   "kind": "service",
+   "description": "Obsidian metals stream (Bybit v5 BBO: XAU/XAG perp, XAUT/PAXG spot)",
+   "schedule": "long-running (Restart=always)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/metals_stream.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/metals_stream.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "active",
+   "sub_state": "running",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 06:26:16 UTC",
+   "outputs": [
+    "repo/snapshots/metals_state.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-mirror.service",
+   "kind": "service",
+   "description": "Obsidian mirror-fleet daily replay check",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "536870912 (from systemctl show \u2014 set by a drop-in, not the unit file)",
+   "memory_max_bytes": 536870912,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/mirror_check.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/mirror_check.py",
+   "working_directory": null,
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 05:40:03 UTC",
+   "outputs": [
+    "snapshots/mirror.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-mirror.timer",
+   "kind": "timer",
+   "description": "Daily mirror check 05:40 UTC",
+   "schedule": {
+    "OnCalendar": [
+     "*-*-* 05:40:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/mirror_check.py",
+   "exec_start_note": "ExecStart of companion service obsidian-mirror.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/mirror_check.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 05:40:03 UTC",
+   "outputs": [
+    "snapshots/mirror.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-mirrors.service",
+   "kind": "service",
+   "description": "Obsidian Desk - the anti-book mirror check (H-188)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/mirror_books.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/mirror_books.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 07:10:00 UTC",
+   "outputs": [
+    "snapshots/mirrors.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-mirrors.timer",
+   "kind": "timer",
+   "description": "the anti-book mirror check (H-188)",
+   "schedule": {
+    "OnCalendar": [
+     "*-*-* 07:10:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/mirror_books.py",
+   "exec_start_note": "ExecStart of companion service obsidian-mirrors.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/mirror_books.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 07:10:00 UTC",
+   "outputs": [
+    "snapshots/mirrors.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-mood.service",
+   "kind": "service",
+   "description": "Obsidian Desk \u2014 MARKET MOOD daily sensor (round 20, H-133; accrues only)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/mood.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/mood.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 06:40:00 UTC",
+   "outputs": [
+    "snapshots/market_mood.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-mood.timer",
+   "kind": "timer",
+   "description": "Run MARKET MOOD daily 06:40 UTC",
+   "schedule": {
+    "OnCalendar": [
+     "*-*-* 06:40:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/mood.py",
+   "exec_start_note": "ExecStart of companion service obsidian-mood.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/mood.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 06:40:00 UTC",
+   "outputs": [
+    "snapshots/market_mood.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-northstar.service",
+   "kind": "service",
+   "description": "Obsidian Desk - The North Star (H-231) aim + distance artefact",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/northstar.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/northstar.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 14:00:00 UTC",
+   "outputs": "UNKNOWN",
+   "outputs_unknown": true
+  },
+  {
+   "unit": "obsidian-northstar.timer",
+   "kind": "timer",
+   "description": "The North Star (H-231) (hourly)",
+   "schedule": {
+    "OnCalendar": [
+     "hourly"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/northstar.py",
+   "exec_start_note": "ExecStart of companion service obsidian-northstar.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/northstar.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 14:00:00 UTC",
+   "outputs": "UNKNOWN",
+   "outputs_unknown": true
+  },
+  {
+   "unit": "obsidian-obituaries.service",
+   "kind": "service",
+   "description": "Obsidian obituaries renderer, daily 06:55 UTC",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "268435456 (from systemctl show \u2014 set by a drop-in, not the unit file)",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/obituary_render.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/obituary_render.py",
+   "working_directory": null,
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 06:55:00 UTC",
+   "outputs": [
+    "snapshots/appeals.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-obituaries.timer",
+   "kind": "timer",
+   "description": "Obsidian obituaries renderer, daily 06:55 UTC",
+   "schedule": {
+    "OnCalendar": [
+     "*-*-* 06:55:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/obituary_render.py",
+   "exec_start_note": "ExecStart of companion service obsidian-obituaries.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/obituary_render.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 06:55:00 UTC",
+   "outputs": [
+    "snapshots/appeals.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-onchain.service",
+   "kind": "service",
+   "description": "Obsidian exchange-flow recorder",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "268435456 (from systemctl show \u2014 set by a drop-in, not the unit file)",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/onchain.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/onchain.py",
+   "working_directory": null,
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Thu 2026-12-03 23:45:00 UTC",
+   "outputs": [
+    "repo/snapshots/onchain.json",
+    "snapshots/onchain.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-onchain.timer",
+   "kind": "timer",
+   "description": "Obsidian exchange-flow recorder (timer)",
+   "schedule": {
+    "OnCalendar": [
+     "*-*-* 23:45:00"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/onchain.py",
+   "exec_start_note": "ExecStart of companion service obsidian-onchain.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/onchain.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Thu 2026-12-03 23:45:00 UTC",
+   "outputs": [
+    "repo/snapshots/onchain.json",
+    "snapshots/onchain.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-optionsdaily.service",
+   "kind": "service",
+   "description": "Obsidian H-344 options chain daily snapshot (01:00 UTC)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/options_chain_daily.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/options_chain_daily.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 14:30:04 UTC",
+   "outputs": [
+    "repo/snapshots/options_chain_daily.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-optionsdaily.timer",
+   "kind": "timer",
+   "description": "Obsidian H-344 options chain daily snapshot (01:00 UTC) (timer)",
+   "schedule": {
+    "OnCalendar": [
+     "*-*-* 01:00:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/options_chain_daily.py",
+   "exec_start_note": "ExecStart of companion service obsidian-optionsdaily.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/options_chain_daily.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "UNKNOWN",
+   "outputs": [
+    "repo/snapshots/options_chain_daily.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-oracle.service",
+   "kind": "service",
+   "description": "Obsidian oracle table, Mondays 06:05 UTC",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "268435456 (from systemctl show \u2014 set by a drop-in, not the unit file)",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/oracle.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/oracle.py",
+   "working_directory": null,
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Wed 2026-12-02 16:24:10 UTC",
+   "outputs": [
+    "snapshots/oracle.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-oracle.timer",
+   "kind": "timer",
+   "description": "Obsidian oracle table, Mondays 06:05 UTC",
+   "schedule": {
+    "OnCalendar": [
+     "Mon *-*-* 06:05:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/oracle.py",
+   "exec_start_note": "ExecStart of companion service obsidian-oracle.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/oracle.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "UNKNOWN",
+   "outputs": [
+    "snapshots/oracle.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-overlap.service",
+   "kind": "service",
+   "description": "Obsidian Desk \u2014 OVERLAP WATCH carry-family audit (round 17 #6, report only)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/overlap.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/overlap.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Wed 2026-12-02 20:54:30 UTC",
+   "outputs": [
+    "snapshots/overlap.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-overlap.timer",
+   "kind": "timer",
+   "description": "Run OVERLAP WATCH Mondays 06:50 UTC",
+   "schedule": {
+    "OnCalendar": [
+     "Mon *-*-* 06:50:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/overlap.py",
+   "exec_start_note": "ExecStart of companion service obsidian-overlap.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/overlap.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "UNKNOWN",
+   "outputs": [
+    "snapshots/overlap.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-overseergrade.service",
+   "kind": "service",
+   "description": "Obsidian Desk - overseergrade (round 37)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/overseer_grade.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/overseer_grade.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "UNKNOWN",
+   "outputs": [
+    "snapshots/overseer_grade.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-overseergrade.timer",
+   "kind": "timer",
+   "description": "Round 37 timer - overseergrade",
+   "schedule": {
+    "OnCalendar": [
+     "*-*-01 08:05:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/overseer_grade.py",
+   "exec_start_note": "ExecStart of companion service obsidian-overseergrade.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/overseer_grade.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "UNKNOWN",
+   "outputs": [
+    "snapshots/overseer_grade.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-ownerhalt.service",
+   "kind": "service",
+   "description": "Obsidian owner-switch sync (round 9 #17)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "268435456 (from systemctl show \u2014 set by a drop-in, not the unit file)",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/opt/obsidian-engine/ownerhalt_sync.sh",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/ownerhalt_sync.sh",
+   "working_directory": null,
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 14:47:27 UTC",
+   "outputs": "UNKNOWN",
+   "outputs_unknown": true
+  },
+  {
+   "unit": "obsidian-ownerhalt.timer",
+   "kind": "timer",
+   "description": "Obsidian owner-switch sync, every minute",
+   "schedule": {
+    "OnUnitActiveSec": [
+     "60s"
+    ],
+    "OnBootSec": [
+     "30s"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/opt/obsidian-engine/ownerhalt_sync.sh",
+   "exec_start_note": "ExecStart of companion service obsidian-ownerhalt.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/ownerhalt_sync.sh",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 14:47:27 UTC",
+   "outputs": "UNKNOWN",
+   "outputs_unknown": true
+  },
+  {
+   "unit": "obsidian-poison.service",
+   "kind": "service",
+   "description": "Obsidian poison drill, monthly 1st 07:10 UTC (sandbox only)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "268435456 (from systemctl show \u2014 set by a drop-in, not the unit file)",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/poison_drill.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/poison_drill.py",
+   "working_directory": null,
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Wed 2026-12-02 16:28:14 UTC",
+   "outputs": [
+    "snapshots/poison_drill.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-poison.timer",
+   "kind": "timer",
+   "description": "Obsidian poison drill, monthly 1st 07:10 UTC",
+   "schedule": {
+    "OnCalendar": [
+     "*-*-01 07:10:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/poison_drill.py",
+   "exec_start_note": "ExecStart of companion service obsidian-poison.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/poison_drill.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "UNKNOWN",
+   "outputs": [
+    "snapshots/poison_drill.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-polymake.service",
+   "kind": "service",
+   "description": "Obsidian POLYMAKE (paper Polymarket quoting simulation)",
+   "schedule": "long-running (Restart=always)",
+   "memory_max": "268435456 (from systemctl show \u2014 set by a drop-in, not the unit file)",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/polymake.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/polymake.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "active",
+   "sub_state": "running",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 06:26:16 UTC",
+   "outputs": "UNKNOWN",
+   "outputs_unknown": true
+  },
+  {
+   "unit": "obsidian-powder.service",
+   "kind": "service",
+   "description": "Obsidian stablecoin powder record (round 12)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "268435456 (from systemctl show \u2014 set by a drop-in, not the unit file)",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/powder.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/powder.py",
+   "working_directory": null,
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Thu 2026-12-03 23:50:00 UTC",
+   "outputs": [
+    "snapshots/powder.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-powder.timer",
+   "kind": "timer",
+   "description": "Obsidian stablecoin powder record (round 12) timer",
+   "schedule": {
+    "OnCalendar": [
+     "*-*-* 23:50:00"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/powder.py",
+   "exec_start_note": "ExecStart of companion service obsidian-powder.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/powder.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Thu 2026-12-03 23:50:00 UTC",
+   "outputs": [
+    "snapshots/powder.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-predict.service",
+   "kind": "service",
+   "description": "Obsidian weekly prediction, Mondays 05:55 UTC",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "536870912 (from systemctl show \u2014 set by a drop-in, not the unit file)",
+   "memory_max_bytes": 536870912,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/predict.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/predict.py",
+   "working_directory": null,
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Wed 2026-12-02 15:51:18 UTC",
+   "outputs": [
+    "snapshots/weekly_prediction.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-predict.timer",
+   "kind": "timer",
+   "description": "Obsidian weekly prediction, Mondays 05:55 UTC",
+   "schedule": {
+    "OnCalendar": [
+     "Mon *-*-* 05:55:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/predict.py",
+   "exec_start_note": "ExecStart of companion service obsidian-predict.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/predict.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "UNKNOWN",
+   "outputs": [
+    "snapshots/weekly_prediction.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-predstream.service",
+   "kind": "service",
+   "description": "Obsidian prediction-market stream recorder (H-221 Polymarket)",
+   "schedule": "long-running (Restart=always)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/pred_stream.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/pred_stream.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "active",
+   "sub_state": "running",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 06:26:16 UTC",
+   "outputs": [
+    "repo/snapshots/prediction_state.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-proofspeed.service",
+   "kind": "service",
+   "description": "Obsidian Desk - the proof-speed boards (H-175)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/proofspeed.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/proofspeed.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 07:40:00 UTC",
+   "outputs": [
+    "snapshots/proofspeed.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-proofspeed.timer",
+   "kind": "timer",
+   "description": "Daily proofspeed (07:40 UTC)",
+   "schedule": {
+    "OnCalendar": [
+     "*-*-* 07:40:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/proofspeed.py",
+   "exec_start_note": "ExecStart of companion service obsidian-proofspeed.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/proofspeed.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 07:40:00 UTC",
+   "outputs": [
+    "snapshots/proofspeed.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-push.service",
+   "kind": "service",
+   "description": "Push Obsidian Desk feeds to GitHub",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "536870912 (from systemctl show \u2014 set by a drop-in, not the unit file)",
+   "memory_max_bytes": 536870912,
+   "exec_start": "/opt/obsidian-engine/push_feeds.sh",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/push_feeds.sh",
+   "working_directory": null,
+   "active_state": "activating",
+   "sub_state": "start",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 14:47:45 UTC",
+   "outputs": "UNKNOWN",
+   "outputs_unknown": true
+  },
+  {
+   "unit": "obsidian-push.timer",
+   "kind": "timer",
+   "description": "Push Obsidian Desk feeds every 45 seconds",
+   "schedule": {
+    "OnUnitActiveSec": [
+     "45s"
+    ],
+    "OnBootSec": [
+     "2min"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/opt/obsidian-engine/push_feeds.sh",
+   "exec_start_note": "ExecStart of companion service obsidian-push.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/push_feeds.sh",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "running",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 14:47:45 UTC",
+   "outputs": "UNKNOWN",
+   "outputs_unknown": true
+  },
+  {
+   "unit": "obsidian-quarterlyrec.service",
+   "kind": "service",
+   "description": "Obsidian quarterly futures basis recorder (H-295)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/quarterly_recorder.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/quarterly_recorder.py",
+   "working_directory": null,
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 14:07:00 UTC",
+   "outputs": [
+    "repo/snapshots/quarterly_basis.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-quarterlyrec.timer",
+   "kind": "timer",
+   "description": "Obsidian quarterly futures basis recorder (timer)",
+   "schedule": {
+    "OnCalendar": [
+     "*-*-* *:07:00"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/quarterly_recorder.py",
+   "exec_start_note": "ExecStart of companion service obsidian-quarterlyrec.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/quarterly_recorder.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 14:07:00 UTC",
+   "outputs": [
+    "repo/snapshots/quarterly_basis.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-recorder.service",
+   "kind": "service",
+   "description": "Obsidian Desk tape recorder (prices + liquidations)",
+   "schedule": "long-running (Restart=always)",
+   "memory_max": "471859200 (from systemctl show \u2014 set by a drop-in, not the unit file)",
+   "memory_max_bytes": 471859200,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/recorder.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/recorder.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "active",
+   "sub_state": "running",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 14:30:39 UTC",
+   "outputs": "UNKNOWN",
+   "outputs_unknown": true
+  },
+  {
+   "unit": "obsidian-referee.service",
+   "kind": "service",
+   "description": "Obsidian referee (round 12)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "268435456 (from systemctl show \u2014 set by a drop-in, not the unit file)",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/referee.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/referee.py",
+   "working_directory": null,
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "UNKNOWN",
+   "outputs": [
+    "snapshots/deployments.json",
+    "snapshots/referee.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-referee.timer",
+   "kind": "timer",
+   "description": "Obsidian referee (round 12) timer",
+   "schedule": {
+    "OnCalendar": [
+     "Mon *-*-* 06:45:00"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/referee.py",
+   "exec_start_note": "ExecStart of companion service obsidian-referee.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/referee.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "UNKNOWN",
+   "outputs": [
+    "snapshots/deployments.json",
+    "snapshots/referee.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-refusals.service",
+   "kind": "service",
+   "description": "Obsidian Desk Missed-Opportunity Ledger (H-209, WIDE refusal recorder)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/refusal_recorder.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/refusal_recorder.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 14:45:47 UTC",
+   "outputs": "UNKNOWN",
+   "outputs_unknown": true
+  },
+  {
+   "unit": "obsidian-refusals.timer",
+   "kind": "timer",
+   "description": "Run the Missed-Opportunity Ledger every 5 minutes",
+   "schedule": {
+    "OnUnitActiveSec": [
+     "5min"
+    ],
+    "OnBootSec": [
+     "2min"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/refusal_recorder.py",
+   "exec_start_note": "ExecStart of companion service obsidian-refusals.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/refusal_recorder.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 14:45:47 UTC",
+   "outputs": "UNKNOWN",
+   "outputs_unknown": true
+  },
+  {
+   "unit": "obsidian-reportcard.service",
+   "kind": "service",
+   "description": "Obsidian Desk \u2014 THE OVERSEER'S REPORT CARD monthly grading (shelf-two #38)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/report_card.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/report_card.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Wed 2026-12-02 21:13:15 UTC",
+   "outputs": [
+    "snapshots/report_card.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-reportcard.timer",
+   "kind": "timer",
+   "description": "Run THE OVERSEER'S REPORT CARD on the 1st, 07:30 UTC",
+   "schedule": {
+    "OnCalendar": [
+     "*-*-01 07:30:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/report_card.py",
+   "exec_start_note": "ExecStart of companion service obsidian-reportcard.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/report_card.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "UNKNOWN",
+   "outputs": [
+    "snapshots/report_card.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-retentionaudit.service",
+   "kind": "service",
+   "description": "Obsidian H-346 monthly tape-retention audit",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/tape_retention_audit.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/tape_retention_audit.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 14:31:25 UTC",
+   "outputs": [
+    "repo/snapshots/tape_retention_audit.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-retentionaudit.timer",
+   "kind": "timer",
+   "description": "Obsidian H-346 monthly tape-retention audit (timer)",
+   "schedule": {
+    "OnCalendar": [
+     "*-*-01 06:10:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/tape_retention_audit.py",
+   "exec_start_note": "ExecStart of companion service obsidian-retentionaudit.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/tape_retention_audit.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "UNKNOWN",
+   "outputs": [
+    "repo/snapshots/tape_retention_audit.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-retirement.service",
+   "kind": "service",
+   "description": "Obsidian Desk \u2014 the retirement audit (H-151/H-152)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/retirement.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/retirement.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 07:15:01 UTC",
+   "outputs": [
+    "snapshots/retirement.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-retirement.timer",
+   "kind": "timer",
+   "description": "Daily retirement audit (07:15 UTC)",
+   "schedule": {
+    "OnCalendar": [
+     "*-*-* 07:15:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/retirement.py",
+   "exec_start_note": "ExecStart of companion service obsidian-retirement.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/retirement.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 07:15:01 UTC",
+   "outputs": [
+    "snapshots/retirement.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-risknumber.service",
+   "kind": "service",
+   "description": "Obsidian Desk - the live combined-risk number (H-190)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/combined_risk.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/combined_risk.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 14:43:42 UTC",
+   "outputs": [
+    "snapshots/combined_risk.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-risknumber.timer",
+   "kind": "timer",
+   "description": "Combined-risk number (every 5 min)",
+   "schedule": {
+    "OnUnitActiveSec": [
+     "5min"
+    ],
+    "OnBootSec": [
+     "2min"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/combined_risk.py",
+   "exec_start_note": "ExecStart of companion service obsidian-risknumber.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/combined_risk.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 14:43:42 UTC",
+   "outputs": [
+    "snapshots/combined_risk.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-seatregret.service",
+   "kind": "service",
+   "description": "Obsidian Desk - Seat regret report (H-235)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/seat_regret.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/seat_regret.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 05:19:21 UTC",
+   "outputs": [
+    "opt/obsidian-engine/repo/snapshots/seat_regret.json",
+    "snapshots/seat_regret.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-seatregret.timer",
+   "kind": "timer",
+   "description": "Seat regret report (H-235) (weekly, Mondays 07:55 UTC)",
+   "schedule": {
+    "OnCalendar": [
+     "Mon *-*-* 07:55:00"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/seat_regret.py",
+   "exec_start_note": "ExecStart of companion service obsidian-seatregret.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/seat_regret.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "UNKNOWN",
+   "outputs": [
+    "opt/obsidian-engine/repo/snapshots/seat_regret.json",
+    "snapshots/seat_regret.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-secondbooks.service",
+   "kind": "service",
+   "description": "Obsidian Desk \u2014 second-market forward books (H-305: FX + prediction paper wallets)",
+   "schedule": "long-running (Restart=always)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/second_books.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/second_books.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "active",
+   "sub_state": "running",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 14:02:21 UTC",
+   "outputs": [
+    "snapshots/second_market_wallets.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-shadowhedge.service",
+   "kind": "service",
+   "description": "Obsidian shadowhedge index (monthly)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "268435456 (from systemctl show \u2014 set by a drop-in, not the unit file)",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/allocator.py monthly",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/allocator.py",
+   "working_directory": null,
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Wed 2026-12-02 16:59:36 UTC",
+   "outputs": [
+    "snapshots/allocator.json",
+    "snapshots/allocator_ew.json",
+    "snapshots/balances.json",
+    "snapshots/shadowhedge.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-shadowhedge.timer",
+   "kind": "timer",
+   "description": "Obsidian shadowhedge index (timer)",
+   "schedule": {
+    "OnCalendar": [
+     "*-*-01 06:12:00"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/allocator.py monthly",
+   "exec_start_note": "ExecStart of companion service obsidian-shadowhedge.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/allocator.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "UNKNOWN",
+   "outputs": [
+    "snapshots/allocator.json",
+    "snapshots/allocator_ew.json",
+    "snapshots/balances.json",
+    "snapshots/shadowhedge.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-slotauction.service",
+   "kind": "service",
+   "description": "Obsidian Desk - Slot auction card refresh (H-203)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/slotauction_refresh.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/slotauction_refresh.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 14:00:00 UTC",
+   "outputs": [
+    "snapshots/slot_auction.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-slotauction.timer",
+   "kind": "timer",
+   "description": "Slot auction card refresh (H-203) (hourly)",
+   "schedule": {
+    "OnCalendar": [
+     "hourly"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/slotauction_refresh.py",
+   "exec_start_note": "ExecStart of companion service obsidian-slotauction.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/slotauction_refresh.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 14:00:00 UTC",
+   "outputs": [
+    "snapshots/slot_auction.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-snapshot.service",
+   "kind": "service",
+   "description": "Obsidian Desk hourly state snapshot",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "268435456 (from systemctl show \u2014 set by a drop-in, not the unit file)",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/opt/obsidian-engine/snapshot_state.sh",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/snapshot_state.sh",
+   "working_directory": null,
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 14:00:00 UTC",
+   "outputs": [
+    "snapshots/allocator.json",
+    "snapshots/balances.json",
+    "snapshots/shadowhedge.json",
+    "snapshots/state-latest.json",
+    "snapshots/tape_recent.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-snapshot.timer",
+   "kind": "timer",
+   "description": "Hourly Obsidian state snapshot",
+   "schedule": {
+    "OnCalendar": [
+     "hourly"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/opt/obsidian-engine/snapshot_state.sh",
+   "exec_start_note": "ExecStart of companion service obsidian-snapshot.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/snapshot_state.sh",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 14:00:00 UTC",
+   "outputs": [
+    "snapshots/allocator.json",
+    "snapshots/balances.json",
+    "snapshots/shadowhedge.json",
+    "snapshots/state-latest.json",
+    "snapshots/tape_recent.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-splitlegcorpus.service",
+   "kind": "service",
+   "description": "Obsidian Desk - SPLIT-LEG CORPUS RECORDER (H-238, Kraken spot x Hyperliquid perp hourly closes)",
+   "schedule": "long-running (Restart=always)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/splitleg_recorder.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/splitleg_recorder.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "active",
+   "sub_state": "running",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 06:26:16 UTC",
+   "outputs": [
+    "repo/snapshots/splitleg_accrual.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-stables.service",
+   "kind": "service",
+   "description": "Obsidian Desk \u2014 STABLECOIN SUPPLY daily sensor (round 20, H-133; accrues only)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/stables.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/stables.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 06:35:04 UTC",
+   "outputs": [
+    "snapshots/stable_supply.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-stables.timer",
+   "kind": "timer",
+   "description": "Run STABLECOIN SUPPLY daily 06:35 UTC",
+   "schedule": {
+    "OnCalendar": [
+     "*-*-* 06:35:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/stables.py",
+   "exec_start_note": "ExecStart of companion service obsidian-stables.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/stables.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 06:35:04 UTC",
+   "outputs": [
+    "snapshots/stable_supply.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-stakelab.service",
+   "kind": "service",
+   "description": "Obsidian stake-shape lab, Mondays 06:20 UTC",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "268435456 (from systemctl show \u2014 set by a drop-in, not the unit file)",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/stake_lab.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/stake_lab.py",
+   "working_directory": null,
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Wed 2026-12-02 16:29:04 UTC",
+   "outputs": [
+    "snapshots/stake_shapes.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-stakelab.timer",
+   "kind": "timer",
+   "description": "Obsidian stake-shape lab, Mondays 06:20 UTC",
+   "schedule": {
+    "OnCalendar": [
+     "Mon *-*-* 06:20:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/stake_lab.py",
+   "exec_start_note": "ExecStart of companion service obsidian-stakelab.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/stake_lab.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "UNKNOWN",
+   "outputs": [
+    "snapshots/stake_shapes.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-stakerace.service",
+   "kind": "service",
+   "description": "Obsidian Desk - the stake-curve race (H-197)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/stake_race.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/stake_race.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 14:28:33 UTC",
+   "outputs": [
+    "snapshots/stake_race.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-stakerace.timer",
+   "kind": "timer",
+   "description": "Stake-curve race (hourly)",
+   "schedule": {
+    "OnCalendar": [
+     "hourly"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/stake_race.py",
+   "exec_start_note": "ExecStart of companion service obsidian-stakerace.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/stake_race.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 14:00:00 UTC",
+   "outputs": [
+    "snapshots/stake_race.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-story.service",
+   "kind": "service",
+   "description": "Obsidian autobiography, Sundays 07:00 UTC",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "268435456 (from systemctl show \u2014 set by a drop-in, not the unit file)",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/story.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/story.py",
+   "working_directory": null,
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Wed 2026-12-02 16:30:19 UTC",
+   "outputs": "UNKNOWN",
+   "outputs_unknown": true
+  },
+  {
+   "unit": "obsidian-story.timer",
+   "kind": "timer",
+   "description": "Obsidian autobiography, Sundays 07:00 UTC",
+   "schedule": {
+    "OnCalendar": [
+     "Sun *-*-* 07:00:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/story.py",
+   "exec_start_note": "ExecStart of companion service obsidian-story.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/story.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "UNKNOWN",
+   "outputs": "UNKNOWN",
+   "outputs_unknown": true
+  },
+  {
+   "unit": "obsidian-stress.service",
+   "kind": "service",
+   "description": "Obsidian stress room (round 12)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "268435456 (from systemctl show \u2014 set by a drop-in, not the unit file)",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/stress.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/stress.py",
+   "working_directory": null,
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "UNKNOWN",
+   "outputs": [
+    "snapshots/stress.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-stress.timer",
+   "kind": "timer",
+   "description": "Obsidian stress room (round 12) timer",
+   "schedule": {
+    "OnCalendar": [
+     "Mon *-*-* 06:30:00"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/stress.py",
+   "exec_start_note": "ExecStart of companion service obsidian-stress.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/stress.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "UNKNOWN",
+   "outputs": [
+    "snapshots/stress.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-student.service",
+   "kind": "service",
+   "description": "Obsidian student walk-forward (round 12)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "268435456 (from systemctl show \u2014 set by a drop-in, not the unit file)",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/student.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/student.py",
+   "working_directory": null,
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "UNKNOWN",
+   "outputs": [
+    "snapshots/gate/STUDENT2.json",
+    "snapshots/gate/STUDENTLIVE.json",
+    "snapshots/student.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-student.timer",
+   "kind": "timer",
+   "description": "Obsidian student walk-forward (round 12) timer",
+   "schedule": {
+    "OnCalendar": [
+     "Mon *-*-* 06:25:00"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/student.py",
+   "exec_start_note": "ExecStart of companion service obsidian-student.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/student.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "UNKNOWN",
+   "outputs": [
+    "snapshots/gate/STUDENT2.json",
+    "snapshots/gate/STUDENTLIVE.json",
+    "snapshots/student.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-synthetic.service",
+   "kind": "service",
+   "description": "Obsidian Desk - synthetic (round 37)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "512M",
+   "memory_max_bytes": 536870912,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/synthetic_gate.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/synthetic_gate.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "UNKNOWN",
+   "outputs": [
+    "snapshots/synthetic_gate.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-synthetic.timer",
+   "kind": "timer",
+   "description": "Round 37 timer - synthetic",
+   "schedule": {
+    "OnCalendar": [
+     "*-*-01 08:20:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/synthetic_gate.py",
+   "exec_start_note": "ExecStart of companion service obsidian-synthetic.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/synthetic_gate.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "UNKNOWN",
+   "outputs": [
+    "snapshots/synthetic_gate.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-tail.service",
+   "kind": "service",
+   "description": "Obsidian cheap tail hedge (round 12)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "268435456 (from systemctl show \u2014 set by a drop-in, not the unit file)",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/tail_hedge.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/tail_hedge.py",
+   "working_directory": null,
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 07:00:01 UTC",
+   "outputs": [
+    "snapshots/tail.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-tail.timer",
+   "kind": "timer",
+   "description": "Obsidian cheap tail hedge (round 12) timer",
+   "schedule": {
+    "OnCalendar": [
+     "*-*-* 07:00:00"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/tail_hedge.py",
+   "exec_start_note": "ExecStart of companion service obsidian-tail.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/tail_hedge.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 07:00:01 UTC",
+   "outputs": [
+    "snapshots/tail.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-tapebackup.service",
+   "kind": "service",
+   "description": "Obsidian Desk \u2014 daily tape backup to repo snapshots",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "268435456 (from systemctl show \u2014 set by a drop-in, not the unit file)",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/opt/obsidian-engine/tape_backup.sh",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/tape_backup.sh",
+   "working_directory": null,
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 06:20:01 UTC",
+   "outputs": "UNKNOWN",
+   "outputs_unknown": true
+  },
+  {
+   "unit": "obsidian-tapebackup.timer",
+   "kind": "timer",
+   "description": "Daily 06:20 UTC tape backup",
+   "schedule": {
+    "OnCalendar": [
+     "*-*-* 06:20:00"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/opt/obsidian-engine/tape_backup.sh",
+   "exec_start_note": "ExecStart of companion service obsidian-tapebackup.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/tape_backup.sh",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 06:20:01 UTC",
+   "outputs": "UNKNOWN",
+   "outputs_unknown": true
+  },
+  {
+   "unit": "obsidian-testnettwin.service",
+   "kind": "service",
+   "description": "Obsidian Desk TESTNET TWIN (H-206) \u2014 paper-only mirror of BASISX-WIDE on Hyperliquid testnet public data",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/testnet_twin.py follow",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/testnet_twin.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 14:45:25 UTC",
+   "outputs": "UNKNOWN",
+   "outputs_unknown": true
+  },
+  {
+   "unit": "obsidian-testnettwin.timer",
+   "kind": "timer",
+   "description": "Run the Obsidian Desk TESTNET TWIN (H-206) every 5 minutes",
+   "schedule": {
+    "OnUnitActiveSec": [
+     "5min"
+    ],
+    "OnBootSec": [
+     "2min"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/testnet_twin.py follow",
+   "exec_start_note": "ExecStart of companion service obsidian-testnettwin.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/testnet_twin.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 14:45:25 UTC",
+   "outputs": "UNKNOWN",
+   "outputs_unknown": true
+  },
+  {
+   "unit": "obsidian-trendautopsy.service",
+   "kind": "service",
+   "description": "Obsidian Desk \u2014 TREND AUTOPSY weekly analysis (round 16 #5)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/trend_autopsy.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/trend_autopsy.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Wed 2026-12-02 20:17:12 UTC",
+   "outputs": [
+    "snapshots/referee.json",
+    "snapshots/trend_autopsy.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-trendautopsy.timer",
+   "kind": "timer",
+   "description": "Run TREND AUTOPSY weekly (Mon 06:40 UTC)",
+   "schedule": {
+    "OnCalendar": [
+     "Mon *-*-* 06:40:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/trend_autopsy.py",
+   "exec_start_note": "ExecStart of companion service obsidian-trendautopsy.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/trend_autopsy.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "UNKNOWN",
+   "outputs": [
+    "snapshots/referee.json",
+    "snapshots/trend_autopsy.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-trendportfolio.service",
+   "kind": "service",
+   "description": "Obsidian Desk \u2014 THE PORTFOLIO VERDICT (H-161)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "512M",
+   "memory_max_bytes": 536870912,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/trend_portfolio.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/trend_portfolio.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "UNKNOWN",
+   "outputs": [
+    "snapshots/trend_portfolio.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-trendportfolio.timer",
+   "kind": "timer",
+   "description": "Weekly portfolio verdict (Mon 07:55 UTC)",
+   "schedule": {
+    "OnCalendar": [
+     "Mon *-*-* 07:55:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/trend_portfolio.py",
+   "exec_start_note": "ExecStart of companion service obsidian-trendportfolio.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/trend_portfolio.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "UNKNOWN",
+   "outputs": [
+    "snapshots/trend_portfolio.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-trendweather.service",
+   "kind": "service",
+   "description": "Obsidian Desk \u2014 TREND WEATHER daily gauges (round 17 #4, observes only)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/trend_weather.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/trend_weather.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 06:30:06 UTC",
+   "outputs": [
+    "snapshots/trend_weather.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-trendweather.timer",
+   "kind": "timer",
+   "description": "Run TREND WEATHER daily 06:30 UTC",
+   "schedule": {
+    "OnCalendar": [
+     "*-*-* 06:30:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/trend_weather.py",
+   "exec_start_note": "ExecStart of companion service obsidian-trendweather.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/trend_weather.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 06:30:06 UTC",
+   "outputs": [
+    "snapshots/trend_weather.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-twin.service",
+   "kind": "service",
+   "description": "Obsidian twin scorer, daily 06:50 UTC",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "268435456 (from systemctl show \u2014 set by a drop-in, not the unit file)",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/twin.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/twin.py",
+   "working_directory": null,
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 06:50:01 UTC",
+   "outputs": [
+    "snapshots/twin.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-twin.timer",
+   "kind": "timer",
+   "description": "Obsidian twin scorer, daily 06:50 UTC",
+   "schedule": {
+    "OnCalendar": [
+     "*-*-* 06:50:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/twin.py",
+   "exec_start_note": "ExecStart of companion service obsidian-twin.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/twin.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 06:50:01 UTC",
+   "outputs": [
+    "snapshots/twin.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-unlocks.service",
+   "kind": "service",
+   "description": "Obsidian Desk - the token unlock calendar (H-177)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/unlocks_feed.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/unlocks_feed.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 06:55:00 UTC",
+   "outputs": [
+    "snapshots/unlocks.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-unlocks.timer",
+   "kind": "timer",
+   "description": "Daily unlock calendar (06:55 UTC)",
+   "schedule": {
+    "OnCalendar": [
+     "*-*-* 06:55:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/unlocks_feed.py",
+   "exec_start_note": "ExecStart of companion service obsidian-unlocks.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/unlocks_feed.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 06:55:00 UTC",
+   "outputs": [
+    "snapshots/unlocks.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-verdictcal.service",
+   "kind": "service",
+   "description": "Obsidian Desk - verdictcal (round 37)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/verdict_calendar.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/verdict_calendar.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 07:42:00 UTC",
+   "outputs": "UNKNOWN",
+   "outputs_unknown": true
+  },
+  {
+   "unit": "obsidian-verdictcal.timer",
+   "kind": "timer",
+   "description": "Round 37 timer - verdictcal",
+   "schedule": {
+    "OnCalendar": [
+     "*-*-* 07:42:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/verdict_calendar.py",
+   "exec_start_note": "ExecStart of companion service obsidian-verdictcal.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/verdict_calendar.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 07:42:00 UTC",
+   "outputs": "UNKNOWN",
+   "outputs_unknown": true
+  },
+  {
+   "unit": "obsidian-verdicts.service",
+   "kind": "service",
+   "description": "Obsidian Desk - One verdict service + rank eligibility (H-351)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/verdict_service.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/verdict_service.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 14:45:00 UTC",
+   "outputs": [
+    "snapshots/book_tags.json",
+    "snapshots/second_market_wallets.json",
+    "snapshots/verdicts.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-verdicts.timer",
+   "kind": "timer",
+   "description": "One verdict service (H-351) (every 5 minutes)",
+   "schedule": {
+    "OnCalendar": [
+     "*:0/5"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/verdict_service.py",
+   "exec_start_note": "ExecStart of companion service obsidian-verdicts.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/verdict_service.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 14:45:00 UTC",
+   "outputs": [
+    "snapshots/book_tags.json",
+    "snapshots/second_market_wallets.json",
+    "snapshots/verdicts.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-volindex.service",
+   "kind": "service",
+   "description": "Obsidian volindex (round 14)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/volindex.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/volindex.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 06:25:00 UTC",
+   "outputs": [
+    "repo/snapshots/volindex.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-volindex.timer",
+   "kind": "timer",
+   "description": "Daily volindex",
+   "schedule": {
+    "OnCalendar": [
+     "*-*-* 06:25:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/volindex.py",
+   "exec_start_note": "ExecStart of companion service obsidian-volindex.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/volindex.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 06:25:00 UTC",
+   "outputs": [
+    "repo/snapshots/volindex.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-volsell.service",
+   "kind": "service",
+   "description": "Obsidian volsell (round 14)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/volsell.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/volsell.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 07:05:00 UTC",
+   "outputs": "UNKNOWN",
+   "outputs_unknown": true
+  },
+  {
+   "unit": "obsidian-volsell.timer",
+   "kind": "timer",
+   "description": "Daily volsell",
+   "schedule": {
+    "OnCalendar": [
+     "*-*-* 07:05:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/volsell.py",
+   "exec_start_note": "ExecStart of companion service obsidian-volsell.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/volsell.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 07:05:00 UTC",
+   "outputs": "UNKNOWN",
+   "outputs_unknown": true
+  },
+  {
+   "unit": "obsidian-weatherhist.service",
+   "kind": "service",
+   "description": "Obsidian Desk SYNTHETIC WEATHER history study (H-135, round 21)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/weather_history.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/weather_history.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "UNKNOWN",
+   "outputs": [
+    "snapshots/trend_weather_history.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-weatherhist.timer",
+   "kind": "timer",
+   "description": "Weekly synthetic weather rebuild (Mon 06:45 UTC)",
+   "schedule": {
+    "OnCalendar": [
+     "Mon *-*-* 06:45:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/weather_history.py",
+   "exec_start_note": "ExecStart of companion service obsidian-weatherhist.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/weather_history.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "UNKNOWN",
+   "outputs": [
+    "snapshots/trend_weather_history.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-weatherstamp.service",
+   "kind": "service",
+   "description": "Obsidian Desk - regime stamping (H-187)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/weather_stamp.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/weather_stamp.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 06:20:01 UTC",
+   "outputs": [
+    "snapshots/weather_split.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-weatherstamp.timer",
+   "kind": "timer",
+   "description": "regime stamping (H-187)",
+   "schedule": {
+    "OnCalendar": [
+     "*-*-* 06:20:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/weather_stamp.py",
+   "exec_start_note": "ExecStart of companion service obsidian-weatherstamp.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/weather_stamp.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 06:20:01 UTC",
+   "outputs": [
+    "snapshots/weather_split.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-weeklyletter.service",
+   "kind": "service",
+   "description": "Obsidian Desk - the Factory weekly letter (H-348)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/weekly_letter.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/weekly_letter.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "UNKNOWN",
+   "outputs": [
+    "snapshots/challenger_comparison.json",
+    "snapshots/factory_court.json",
+    "snapshots/factory_scoreboard.json",
+    "snapshots/weekly_letter.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-weeklyletter.timer",
+   "kind": "timer",
+   "description": "Run the Factory weekly letter Mondays",
+   "schedule": {
+    "OnCalendar": [
+     "Mon 08:55 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/weekly_letter.py",
+   "exec_start_note": "ExecStart of companion service obsidian-weeklyletter.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/weekly_letter.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "UNKNOWN",
+   "outputs": [
+    "snapshots/challenger_comparison.json",
+    "snapshots/factory_court.json",
+    "snapshots/factory_scoreboard.json",
+    "snapshots/weekly_letter.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-whopays.service",
+   "kind": "service",
+   "description": "Obsidian Desk - the who-pays ledger (H-178)",
+   "schedule": "oneshot / timer- or manual-activated (no Restart= in unit file)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/whopays.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/whopays.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "inactive",
+   "sub_state": "dead",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 07:48:00 UTC",
+   "outputs": [
+    "snapshots/whopays.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-whopays.timer",
+   "kind": "timer",
+   "description": "Daily whopays (07:48 UTC)",
+   "schedule": {
+    "OnCalendar": [
+     "*-*-* 07:48:00 UTC"
+    ]
+   },
+   "memory_max": null,
+   "memory_max_bytes": null,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/whopays.py",
+   "exec_start_note": "ExecStart of companion service obsidian-whopays.service (timer has none of its own)",
+   "exec_script": "/opt/obsidian-engine/whopays.py",
+   "working_directory": null,
+   "active_state": "active",
+   "sub_state": "waiting",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 07:48:00 UTC",
+   "outputs": [
+    "snapshots/whopays.json"
+   ],
+   "outputs_unknown": false
+  },
+  {
+   "unit": "obsidian-witness.service",
+   "kind": "service",
+   "description": "Obsidian Desk witness recorder (H-234: OKX tape diffed against main tape)",
+   "schedule": "long-running (Restart=on-failure)",
+   "memory_max": "256M",
+   "memory_max_bytes": 268435456,
+   "exec_start": "/usr/bin/python3 /opt/obsidian-engine/witness.py",
+   "exec_start_note": null,
+   "exec_script": "/opt/obsidian-engine/witness.py",
+   "working_directory": "/opt/obsidian-engine",
+   "active_state": "active",
+   "sub_state": "running",
+   "last_result": "success",
+   "last_run": "Fri 2026-12-04 14:28:41 UTC",
+   "outputs": [
+    "repo/snapshots/witness.json"
+   ],
+   "outputs_unknown": false
+  }
+ ]
+}

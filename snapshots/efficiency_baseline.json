@@ -1,0 +1,38 @@
+{
+ "artefact": "efficiency_baseline",
+ "hypothesis": "H-362",
+ "wave17_item": 29,
+ "scope": "BASELINE FIGURE ONLY (trending starts once the registry runs)",
+ "generated_at": "2026-12-04T14:47:45Z",
+ "inputs": {
+  "decisions_per_day_estimate": 819360,
+  "decisions_source": "ESTIMATE: repo/terminal_feed.json decisions_per_min (569) x 1440 min/day",
+  "artefact_producing_jobs": 210,
+  "artefact_jobs_source": "job_registry.json counts.artefact_producing_jobs (jobs with >=1 discoverable snapshot output)",
+  "total_memory_max_gb": 37.5566,
+  "memory_source": "job_registry.json counts.total_memory_max_gb \u2014 sum of MemoryMax caps across all obsidian units that set one (132 of 254 units capped)",
+  "paper_capital_usd": -28810.9935,
+  "paper_capital_parts": {
+   "terminal_feed_live_wallets": {
+    "usd": 14592.0725,
+    "source": "repo/terminal_feed.json live_wallets.seat.balance + live_wallets.books[*].balance (147 books + seat)"
+   },
+   "second_market_wallets": {
+    "usd": -43403.066,
+    "source": "repo/snapshots/second_market_wallets.json books[*].balance (6 books)"
+   }
+  }
+ },
+ "composite": {
+  "definition": "decisions per day per GB of capped RAM per $1,000 paper capital",
+  "formula": "decisions_per_day / total_memory_max_gb / (paper_capital_usd / 1000)",
+  "value": -757.2343
+ },
+ "anomalies": [
+  "second-market book PREDMOM balance -43888.603433"
+ ],
+ "anomaly_note": "The composite is computed on the sums exactly as published. If anomalies are listed, they dominate the paper-capital input and the composite's sign/magnitude reflects the published source, not a cleaned figure \u2014 no wallet was excluded or adjusted.",
+ "exclusions": [],
+ "read_only": true,
+ "units_modified_or_restarted": 0
+}
