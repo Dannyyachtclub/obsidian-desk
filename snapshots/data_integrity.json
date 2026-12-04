@@ -1,5 +1,5 @@
 {
- "updated_ms": 1796372522047,
+ "updated_ms": 1796372821321,
  "hypothesis": "H-194",
  "sources": {
   "bybit": {
@@ -21,70 +21,50 @@
  "consecutive_needed": 2,
  "worst": [
   {
-   "symbol": "HYPERUSDT",
-   "disagreement_pct": 0.5308,
-   "prices": {
-    "bybit": 0.03589,
-    "gate": 0.0357
-   }
-  },
-  {
-   "symbol": "XLFUSDT",
-   "disagreement_pct": 0.3951,
-   "prices": {
-    "bybit": 56.81,
-    "gate": 56.67,
-    "okx": 56.586
-   }
-  },
-  {
-   "symbol": "ADAUSDT",
-   "disagreement_pct": 0.2911,
-   "prices": {
-    "bybit": 0.1376,
-    "gate": 0.1375,
-    "okx": 0.1372
-   }
-  },
-  {
-   "symbol": "UNIUSDT",
-   "disagreement_pct": 0.2854,
-   "prices": {
-    "bybit": 4.209,
-    "gate": 4.211,
-    "okx": 4.199
-   }
-  },
-  {
    "symbol": "WAXPUSDT",
-   "disagreement_pct": 0.2607,
+   "disagreement_pct": 0.7185,
    "prices": {
-    "bybit": 0.003065,
+    "bybit": 0.003051,
     "gate": 0.003073
    }
-  }
- ],
- "flagged": [
+  },
   {
-   "symbol": "HYPERUSDT",
-   "disagreement_pct": 0.5308,
+   "symbol": "HYPEUSDT",
+   "disagreement_pct": 0.3033,
    "prices": {
-    "bybit": 0.03589,
-    "gate": 0.0357
-   },
-   "consecutive_checks": 2
+    "bybit": 62.031,
+    "gate": 62.083,
+    "okx": 61.895
+   }
   },
   {
    "symbol": "XLFUSDT",
-   "disagreement_pct": 0.3951,
+   "disagreement_pct": 0.2542,
    "prices": {
-    "bybit": 56.81,
+    "bybit": 56.73,
     "gate": 56.67,
     "okx": 56.586
-   },
-   "consecutive_checks": 2
+   }
+  },
+  {
+   "symbol": "EQTUSDT",
+   "disagreement_pct": 0.2537,
+   "prices": {
+    "bybit": 51.17,
+    "gate": 51.3
+   }
+  },
+  {
+   "symbol": "VIRTUALUSDT",
+   "disagreement_pct": 0.2523,
+   "prices": {
+    "bybit": 0.3167,
+    "gate": 0.3175,
+    "okx": 0.3169
+   }
   }
  ],
- "flag_on": true,
+ "flagged": [],
+ "flag_on": false,
  "note": "Every 5 minutes the same three public ticker pulls the engine's fallback chain makes (Bybit, OKX, Gate), parsed the engine's way, compared symbol by symbol: disagreement = (highest - lowest) / midpoint. A symbol flags after 2 consecutive checks above 0.30% apart. The pulls are near-simultaneous, not tick-matched, so small gaps are ordinary noise. A source that fails to answer is named as missing in sources; a check with fewer than 2 sources cannot raise the flag."
 }
