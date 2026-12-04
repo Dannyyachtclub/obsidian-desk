@@ -1,0 +1,401 @@
+{
+ "defect_count": 10,
+ "defects": [
+  {
+   "aliases": [],
+   "fix_evidence": null,
+   "id": "D-ENGINE-FLOOR-1",
+   "next_action": "Wave 16 H-329 lands the balance-cover check at the open funnels; the conveyor tracks it only, never rebuilds it.",
+   "owner_build": "H-329",
+   "owner_programme": "Wave 16",
+   "source_records": [
+    {
+     "excerpt": "## 2026-12-04 ~8:02 AM Calgary \u2014 H-298 ENACTED: THE WALLET-BUST RULE IS LAW (audit clean \u00b7 second-books floor LIVE \u00b7 engine hole filed as D-ENGINE-FLOOR-1)",
+     "line": 4612,
+     "source": "repo-system/records/overseer_log.md"
+    },
+    {
+     "excerpt": "- **DEFECT FILED \u2014 D-ENGINE-FLOOR-1:** engine.py opens positions without ever checking the opening book's wallet balance (all funnels). Fix design for a separate registered build: (1) a balance-cover ",
+     "line": 4635,
+     "source": "repo-system/records/overseer_log.md"
+    },
+    {
+     "excerpt": "- (a) **Wallet floor \u2014 PARTIAL, the gap named:** fixed $15/leg sizing out of the $100 wallet; H-151(b) $80 mortality floor + DD brake judge the book from birth (the brake's row existed at birth with t",
+     "line": 4646,
+     "source": "repo-system/records/overseer_log.md"
+    },
+    {
+     "excerpt": "- **D-ENGINE-FLOOR-1 \u2192 owned by WAVE 16, build H-329** (registered 2026-12-04, worker in flight since ~8:24 AM). Wave 17 cites H-329; it does not rebuild the floor.",
+     "line": 4671,
+     "source": "repo-system/records/overseer_log.md"
+    },
+    {
+     "excerpt": "**DEFECT 2 \u2014 A BUSTED BOOK WORE THE CROWN (page fixed, v6.49 block only).** rowsFor ranked by closes \u2265 30 + exp present, sorted by exp, crown to rank 1 \u2014 never checking verdict or bust. PREDMOM (2,995",
+     "line": 4711,
+     "source": "repo-system/records/overseer_log.md"
+    },
+    {
+     "excerpt": "**H-356 (item 8).** `decision_ledger.py` (stdlib only) at `/opt/obsidian-engine/decision_ledger.py` extracted decision-grade lines (documented pattern set: dispatch / ruling / renumber / approval / ow",
+     "line": 4719,
+     "source": "repo-system/records/overseer_log.md"
+    }
+   ],
+   "status": "IN-FLIGHT",
+   "title": "engine.py opens positions without checking the opening book's wallet balance (all funnels)"
+  },
+  {
+   "aliases": [],
+   "fix_evidence": {
+    "excerpt": "## 2026-12-04 ~7:58 AM Calgary \u2014 PREDMOM FIX BUILD, items 1+2: D-PREDMOM-1 + D-PREDMOM-2 FIXED (D-SECONDBOOKS-3 / H-298 NOT touched)",
+    "line": 4543,
+    "source": "repo-system/records/overseer_log.md"
+   },
+   "id": "D-PREDMOM-1",
+   "next_action": "Closed 2026-12-04; live proof = first journalled refusal (ask_at_ceiling / ask_at_floor / spread_too_wide) in a taker prediction book.",
+   "owner_build": "PREDMOM-FIX-1+2",
+   "owner_programme": "PREDMOM fix build (2026-12-04)",
+   "source_records": [
+    {
+     "excerpt": "- **D-PREDMOM-1 (entry sanity, taker prediction books):** entries accept any ask \u2014 including 1.0 on an empty/decided book with bid 0.0. No spread cap, no price bounds. (PREDMAKER's quoting path, which",
+     "line": 4511,
+     "source": "repo-system/records/overseer_log.md"
+    },
+    {
+     "excerpt": "## 2026-12-04 ~7:58 AM Calgary \u2014 PREDMOM FIX BUILD, items 1+2: D-PREDMOM-1 + D-PREDMOM-2 FIXED (D-SECONDBOOKS-3 / H-298 NOT touched)",
+     "line": 4543,
+     "source": "repo-system/records/overseer_log.md"
+    },
+    {
+     "excerpt": "1. **Entry sanity (D-PREDMOM-1)** \u2014 a shared helper `pred_entry_refusal` gates `pred_open` for BOTH taker prediction books (PREDMOM's path and PREDCOIN, the exposed sibling). Refuse, consuming no slot",
+     "line": 4548,
+     "source": "repo-system/records/overseer_log.md"
+    },
+    {
+     "excerpt": "**No live refusal occurred during the verification window \u2014 stated plainly.** None was possible yet: PREDCOIN sits at its 4-open cap (it attempts entries only on the hour grid, and only with a free sl",
+     "line": 4558,
+     "source": "repo-system/records/overseer_log.md"
+    },
+    {
+     "excerpt": "**H-341 \u2014 anti-martingale audit** (`snapshots/antimartingale_audit.json`). 22 sizing rules traced \u2014 code trace (seat, seat era pairs, generic shadow books, TEMPSIZE, governor, degradation ladder, DD b",
+     "line": 4804,
+     "source": "repo-system/records/overseer_log.md"
+    },
+    {
+     "excerpt": "{\"ts\": \"2026-12-04T13:58:00Z\", \"round\": 48, \"item\": \"PREDMOM FIX, items 1+2 of the containment fix design (owner asked on the 2026-12-04 ~7:55 AM Calgary voice call what would be done about the predic",
+     "line": 220,
+     "source": "repo-system/records/deployments.jsonl"
+    }
+   ],
+   "status": "CLOSED",
+   "title": "PREDMOM entry sanity \u2014 taker prediction books accept any ask (incl. 1.0 on an empty/decided book); no spread cap or price bounds"
+  },
+  {
+   "aliases": [],
+   "fix_evidence": {
+    "excerpt": "## 2026-12-04 ~7:58 AM Calgary \u2014 PREDMOM FIX BUILD, items 1+2: D-PREDMOM-1 + D-PREDMOM-2 FIXED (D-SECONDBOOKS-3 / H-298 NOT touched)",
+    "line": 4543,
+    "source": "repo-system/records/overseer_log.md"
+   },
+   "id": "D-PREDMOM-2",
+   "next_action": "Closed 2026-12-04; live proof = first journalled reentry_lockout refusal.",
+   "owner_build": "PREDMOM-FIX-1+2",
+   "owner_programme": "PREDMOM fix build (2026-12-04)",
+   "source_records": [
+    {
+     "excerpt": "- **D-PREDMOM-2 (re-entry churn):** no cooldown or per-market lockout after a close; a persistent trigger re-fires the tick a slot frees.",
+     "line": 4512,
+     "source": "repo-system/records/overseer_log.md"
+    },
+    {
+     "excerpt": "## 2026-12-04 ~7:58 AM Calgary \u2014 PREDMOM FIX BUILD, items 1+2: D-PREDMOM-1 + D-PREDMOM-2 FIXED (D-SECONDBOOKS-3 / H-298 NOT touched)",
+     "line": 4543,
+     "source": "repo-system/records/overseer_log.md"
+    },
+    {
+     "excerpt": "2. **Re-entry lockout (D-PREDMOM-2)** \u2014 `note_pred_close` (called from `pred_close`) records each taker-book close: the same book may not re-enter the same market for 60 minutes (`reentry_lockout`). P",
+     "line": 4549,
+     "source": "repo-system/records/overseer_log.md"
+    },
+    {
+     "excerpt": "**No live refusal occurred during the verification window \u2014 stated plainly.** None was possible yet: PREDCOIN sits at its 4-open cap (it attempts entries only on the hour grid, and only with a free sl",
+     "line": 4558,
+     "source": "repo-system/records/overseer_log.md"
+    },
+    {
+     "excerpt": "{\"ts\": \"2026-12-04T13:58:00Z\", \"round\": 48, \"item\": \"PREDMOM FIX, items 1+2 of the containment fix design (owner asked on the 2026-12-04 ~7:55 AM Calgary voice call what would be done about the predic",
+     "line": 220,
+     "source": "repo-system/records/deployments.jsonl"
+    },
+    {
+     "excerpt": "{\"ts\": \"2026-12-04T13:58:00Z\", \"round\": 48, \"item\": \"PREDMOM FIX, items 1+2 of the containment fix design (owner asked on the 2026-12-04 ~7:55 AM Calgary voice call what would be done about the predic",
+     "line": 220,
+     "source": "deployments.jsonl"
+    }
+   ],
+   "status": "CLOSED",
+   "title": "PREDMOM re-entry churn \u2014 no cooldown or per-market lockout after a close; a persistent trigger re-fires the tick a slot frees"
+  },
+  {
+   "aliases": [],
+   "fix_evidence": {
+    "excerpt": "## 2026-12-04 ~7:58 AM Calgary \u2014 PREDMOM FIX BUILD, items 1+2: D-PREDMOM-1 + D-PREDMOM-2 FIXED (D-SECONDBOOKS-3 / H-298 NOT touched)",
+    "line": 4543,
+    "source": "repo-system/records/overseer_log.md"
+   },
+   "id": "D-SECONDBOOKS-3",
+   "next_action": "Closed by the H-298 wallet-bust enactment (second-books floor live); the engine-side hole was split off as D-ENGINE-FLOOR-1 (Wave 16 H-329).",
+   "owner_build": "H-298",
+   "owner_programme": "H-298 enactment (2026-12-04)",
+   "source_records": [
+    {
+     "excerpt": "- **D-SECONDBOOKS-3 (no wallet floor):** no book in second_books.py checks its balance before opening; a wallet can go arbitrarily negative. **This incident is Exhibit A for the candidate law H-298 (R",
+     "line": 4513,
+     "source": "repo-system/records/overseer_log.md"
+    },
+    {
+     "excerpt": "- **PREDMAKER \u2014 not exposed to this trap.** Fills come only from real last-trade prints crossing its own quotes, placed one tick inside a real two-sided book; record 8/8, $101.20. It does share D-SECO",
+     "line": 4522,
+     "source": "repo-system/records/overseer_log.md"
+    },
+    {
+     "excerpt": "## 2026-12-04 ~7:58 AM Calgary \u2014 PREDMOM FIX BUILD, items 1+2: D-PREDMOM-1 + D-PREDMOM-2 FIXED (D-SECONDBOOKS-3 / H-298 NOT touched)",
+     "line": 4543,
+     "source": "repo-system/records/overseer_log.md"
+    },
+    {
+     "excerpt": "- **Live verification:** all six books carried across the restart with balances/positions/closes identical to pre-deploy (FXSLOW 99.8274/4/1, FXCOUNCIL 100.0/3/0, FXCOIN 100.1886/3/1, PREDMAKER 101.20",
+     "line": 4631,
+     "source": "repo-system/records/overseer_log.md"
+    },
+    {
+     "excerpt": "{\"ts\": \"2026-12-04T13:58:00Z\", \"round\": 48, \"item\": \"PREDMOM FIX, items 1+2 of the containment fix design (owner asked on the 2026-12-04 ~7:55 AM Calgary voice call what would be done about the predic",
+     "line": 220,
+     "source": "repo-system/records/deployments.jsonl"
+    },
+    {
+     "excerpt": "{\"ts\": \"2026-12-04T14:02:00Z\", \"round\": 55, \"item\": \"H-298 ENACTED \\u2014 THE WALLET-BUST RULE IS LAW (owner approval 2026-12-04 ~7:56 AM Calgary voice call, after the plain-words hearing; Round 55 ca",
+     "line": 223,
+     "source": "repo-system/records/deployments.jsonl"
+    }
+   ],
+   "status": "CLOSED",
+   "title": "No wallet floor in second_books.py \u2014 no book checked its balance before opening; a wallet could go arbitrarily negative"
+  },
+  {
+   "aliases": [],
+   "fix_evidence": null,
+   "id": "D-TAPE-1",
+   "next_action": "No owner build named in the records; naming only \u2014 an overseer ruling assigns the fix.",
+   "owner_build": null,
+   "owner_programme": "unassigned",
+   "source_records": [
+    {
+     "excerpt": "- **DEFECT D-TAPE-1 \u2014 recorder.py:195 micro_rotate() \u2014 WAS TAPE_DELETE, DISABLED SAME DAY.** It deleted microscope/events-*.jsonl day files (the H-193 microscope's recorded stream/BBO event tape \u2014 the",
+     "line": 4782,
+     "source": "repo-system/records/overseer_log.md"
+    },
+    {
+     "excerpt": "{\"ts\": \"2026-12-04T14:30:05Z\", \"round\": 57, \"item\": \"H-346 TAPE-RETENTION LAW + AUDIT DONE (Wave 16 item 50) \\u2014 law written into OVERSEER_MANUAL \\u00a76 (both copies md5 a4d05807\\u2026); audit mac",
+     "line": 241,
+     "source": "repo-system/records/deployments.jsonl"
+    },
+    {
+     "excerpt": "{\"ts\": \"2026-12-04T14:30:05Z\", \"round\": 57, \"item\": \"H-346 TAPE-RETENTION LAW + AUDIT DONE (Wave 16 item 50) \\u2014 law written into OVERSEER_MANUAL \\u00a76 (both copies md5 a4d05807\\u2026); audit mac",
+     "line": 242,
+     "source": "deployments.jsonl"
+    },
+    {
+     "excerpt": "| 50 | Tape-retention law + audit | LANDED 2026-12-04 (W-I) | **H-346** \u2014 law in OVERSEER_MANUAL \u00a76 (both copies md5 a4d05807\u2026); monthly audit timer + health-watch check 3h; DEFECT D-TAPE-1 (recorder ",
+     "line": 81,
+     "source": "repo-system/records/WAVE16_QUEUE.md"
+    },
+    {
+     "excerpt": "- W-I: H-343 funding/OI bank + H-344 options chain + H-345 event calendar + H-346 retention audit (items 43, 44, 48, 50) \u2014 **ALL FOUR LANDED 2026-12-04** (first prints/snapshot/calendar verified; D-TA",
+     "line": 138,
+     "source": "repo-system/records/WAVE16_QUEUE.md"
+    }
+   ],
+   "status": "QUEUED",
+   "title": "- **DEFECT D-TAPE-1 \u2014 recorder.py:195 micro_rotate() \u2014 WAS TAPE_DELETE, DISABLED SAME DAY.** It deleted microscope/events-*.jsonl day files (the H-193 microscope's recorded stream/BBO event tape \u2014 the"
+  },
+  {
+   "aliases": [
+    "WITNESS-ALARM-NO-EXPIRY"
+   ],
+   "fix_evidence": {
+    "excerpt": "{\"ts\": \"2026-12-04T14:30:00Z\", \"round\": \"Wave 16\", \"item\": \"H-330 \\u2014 H-234-D1 FIXED: THE WITNESS ALARM'S MISSING EXPIRY (Wave 16 item 64; owner full-send 2026-12-04). witness.py patched (backup wi",
+    "line": 229,
+    "source": "repo-system/records/deployments.jsonl"
+   },
+   "id": "H-234-D1",
+   "next_action": "Grade H-330 against snapshots/witness.json trailing-window fields over 7 days per its H-196 promise; conveyor tracks only.",
+   "owner_build": "H-330",
+   "owner_programme": "Wave 16",
+   "source_records": [
+    {
+     "excerpt": "**Named defect \u2014 WITNESS-ALARM-NO-EXPIRY (H-234-D1), fix proposed, NOT patched:**",
+     "line": 4342,
+     "source": "repo-system/records/overseer_log.md"
+    },
+    {
+     "excerpt": "- **H-234-D1 \u2192 owned by WAVE 16, build H-330** (registered 2026-12-04, worker in flight since ~8:24 AM; landing gated on the H-234 planted-corruption test). Wave 17 cites H-330; it does not re-patch t",
+     "line": 4672,
+     "source": "repo-system/records/overseer_log.md"
+    },
+    {
+     "excerpt": "**H-356 (item 8).** `decision_ledger.py` (stdlib only) at `/opt/obsidian-engine/decision_ledger.py` extracted decision-grade lines (documented pattern set: dispatch / ruling / renumber / approval / ow",
+     "line": 4719,
+     "source": "repo-system/records/overseer_log.md"
+    },
+    {
+     "excerpt": "{\"ts\": \"2026-12-04T14:30:00Z\", \"round\": \"Wave 16\", \"item\": \"H-330 \\u2014 H-234-D1 FIXED: THE WITNESS ALARM'S MISSING EXPIRY (Wave 16 item 64; owner full-send 2026-12-04). witness.py patched (backup wi",
+     "line": 229,
+     "source": "repo-system/records/deployments.jsonl"
+    },
+    {
+     "excerpt": "{\"ts\": \"2026-12-04T14:33:00Z\", \"round\": \"Wave 17 tranche 1 (W17-B)\", \"item\": \"H-356 OVERSEER DECISION LEDGER LIVE (Wave 17 item 8) \u2014 decision_ledger.py (stdlib only) at /opt/obsidian-engine/decision_l",
+     "line": 236,
+     "source": "repo-system/records/deployments.jsonl"
+    },
+    {
+     "excerpt": "{\"ts\": \"2026-12-04T14:30:00Z\", \"round\": \"Wave 16\", \"item\": \"H-330 \\u2014 H-234-D1 FIXED: THE WITNESS ALARM'S MISSING EXPIRY (Wave 16 item 64; owner full-send 2026-12-04). witness.py patched (backup wi",
+     "line": 230,
+     "source": "deployments.jsonl"
+    }
+   ],
+   "status": "CLOSED",
+   "title": "WITNESS-ALARM-NO-EXPIRY \u2014 the witness alarm's missing expiry (alarm latched on aged-out corrupt minutes; sampling-skew divergence)"
+  },
+  {
+   "aliases": [],
+   "fix_evidence": null,
+   "id": "R45-D1",
+   "next_action": "Fix proposed, none applied (H-215 record): a separate registered change plus a re-drill.",
+   "owner_build": null,
+   "owner_programme": "unassigned",
+   "source_records": [
+    {
+     "excerpt": "- **H-215 Poison Drills \u2014 CLAIM HOLDS.** Sandbox copy of the H-194 checker (byte-identical): clean control no false flag; +1% and +3% lies, stale source, distant swap, frozen book all caught. Boundary",
+     "line": 3919,
+     "source": "repo-system/records/overseer_log.md"
+    },
+    {
+     "excerpt": "- STATE LETTER REFRESHED: files/CURRENT_STATE_LETTER.md rewritten (8,442 B): two PROVEN books; seat rotated to BASISX-WIDE (H-209, probation 0/30, $92.61 carried); north-star climb ($407.46 to the sea",
+     "line": 3978,
+     "source": "repo-system/records/overseer_log.md"
+    },
+    {
+     "excerpt": "{\"ts\": \"2026-12-04T04:35:00Z\", \"round\": 45, \"item\": \"H-215 POISON DRILLS \\u2014 sandbox drill on a byte-identical copy of the H-194 checker; claim HOLDS (P2/P3/P4/P5/P7 caught, C0 clean); defects R45-",
+     "line": 179,
+     "source": "repo-system/records/deployments.jsonl"
+    },
+    {
+     "excerpt": "{\"ts\": \"2026-12-04T04:35:00Z\", \"round\": 45, \"item\": \"H-215 POISON DRILLS \\u2014 sandbox drill on a byte-identical copy of the H-194 checker; claim HOLDS (P2/P3/P4/P5/P7 caught, C0 clean); defects R45-",
+     "line": 179,
+     "source": "deployments.jsonl"
+    }
+   ],
+   "status": "PARKED-NAMED",
+   "title": "H-194 integrity checker: a boundary +0.30% lie is NOT flagged (prints 0.2996%; effective floor ~+0.3005%)"
+  },
+  {
+   "aliases": [],
+   "fix_evidence": null,
+   "id": "R45-D2",
+   "next_action": "Fix proposed, none applied (H-215 record): a separate registered change plus a re-drill.",
+   "owner_build": null,
+   "owner_programme": "unassigned",
+   "source_records": [
+    {
+     "excerpt": "- **H-215 Poison Drills \u2014 CLAIM HOLDS.** Sandbox copy of the H-194 checker (byte-identical): clean control no false flag; +1% and +3% lies, stale source, distant swap, frozen book all caught. Boundary",
+     "line": 3919,
+     "source": "repo-system/records/overseer_log.md"
+    }
+   ],
+   "status": "PARKED-NAMED",
+   "title": "H-194 integrity checker: a near-price swap is invisible to the checker"
+  },
+  {
+   "aliases": [],
+   "fix_evidence": null,
+   "id": "R45-D3",
+   "next_action": "Fix proposed, none applied (H-215 record): a separate registered change plus a re-drill.",
+   "owner_build": null,
+   "owner_programme": "unassigned",
+   "source_records": [
+    {
+     "excerpt": "- **H-215 Poison Drills \u2014 CLAIM HOLDS.** Sandbox copy of the H-194 checker (byte-identical): clean control no false flag; +1% and +3% lies, stale source, distant swap, frozen book all caught. Boundary",
+     "line": 3919,
+     "source": "repo-system/records/overseer_log.md"
+    }
+   ],
+   "status": "PARKED-NAMED",
+   "title": "H-194 integrity checker has no clock \u2014 a uniform freeze is invisible to it"
+  },
+  {
+   "aliases": [],
+   "fix_evidence": null,
+   "id": "REGISTRY-DUP-H327-H342",
+   "next_action": "Awaiting an overseer ruling; no owner may renumber a stamped entry unilaterally. H-352's allocator must publish the duplicate warning with every reservation until resolved.",
+   "owner_build": null,
+   "owner_programme": "unassigned",
+   "source_records": [],
+   "status": "PARKED-NAMED",
+   "title": "Registry duplicate block H-327..H-342 \u2014 Wave 16 registrations and parity-fleet registrations both occupy those numbers in files/HYPOTHESES.md"
+  }
+ ],
+ "hypothesis": "H-355",
+ "sources": [
+  {
+   "lines": 4806,
+   "path": "repo-system/records/overseer_log.md",
+   "sha256": "d809b31c1646bf5e203c5d542c0dd9a412f27efc71fdcaabb57dd16020e711b4"
+  },
+  {
+   "lines": 244,
+   "path": "repo-system/records/deployments.jsonl",
+   "sha256": "3a46e651757ec43ff1cdac0c3bb2b2b80e7309ddeadbdba7297b54024a72e086"
+  },
+  {
+   "lines": 247,
+   "path": "deployments.jsonl",
+   "sha256": "dfbbdd2dff8f9154e291d343d33447b4636c7bb03d29d0d1f532a30294814421"
+  },
+  {
+   "lines": 139,
+   "path": "repo-system/records/WAVE16_QUEUE.md",
+   "sha256": "872d4e970820a6e992f75503371ea08a01cc8b3e0071554895488e5dbfa09508"
+  },
+  {
+   "lines": 89,
+   "path": "repo-system/records/WAVE17_QUEUE.md",
+   "sha256": "beaa3bf78dee28033ff1b5a6e3b535f7dcab4d297bba64dcc65c8b9908adb210"
+  }
+ ],
+ "summary": {
+  "CLOSED": 4,
+  "IN-FLIGHT": 1,
+  "PARKED-NAMED": 4,
+  "QUEUED": 1
+ },
+ "tool": "defect_conveyor.py (H-355, Wave 17 item 7) \u2014 READ-ONLY, names defects, fixes nothing",
+ "unnamed_defect_line_count": 4,
+ "violations": [
+  {
+   "claims": [
+    "WAVE 16/H-329",
+    "Wave 16/H-329"
+   ],
+   "defect": "D-ENGINE-FLOOR-1",
+   "kind": "duplicate_owner_claims_in_sources"
+  },
+  {
+   "claims": [
+    "WAVE 16/H-330",
+    "Wave 16/H-330"
+   ],
+   "defect": "H-234-D1",
+   "kind": "duplicate_owner_claims_in_sources"
+  }
+ ]
+}
