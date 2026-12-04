@@ -1,0 +1,209 @@
+{
+ "sessions": [
+  {
+   "date": "2026-12-04",
+   "ran_ms": 1796392698497,
+   "inaugural": true,
+   "note": "inaugural sitting (2026-12-04, run by hand; the regular rhythm is Mondays 09:00 UTC)",
+   "discovery_tax": {
+    "n_books": 150,
+    "z_factor": 3.5879,
+    "source": "snapshots/discovery_tax.json"
+   },
+   "allowlisted_before_first_write": [
+    "/opt/obsidian-engine/export_display.py (already)",
+    "/opt/obsidian-engine/repo-system/code/export_display.py (already)"
+   ],
+   "docket": [
+    {
+     "order": 1,
+     "candidate": "WIDE-FENCE50",
+     "h": "H-307",
+     "source": "breeding_pen",
+     "parent": "BASISX-WIDE"
+    },
+    {
+     "order": 2,
+     "candidate": "BASISX-FLOOR10",
+     "h": "H-308",
+     "source": "breeding_pen",
+     "parent": "BASISX"
+    },
+    {
+     "order": 3,
+     "candidate": "SLOW-TRAIL",
+     "h": "H-309",
+     "source": "breeding_pen",
+     "parent": "SLOW"
+    }
+   ],
+   "refused": [],
+   "verdicts": [
+    {
+     "candidate": "WIDE-FENCE50",
+     "h": "H-307",
+     "source": "breeding_pen",
+     "parent": "BASISX-WIDE",
+     "discovery_tax_n_books": 150,
+     "discovery_tax_z": 3.5879,
+     "n": 842,
+     "expectancy": 0.0853,
+     "coin_expectancy": -0.0429,
+     "mc_p": 0.0,
+     "era_first_exp": 0.0923,
+     "era_second_exp": 0.0831,
+     "gate5_pass": true,
+     "floor_bps": 50.0,
+     "verdict_file": "snapshots/gate/WIDEFENCE50.json",
+     "era_first_n": 197,
+     "era_second_n": 645,
+     "book_net": 71.802,
+     "book_wr": 0.9679,
+     "fence_refusals": 16174,
+     "support_read": "support law (H-306): 842 replay closes vs the 90-close floor \u2014 support met",
+     "parent_replay_exp": 0.0363,
+     "verdict": "PASS",
+     "reason": "full gate pass (book > coin, GATE-5, GATE-4 mc_p=0.0, support 842 closes); deployment record written \u2014 the court deploys nothing itself",
+     "deployment_record": {
+      "ms": 1796392698492,
+      "candidate": "WIDE-FENCE50",
+      "h": "H-307",
+      "verdict_file": "snapshots/gate/WIDEFENCE50.json",
+      "status": "DEPLOY_PENDING \u2014 deployment build reads this verdict"
+     },
+     "court_status": "DEPLOY_PENDING"
+    },
+    {
+     "candidate": "BASISX-FLOOR10",
+     "h": "H-308",
+     "source": "breeding_pen",
+     "parent": "BASISX",
+     "discovery_tax_n_books": 150,
+     "discovery_tax_z": 3.5879,
+     "n": null,
+     "expectancy": null,
+     "coin_expectancy": null,
+     "mc_p": null,
+     "era_first_exp": null,
+     "era_second_exp": null,
+     "gate5_pass": null,
+     "verdict": "AWAITING_RUNNER",
+     "floor_bps": 10.0,
+     "reason": "wide_gate's machinery cannot express an unfenced-parent floor-10 honestly: the parent's registered trigger already carries the 10 bps floor (H-158(ii)), and replay_basisx_wide applies basis_floor after the trigger test, so a floor-10 run is the parent's own unfenced run relabelled. Not faked.",
+     "missing_runner": "factory_gate_basisx_floor.py (a BASISX replay whose trigger carries no intrinsic 10 bps floor, so the child's added floor is the only one)"
+    },
+    {
+     "candidate": "SLOW-TRAIL",
+     "h": "H-309",
+     "source": "breeding_pen",
+     "parent": "SLOW",
+     "discovery_tax_n_books": 150,
+     "discovery_tax_z": 3.5879,
+     "n": null,
+     "expectancy": null,
+     "coin_expectancy": null,
+     "mc_p": null,
+     "era_first_exp": null,
+     "era_second_exp": null,
+     "gate5_pass": null,
+     "verdict": "AWAITING_RUNNER",
+     "reason": "AWAITING_RUNNER is an honest state, never a pass",
+     "missing_runner": "missing runner: factory_gate_slow_trail.py (the H-53 SLOW replay with the registered trailing-stop exit \u2014 no such runner exists)"
+    }
+   ],
+   "breeding_review": {
+    "proven_mechanisms": [
+     {
+      "mechanism": "basis convergence",
+      "books": [
+       "BASISX",
+       "BASISXWIDE"
+      ],
+      "counts_as": 1,
+      "note": "BASISX and BASISX-WIDE are ONE mechanism (charter: a fence variant is not a second miracle); both stand PROVEN on their own forward records (H-307 registration cites BASISX-WIDE PROVEN, 172 closes +$0.0377 at the 2026-12-04 shadow read)."
+     }
+    ],
+    "near_proven": [
+     {
+      "book": "SLOW",
+      "read": {
+       "closes": 266,
+       "exp": 0.0102,
+       "ci": [
+        -0.0096,
+        0.03
+       ],
+       "source": "H-309 registration (cited): NEAR-PROVEN \u2014 held PROVEN briefly 2026-12-03, interval crosses zero"
+      },
+      "note": "bred under the charter's near-proven clause"
+     }
+    ],
+    "standing_registered_children": [
+     {
+      "h": "H-307",
+      "name": "WIDE-FENCE50",
+      "spawn_tax_read": "**Spawn tax (frozen read):** the basis family's pooled live record is positive (BASISX + BASISX-WIDE both PROVEN) \u2014 this generation is NOT halved."
+     },
+     {
+      "h": "H-308",
+      "name": "BASISX-FLOOR10",
+      "spawn_tax_read": "**Spawn tax (frozen read):** basis family pooled positive \u2014 this generation is NOT halved."
+     },
+     {
+      "h": "H-309",
+      "name": "SLOW-TRAIL",
+      "spawn_tax_read": "**Spawn tax (frozen read):** the trend family's pooled live verdict stands PORTFOLIO-POSITIVE at the standard bar (H-161; re-verified by the R31 funnel) \u2014 this generation is NOT halved. If a future read turns the family's pooled record negative, the tax applies to the NEXT generation, never retroactively."
+     },
+     {
+      "h": "H-227",
+      "name": "WIDE-SMALL",
+      "note": "gate_queue child of a proven parent; status: ACCRUING-LIVE (gate passed, deployed R47)"
+     },
+     {
+      "h": "H-228",
+      "name": "WIDE-STAGED",
+      "note": "gate_queue child of a proven parent; status: ACCRUING-LIVE (gate passed, deployed R47)"
+     },
+     {
+      "h": "H-229",
+      "name": "BASISX-SMALL",
+      "note": "gate_queue child of a proven parent; status: ACCRUING-LIVE (gate passed, deployed R47)"
+     },
+     {
+      "h": "H-230",
+      "name": "BASISX-PRESS",
+      "note": "gate_queue child of a proven parent; status: PARKED-ACTIVATION-PENDING (H-197 stake-race verdict)"
+     },
+     {
+      "h": "H-290",
+      "name": "WIDE-FLOOR40",
+      "note": "gate_queue child of a proven parent; status: GATE-QUEUE"
+     }
+    ],
+    "spawn_tax": [
+     {
+      "family": "basis (BASISX / BASISX-WIDE)",
+      "read": "pooled positive \u2014 both parents PROVEN",
+      "halved": false
+     },
+     {
+      "family": "trend (SLOW / trend portfolio)",
+      "read": "portfolio-positive: trend_portfolio.json pooled exp 0.9401 over 353 closes (H-161)",
+      "halved": false
+     },
+     {
+      "family": "any other breeding family",
+      "read": "no other family is bred this sitting; any family whose pooled record reads negative at a future sitting is halved then, named in that sitting's review",
+      "halved": false
+     }
+    ],
+    "law": "children of REFUTED parents are not bred; a generation halves when its parents pooled negative (spawn tax, H-155); every child changes exactly ONE dial and must beat its parent AND the coin before it may trade forward."
+   }
+  }
+ ],
+ "updated_ms": 1796392698530,
+ "standing": {
+  "candidates_buried_total": 0,
+  "passed_total": 1
+ }
+}
