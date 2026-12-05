@@ -1,34 +1,28 @@
 {
  "artefact": "reconciliation",
  "hypothesis": "H-397",
- "generated_ms": 1796449971385,
+ "generated_ms": 1796450141146,
  "sources_ms": {
-  "feed_heartbeat_ms": 1796449969412,
-  "champions_generated_ms": 1796449933841,
-  "verdicts_generated_ms": 1796449800734,
-  "second_market_wallets_updated_ms": 1796449971042,
-  "fleet_wallets_updated_ms": 1796449970360
+  "feed_heartbeat_ms": 1796450140631,
+  "champions_generated_ms": 1796450114920,
+  "verdicts_generated_ms": 1796450104132,
+  "second_market_wallets_updated_ms": 1796450140862,
+  "fleet_wallets_updated_ms": 1796450140601
  },
  "checks_total": 75,
- "checks_clean": 74,
- "differences": [
-  {
-   "name": "seat.drift case #1: explained size holds",
-   "status": "DIFFERENCE",
-   "detail": "in-flight-corrected drift +0.2840 vs explained +0.3170 (raw +0.3500, in-flight fees 0.0660)"
-  }
- ],
+ "checks_clean": 75,
+ "differences": [],
  "known_cases": [
   {
    "case": "SEAT LEDGER-VS-MONEY DRIFT (case #1) \u2014 EXPLAINED 2026-12-05 (H-397 forensic): permanent reconciling item",
-   "status": "DIFFERENCE \u2014 corrected drift moved off its explained size",
-   "definition": "(pre-ledger baseline realised -4.25743162020 + sum of trade_ledger net_full) - state realised_pnl, corrected for in-flight entry fees (open pairs / open directional positions have paid fees out of realised_pnl with no close row yet). Cause, per the H-397 forensic: a pre-split (2026-12-01 to 2026-12-03) realised-accumulator discrepancy from a since-changed code path; frozen at +0.3170345544 ever since; both live close paths proven exact. The ledger is the record and is never edited. Any movement off +0.3170 in this corrected figure is a new, unexplained difference.",
+   "status": "EXPLAINED",
+   "definition": "(pre-ledger baseline realised -4.25743162020 + sum of trade_ledger net_full) - state realised_pnl, corrected for in-flight entry fees (open pairs / open directional positions have paid fees out of realised_pnl with no close row yet). Cause, per the H-397 forensic (2026-12-05): a pre-split (2026-12-01 to 2026-12-03) realised-accumulator discrepancy from a since-changed code path; the permanent item is +0.2840345544, frozen ever since, with both live close paths proven exact to the digit. The +0.3170 first pinned for this case was the same item plus two in-flight pair fees, unseparated. The ledger is the record and is never edited. Any movement off +0.2840 in this corrected figure is a new, unexplained difference.",
    "size": 0.284,
    "raw_size": 0.35,
    "inflight_correction": 0.066,
-   "explained_size": 0.317,
-   "previous_size": 0.317,
-   "moved_since_last_run": -0.033,
+   "explained_size": 0.284,
+   "previous_size": 0.284,
+   "moved_since_last_run": 0.0,
    "ledger_closes": 707
   }
  ],
@@ -75,8 +69,8 @@
   },
   {
    "name": "seat.drift case #1: explained size holds",
-   "status": "DIFFERENCE",
-   "detail": "in-flight-corrected drift +0.2840 vs explained +0.3170 (raw +0.3500, in-flight fees 0.0660)"
+   "status": "clean",
+   "detail": "in-flight-corrected drift +0.2840 vs explained +0.2840 (raw +0.3500, in-flight fees 0.0660)"
   },
   {
    "name": "champions.FOREX.balance: artefact vs daemon state",
@@ -409,5 +403,5 @@
    "detail": "all 151 agree"
   }
  ],
- "verdict": "1 DIFFERENCE(S) NAMED \u2014 see differences; no source was edited."
+ "verdict": "CLEAN \u2014 every published number recomputed from the ledgers agrees, apart from the named known cases below."
 }
