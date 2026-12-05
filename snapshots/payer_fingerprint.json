@@ -1,0 +1,25 @@
+{
+ "artefact": "payer_fingerprint",
+ "hypothesis": "H-447",
+ "generated_ms": 1796503125407,
+ "method": "Census classes reproduced from the H-418 artefact's per-close stamps (frozen H-369/H-418 classifier). For closes still UNKNOWN, two extra tests at the close's own minute on its own symbol: (a) liquidation prints in tape/liq-*.jsonl inside the minute totalling >= $1,000 on one side -> FORCED/LIQUIDATION (fingerprinted); (b) a single bigprint >= $100,000 inside the minute -> EMOTIONAL/RETAIL (fingerprinted); (a) wins if both fire.",
+ "baseline_unknown": {
+  "close_share": 0.4065,
+  "profit_share": 0.4857,
+  "source": "snapshots/payer_census.json (H-418) at build time"
+ },
+ "family_closes": 1331,
+ "family_net": 42.5546,
+ "testable_closes": 1331,
+ "testable_fraction": 1.0,
+ "limits": "Testable only where both tapes exist for the close's day: the liq and bigprint tapes run from 2026-12-02; closes before that are untestable and counted as such. The census's own tests key on the ENTRY minute; the fingerprint tests key on the CLOSE minute (as registered) \u2014 the two are different evidence and the overlap check below is what keeps the fingerprint honest.",
+ "reclassed_closes": 0,
+ "overlap_closes": 38,
+ "overlap_agreement_rate": 0.868421052631579,
+ "fingerprint_withdrawn": true,
+ "new_unknown": {
+  "close_share": 0.4065,
+  "profit_share": 0.4857
+ },
+ "verdict": "WITHDRAWN \u2014 overlap agreement under 95%; fingerprint classes are not evidence (H-447 refutation)"
+}

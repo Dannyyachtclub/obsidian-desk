@@ -1,0 +1,44 @@
+{
+ "artefact": "maker_rewards",
+ "hypothesis": "H-448",
+ "generated_ms": 1796503115733,
+ "question": "Do Polymarket's liquidity rewards pay our maker books, and how much?",
+ "program_exists": true,
+ "program_facts": {
+  "source": "Polymarket official documentation \u2014 docs.polymarket.com, 'Liquidity Rewards' (read 2026-12-05)",
+  "shape": "Makers posting resting limit orders are automatically eligible; no opt-in. Each market configures a maximum spread from midpoint and a minimum order size; scoring rewards two-sided depth and tightness to the midpoint; rewards are distributed daily at midnight UTC; the minimum payout is $1 per day (days under $1 do not roll over).",
+  "also_exists": "A separate Maker Rebates program pays a share of taker fees on fills, tiered by 30-day maker volume starting at $200,000 \u2014 far above this desk's size; not counted here."
+ },
+ "books": [
+  {
+   "book": "PREDMAKER",
+   "frozen_behaviour": "Quotes both tokens of one market at a time, 1 tick inside the spread on each side (resting limit orders).",
+   "behaviour_matches_program_shape": true
+  },
+  {
+   "book": "PMK-JOIN",
+   "frozen_behaviour": "Quotes AT the best bid/ask on both tokens in markets whose spread is exactly 1 tick (resting limit orders, tightest possible to midpoint).",
+   "behaviour_matches_program_shape": true
+  },
+  {
+   "book": "PMK-PARALLEL",
+   "frozen_behaviour": "Quotes 1 tick INSIDE the spread on both tokens, up to 5 markets at once (resting limit orders).",
+   "behaviour_matches_program_shape": true
+  },
+  {
+   "book": "PMK-T2",
+   "frozen_behaviour": "Maker variant of the PMK family; resting two-sided limit orders inside the spread.",
+   "behaviour_matches_program_shape": true
+  },
+  {
+   "book": "JOIN-POLITICS / JOIN-SPORTS / JOIN-CRYPTO / JOIN-OTHER",
+   "frozen_behaviour": "PMK-JOIN's rule restricted to one market category each; same resting two-sided shape.",
+   "behaviour_matches_program_shape": true
+  }
+ ],
+ "estimated_reward_income_per_book": "UNMEASURABLE FROM OUR RECORDS",
+ "counted_income": 0.0,
+ "why_unmeasurable": "Rewards are scored on quote PRESENCE and on our share of each market's total maker score, sampled through the day. Our books are paper: their orders never rest on the real book, and our records hold fills, not quote uptime or market share. No honest number can be derived from fill records; any figure printed here would be invented.",
+ "what_would_measure_it": "A live pilot account's own daily earnings read from Polymarket (the docs expose a daily-earnings read for the authenticated account), or quote-presence logging against the real book once orders are real. Until then rewards count as $0 in every book's expectancy \u2014 an uncounted upside, never a promised one.",
+ "verdict": "PROGRAM EXISTS; OUR BOOKS' BEHAVIOUR IS THE QUALIFYING SHAPE; INCOME UNMEASURABLE ON PAPER AND COUNTED AS $0."
+}
