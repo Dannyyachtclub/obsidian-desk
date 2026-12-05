@@ -1,0 +1,113 @@
+{
+ "artefact": "insurance_test",
+ "hypothesis": "H-399",
+ "generated_ms": 1796448552997,
+ "sources": {
+  "volsell_state.json": {
+   "mtime_ms": 1796367900222,
+   "balance": "91.3823",
+   "active_rule": "RULE A: BTC put skew above +8 vol points"
+  },
+  "ivranksell_state.json": {
+   "mtime_ms": 1796368200207
+  },
+  "tail_recent.json": {
+   "mtime_ms": 1796367601881,
+   "raw": {
+    "updated_ms": 1796367601672,
+    "cost_to_date": 0.0,
+    "buys": 0,
+    "open": [],
+    "note": "CHEAP TAIL (H-61): paper put insurance, $1.50/week premium budget, bought only when 25-delta put skew <= +2.0 and the fleet leans long. Judged as insurance, never as alpha."
+   }
+  }
+ },
+ "crash_window_2026_12_04": {
+  "window": "2026-12-04 06:00 UTC -> 2026-12-05 06:00 UTC",
+  "btc_start": 51415.1,
+  "btc_min": 43199.8,
+  "btc_end": 45151.6,
+  "worst_pct": -15.98,
+  "net_pct": -12.18
+ },
+ "episodes": [
+  {
+   "book": "VOLSELL",
+   "kind": "open",
+   "instrument": "BTC-11DEC26-55000-P",
+   "strike": 55000.0,
+   "opened_ms": 1796281510922,
+   "opened_day": "2026-12-03",
+   "expiry": "2026-12-11T08:00:00+00:00",
+   "contracts": 0.0025721476042678544,
+   "premium_total": 3.0,
+   "premium_per_contract_usd": 1166.3405,
+   "mark_liability": 11.6177,
+   "net_full": null,
+   "rule": "RULE A: BTC put skew above +8 vol points",
+   "skew_at_open": 13.87,
+   "btc_at_open": 56610.2,
+   "btc_now": 45151.6,
+   "btc_move_since_open_pct": -20.24,
+   "alive_through_2026_12_04_crash": true
+  },
+  {
+   "book": "VOLSELL",
+   "kind": "open",
+   "instrument": "BTC-11DEC26-50000-P",
+   "strike": 50000.0,
+   "opened_ms": 1796367900178,
+   "opened_day": "2026-12-04",
+   "expiry": "2026-12-11T08:00:00+00:00",
+   "contracts": 0.0014487907523106764,
+   "premium_total": 3.0,
+   "premium_per_contract_usd": 2070.6924,
+   "mark_liability": 3.0,
+   "net_full": null,
+   "rule": "RULE A: BTC put skew above +8 vol points",
+   "skew_at_open": 27.43,
+   "btc_at_open": 51204.8,
+   "btc_now": 45151.6,
+   "btc_move_since_open_pct": -11.82,
+   "alive_through_2026_12_04_crash": true
+  }
+ ],
+ "family_totals": {
+  "volsell": {
+   "episodes_closed": 0,
+   "closed_net": 0,
+   "open": 2,
+   "open_premium": 6.0,
+   "open_mark_liability": 14.6177,
+   "open_net": -8.6177
+  },
+  "ivranksell": {
+   "episodes_closed": 0,
+   "closed_net": 0,
+   "open": 0,
+   "open_premium": 0,
+   "open_mark_liability": 0,
+   "open_net": 0
+  },
+  "tail": {
+   "paid_total": 0.0,
+   "buys": 0,
+   "open_positions": 0
+  },
+  "combined_net": -8.6177,
+  "episodes_closed_family_wide": 0
+ },
+ "verdict_rule": {
+  "side_a_bought_protection_paid": "FAIL \u2014 CHEAP TAIL holds no open positions and has no settled payout on record (buys=0, paid_total=$0.00): in the crash window the bought side did not exist in position terms, so it cannot have paid.",
+  "side_a_ok": false,
+  "side_b_sellers_within_protection_budget": "combined net -8.6177 vs -(tail paid 0.0000)",
+  "side_b_ok": false
+ },
+ "verdict": "A SUBSCRIPTION \u2014 premium and liability flow with no payout on record: the family's only live positions are SOLD puts whose marked liability exceeds all premium collected, and the bought-protection side has never spent a cent or held a position.",
+ "headline_facts": [
+  "Episodes ever closed, family-wide: 0.",
+  "Premium collected on open sold episodes: $6.00 against marked liability $14.62.",
+  "CHEAP TAIL (the bought protection) has spent $0.00 across 0 buys and holds 0 open positions.",
+  "The open sold puts were opened 2026-12-03, expire 2026-12-11, and were alive through the 2026-12-04 crash window."
+ ]
+}
