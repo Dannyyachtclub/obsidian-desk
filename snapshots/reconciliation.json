@@ -1,13 +1,13 @@
 {
  "artefact": "reconciliation",
  "hypothesis": "H-397",
- "generated_ms": 1796450141146,
+ "generated_ms": 1796451004530,
  "sources_ms": {
-  "feed_heartbeat_ms": 1796450140631,
-  "champions_generated_ms": 1796450114920,
-  "verdicts_generated_ms": 1796450104132,
-  "second_market_wallets_updated_ms": 1796450140862,
-  "fleet_wallets_updated_ms": 1796450140601
+  "feed_heartbeat_ms": 1796451003492,
+  "champions_generated_ms": 1796450961766,
+  "verdicts_generated_ms": 1796451004154,
+  "second_market_wallets_updated_ms": 1796451003785,
+  "fleet_wallets_updated_ms": 1796451004055
  },
  "checks_total": 75,
  "checks_clean": 75,
@@ -18,39 +18,39 @@
    "status": "EXPLAINED",
    "definition": "(pre-ledger baseline realised -4.25743162020 + sum of trade_ledger net_full) - state realised_pnl, corrected for in-flight entry fees (open pairs / open directional positions have paid fees out of realised_pnl with no close row yet). Cause, per the H-397 forensic (2026-12-05): a pre-split (2026-12-01 to 2026-12-03) realised-accumulator discrepancy from a since-changed code path; the permanent item is +0.2840345544, frozen ever since, with both live close paths proven exact to the digit. The +0.3170 first pinned for this case was the same item plus two in-flight pair fees, unseparated. The ledger is the record and is never edited. Any movement off +0.2840 in this corrected figure is a new, unexplained difference.",
    "size": 0.284,
-   "raw_size": 0.35,
-   "inflight_correction": 0.066,
+   "raw_size": 0.317,
+   "inflight_correction": 0.033,
    "explained_size": 0.284,
    "previous_size": 0.284,
    "moved_since_last_run": 0.0,
-   "ledger_closes": 707
+   "ledger_closes": 711
   }
  ],
  "all_checks": [
   {
    "name": "seat.balance: state vs feed desk",
    "status": "clean",
-   "detail": "published 99.7392 vs recomputed 99.7392 (diff +0.0000)"
+   "detail": "published 100.2180 vs recomputed 100.2180 (diff +0.0000)"
   },
   {
    "name": "seat.balance: state vs feed top-level",
    "status": "clean",
-   "detail": "published 99.7392 vs recomputed 99.7392 (diff +0.0000)"
+   "detail": "published 100.2180 vs recomputed 100.2180 (diff +0.0000)"
   },
   {
    "name": "seat.realised: state vs feed desk",
    "status": "clean",
-   "detail": "published -0.2608 vs recomputed -0.2608 (diff +0.0000)"
+   "detail": "published 0.2180 vs recomputed 0.2180 (diff +0.0000)"
   },
   {
    "name": "seat.fees: state vs feed desk",
    "status": "clean",
-   "detail": "published 19.5487 vs recomputed 19.5487 (diff +0.0000)"
+   "detail": "published 19.6477 vs recomputed 19.6477 (diff +0.0000)"
   },
   {
    "name": "seat.wins: feed desk vs ledger recount",
    "status": "clean",
-   "detail": "published 420 vs recomputed 420"
+   "detail": "published 424 vs recomputed 424"
   },
   {
    "name": "seat.losses: feed desk vs ledger recount",
@@ -60,7 +60,7 @@
   {
    "name": "seat.gross_profit: feed desk vs ledger recount",
    "status": "clean",
-   "detail": "published 23.7296 vs recomputed 23.7296 (diff +0.0000)"
+   "detail": "published 24.1753 vs recomputed 24.1753 (diff +0.0000)"
   },
   {
    "name": "seat.gross_loss: feed desk vs ledger recount",
@@ -70,7 +70,7 @@
   {
    "name": "seat.drift case #1: explained size holds",
    "status": "clean",
-   "detail": "in-flight-corrected drift +0.2840 vs explained +0.2840 (raw +0.3500, in-flight fees 0.0660)"
+   "detail": "in-flight-corrected drift +0.2840 vs explained +0.2840 (raw +0.3170, in-flight fees 0.0330)"
   },
   {
    "name": "champions.FOREX.balance: artefact vs daemon state",
@@ -135,42 +135,42 @@
   {
    "name": "champions.PERPS.balance: artefact vs daemon state",
    "status": "clean",
-   "detail": "published 113.7200 vs recomputed 113.7209 (diff -0.0009)"
+   "detail": "published 115.4200 vs recomputed 115.4243 (diff -0.0043)"
   },
   {
    "name": "champions.PERPS.realised: artefact vs daemon state",
    "status": "clean",
-   "detail": "published 13.7200 vs recomputed 13.7209 (diff -0.0009)"
+   "detail": "published 15.4200 vs recomputed 15.4243 (diff -0.0043)"
   },
   {
    "name": "champions.PERPS.closes: artefact vs daemon state",
    "status": "clean",
-   "detail": "published 222 vs recomputed 222"
+   "detail": "published 227 vs recomputed 227"
   },
   {
    "name": "champions.PERPS.identity: balance == 100 + realised",
    "status": "clean",
-   "detail": "published 113.7209 vs recomputed 113.7209 (diff +0.0000)"
+   "detail": "published 115.4243 vs recomputed 115.4243 (diff +0.0000)"
   },
   {
    "name": "champions.PERPS.identity: closes == wins + losses",
    "status": "clean",
-   "detail": "published 222 vs recomputed 222"
+   "detail": "published 227 vs recomputed 227"
   },
   {
    "name": "champions.PERPS.identity: eq_series last == balance",
    "status": "clean",
-   "detail": "published 113.7209 vs recomputed 113.7209 (diff +0.0000)"
+   "detail": "published 115.4243 vs recomputed 115.4243 (diff +0.0000)"
   },
   {
    "name": "champions.PERPS.realised: artefact vs ledger as-of artefact generation",
    "status": "clean",
-   "detail": "published 13.7200 vs recomputed 13.7209 (diff -0.0009)"
+   "detail": "published 15.4200 vs recomputed 15.4243 (diff -0.0043)"
   },
   {
    "name": "champions.PERPS.closes: artefact vs ledger as-of artefact generation",
    "status": "clean",
-   "detail": "published 222 vs recomputed 222"
+   "detail": "published 227 vs recomputed 227"
   },
   {
    "name": "champions.PREDICTION.balance: artefact vs daemon state",
@@ -235,7 +235,7 @@
   {
    "name": "verdicts.refuted: counts vs recount",
    "status": "clean",
-   "detail": "published 54 vs recomputed 54"
+   "detail": "published 45 vs recomputed 45"
   },
   {
    "name": "verdicts.busted: counts vs recount",
@@ -255,12 +255,12 @@
   {
    "name": "verdicts.rank_eligible: counts vs recount",
    "status": "clean",
-   "detail": "published 241 vs recomputed 241"
+   "detail": "published 252 vs recomputed 252"
   },
   {
    "name": "verdicts.rank_ineligible: counts vs recount",
    "status": "clean",
-   "detail": "published 67 vs recomputed 67"
+   "detail": "published 56 vs recomputed 56"
   },
   {
    "name": "verdicts.crypto_books: counts vs recount (crypto market minus seat row)",
