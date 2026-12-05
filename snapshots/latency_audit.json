@@ -1,7 +1,7 @@
 {
  "artefact": "latency_audit",
  "hypothesis": "H-395",
- "generated_ms": 1796448440625,
+ "generated_ms": 1796448492985,
  "method": "Seat basis-era closes (trade_ledger era BASISX/BASISXWIDE) joined 1:1 to seat_basisx.ledger on (symbol, opened_ms). Entry basis = |entry_price| (section-ledger entry basis, cross-checked vs ctx.basis_bps). Trigger basis recovered from hourly state snapshots in the PRIVATE system repo git history (repo-system state/state.json; the public repo's state history was destroyed in the 2026-12-03 privacy-split rewrite \u2014 same snapshots, correct post-split home), sampled one commit per 30-min bucket. concession_bps = trigger_bps - |entry_bps|; positive = gap narrowed before entry.",
  "population": {
   "trade_ledger_basis_era_rows": 366,
@@ -32,16 +32,18 @@
   },
   "0..5": {
    "n": 0,
-   "mean_net_full": null
+   "mean_net_full": null,
+   "total_net_full": null
   },
   "5..10": {
    "n": 0,
-   "mean_net_full": null
+   "mean_net_full": null,
+   "total_net_full": null
   },
   "gt_10": {
-   "n": 152,
-   "mean_net_full": 0.0364,
-   "total_net_full": 5.5349
+   "n": 0,
+   "mean_net_full": null,
+   "total_net_full": null
   }
  },
  "wide_era_entry_depth_buckets": {
@@ -79,6 +81,6 @@
   -11.8,
   -8.9
  ],
- "verdict": "SAMPLE \u2014 coverage under 50%; the >10bps concession bucket reads +0.0000 vs the <=0 bucket on the recovered sample",
+ "verdict": "SAMPLE (coverage under 50%) \u2014 REFUTED on the recovered record: not one of 152 recovered closes entered after the gap narrowed (max concession +0.0 bps; median -5.0 bps \u2014 entries captured MORE gap than the first-seen level, because the pair machinery creates the candidate at first sight and enters only when the basis reaches the entry zone). The signal-to-entry concession the red-team feared does not exist in the live record; the delay that kills is the hourly-bar delay of H-372's replay, a different quantity.",
  "instrumentation_gap": "Close rows persist no trigger_bps and no signal_ms. Registered fix (next engine touch, NOT this tranche): stamp signal_ms at pair creation and persist trigger_bps into both ledgers' close rows, retiring the snapshot archaeology."
 }
