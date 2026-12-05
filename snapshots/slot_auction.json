@@ -1,5 +1,5 @@
 {
- "updated_ms": 1796482801095,
+ "updated_ms": 1796486400939,
  "hypothesis": "H-203",
  "registry_hash": "0fb7aa472527730e7ac09bc32cdbfff84ee1bf2202ee6de967d0c7d7c8dab1fb",
  "rule": "Inside the taker pair books (BASISX, BASISX-WIDE, ANTI-WIDE), when more symbols qualify on one tick than the book has free slots, the widest gap wins the slot instead of the alphabetically-first symbol. When the candidates fit, nothing changes. The seat is never auctioned.",
@@ -27,21 +27,25 @@
  "kill_switch": "state key slot_auction_off \u2014 set truthy and every book reverts to legacy alphabetical order next tick",
  "kill_switch_set": false,
  "live": {
-  "contested_ticks": 373,
-  "auction_swaps": 240,
+  "contested_ticks": 394,
+  "auction_swaps": 250,
   "events": [
    {
-    "ts_ms": 1796481416903,
-    "book": "BXEXITB",
+    "ts_ms": 1796484554359,
+    "book": "BASISXSMALL",
     "free_slots": 1,
     "candidates": [
      {
       "symbol": "APTUSDT",
-      "bps": -38.6
+      "bps": -49.1
      },
      {
-      "symbol": "ARBUSDT",
-      "bps": -36.8
+      "symbol": "CRVUSDT",
+      "bps": -47.9
+     },
+     {
+      "symbol": "ICPUSDT",
+      "bps": -47.9
      }
     ],
     "winners": [
@@ -49,294 +53,193 @@
     ]
    },
    {
-    "ts_ms": 1796481838990,
-    "book": "WIDEFENCE50",
-    "free_slots": 1,
-    "candidates": [
-     {
-      "symbol": "PENGUUSDT",
-      "bps": -57.1
-     },
-     {
-      "symbol": "STXUSDT",
-      "bps": -54.6
-     }
-    ],
-    "winners": [
-     "PENGUUSDT"
-    ]
-   },
-   {
-    "ts_ms": 1796482496922,
-    "book": "BASISX",
-    "free_slots": 1,
-    "candidates": [
-     {
-      "symbol": "ADAUSDT",
-      "bps": -25.3
-     },
-     {
-      "symbol": "AEROUSDT",
-      "bps": -47.8
-     },
-     {
-      "symbol": "BCHUSDT",
-      "bps": -38.4
-     },
-     {
-      "symbol": "CRVUSDT",
-      "bps": -47.7
-     },
-     {
-      "symbol": "PENGUUSDT",
-      "bps": -48.8
-     },
-     {
-      "symbol": "VIRTUALUSDT",
-      "bps": -52.3
-     },
-     {
-      "symbol": "WIFUSDT",
-      "bps": -45.2
-     }
-    ],
-    "winners": [
-     "VIRTUALUSDT"
-    ]
-   },
-   {
-    "ts_ms": 1796482496922,
-    "book": "BASISXWIDE",
-    "free_slots": 1,
-    "candidates": [
-     {
-      "symbol": "AEROUSDT",
-      "bps": -47.8
-     },
-     {
-      "symbol": "BCHUSDT",
-      "bps": -38.4
-     },
-     {
-      "symbol": "ETCUSDT",
-      "bps": -67.7
-     },
-     {
-      "symbol": "PENGUUSDT",
-      "bps": -48.8
-     },
-     {
-      "symbol": "VIRTUALUSDT",
-      "bps": -52.3
-     },
-     {
-      "symbol": "WIFUSDT",
-      "bps": -45.2
-     }
-    ],
-    "winners": [
-     "ETCUSDT"
-    ]
-   },
-   {
-    "ts_ms": 1796482496922,
-    "book": "BXEXITB",
-    "free_slots": 1,
-    "candidates": [
-     {
-      "symbol": "AEROUSDT",
-      "bps": -47.8
-     },
-     {
-      "symbol": "BCHUSDT",
-      "bps": -38.4
-     },
-     {
-      "symbol": "CRVUSDT",
-      "bps": -47.7
-     },
-     {
-      "symbol": "ETCUSDT",
-      "bps": -67.7
-     },
-     {
-      "symbol": "PENGUUSDT",
-      "bps": -48.8
-     },
-     {
-      "symbol": "STXUSDT",
-      "bps": -66.1
-     },
-     {
-      "symbol": "VIRTUALUSDT",
-      "bps": -52.3
-     },
-     {
-      "symbol": "WIFUSDT",
-      "bps": -45.2
-     }
-    ],
-    "winners": [
-     "ETCUSDT"
-    ]
-   },
-   {
-    "ts_ms": 1796482496922,
-    "book": "WIDESMALL",
-    "free_slots": 1,
-    "candidates": [
-     {
-      "symbol": "AEROUSDT",
-      "bps": -47.8
-     },
-     {
-      "symbol": "BCHUSDT",
-      "bps": -38.4
-     },
-     {
-      "symbol": "ETCUSDT",
-      "bps": -67.7
-     },
-     {
-      "symbol": "PENGUUSDT",
-      "bps": -48.8
-     },
-     {
-      "symbol": "VIRTUALUSDT",
-      "bps": -52.3
-     },
-     {
-      "symbol": "WIFUSDT",
-      "bps": -45.2
-     }
-    ],
-    "winners": [
-     "ETCUSDT"
-    ]
-   },
-   {
-    "ts_ms": 1796482496922,
-    "book": "WIDESTAGED",
-    "free_slots": 1,
-    "candidates": [
-     {
-      "symbol": "AEROUSDT",
-      "bps": -47.8
-     },
-     {
-      "symbol": "BCHUSDT",
-      "bps": -38.4
-     },
-     {
-      "symbol": "ETCUSDT",
-      "bps": -67.7
-     },
-     {
-      "symbol": "PENGUUSDT",
-      "bps": -48.8
-     },
-     {
-      "symbol": "VIRTUALUSDT",
-      "bps": -52.3
-     },
-     {
-      "symbol": "WIFUSDT",
-      "bps": -45.2
-     }
-    ],
-    "winners": [
-     "ETCUSDT"
-    ]
-   },
-   {
-    "ts_ms": 1796482496922,
-    "book": "WIDEFENCE50",
-    "free_slots": 2,
-    "candidates": [
-     {
-      "symbol": "ETCUSDT",
-      "bps": -67.7
-     },
-     {
-      "symbol": "STXUSDT",
-      "bps": -66.1
-     },
-     {
-      "symbol": "VIRTUALUSDT",
-      "bps": -52.3
-     }
-    ],
-    "winners": [
-     "ETCUSDT",
-     "STXUSDT"
-    ]
-   },
-   {
-    "ts_ms": 1796482496922,
+    "ts_ms": 1796484554359,
     "book": "WIDE-FLOOR35",
     "free_slots": 1,
     "candidates": [
      {
-      "symbol": "AEROUSDT",
-      "bps": -47.8
-     },
-     {
-      "symbol": "BCHUSDT",
-      "bps": -38.4
+      "symbol": "APTUSDT",
+      "bps": -49.1
      },
      {
       "symbol": "CRVUSDT",
-      "bps": -47.7
+      "bps": -47.9
      },
      {
-      "symbol": "ETCUSDT",
-      "bps": -67.7
-     },
-     {
-      "symbol": "PENGUUSDT",
-      "bps": -48.8
-     },
-     {
-      "symbol": "VIRTUALUSDT",
-      "bps": -52.3
-     },
-     {
-      "symbol": "WIFUSDT",
-      "bps": -45.2
+      "symbol": "ICPUSDT",
+      "bps": -47.9
      }
     ],
     "winners": [
-     "ETCUSDT"
+     "APTUSDT"
     ]
    },
    {
-    "ts_ms": 1796482496922,
+    "ts_ms": 1796484554359,
     "book": "WIDE-FLOOR45",
     "free_slots": 1,
     "candidates": [
      {
-      "symbol": "AEROUSDT",
-      "bps": -47.8
+      "symbol": "APTUSDT",
+      "bps": -49.1
      },
      {
       "symbol": "CRVUSDT",
-      "bps": -47.7
+      "bps": -47.9
      },
      {
-      "symbol": "PENGUUSDT",
-      "bps": -48.8
-     },
-     {
-      "symbol": "VIRTUALUSDT",
-      "bps": -52.3
-     },
-     {
-      "symbol": "WIFUSDT",
-      "bps": -45.2
+      "symbol": "ICPUSDT",
+      "bps": -47.9
      }
     ],
     "winners": [
-     "VIRTUALUSDT"
+     "APTUSDT"
+    ]
+   },
+   {
+    "ts_ms": 1796485277638,
+    "book": "BASISX",
+    "free_slots": 1,
+    "candidates": [
+     {
+      "symbol": "HBARUSDT",
+      "bps": -31.2
+     },
+     {
+      "symbol": "PENGUUSDT",
+      "bps": -34.0
+     },
+     {
+      "symbol": "SPXUSDT",
+      "bps": -46.6
+     },
+     {
+      "symbol": "XLMUSDT",
+      "bps": -28.3
+     }
+    ],
+    "winners": [
+     "SPXUSDT"
+    ]
+   },
+   {
+    "ts_ms": 1796485277638,
+    "book": "BASISXWIDE",
+    "free_slots": 1,
+    "candidates": [
+     {
+      "symbol": "HBARUSDT",
+      "bps": -31.2
+     },
+     {
+      "symbol": "PENGUUSDT",
+      "bps": -34.0
+     },
+     {
+      "symbol": "SPXUSDT",
+      "bps": -46.6
+     }
+    ],
+    "winners": [
+     "SPXUSDT"
+    ]
+   },
+   {
+    "ts_ms": 1796485277638,
+    "book": "WIDESMALL",
+    "free_slots": 1,
+    "candidates": [
+     {
+      "symbol": "HBARUSDT",
+      "bps": -31.2
+     },
+     {
+      "symbol": "PENGUUSDT",
+      "bps": -34.0
+     },
+     {
+      "symbol": "SPXUSDT",
+      "bps": -46.6
+     }
+    ],
+    "winners": [
+     "SPXUSDT"
+    ]
+   },
+   {
+    "ts_ms": 1796485277638,
+    "book": "WIDESTAGED",
+    "free_slots": 1,
+    "candidates": [
+     {
+      "symbol": "HBARUSDT",
+      "bps": -31.2
+     },
+     {
+      "symbol": "PENGUUSDT",
+      "bps": -34.0
+     },
+     {
+      "symbol": "SPXUSDT",
+      "bps": -46.6
+     }
+    ],
+    "winners": [
+     "SPXUSDT"
+    ]
+   },
+   {
+    "ts_ms": 1796486006703,
+    "book": "BASISXWIDE",
+    "free_slots": 1,
+    "candidates": [
+     {
+      "symbol": "ICPUSDT",
+      "bps": -48.5
+     },
+     {
+      "symbol": "WLDUSDT",
+      "bps": -33.4
+     }
+    ],
+    "winners": [
+     "ICPUSDT"
+    ]
+   },
+   {
+    "ts_ms": 1796486006703,
+    "book": "WIDESMALL",
+    "free_slots": 1,
+    "candidates": [
+     {
+      "symbol": "ICPUSDT",
+      "bps": -48.5
+     },
+     {
+      "symbol": "WLDUSDT",
+      "bps": -33.4
+     }
+    ],
+    "winners": [
+     "ICPUSDT"
+    ]
+   },
+   {
+    "ts_ms": 1796486006703,
+    "book": "WIDESTAGED",
+    "free_slots": 1,
+    "candidates": [
+     {
+      "symbol": "ICPUSDT",
+      "bps": -48.5
+     },
+     {
+      "symbol": "WLDUSDT",
+      "bps": -33.4
+     }
+    ],
+    "winners": [
+     "ICPUSDT"
     ]
    }
   ]
