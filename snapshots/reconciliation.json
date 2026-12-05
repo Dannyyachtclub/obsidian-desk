@@ -1,52 +1,62 @@
 {
  "artefact": "reconciliation",
  "hypothesis": "H-397",
- "generated_ms": 1796448757257,
+ "generated_ms": 1796449971385,
  "sources_ms": {
-  "feed_heartbeat_ms": 1796448748792,
-  "champions_generated_ms": 1796448708636,
-  "verdicts_generated_ms": 1796448600411,
-  "second_market_wallets_updated_ms": 1796448755733,
-  "fleet_wallets_updated_ms": 1796448754650
+  "feed_heartbeat_ms": 1796449969412,
+  "champions_generated_ms": 1796449933841,
+  "verdicts_generated_ms": 1796449800734,
+  "second_market_wallets_updated_ms": 1796449971042,
+  "fleet_wallets_updated_ms": 1796449970360
  },
- "checks_total": 74,
+ "checks_total": 75,
  "checks_clean": 74,
- "differences": [],
+ "differences": [
+  {
+   "name": "seat.drift case #1: explained size holds",
+   "status": "DIFFERENCE",
+   "detail": "in-flight-corrected drift +0.2840 vs explained +0.3170 (raw +0.3500, in-flight fees 0.0660)"
+  }
+ ],
  "known_cases": [
   {
-   "case": "SEAT LEDGER-VS-MONEY DRIFT (case #1, open since 2026-12-04)",
-   "definition": "(pre-ledger baseline realised -4.25743162020 + sum of trade_ledger net_full) - state realised_pnl. The ledger's closes and the wallet's money disagree by this amount across the whole record; first found by hand on 2026-12-04 (engine v1.58 verification). Named here nightly until a registered fix explains it; never rounded away.",
-   "size": 0.317,
-   "previous_size": null,
-   "moved_since_last_run": null,
-   "ledger_closes": 705
+   "case": "SEAT LEDGER-VS-MONEY DRIFT (case #1) \u2014 EXPLAINED 2026-12-05 (H-397 forensic): permanent reconciling item",
+   "status": "DIFFERENCE \u2014 corrected drift moved off its explained size",
+   "definition": "(pre-ledger baseline realised -4.25743162020 + sum of trade_ledger net_full) - state realised_pnl, corrected for in-flight entry fees (open pairs / open directional positions have paid fees out of realised_pnl with no close row yet). Cause, per the H-397 forensic: a pre-split (2026-12-01 to 2026-12-03) realised-accumulator discrepancy from a since-changed code path; frozen at +0.3170345544 ever since; both live close paths proven exact. The ledger is the record and is never edited. Any movement off +0.3170 in this corrected figure is a new, unexplained difference.",
+   "size": 0.284,
+   "raw_size": 0.35,
+   "inflight_correction": 0.066,
+   "explained_size": 0.317,
+   "previous_size": 0.317,
+   "moved_since_last_run": -0.033,
+   "ledger_closes": 707
   }
  ],
  "all_checks": [
   {
    "name": "seat.balance: state vs feed desk",
    "status": "clean",
-   "detail": "published 99.7226 vs recomputed 99.7226 (diff +0.0000)"
+   "detail": "published 99.7392 vs recomputed 99.7392 (diff +0.0000)"
   },
   {
    "name": "seat.balance: state vs feed top-level",
    "status": "clean",
-   "detail": "published 99.7226 vs recomputed 99.7226 (diff +0.0000)"
+   "detail": "published 99.7392 vs recomputed 99.7392 (diff +0.0000)"
   },
   {
    "name": "seat.realised: state vs feed desk",
    "status": "clean",
-   "detail": "published -0.2774 vs recomputed -0.2774 (diff +0.0000)"
+   "detail": "published -0.2608 vs recomputed -0.2608 (diff +0.0000)"
   },
   {
    "name": "seat.fees: state vs feed desk",
    "status": "clean",
-   "detail": "published 19.4497 vs recomputed 19.4497 (diff +0.0000)"
+   "detail": "published 19.5487 vs recomputed 19.5487 (diff +0.0000)"
   },
   {
    "name": "seat.wins: feed desk vs ledger recount",
    "status": "clean",
-   "detail": "published 418 vs recomputed 418"
+   "detail": "published 420 vs recomputed 420"
   },
   {
    "name": "seat.losses: feed desk vs ledger recount",
@@ -56,12 +66,17 @@
   {
    "name": "seat.gross_profit: feed desk vs ledger recount",
    "status": "clean",
-   "detail": "published 23.6799 vs recomputed 23.6799 (diff +0.0000)"
+   "detail": "published 23.7296 vs recomputed 23.7296 (diff +0.0000)"
   },
   {
    "name": "seat.gross_loss: feed desk vs ledger recount",
    "status": "clean",
    "detail": "published -19.3829 vs recomputed -19.3829 (diff +0.0000)"
+  },
+  {
+   "name": "seat.drift case #1: explained size holds",
+   "status": "DIFFERENCE",
+   "detail": "in-flight-corrected drift +0.2840 vs explained +0.3170 (raw +0.3500, in-flight fees 0.0660)"
   },
   {
    "name": "champions.FOREX.balance: artefact vs daemon state",
@@ -126,42 +141,42 @@
   {
    "name": "champions.PERPS.balance: artefact vs daemon state",
    "status": "clean",
-   "detail": "published 113.5900 vs recomputed 113.5899 (diff +0.0001)"
+   "detail": "published 113.7200 vs recomputed 113.7209 (diff -0.0009)"
   },
   {
    "name": "champions.PERPS.realised: artefact vs daemon state",
    "status": "clean",
-   "detail": "published 13.5900 vs recomputed 13.5899 (diff +0.0001)"
+   "detail": "published 13.7200 vs recomputed 13.7209 (diff -0.0009)"
   },
   {
    "name": "champions.PERPS.closes: artefact vs daemon state",
    "status": "clean",
-   "detail": "published 219 vs recomputed 219"
+   "detail": "published 222 vs recomputed 222"
   },
   {
    "name": "champions.PERPS.identity: balance == 100 + realised",
    "status": "clean",
-   "detail": "published 113.5899 vs recomputed 113.5899 (diff +0.0000)"
+   "detail": "published 113.7209 vs recomputed 113.7209 (diff +0.0000)"
   },
   {
    "name": "champions.PERPS.identity: closes == wins + losses",
    "status": "clean",
-   "detail": "published 219 vs recomputed 219"
+   "detail": "published 222 vs recomputed 222"
   },
   {
    "name": "champions.PERPS.identity: eq_series last == balance",
    "status": "clean",
-   "detail": "published 113.5899 vs recomputed 113.5899 (diff -0.0000)"
+   "detail": "published 113.7209 vs recomputed 113.7209 (diff +0.0000)"
   },
   {
    "name": "champions.PERPS.realised: artefact vs ledger as-of artefact generation",
    "status": "clean",
-   "detail": "published 13.5900 vs recomputed 13.5899 (diff +0.0001)"
+   "detail": "published 13.7200 vs recomputed 13.7209 (diff -0.0009)"
   },
   {
    "name": "champions.PERPS.closes: artefact vs ledger as-of artefact generation",
    "status": "clean",
-   "detail": "published 219 vs recomputed 219"
+   "detail": "published 222 vs recomputed 222"
   },
   {
    "name": "champions.PREDICTION.balance: artefact vs daemon state",
@@ -246,12 +261,12 @@
   {
    "name": "verdicts.rank_eligible: counts vs recount",
    "status": "clean",
-   "detail": "published 245 vs recomputed 245"
+   "detail": "published 241 vs recomputed 241"
   },
   {
    "name": "verdicts.rank_ineligible: counts vs recount",
    "status": "clean",
-   "detail": "published 63 vs recomputed 63"
+   "detail": "published 67 vs recomputed 67"
   },
   {
    "name": "verdicts.crypto_books: counts vs recount (crypto market minus seat row)",
@@ -394,5 +409,5 @@
    "detail": "all 151 agree"
   }
  ],
- "verdict": "CLEAN \u2014 every published number recomputed from the ledgers agrees, apart from the named known cases below."
+ "verdict": "1 DIFFERENCE(S) NAMED \u2014 see differences; no source was edited."
 }
