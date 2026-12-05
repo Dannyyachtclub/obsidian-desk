@@ -1,16 +1,21 @@
 {
  "artefact": "real_money",
- "generated_ms": 1796480164649,
- "generated_at": "2026-12-05T14:16:04Z",
+ "generated_ms": 1796480240300,
+ "generated_at": "2026-12-05T14:17:20Z",
  "law": "Real and paper never share a figure: this artefact carries real money only. The view it feeds is read-only \u2014 it writes to no engine and can place no trade. A venue that is not connected shows no balance reading; its $0 means no account is linked, not an empty account.",
  "any_connected": false,
  "total_real_usd": 0.0,
  "venues": [
   {
    "venue": "kraken",
-   "name": "Kraken",
-   "note": "The registered Canadian door \u2014 the spot leg of the split-leg route the owner chose 2026-12-03.",
+   "name": "Kraken Canada",
+   "group": "canada",
+   "use": "Spot trades \u2014 the spot leg of the split-leg route the owner chose 2026-12-03. Registered in Canada; spot only for everyday accounts, no perps.",
+   "note": "The registered Canadian door. The desk's split-leg re-proof (H-205) is written against Kraken's prices and fees.",
+   "status_note": null,
    "connected": false,
+   "state": "not_connected",
+   "state_label": "NOT CONNECTED",
    "balance_usd": 0.0,
    "open_positions": [],
    "driver_earnings": {},
@@ -21,10 +26,15 @@
    "reconciliation_note": null
   },
   {
-   "venue": "hyperliquid",
-   "name": "Hyperliquid wallet",
-   "note": "The owner's own wallet \u2014 the perp leg of the split-leg route; the live-pilot venue the owner chose 2026-12-03.",
+   "venue": "coinbase",
+   "name": "Coinbase Canada",
+   "group": "canada",
+   "use": "Spot trades only \u2014 registered in Canada, but no perps for everyday accounts. Not part of any desk route today.",
+   "note": "Named in the readiness record as registered and spot-only. The desk's routes are built on Kraken; Coinbase is a possible second spot door, unbuilt.",
+   "status_note": "Available \u2014 not part of any current route",
    "connected": false,
+   "state": "not_connected",
+   "state_label": "NOT CONNECTED",
    "balance_usd": 0.0,
    "open_positions": [],
    "driver_earnings": {},
@@ -37,8 +47,13 @@
   {
    "venue": "polymarket",
    "name": "Polymarket",
-   "note": "The natural door for the prediction makers \u2014 the books already trade its markets on paper.",
+   "group": "canada",
+   "use": "Prediction markets \u2014 the door for the prediction maker books (PMK-JOIN, PMK-PARALLEL and their family). No per-trade fee on these markets.",
+   "note": "The books already trade its markets on paper. The real risk is live fill quality, not fees.",
+   "status_note": null,
    "connected": false,
+   "state": "not_connected",
+   "state_label": "NOT CONNECTED",
    "balance_usd": 0.0,
    "open_positions": [],
    "driver_earnings": {},
@@ -50,9 +65,52 @@
   },
   {
    "venue": "ibkr",
-   "name": "Interactive Brokers (IBKR)",
-   "note": "The fully legal Canadian futures door \u2014 futures exist only for the majors.",
+   "name": "Interactive Brokers Canada (IBKR)",
+   "group": "canada",
+   "use": "Futures \u2014 the fully legal Canadian futures door (CME and Coinbase Derivatives contracts). Futures exist only for the majors.",
+   "note": "A CIRO member. The capacity record says the majors carry no basis edge, so this door serves futures books, not the basis pair.",
+   "status_note": null,
    "connected": false,
+   "state": "not_connected",
+   "state_label": "NOT CONNECTED",
+   "balance_usd": 0.0,
+   "open_positions": [],
+   "driver_earnings": {},
+   "connected_since": null,
+   "live_since": null,
+   "last_reconciled_ms": null,
+   "reconciliation_status": "NOT CONNECTED \u2014 nothing to reconcile",
+   "reconciliation_note": null
+  },
+  {
+   "venue": "kalshi",
+   "name": "Kalshi",
+   "group": "canada",
+   "use": "Prediction markets \u2014 event contracts, a possible second prediction door beside Polymarket.",
+   "note": "Our books are UNTESTED there and its API terms are unchecked in the desk's records \u2014 listed so the door is visible, marked honestly.",
+   "status_note": "UNTESTED \u2014 to be confirmed",
+   "connected": false,
+   "state": "not_connected",
+   "state_label": "NOT CONNECTED",
+   "balance_usd": 0.0,
+   "open_positions": [],
+   "driver_earnings": {},
+   "connected_since": null,
+   "live_since": null,
+   "last_reconciled_ms": null,
+   "reconciliation_status": "NOT CONNECTED \u2014 nothing to reconcile",
+   "reconciliation_note": null
+  },
+  {
+   "venue": "hyperliquid",
+   "name": "Hyperliquid",
+   "group": "dex",
+   "use": "Perps \u2014 traded through the owner's own wallet, no exchange account. The perp leg of the split-leg route, and the live-pilot venue the owner chose 2026-12-03.",
+   "note": "Decentralised. Its terms block Ontario and the US, not Alberta. The desk already records its market (H-183) and runs a testnet twin against it (H-206).",
+   "status_note": null,
+   "connected": false,
+   "state": "not_connected",
+   "state_label": "NOT CONNECTED",
    "balance_usd": 0.0,
    "open_positions": [],
    "driver_earnings": {},
@@ -67,6 +125,8 @@
   {
    "category": "PERPS",
    "connected": false,
+   "state": "not_connected",
+   "state_label": "NOT CONNECTED",
    "balance_usd": 0.0,
    "open_positions": [],
    "drivers_when_live": [
@@ -74,11 +134,13 @@
     "GEO4HTRAIL",
     "BASISX"
    ],
-   "note": "Reads $0 until an account is connected. When live, this wallet is driven by the same top three profitable strategies as its paper champion (driver rule H-410), re-ranked by dollars earned."
+   "note": "Reads $0 until an account is connected. When the owner gives the start word, this wallet is traded by the category's current top three profitable strategies (driver rule H-410) \u2014 the same three as its paper champion, rotating as the profit rankings change. All three trade at the same time whenever their own rules fire; they do not take turns. The crowding cap (H-408) still binds: at most 2 open trades and $30 of stake on one coin in this wallet. Wallets in the same category share the same top three."
   },
   {
    "category": "FOREX",
    "connected": false,
+   "state": "not_connected",
+   "state_label": "NOT CONNECTED",
    "balance_usd": 0.0,
    "open_positions": [],
    "drivers_when_live": [
@@ -86,11 +148,13 @@
     "FXVT-USDCHF",
     "FXTL-USDCAD"
    ],
-   "note": "Reads $0 until an account is connected. When live, this wallet is driven by the same top three profitable strategies as its paper champion (driver rule H-410), re-ranked by dollars earned."
+   "note": "Reads $0 until an account is connected. When the owner gives the start word, this wallet is traded by the category's current top three profitable strategies (driver rule H-410) \u2014 the same three as its paper champion, rotating as the profit rankings change. All three trade at the same time whenever their own rules fire; they do not take turns. The crowding cap (H-408) still binds: at most 2 open trades and $30 of stake on one coin in this wallet. Wallets in the same category share the same top three."
   },
   {
    "category": "PREDICTION",
    "connected": false,
+   "state": "not_connected",
+   "state_label": "NOT CONNECTED",
    "balance_usd": 0.0,
    "open_positions": [],
    "drivers_when_live": [
@@ -98,11 +162,13 @@
     "JOIN-POLITICS",
     "PMV-ALL"
    ],
-   "note": "Reads $0 until an account is connected. When live, this wallet is driven by the same top three profitable strategies as its paper champion (driver rule H-410), re-ranked by dollars earned."
+   "note": "Reads $0 until an account is connected. When the owner gives the start word, this wallet is traded by the category's current top three profitable strategies (driver rule H-410) \u2014 the same three as its paper champion, rotating as the profit rankings change. All three trade at the same time whenever their own rules fire; they do not take turns. The crowding cap (H-408) still binds: at most 2 open trades and $30 of stake on one coin in this wallet. Wallets in the same category share the same top three."
   },
   {
    "category": "METALS",
    "connected": false,
+   "state": "not_connected",
+   "state_label": "NOT CONNECTED",
    "balance_usd": 0.0,
    "open_positions": [],
    "drivers_when_live": [
@@ -110,7 +176,9 @@
     "XAU-MOM",
     "XAU-RANGE"
    ],
-   "note": "Reads $0 until an account is connected. When live, this wallet is driven by the same top three profitable strategies as its paper champion (driver rule H-410), re-ranked by dollars earned."
+   "note": "Reads $0 until an account is connected. When the owner gives the start word, this wallet is traded by the category's current top three profitable strategies (driver rule H-410) \u2014 the same three as its paper champion, rotating as the profit rankings change. All three trade at the same time whenever their own rules fire; they do not take turns. The crowding cap (H-408) still binds: at most 2 open trades and $30 of stake on one coin in this wallet. Wallets in the same category share the same top three."
   }
- ]
+ ],
+ "not_available_line": "Not available to you in Canada, so they get no card: Bybit, OKX and Deribit left or ban Canada, and PU Prime excludes Canada too. The paper desk reads Bybit prices \u2014 reading prices is not being allowed to trade there.",
+ "start_rule": "Connecting an account starts nothing. Trading on a real wallet begins only when the owner gives the start word; from then on the category's current top three strategies trade it automatically (owner directive 2026-12-05). The first start still runs under the pilot law (REAL_MONEY_READINESS s.6)."
 }
