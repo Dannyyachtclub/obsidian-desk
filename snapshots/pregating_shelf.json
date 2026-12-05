@@ -1,0 +1,313 @@
+{
+ "artefact": "pregating_shelf",
+ "hypothesis": "H-462",
+ "generated_at": "2026-12-05T21:01:11Z",
+ "generated_at_ms": 1796504471169,
+ "law": "H-462 (frozen): each of the 18 near-proven parents gets exactly one first child, gated ONLY where replay machinery honestly expresses it; READY = full pass (GATE-5, GATE-4 mc_p<0.05 seed 20261202, two-era clause) and deploys nothing \u2014 deployment needs the parent PROVEN, a freed H-455 slot and a separate act. Ungated children carry no number, by design.",
+ "verdicts_generated_at": "2026-12-05T21:00:00Z",
+ "counts": {
+  "READY": 1,
+  "NOT-READY": 9,
+  "NOT-GATEABLE": 8
+ },
+ "machinery_audit": {
+  "basis (BXEXITB)": "GATEABLE \u2014 the parameterised wide replay (wide_gate.replay_basisx_wide, basis_floor parameter, copied per-cell by the H-456 fence x hold grid) plus the exit foundry's child-B overshoot tracker (scratch_w21_foundry/foundry.py) together express BXEXITB's rule at any fence; the copy reproduced the standing BXEXITB gate file before the fence-40 read was taken.",
+  "trend/tournament crypto (SLOW, CHOIR, T08-6, T09-1, CARRYSTACK, LIQRIDE)": "NOT GATEABLE as registered \u2014 gate_check's features replay expresses some parents' entries (sim_choir; replay_bars momentum; the arena deep gate's mode+geometry core only), but the children's one change, the exit-foundry overshoot exit, is a basis-gap rule with no directional expression anywhere on the server; CARRYSTACK has no allocator replay and LIQRIDE's liquidation trigger has no tape history.",
+  "prediction makers (PMK-JOIN, PMK-PARALLEL, PMK-T2, PMK-CRYPTO, PMK-SPORTS, PREDMAKER, JOIN-POLITICS)": "NOT READY \u2014 queue_sim.py (the H-461 replay gate's machinery) exists, but the gate is NOT YET OPEN: queue_sim_validation.json reads UNCALIBRATED, 1 in-coverage fills vs the frozen 30 needed. Nothing computed.",
+  "prediction fades (PFD-ALL, PFD-SPORTS, PFD-CRYPTO, PFD6-ALL)": "PARTLY GATEABLE \u2014 the fade family's history gate (expansion_gate.sim_pred on the banked hourly prediction corpus, the H-306/H-320 machinery) expresses the pooled all-market fades (PFD-ALL, PFD6-ALL) at a widened trigger; the corpus INDEX carries no category field, so the sports and crypto category children cannot be replayed on it."
+ },
+ "rows": [
+  {
+   "parent": "BXEXITB",
+   "family": "basis",
+   "parent_verdict": "UNPROVEN",
+   "parent_closes": 37,
+   "parent_expectancy": 0.0702,
+   "child": "BXEXITB-F40",
+   "child_rule": "BXEXITB's rule (BASISX-WIDE entries: p98 trigger, floor 10 bps, max 4, 1h cooldown, $15/leg) with the entry fence raised from 30 to 40 bps; overshoot exit (>=2 bps through zero) and the 24h cap unchanged",
+   "status": "READY",
+   "reason": "full stack passed (GATE-5, GATE-4, two-era, beats coin, support); READY only \u2014 deployment still needs the parent PROVEN, a freed H-455 slot and a separate deployment act under H-462.",
+   "gate": {
+    "pass": true,
+    "failed_lines": [],
+    "book_exp": 0.0742,
+    "book_n": 1424,
+    "book_net": 105.7207,
+    "book_wr": 0.9389,
+    "coin_exp": -0.015,
+    "coin_n": 1425,
+    "coin_net": -21.3193,
+    "mc_p": 0.0,
+    "mc_seed": 20261202,
+    "era_first_exp": 0.0772,
+    "era_first_n": 345,
+    "era_second_exp": 0.0733,
+    "era_second_n": 1079,
+    "parent_spine_n": 1424,
+    "parent_spine_exp": 0.0597,
+    "trackers_left_open": 4,
+    "faithfulness": {
+     "parent_n": 2459,
+     "parent_exp": 0.0363,
+     "gate_parent_n": 2459,
+     "gate_parent_exp": 0.0363,
+     "child_matched_n": 2458,
+     "gate_child_matched_n": 2458,
+     "child_matched_exp": 0.0455,
+     "gate_child_exp": 0.0455,
+     "ok": true
+    },
+    "window": {
+     "bar": "1h",
+     "start_ms": 1733162400000,
+     "end_ms": 1796234400000,
+     "days": 730.0,
+     "symbols": 53,
+     "note": "BASISX deep replay window (tape/deep + tape/spotdeep 1h closes), identical corpus to H-158(ii); the full BASISX universe, entries fenced at |basis| >= 30 bps."
+    }
+   }
+  },
+  {
+   "parent": "SLOW",
+   "family": "trend/tournament crypto",
+   "parent_verdict": "UNPROVEN",
+   "parent_closes": 159,
+   "parent_expectancy": 0.0055,
+   "child": "SLOW-OVX",
+   "child_rule": "SLOW's entries verbatim (15-min momentum >=0.35%) with the exit-foundry overshoot exit replacing TP +1.20% / STOP -0.80%",
+   "status": "NOT-GATEABLE",
+   "reason": "no honest replay: the exit-foundry overshoot exit is defined only on a basis gap (exit when the signed gap crosses zero by >=2 bps); it exists in code only in the foundry's basis trackers and the live BXEXITB book \u2014 a directional momentum trade has no basis gap to cross, and gate_check/replay carry no overshoot exit for directional entries. Missing piece: a registered directional definition of the overshoot exit plus a replay that implements it."
+  },
+  {
+   "parent": "CHOIR",
+   "family": "trend/tournament crypto",
+   "parent_verdict": "UNPROVEN",
+   "parent_closes": 145,
+   "parent_expectancy": -0.0095,
+   "child": "CHOIR-OVX",
+   "child_rule": "CHOIR's entries verbatim (four-timeframe confluence) with the exit-foundry overshoot exit replacing seat geometry",
+   "status": "NOT-GATEABLE",
+   "reason": "gate_check.sim_choir expresses the parent's entries at seat geometry, but no replay implements an overshoot-exit variant of it \u2014 the exit-foundry overshoot exit is defined only on a basis gap (exit when the signed gap crosses zero by >=2 bps); it exists in code only in the foundry's basis trackers and the live BXEXITB book. Missing piece: as SLOW-OVX."
+  },
+  {
+   "parent": "T08-6",
+   "family": "trend/tournament crypto",
+   "parent_verdict": "UNPROVEN",
+   "parent_closes": 66,
+   "parent_expectancy": -0.0159,
+   "child": "T08-6-OVX",
+   "child_rule": "T08-6's arena entries verbatim with the exit-foundry overshoot exit replacing its arena geometry",
+   "status": "NOT-GATEABLE",
+   "reason": "the arena deep gate replays only the grammar's momentum core (mode + TP/STOP; filters, move caps and trails are explicitly NOT replayed), so even the parent's full rule is not expressible \u2014 and the exit-foundry overshoot exit is defined only on a basis gap (exit when the signed gap crosses zero by >=2 bps); it exists in code only in the foundry's basis trackers and the live BXEXITB book. Missing piece: a full-grammar arena replay plus a registered directional overshoot exit."
+  },
+  {
+   "parent": "T09-1",
+   "family": "trend/tournament crypto",
+   "parent_verdict": "UNPROVEN",
+   "parent_closes": 33,
+   "parent_expectancy": -0.0265,
+   "child": "T09-1-OVX",
+   "child_rule": "T09-1's arena entries verbatim with the exit-foundry overshoot exit replacing its arena geometry",
+   "status": "NOT-GATEABLE",
+   "reason": "the arena deep gate replays only the grammar's momentum core (mode + TP/STOP; filters, move caps and trails are explicitly NOT replayed), so even the parent's full rule is not expressible \u2014 and the exit-foundry overshoot exit is defined only on a basis gap (exit when the signed gap crosses zero by >=2 bps); it exists in code only in the foundry's basis trackers and the live BXEXITB book. Missing piece: a full-grammar arena replay plus a registered directional overshoot exit."
+  },
+  {
+   "parent": "CARRYSTACK",
+   "family": "trend/tournament crypto",
+   "parent_verdict": "UNPROVEN",
+   "parent_closes": 35,
+   "parent_expectancy": -0.0054,
+   "child": "CARRYSTACK-OVX",
+   "child_rule": "CARRYSTACK's entries verbatim (larger of the funding / basis gap, source books' thresholds) with the exit-foundry overshoot exit replacing the source structures' close rules",
+   "status": "NOT-GATEABLE",
+   "reason": "no full replay of the allocator exists: gate_check's sim_funding covers the funding structure only, not the larger-of-two choice or the basis leg's p98 trigger; and the overshoot exit is undefined for the funding pairs the book also holds. Missing piece: a CARRYSTACK allocator replay."
+  },
+  {
+   "parent": "LIQRIDE",
+   "family": "trend/tournament crypto",
+   "parent_verdict": "UNPROVEN",
+   "parent_closes": 34,
+   "parent_expectancy": 0.0034,
+   "child": "LIQRIDE-OVX",
+   "child_rule": "LIQRIDE's entries verbatim (>= $200k one-sided liquidations in 10 min + >=0.8% same-way move, continuation side) with the exit-foundry overshoot exit replacing TP +0.90% / STOP -0.60%",
+   "status": "NOT-GATEABLE",
+   "reason": "the parent's own trigger cannot be replayed: the gate tape carries no liquidation-feed history (the same limit that made LIQ not-applicable under H-53), so no exit variant of it can be gated either. Missing piece: a liquidation-history corpus joined to the price tape."
+  },
+  {
+   "parent": "PMK-JOIN",
+   "family": "prediction makers",
+   "parent_verdict": "FORWARD",
+   "parent_closes": 69,
+   "parent_expectancy": 0.648498,
+   "child": "PMK-JOIN-DUO",
+   "child_rule": "JOIN-line maker variant working 2 qualifying markets at once (parent works 1); PMK-JOIN's quoting, size and safety rules unchanged",
+   "status": "NOT-READY",
+   "reason": "NOT-READY: the H-461 replay gate is NOT YET OPEN \u2014 queue_sim_validation.json reads UNCALIBRATED with 1 in-coverage fills against the frozen bar of 30 in-coverage fills (and >=70% of the first 30 called within +/-60s for CALIBRATED); no number computed for this child."
+  },
+  {
+   "parent": "PMK-PARALLEL",
+   "family": "prediction makers",
+   "parent_verdict": "FORWARD",
+   "parent_closes": 59,
+   "parent_expectancy": -0.298415,
+   "child": "PMK-PARALLEL-TIER2",
+   "child_rule": "maker variant taking the family's second-tier quoting variant of PMK-PARALLEL; the parent's market selection, size and safety rules otherwise unchanged",
+   "status": "NOT-READY",
+   "reason": "NOT-READY: the H-461 replay gate is NOT YET OPEN \u2014 queue_sim_validation.json reads UNCALIBRATED with 1 in-coverage fills against the frozen bar of 30 in-coverage fills (and >=70% of the first 30 called within +/-60s for CALIBRATED); no number computed for this child."
+  },
+  {
+   "parent": "PMK-T2",
+   "family": "prediction makers",
+   "parent_verdict": "FORWARD",
+   "parent_closes": 48,
+   "parent_expectancy": 0.078374,
+   "child": "PMK-T2-TIER2",
+   "child_rule": "maker variant taking the family's second-tier quoting variant of PMK-T2; the parent's market selection, size and safety rules otherwise unchanged",
+   "status": "NOT-READY",
+   "reason": "NOT-READY: the H-461 replay gate is NOT YET OPEN \u2014 queue_sim_validation.json reads UNCALIBRATED with 1 in-coverage fills against the frozen bar of 30 in-coverage fills (and >=70% of the first 30 called within +/-60s for CALIBRATED); no number computed for this child."
+  },
+  {
+   "parent": "PMK-CRYPTO",
+   "family": "prediction makers",
+   "parent_verdict": "FORWARD",
+   "parent_closes": 39,
+   "parent_expectancy": -0.217446,
+   "child": "PMK-CRYPTO-TIER2",
+   "child_rule": "maker variant taking the family's second-tier quoting variant of PMK-CRYPTO; the parent's market selection, size and safety rules otherwise unchanged",
+   "status": "NOT-READY",
+   "reason": "NOT-READY: the H-461 replay gate is NOT YET OPEN \u2014 queue_sim_validation.json reads UNCALIBRATED with 1 in-coverage fills against the frozen bar of 30 in-coverage fills (and >=70% of the first 30 called within +/-60s for CALIBRATED); no number computed for this child."
+  },
+  {
+   "parent": "PMK-SPORTS",
+   "family": "prediction makers",
+   "parent_verdict": "FORWARD",
+   "parent_closes": 33,
+   "parent_expectancy": 0.012669,
+   "child": "PMK-SPORTS-TIER2",
+   "child_rule": "maker variant taking the family's second-tier quoting variant of PMK-SPORTS; the parent's market selection, size and safety rules otherwise unchanged",
+   "status": "NOT-READY",
+   "reason": "NOT-READY: the H-461 replay gate is NOT YET OPEN \u2014 queue_sim_validation.json reads UNCALIBRATED with 1 in-coverage fills against the frozen bar of 30 in-coverage fills (and >=70% of the first 30 called within +/-60s for CALIBRATED); no number computed for this child."
+  },
+  {
+   "parent": "PREDMAKER",
+   "family": "prediction makers",
+   "parent_verdict": "FORWARD",
+   "parent_closes": 38,
+   "parent_expectancy": -0.310795,
+   "child": "PREDMAKER-TIER2",
+   "child_rule": "maker variant taking the family's second-tier quoting variant of PREDMAKER; the parent's market selection, size and safety rules otherwise unchanged",
+   "status": "NOT-READY",
+   "reason": "NOT-READY: the H-461 replay gate is NOT YET OPEN \u2014 queue_sim_validation.json reads UNCALIBRATED with 1 in-coverage fills against the frozen bar of 30 in-coverage fills (and >=70% of the first 30 called within +/-60s for CALIBRATED); no number computed for this child."
+  },
+  {
+   "parent": "JOIN-POLITICS",
+   "family": "prediction makers",
+   "parent_verdict": "FORWARD",
+   "parent_closes": 30,
+   "parent_expectancy": 0.784488,
+   "child": "JOIN-POLITICS-TIER2",
+   "child_rule": "maker variant taking the family's second-tier quoting variant of JOIN-POLITICS; the parent's market selection, size and safety rules otherwise unchanged",
+   "status": "NOT-READY",
+   "reason": "NOT-READY: the H-461 replay gate is NOT YET OPEN \u2014 queue_sim_validation.json reads UNCALIBRATED with 1 in-coverage fills against the frozen bar of 30 in-coverage fills (and >=70% of the first 30 called within +/-60s for CALIBRATED); no number computed for this child."
+  },
+  {
+   "parent": "PFD-ALL",
+   "family": "prediction fades",
+   "parent_verdict": "FORWARD",
+   "parent_closes": 61,
+   "parent_expectancy": -0.352161,
+   "child": "PFD-ALL-W6",
+   "child_rule": "PFD-ALL's fade rule with the trigger widened one step: fade a >=6-point YES move within 60 minutes (parent: >=5); exits +/-5 points or the 24h cap unchanged",
+   "status": "NOT-READY",
+   "reason": "history gate failed: does not beat coin (exp -0.0066 vs coin 0.3979); GATE-5 (exp -0.0066 <= -0.005); GATE-4 (mc_p=0.5094); two-era clause (era halves 0.0268 / -0.0183, both must be > 0).",
+   "gate": {
+    "pass": false,
+    "failed_lines": [
+     "does not beat coin (exp -0.0066 vs coin 0.3979)",
+     "GATE-5 (exp -0.0066 <= -0.005)",
+     "GATE-4 (mc_p=0.5094)",
+     "two-era clause (era halves 0.0268 / -0.0183, both must be > 0)"
+    ],
+    "book_exp": -0.0066,
+    "book_n": 185,
+    "book_net": -1.2236,
+    "book_wr": 0.5514,
+    "coin_exp": 0.3979,
+    "coin_n": 185,
+    "coin_net": 73.618,
+    "mc_p": 0.5094,
+    "mc_seed": 20261202,
+    "era_first_exp": 0.0268,
+    "era_first_n": 48,
+    "era_second_exp": -0.0183,
+    "era_second_n": 137,
+    "window": {
+     "start_ms": 1793800819000,
+     "end_ms": 1796393904000,
+     "markets": 125,
+     "corpus": "tape/prediction_history (banked hourly YES points, 125 markets)"
+    }
+   }
+  },
+  {
+   "parent": "PFD6-ALL",
+   "family": "prediction fades",
+   "parent_verdict": "FORWARD",
+   "parent_closes": 31,
+   "parent_expectancy": -1.487241,
+   "child": "PFD6-ALL-W9",
+   "child_rule": "PFD6-ALL's fade rule with the trigger widened one step: fade a >=9-point YES move over 6 hours (parent: >=8); exits +/-5 points or the 48h cap unchanged",
+   "status": "NOT-READY",
+   "reason": "history gate failed: GATE-4 (mc_p=0.0531); two-era clause (era halves -0.1979 / 1.5205, both must be > 0).",
+   "gate": {
+    "pass": false,
+    "failed_lines": [
+     "GATE-4 (mc_p=0.0531)",
+     "two-era clause (era halves -0.1979 / 1.5205, both must be > 0)"
+    ],
+    "book_exp": 1.0804,
+    "book_n": 164,
+    "book_net": 177.188,
+    "book_wr": 0.5915,
+    "coin_exp": -0.4525,
+    "coin_n": 164,
+    "coin_net": -74.2114,
+    "mc_p": 0.0531,
+    "mc_seed": 20261202,
+    "era_first_exp": -0.1979,
+    "era_first_n": 42,
+    "era_second_exp": 1.5205,
+    "era_second_n": 122,
+    "window": {
+     "start_ms": 1793800819000,
+     "end_ms": 1796393904000,
+     "markets": 125,
+     "corpus": "tape/prediction_history (banked hourly YES points, 125 markets)"
+    }
+   }
+  },
+  {
+   "parent": "PFD-SPORTS",
+   "family": "prediction fades",
+   "parent_verdict": "FORWARD",
+   "parent_closes": 55,
+   "parent_expectancy": -0.962218,
+   "child": "PFD-SPORTS-W6",
+   "child_rule": "PFD-SPORTS's fade rule with the trigger widened one step: fade a >=6-point YES move within 60 minutes in sports markets only (parent: >=5); exits +/-5 points or the 24h cap unchanged",
+   "status": "NOT-GATEABLE",
+   "reason": "the fade family's history corpus (tape/prediction_history, 125 banked markets) carries no category field in its INDEX, so a sports-only fade cannot be replayed on it. Missing piece: a category-tagged prediction history corpus."
+  },
+  {
+   "parent": "PFD-CRYPTO",
+   "family": "prediction fades",
+   "parent_verdict": "FORWARD",
+   "parent_closes": 52,
+   "parent_expectancy": -1.611032,
+   "child": "PFD-CRYPTO-W6",
+   "child_rule": "PFD-CRYPTO's fade rule with the trigger widened one step: fade a >=6-point YES move within 60 minutes in crypto markets only (parent: >=5); exits +/-5 points or the 24h cap unchanged",
+   "status": "NOT-GATEABLE",
+   "reason": "the fade family's history corpus (tape/prediction_history, 125 banked markets) carries no category field in its INDEX, so a crypto-only fade cannot be replayed on it. Missing piece: a category-tagged prediction history corpus."
+  }
+ ],
+ "deployed": false
+}
