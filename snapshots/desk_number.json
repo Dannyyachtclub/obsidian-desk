@@ -1,0 +1,86 @@
+{
+ "artefact": "desk_number",
+ "hypothesis": "H-442",
+ "generated_ms": 1796498622201,
+ "definition": "Sum over every counted paper wallet of (balance at UTC day end - balance at day start); counted wallets' balances move only at closes, so this is the day's realised net PnL after fees.",
+ "counted_sources": [
+  "seat",
+  "engine shadow books",
+  "second_books + fleet_books wallets",
+  "the four champion wallets",
+  "the two Second Engine wallets"
+ ],
+ "excluded": {
+  "control_placebo_books": [
+   "COIN",
+   "PREDMOM",
+   "RAW",
+   "XAU-COIN"
+  ],
+  "voided": [
+   "PREDMOM"
+  ],
+  "ghost_fleets": "frozen December clone \u2014 not in these sources"
+ },
+ "latest_full_day": {
+  "day": "2026-12-04",
+  "total": -137.185,
+  "split": {
+   "seat": 6.5836,
+   "engine_shadows": -41.1484,
+   "fleets": -109.3934,
+   "champions": 6.7732,
+   "second_engine": 0.0
+  },
+  "closes_counted": 676,
+  "split_sums_to_total": true
+ },
+ "trailing_7d_mean": -120.7698,
+ "trailing_30d_mean": -120.7698,
+ "history_30d": [
+  {
+   "day": "2026-12-02",
+   "total": -147.1471,
+   "split": {
+    "seat": -1.2541,
+    "engine_shadows": -145.893,
+    "fleets": 0.0,
+    "champions": 0.0,
+    "second_engine": 0.0
+   },
+   "closes_counted": 435,
+   "split_sums_to_total": true
+  },
+  {
+   "day": "2026-12-03",
+   "total": -77.9773,
+   "split": {
+    "seat": 1.7033,
+    "engine_shadows": -79.6806,
+    "fleets": 0.0,
+    "champions": 0.0,
+    "second_engine": 0.0
+   },
+   "closes_counted": 508,
+   "split_sums_to_total": true
+  },
+  {
+   "day": "2026-12-04",
+   "total": -137.185,
+   "split": {
+    "seat": 6.5836,
+    "engine_shadows": -41.1484,
+    "fleets": -109.3934,
+    "champions": 6.7732,
+    "second_engine": 0.0
+   },
+   "closes_counted": 676,
+   "split_sums_to_total": true
+  }
+ ],
+ "recount": {
+  "value": -137.185,
+  "agrees": true
+ },
+ "closes_method": "champions + second engine: exact close rows; engine + fleets: balance-changing points in the history series"
+}
