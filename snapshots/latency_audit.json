@@ -1,0 +1,84 @@
+{
+ "artefact": "latency_audit",
+ "hypothesis": "H-395",
+ "generated_ms": 1796448440625,
+ "method": "Seat basis-era closes (trade_ledger era BASISX/BASISXWIDE) joined 1:1 to seat_basisx.ledger on (symbol, opened_ms). Entry basis = |entry_price| (section-ledger entry basis, cross-checked vs ctx.basis_bps). Trigger basis recovered from hourly state snapshots in the PRIVATE system repo git history (repo-system state/state.json; the public repo's state history was destroyed in the 2026-12-03 privacy-split rewrite \u2014 same snapshots, correct post-split home), sampled one commit per 30-min bucket. concession_bps = trigger_bps - |entry_bps|; positive = gap narrowed before entry.",
+ "population": {
+  "trade_ledger_basis_era_rows": 366,
+  "section_ledger_rows": 366,
+  "joined": 366,
+  "join_missing": 0,
+  "entry_basis_ctx_disagreements": 0,
+  "snapshots_sampled": 91,
+  "trigger_recovered": 152,
+  "coverage": 0.4153
+ },
+ "concession_bps": {
+  "median": -5.0,
+  "p90": -0.61,
+  "worst_max": 0.0,
+  "best_min": -107.4
+ },
+ "concession_buckets": {
+  "le_-10": {
+   "n": 43,
+   "mean_net_full": 0.0585,
+   "total_net_full": 2.5151
+  },
+  "-10..0": {
+   "n": 109,
+   "mean_net_full": 0.0277,
+   "total_net_full": 3.0198
+  },
+  "0..5": {
+   "n": 0,
+   "mean_net_full": null
+  },
+  "5..10": {
+   "n": 0,
+   "mean_net_full": null
+  },
+  "gt_10": {
+   "n": 152,
+   "mean_net_full": 0.0364,
+   "total_net_full": 5.5349
+  }
+ },
+ "wide_era_entry_depth_buckets": {
+  "below_fence_lt30": {
+   "n": 0,
+   "mean_net_full": null,
+   "total_net_full": null
+  },
+  "30-40": {
+   "n": 73,
+   "mean_net_full": 0.0155,
+   "total_net_full": 1.1349
+  },
+  "40-50": {
+   "n": 58,
+   "mean_net_full": 0.0281,
+   "total_net_full": 1.627
+  },
+  "50+": {
+   "n": 58,
+   "mean_net_full": 0.0748,
+   "total_net_full": 4.3385
+  }
+ },
+ "wide_era_closes": 189,
+ "hold_duration": {
+  "median_h_wins": 0.19,
+  "median_h_losses": 0.13,
+  "losses_held_ge_23h": 0,
+  "losses_total": 97
+ },
+ "live_open_pairs_concession_bps": [
+  -333.5,
+  -15.0,
+  -11.8,
+  -8.9
+ ],
+ "verdict": "SAMPLE \u2014 coverage under 50%; the >10bps concession bucket reads +0.0000 vs the <=0 bucket on the recovered sample",
+ "instrumentation_gap": "Close rows persist no trigger_bps and no signal_ms. Registered fix (next engine touch, NOT this tranche): stamp signal_ms at pair creation and persist trigger_bps into both ledgers' close rows, retiring the snapshot archaeology."
+}
