@@ -1,9 +1,9 @@
 {
  "artefact": "champions",
- "hypothesis": "H-387/H-389",
- "generated_ms": 1796452292059,
- "generated_at": "2026-12-05T06:31:32Z",
- "law": "One $100 champion wallet per category, driven by the top three rank-eligible books with 30+ closes and positive expectancy (verdicts.json, H-351/H-388). Driving is mirroring at $15. Busted at <= $0 under H-298: frozen forever, never refilled. Crowding cap (H-408): at most 2 open mirrors and $30 per symbol per wallet, both sides counted together. The seat is separate and untouched.",
+ "hypothesis": "H-387/H-389, driver rule H-410",
+ "generated_ms": 1796452352789,
+ "generated_at": "2026-12-05T06:32:32Z",
+ "law": "One $100 champion wallet per category, driven by its top three profitable books: any book in profit on its full record (realised > $0 and expectancy > 0) qualifies, ranked by dollars of profit (driver rule v2, H-410; no close-count minimum; control, voided, busted, retired and refuted books never drive). Driving is mirroring at $15. Busted at <= $0 under H-298: frozen forever, never refilled. Crowding cap (H-408): at most 2 open mirrors and $30 per symbol per wallet, both sides counted together. The seat is separate and untouched.",
  "integrity_halt": null,
  "wallets": {
   "PERPS": {
@@ -14,7 +14,7 @@
    "wins": 227,
    "losses": 6,
    "closes": 233,
-   "open_mirrors": 10,
+   "open_mirrors": 12,
    "open": [
     {
      "driver": "WIDESTAGED",
@@ -95,40 +95,51 @@
      "entry": 170.02,
      "opened_ms": 1796451661574,
      "question": null
+    },
+    {
+     "driver": "BASISX",
+     "symbol": "TRXUSDT",
+     "side": "long",
+     "entry": 0.2583,
+     "opened_ms": 1796449693123,
+     "question": null
+    },
+    {
+     "driver": "BASISX",
+     "symbol": "AAVEUSDT",
+     "side": "long",
+     "entry": 76.81,
+     "opened_ms": 1796451050681,
+     "question": null
     }
    ],
    "busted": false,
    "drivers": [
     {
-     "name": "WIDESMALL",
-     "verdict": "PROVEN",
-     "expectancy": 0.0431,
-     "closes": 196
-    },
-    {
-     "name": "WIDESTAGED",
-     "verdict": "PROVEN",
-     "expectancy": 0.0431,
-     "closes": 196
-    },
-    {
      "name": "BASISXWIDE",
      "verdict": "PROVEN",
      "expectancy": 0.0415,
-     "closes": 297
+     "closes": 297,
+     "realised": 12.25
+    },
+    {
+     "name": "GEO4HTRAIL",
+     "verdict": "UNPROVEN",
+     "expectancy": 0.9077,
+     "closes": 13,
+     "realised": 11.77
+    },
+    {
+     "name": "BASISX",
+     "verdict": "PROVEN",
+     "expectancy": 0.0213,
+     "closes": 493,
+     "realised": 10.45
     }
    ],
    "waiting": null,
-   "era": 6,
+   "era": 7,
    "eras": [
-    {
-     "from_ms": 1796419835133,
-     "drivers": [
-      "WIDESMALL",
-      "WIDESTAGED",
-      "BASISXWIDE"
-     ]
-    },
     {
      "from_ms": 1796422853294,
      "drivers": [
@@ -159,6 +170,14 @@
       "WIDESMALL",
       "WIDESTAGED",
       "BASISXWIDE"
+     ]
+    },
+    {
+     "from_ms": 1796452352789,
+     "drivers": [
+      "BASISXWIDE",
+      "GEO4HTRAIL",
+      "BASISX"
      ]
     }
    ],
@@ -487,20 +506,87 @@
    "wins": 0,
    "losses": 0,
    "closes": 0,
-   "open_mirrors": 0,
-   "open": [],
+   "open_mirrors": 5,
+   "open": [
+    {
+     "driver": "FXSLOW",
+     "symbol": "EURUSD",
+     "side": "long",
+     "entry": 1.08426,
+     "opened_ms": 1796391009492,
+     "question": null
+    },
+    {
+     "driver": "FXSLOW",
+     "symbol": "GBPUSD",
+     "side": "long",
+     "entry": 1.29987,
+     "opened_ms": 1796391009492,
+     "question": null
+    },
+    {
+     "driver": "FXSLOW",
+     "symbol": "USDJPY",
+     "side": "short",
+     "entry": 160.47,
+     "opened_ms": 1796391486081,
+     "question": null
+    },
+    {
+     "driver": "FXSLOW",
+     "symbol": "XAUUSD",
+     "side": "long",
+     "entry": 3764.21,
+     "opened_ms": 1796402988735,
+     "question": null
+    },
+    {
+     "driver": "FXVT-USDJPY",
+     "symbol": "USDJPY",
+     "side": "short",
+     "entry": 160.70399999999998,
+     "opened_ms": 1796450404929,
+     "question": null
+    }
+   ],
    "busted": false,
-   "drivers": [],
-   "waiting": {
-    "closest": "FXSLOW",
-    "closest_closes": 3,
-    "bar": 30
-   },
-   "era": 1,
+   "drivers": [
+    {
+     "name": "FXSLOW",
+     "verdict": "FORWARD",
+     "expectancy": 0.058503,
+     "closes": 3,
+     "realised": 0.18
+    },
+    {
+     "name": "FXT-USDJPY",
+     "verdict": "FORWARD",
+     "expectancy": 0.016352,
+     "closes": 1,
+     "realised": 0.02
+    },
+    {
+     "name": "FXVT-USDJPY",
+     "verdict": "FORWARD",
+     "expectancy": 0.016352,
+     "closes": 1,
+     "realised": 0.02
+    }
+   ],
+   "waiting": null,
+   "era": 2,
    "eras": [
     {
      "from_ms": 1796404216102,
      "drivers": []
+    },
+    {
+     "from_ms": 1796452352789,
+     "drivers": [
+      "FXSLOW",
+      "FXT-USDJPY",
+      "FXVT-USDJPY"
+     ]
     }
    ],
    "recent_trades": [],
@@ -520,7 +606,7 @@
    "wins": 0,
    "losses": 0,
    "closes": 0,
-   "open_mirrors": 4,
+   "open_mirrors": 7,
    "open": [
     {
      "driver": "PMK-PARALLEL",
@@ -553,19 +639,58 @@
      "entry": 0.918,
      "opened_ms": 1796405898962,
      "question": "Will Bitcoin dip to $50,000 by December 31, 2026?"
+    },
+    {
+     "driver": "PRL-ALL",
+     "symbol": "682705",
+     "side": "NO",
+     "entry": 0.902,
+     "opened_ms": 1796395203799,
+     "question": "Will Benjamin Netanyahu be the next Prime Minister of Israel?"
+    },
+    {
+     "driver": "PRL-ALL",
+     "symbol": "682708",
+     "side": "YES",
+     "entry": 0.901,
+     "opened_ms": 1796435221188,
+     "question": "Will Gadi Eizenkot be the next Prime Minister of Israel?"
+    },
+    {
+     "driver": "PMK-JOIN",
+     "symbol": "3215007",
+     "side": "NO",
+     "entry": 0.983,
+     "opened_ms": 1796441512022,
+     "question": "Will there be no change in Fed interest rates after the December 2026 meeting?"
     }
    ],
    "busted": false,
    "drivers": [
     {
+     "name": "PMK-JOIN",
+     "verdict": "FORWARD",
+     "expectancy": 0.68888,
+     "closes": 29,
+     "realised": 19.98
+    },
+    {
      "name": "PMK-PARALLEL",
      "verdict": "FORWARD",
      "expectancy": 0.115732,
-     "closes": 38
+     "closes": 38,
+     "realised": 4.4
+    },
+    {
+     "name": "PRL-ALL",
+     "verdict": "FORWARD",
+     "expectancy": 0.207624,
+     "closes": 19,
+     "realised": 3.94
     }
    ],
    "waiting": null,
-   "era": 2,
+   "era": 3,
    "eras": [
     {
      "from_ms": 1796404216102,
@@ -575,6 +700,14 @@
      "from_ms": 1796427910576,
      "drivers": [
       "PMK-PARALLEL"
+     ]
+    },
+    {
+     "from_ms": 1796452352789,
+     "drivers": [
+      "PMK-JOIN",
+      "PMK-PARALLEL",
+      "PRL-ALL"
      ]
     }
    ],
@@ -595,20 +728,63 @@
    "wins": 0,
    "losses": 0,
    "closes": 0,
-   "open_mirrors": 0,
-   "open": [],
+   "open_mirrors": 2,
+   "open": [
+    {
+     "driver": "XAU-RANGE",
+     "symbol": "XAUUSD",
+     "side": "long",
+     "entry": 3767.35,
+     "opened_ms": 1796410802766,
+     "question": null
+    },
+    {
+     "driver": "XAU-MOM",
+     "symbol": "XAUUSD",
+     "side": "long",
+     "entry": 3767.35,
+     "opened_ms": 1796410802766,
+     "question": null
+    }
+   ],
    "busted": false,
-   "drivers": [],
-   "waiting": {
-    "closest": "XAU-MOM",
-    "closest_closes": 1,
-    "bar": 30
-   },
-   "era": 1,
+   "drivers": [
+    {
+     "name": "XAU-SLOW",
+     "verdict": "FORWARD",
+     "expectancy": 0.179496,
+     "closes": 1,
+     "realised": 0.18
+    },
+    {
+     "name": "XAU-MOM",
+     "verdict": "FORWARD",
+     "expectancy": 0.177691,
+     "closes": 1,
+     "realised": 0.18
+    },
+    {
+     "name": "XAU-RANGE",
+     "verdict": "FORWARD",
+     "expectancy": 0.177691,
+     "closes": 1,
+     "realised": 0.18
+    }
+   ],
+   "waiting": null,
+   "era": 2,
    "eras": [
     {
      "from_ms": 1796404216102,
      "drivers": []
+    },
+    {
+     "from_ms": 1796452352789,
+     "drivers": [
+      "XAU-SLOW",
+      "XAU-MOM",
+      "XAU-RANGE"
+     ]
     }
    ],
    "recent_trades": [],
