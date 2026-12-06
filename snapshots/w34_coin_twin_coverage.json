@@ -1,0 +1,60 @@
+{
+ "artefact": "w34_coin_twin_coverage",
+ "hypothesis": "H-781",
+ "families_with_proven_stamps": {
+  "mechanism_family": {
+   "basis (spot/perp gap convergence)": {
+    "proven_stamps": 25,
+    "coin_twin_exists_at_open": false,
+    "existing_placebo_examined": {
+     "name": "COIN (H-06)",
+     "counts_as_this_familys_twin": false,
+     "why_not": "COIN is the directional-era seat placebo: it coin-flips directional entries, not basis-mechanism entries \u2014 a placebo from another mechanism and era does not count as the basis family's twin.",
+     "record": {
+      "found": true,
+      "shadow_key": "COIN",
+      "ledger_rows": 358,
+      "closes_with_net": 358,
+      "net_total": -7.8395,
+      "expectancy": -0.021898,
+      "wins_field": 150,
+      "losses_field": 208,
+      "balance": "92.16049330724097837612163795",
+      "verdicts_row": {
+       "verdict": "REFUTED",
+       "closes": 0,
+       "expectancy": -0.0219,
+       "ci_lo": -0.0307,
+       "ci_hi": -0.0131,
+       "family": "control"
+      }
+     }
+    },
+    "twin_registered_in_this_landing": {
+     "name": "COIN-BASIS",
+     "hypothesis": "H-782",
+     "spec": "BASIX's own caller verbatim (extracted live _basisx_core, slot_auction, accrue_dist on its own stub); every entry's direction decided by a fair coin (sha256('coin-basis:20261206:<entry index>') first-byte parity; bit 1 flips perp_side at entry prices); exits, FEE_RATE, $15 legs, $100 wallet, slot cap and cooldown are the core's own; judged from zero under the 90-close law; accrual by standalone runner coin_basis_twin.py under its own systemd service (coin-basis-twin.service), forward-only from its birth watermark \u2014 the engine is not wired or restarted.",
+     "accrual_at_landing": {
+      "service": "coin-basis-twin.service (active)",
+      "birth_watermark_ms": 1796587005118,
+      "entries": 5,
+      "closes": 1,
+      "open_pairs": 4,
+      "balance": "99.95997069335239456754824874"
+     }
+    }
+   }
+  },
+  "desk_family_field": {
+   "basis pairs": {
+    "proven_stamps": 6,
+    "coin_twin": "COIN-BASIS (H-782) \u2014 the mechanism twin covers this desk family; its books are basis mechanism."
+   },
+   "other": {
+    "proven_stamps": 19,
+    "coin_twin": "COIN-BASIS (H-782) \u2014 every one of these 19 stamps is basis mechanism filed under 'other' by the family field (the H-773 classification gap); the mechanism twin covers them."
+   }
+  }
+ },
+ "verdict_line": "No verdict on any twin in this item; COIN-BASIS is judged from zero under the standing 90-close law when its day comes."
+}

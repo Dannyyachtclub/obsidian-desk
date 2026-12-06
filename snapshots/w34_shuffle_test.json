@@ -1,0 +1,1191 @@
+{
+ "artefact": "w34_shuffle_test",
+ "hypothesis": "H-778",
+ "method": {
+  "tape": {
+   "ticks": 2001,
+   "symbols": 54,
+   "first_ts_ms": 1796448542123,
+   "last_ts_ms": 1796585467924
+  },
+  "seeds": [
+   20261206,
+   20261207,
+   20261208
+  ],
+  "formula": "Tick payloads (full symbol cross-sections) permuted over the original ts_ms sequence per seed; per-symbol basis distribution rebuilt from each shuffled series; each PROVEN book replayed through the verbatim-extracted live _basisx_core under its own caller settings; expectancy = mean(net_full). STILL WINS iff pooled shuffled expectancy > 0 AND pooled 95% CI lower bound > 0.",
+  "seat_note": "BASISX and the SEAT share the BASISX caller \u2014 one replay, reported for both; the seat's live record additionally reflects its era gates, which a tape replay does not reproduce."
+ },
+ "rows": [
+  {
+   "book": "BASISX",
+   "replayed_as": "BASISX",
+   "caller": {
+    "slot_auction": true,
+    "auction_label": "BASISX"
+   },
+   "control": {
+    "closes": 214,
+    "expectancy": 0.029372,
+    "ci_lo": 0.023136,
+    "ci_hi": 0.035607
+   },
+   "shuffled_per_seed": {
+    "20261206": {
+     "closes": 383,
+     "expectancy": 0.071631,
+     "ci_lo": 0.058195,
+     "ci_hi": 0.085067
+    },
+    "20261207": {
+     "closes": 353,
+     "expectancy": 0.069977,
+     "ci_lo": 0.056982,
+     "ci_hi": 0.082972
+    },
+    "20261208": {
+     "closes": 366,
+     "expectancy": 0.072179,
+     "ci_lo": 0.059083,
+     "ci_hi": 0.085274
+    }
+   },
+   "shuffled_pooled": {
+    "closes": 1102,
+    "expectancy": 0.071283,
+    "ci_lo": 0.063671,
+    "ci_hi": 0.078895
+   },
+   "still_wins_on_shuffled_tape": true
+  },
+  {
+   "book": "BASISXSMALL",
+   "replayed_as": "BASISXSMALL",
+   "caller": {
+    "entry_deny_symbols": [
+     "BNBUSDT",
+     "BTCUSDT",
+     "DOGEUSDT",
+     "ETHUSDT",
+     "SOLUSDT",
+     "XRPUSDT"
+    ],
+    "slot_auction": true,
+    "auction_label": "BASISXSMALL"
+   },
+   "control": {
+    "closes": 189,
+    "expectancy": 0.032825,
+    "ci_lo": 0.026684,
+    "ci_hi": 0.038965
+   },
+   "shuffled_per_seed": {
+    "20261206": {
+     "closes": 369,
+     "expectancy": 0.078124,
+     "ci_lo": 0.064417,
+     "ci_hi": 0.091832
+    },
+    "20261207": {
+     "closes": 325,
+     "expectancy": 0.079091,
+     "ci_lo": 0.064905,
+     "ci_hi": 0.093276
+    },
+    "20261208": {
+     "closes": 370,
+     "expectancy": 0.082189,
+     "ci_lo": 0.068061,
+     "ci_hi": 0.096317
+    }
+   },
+   "shuffled_pooled": {
+    "closes": 1064,
+    "expectancy": 0.079833,
+    "ci_lo": 0.071746,
+    "ci_hi": 0.08792
+   },
+   "still_wins_on_shuffled_tape": true
+  },
+  {
+   "book": "BASISXWIDE",
+   "replayed_as": "BASISXWIDE",
+   "caller": {
+    "entry_floor_bps": 30.0,
+    "slot_auction": true,
+    "auction_label": "BASISXWIDE"
+   },
+   "control": {
+    "closes": 182,
+    "expectancy": 0.042717,
+    "ci_lo": 0.0366,
+    "ci_hi": 0.048833
+   },
+   "shuffled_per_seed": {
+    "20261206": {
+     "closes": 310,
+     "expectancy": 0.099441,
+     "ci_lo": 0.08393,
+     "ci_hi": 0.114951
+    },
+    "20261207": {
+     "closes": 306,
+     "expectancy": 0.100748,
+     "ci_lo": 0.08469,
+     "ci_hi": 0.116807
+    },
+    "20261208": {
+     "closes": 292,
+     "expectancy": 0.10019,
+     "ci_lo": 0.084053,
+     "ci_hi": 0.116326
+    }
+   },
+   "shuffled_pooled": {
+    "closes": 908,
+    "expectancy": 0.100122,
+    "ci_lo": 0.090953,
+    "ci_hi": 0.109291
+   },
+   "still_wins_on_shuffled_tape": true
+  },
+  {
+   "book": "WGRID-F30-H36",
+   "replayed_as": "WGRID-F30-H36",
+   "caller": {
+    "_fence": 30.0,
+    "_cap": 36,
+    "_par": null
+   },
+   "control": {
+    "closes": 182,
+    "expectancy": 0.042717,
+    "ci_lo": 0.0366,
+    "ci_hi": 0.048833
+   },
+   "shuffled_per_seed": {
+    "20261206": {
+     "closes": 310,
+     "expectancy": 0.099441,
+     "ci_lo": 0.08393,
+     "ci_hi": 0.114951
+    },
+    "20261207": {
+     "closes": 306,
+     "expectancy": 0.100748,
+     "ci_lo": 0.08469,
+     "ci_hi": 0.116807
+    },
+    "20261208": {
+     "closes": 292,
+     "expectancy": 0.10019,
+     "ci_lo": 0.084053,
+     "ci_hi": 0.116326
+    }
+   },
+   "shuffled_pooled": {
+    "closes": 908,
+    "expectancy": 0.100122,
+    "ci_lo": 0.090953,
+    "ci_hi": 0.109291
+   },
+   "still_wins_on_shuffled_tape": true
+  },
+  {
+   "book": "WGRID-F30-H48",
+   "replayed_as": "WGRID-F30-H48",
+   "caller": {
+    "_fence": 30.0,
+    "_cap": 48,
+    "_par": null
+   },
+   "control": {
+    "closes": 182,
+    "expectancy": 0.042717,
+    "ci_lo": 0.0366,
+    "ci_hi": 0.048833
+   },
+   "shuffled_per_seed": {
+    "20261206": {
+     "closes": 310,
+     "expectancy": 0.099441,
+     "ci_lo": 0.08393,
+     "ci_hi": 0.114951
+    },
+    "20261207": {
+     "closes": 306,
+     "expectancy": 0.100748,
+     "ci_lo": 0.08469,
+     "ci_hi": 0.116807
+    },
+    "20261208": {
+     "closes": 292,
+     "expectancy": 0.10019,
+     "ci_lo": 0.084053,
+     "ci_hi": 0.116326
+    }
+   },
+   "shuffled_pooled": {
+    "closes": 908,
+    "expectancy": 0.100122,
+    "ci_lo": 0.090953,
+    "ci_hi": 0.109291
+   },
+   "still_wins_on_shuffled_tape": true
+  },
+  {
+   "book": "WGRID-F35-H12",
+   "replayed_as": "WGRID-F35-H12",
+   "caller": {
+    "_fence": 35.0,
+    "_cap": 12,
+    "_par": null
+   },
+   "control": {
+    "closes": 169,
+    "expectancy": 0.04937,
+    "ci_lo": 0.04257,
+    "ci_hi": 0.056171
+   },
+   "shuffled_per_seed": {
+    "20261206": {
+     "closes": 299,
+     "expectancy": 0.105069,
+     "ci_lo": 0.089182,
+     "ci_hi": 0.120955
+    },
+    "20261207": {
+     "closes": 281,
+     "expectancy": 0.106536,
+     "ci_lo": 0.090509,
+     "ci_hi": 0.122564
+    },
+    "20261208": {
+     "closes": 266,
+     "expectancy": 0.107872,
+     "ci_lo": 0.090569,
+     "ci_hi": 0.125176
+    }
+   },
+   "shuffled_pooled": {
+    "closes": 846,
+    "expectancy": 0.106438,
+    "ci_lo": 0.09699,
+    "ci_hi": 0.115885
+   },
+   "still_wins_on_shuffled_tape": true
+  },
+  {
+   "book": "WGRID-F35-H36",
+   "replayed_as": "WGRID-F35-H36",
+   "caller": {
+    "_fence": 35.0,
+    "_cap": 36,
+    "_par": null
+   },
+   "control": {
+    "closes": 169,
+    "expectancy": 0.049299,
+    "ci_lo": 0.04251,
+    "ci_hi": 0.056087
+   },
+   "shuffled_per_seed": {
+    "20261206": {
+     "closes": 299,
+     "expectancy": 0.105069,
+     "ci_lo": 0.089182,
+     "ci_hi": 0.120955
+    },
+    "20261207": {
+     "closes": 281,
+     "expectancy": 0.106536,
+     "ci_lo": 0.090509,
+     "ci_hi": 0.122564
+    },
+    "20261208": {
+     "closes": 266,
+     "expectancy": 0.107872,
+     "ci_lo": 0.090569,
+     "ci_hi": 0.125176
+    }
+   },
+   "shuffled_pooled": {
+    "closes": 846,
+    "expectancy": 0.106438,
+    "ci_lo": 0.09699,
+    "ci_hi": 0.115885
+   },
+   "still_wins_on_shuffled_tape": true
+  },
+  {
+   "book": "WGRID-F35-H48",
+   "replayed_as": "WGRID-F35-H48",
+   "caller": {
+    "_fence": 35.0,
+    "_cap": 48,
+    "_par": null
+   },
+   "control": {
+    "closes": 169,
+    "expectancy": 0.049299,
+    "ci_lo": 0.04251,
+    "ci_hi": 0.056087
+   },
+   "shuffled_per_seed": {
+    "20261206": {
+     "closes": 299,
+     "expectancy": 0.105069,
+     "ci_lo": 0.089182,
+     "ci_hi": 0.120955
+    },
+    "20261207": {
+     "closes": 281,
+     "expectancy": 0.106536,
+     "ci_lo": 0.090509,
+     "ci_hi": 0.122564
+    },
+    "20261208": {
+     "closes": 266,
+     "expectancy": 0.107872,
+     "ci_lo": 0.090569,
+     "ci_hi": 0.125176
+    }
+   },
+   "shuffled_pooled": {
+    "closes": 846,
+    "expectancy": 0.106438,
+    "ci_lo": 0.09699,
+    "ci_hi": 0.115885
+   },
+   "still_wins_on_shuffled_tape": true
+  },
+  {
+   "book": "WGRID-F40-H12",
+   "replayed_as": "WGRID-F40-H12",
+   "caller": {
+    "_fence": 40.0,
+    "_cap": 12,
+    "_par": null
+   },
+   "control": {
+    "closes": 169,
+    "expectancy": 0.056802,
+    "ci_lo": 0.0499,
+    "ci_hi": 0.063703
+   },
+   "shuffled_per_seed": {
+    "20261206": {
+     "closes": 315,
+     "expectancy": 0.11206,
+     "ci_lo": 0.096813,
+     "ci_hi": 0.127308
+    },
+    "20261207": {
+     "closes": 287,
+     "expectancy": 0.116565,
+     "ci_lo": 0.099759,
+     "ci_hi": 0.133372
+    },
+    "20261208": {
+     "closes": 267,
+     "expectancy": 0.112381,
+     "ci_lo": 0.09539,
+     "ci_hi": 0.129372
+    }
+   },
+   "shuffled_pooled": {
+    "closes": 869,
+    "expectancy": 0.113647,
+    "ci_lo": 0.104243,
+    "ci_hi": 0.12305
+   },
+   "still_wins_on_shuffled_tape": true
+  },
+  {
+   "book": "WGRID-F40-H24",
+   "replayed_as": "WGRID-F40-H24",
+   "caller": {
+    "_fence": 40.0,
+    "_cap": 24,
+    "_par": null
+   },
+   "control": {
+    "closes": 169,
+    "expectancy": 0.056802,
+    "ci_lo": 0.0499,
+    "ci_hi": 0.063703
+   },
+   "shuffled_per_seed": {
+    "20261206": {
+     "closes": 315,
+     "expectancy": 0.11206,
+     "ci_lo": 0.096813,
+     "ci_hi": 0.127308
+    },
+    "20261207": {
+     "closes": 287,
+     "expectancy": 0.116565,
+     "ci_lo": 0.099759,
+     "ci_hi": 0.133372
+    },
+    "20261208": {
+     "closes": 267,
+     "expectancy": 0.112381,
+     "ci_lo": 0.09539,
+     "ci_hi": 0.129372
+    }
+   },
+   "shuffled_pooled": {
+    "closes": 869,
+    "expectancy": 0.113647,
+    "ci_lo": 0.104243,
+    "ci_hi": 0.12305
+   },
+   "still_wins_on_shuffled_tape": true
+  },
+  {
+   "book": "WGRID-F40-H36",
+   "replayed_as": "WGRID-F40-H36",
+   "caller": {
+    "_fence": 40.0,
+    "_cap": 36,
+    "_par": null
+   },
+   "control": {
+    "closes": 169,
+    "expectancy": 0.056802,
+    "ci_lo": 0.0499,
+    "ci_hi": 0.063703
+   },
+   "shuffled_per_seed": {
+    "20261206": {
+     "closes": 315,
+     "expectancy": 0.11206,
+     "ci_lo": 0.096813,
+     "ci_hi": 0.127308
+    },
+    "20261207": {
+     "closes": 287,
+     "expectancy": 0.116565,
+     "ci_lo": 0.099759,
+     "ci_hi": 0.133372
+    },
+    "20261208": {
+     "closes": 267,
+     "expectancy": 0.112381,
+     "ci_lo": 0.09539,
+     "ci_hi": 0.129372
+    }
+   },
+   "shuffled_pooled": {
+    "closes": 869,
+    "expectancy": 0.113647,
+    "ci_lo": 0.104243,
+    "ci_hi": 0.12305
+   },
+   "still_wins_on_shuffled_tape": true
+  },
+  {
+   "book": "WGRID-F40-H48",
+   "replayed_as": "WGRID-F40-H48",
+   "caller": {
+    "_fence": 40.0,
+    "_cap": 48,
+    "_par": null
+   },
+   "control": {
+    "closes": 169,
+    "expectancy": 0.056802,
+    "ci_lo": 0.0499,
+    "ci_hi": 0.063703
+   },
+   "shuffled_per_seed": {
+    "20261206": {
+     "closes": 315,
+     "expectancy": 0.11206,
+     "ci_lo": 0.096813,
+     "ci_hi": 0.127308
+    },
+    "20261207": {
+     "closes": 287,
+     "expectancy": 0.116565,
+     "ci_lo": 0.099759,
+     "ci_hi": 0.133372
+    },
+    "20261208": {
+     "closes": 267,
+     "expectancy": 0.112381,
+     "ci_lo": 0.09539,
+     "ci_hi": 0.129372
+    }
+   },
+   "shuffled_pooled": {
+    "closes": 869,
+    "expectancy": 0.113647,
+    "ci_lo": 0.104243,
+    "ci_hi": 0.12305
+   },
+   "still_wins_on_shuffled_tape": true
+  },
+  {
+   "book": "WGRID-F45-H12",
+   "replayed_as": "WGRID-F45-H12",
+   "caller": {
+    "_fence": 45.0,
+    "_cap": 12,
+    "_par": null
+   },
+   "control": {
+    "closes": 164,
+    "expectancy": 0.065578,
+    "ci_lo": 0.057921,
+    "ci_hi": 0.073235
+   },
+   "shuffled_per_seed": {
+    "20261206": {
+     "closes": 293,
+     "expectancy": 0.125046,
+     "ci_lo": 0.108575,
+     "ci_hi": 0.141516
+    },
+    "20261207": {
+     "closes": 276,
+     "expectancy": 0.13548,
+     "ci_lo": 0.116997,
+     "ci_hi": 0.153963
+    },
+    "20261208": {
+     "closes": 262,
+     "expectancy": 0.126332,
+     "ci_lo": 0.107728,
+     "ci_hi": 0.144935
+    }
+   },
+   "shuffled_pooled": {
+    "closes": 831,
+    "expectancy": 0.128917,
+    "ci_lo": 0.118638,
+    "ci_hi": 0.139196
+   },
+   "still_wins_on_shuffled_tape": true
+  },
+  {
+   "book": "WGRID-F45-H36",
+   "replayed_as": "WGRID-F45-H36",
+   "caller": {
+    "_fence": 45.0,
+    "_cap": 36,
+    "_par": null
+   },
+   "control": {
+    "closes": 164,
+    "expectancy": 0.065578,
+    "ci_lo": 0.057921,
+    "ci_hi": 0.073235
+   },
+   "shuffled_per_seed": {
+    "20261206": {
+     "closes": 293,
+     "expectancy": 0.125046,
+     "ci_lo": 0.108575,
+     "ci_hi": 0.141516
+    },
+    "20261207": {
+     "closes": 276,
+     "expectancy": 0.13548,
+     "ci_lo": 0.116997,
+     "ci_hi": 0.153963
+    },
+    "20261208": {
+     "closes": 262,
+     "expectancy": 0.126332,
+     "ci_lo": 0.107728,
+     "ci_hi": 0.144935
+    }
+   },
+   "shuffled_pooled": {
+    "closes": 831,
+    "expectancy": 0.128917,
+    "ci_lo": 0.118638,
+    "ci_hi": 0.139196
+   },
+   "still_wins_on_shuffled_tape": true
+  },
+  {
+   "book": "WGRID-F45-H48",
+   "replayed_as": "WGRID-F45-H48",
+   "caller": {
+    "_fence": 45.0,
+    "_cap": 48,
+    "_par": null
+   },
+   "control": {
+    "closes": 164,
+    "expectancy": 0.065578,
+    "ci_lo": 0.057921,
+    "ci_hi": 0.073235
+   },
+   "shuffled_per_seed": {
+    "20261206": {
+     "closes": 293,
+     "expectancy": 0.125046,
+     "ci_lo": 0.108575,
+     "ci_hi": 0.141516
+    },
+    "20261207": {
+     "closes": 276,
+     "expectancy": 0.13548,
+     "ci_lo": 0.116997,
+     "ci_hi": 0.153963
+    },
+    "20261208": {
+     "closes": 262,
+     "expectancy": 0.126332,
+     "ci_lo": 0.107728,
+     "ci_hi": 0.144935
+    }
+   },
+   "shuffled_pooled": {
+    "closes": 831,
+    "expectancy": 0.128917,
+    "ci_lo": 0.118638,
+    "ci_hi": 0.139196
+   },
+   "still_wins_on_shuffled_tape": true
+  },
+  {
+   "book": "WGRID-F50-H12",
+   "replayed_as": "WGRID-F50-H12",
+   "caller": {
+    "_fence": 50.0,
+    "_cap": 12,
+    "_par": null
+   },
+   "control": {
+    "closes": 145,
+    "expectancy": 0.074112,
+    "ci_lo": 0.065543,
+    "ci_hi": 0.08268
+   },
+   "shuffled_per_seed": {
+    "20261206": {
+     "closes": 270,
+     "expectancy": 0.144605,
+     "ci_lo": 0.126565,
+     "ci_hi": 0.162645
+    },
+    "20261207": {
+     "closes": 252,
+     "expectancy": 0.14804,
+     "ci_lo": 0.12787,
+     "ci_hi": 0.168209
+    },
+    "20261208": {
+     "closes": 242,
+     "expectancy": 0.147213,
+     "ci_lo": 0.126631,
+     "ci_hi": 0.167795
+    }
+   },
+   "shuffled_pooled": {
+    "closes": 764,
+    "expectancy": 0.146564,
+    "ci_lo": 0.135291,
+    "ci_hi": 0.157837
+   },
+   "still_wins_on_shuffled_tape": true
+  },
+  {
+   "book": "WGRID-F50-H36",
+   "replayed_as": "WGRID-F50-H36",
+   "caller": {
+    "_fence": 50.0,
+    "_cap": 36,
+    "_par": null
+   },
+   "control": {
+    "closes": 145,
+    "expectancy": 0.074112,
+    "ci_lo": 0.065543,
+    "ci_hi": 0.08268
+   },
+   "shuffled_per_seed": {
+    "20261206": {
+     "closes": 270,
+     "expectancy": 0.144605,
+     "ci_lo": 0.126565,
+     "ci_hi": 0.162645
+    },
+    "20261207": {
+     "closes": 252,
+     "expectancy": 0.14804,
+     "ci_lo": 0.12787,
+     "ci_hi": 0.168209
+    },
+    "20261208": {
+     "closes": 242,
+     "expectancy": 0.147213,
+     "ci_lo": 0.126631,
+     "ci_hi": 0.167795
+    }
+   },
+   "shuffled_pooled": {
+    "closes": 764,
+    "expectancy": 0.146564,
+    "ci_lo": 0.135291,
+    "ci_hi": 0.157837
+   },
+   "still_wins_on_shuffled_tape": true
+  },
+  {
+   "book": "WGRID-F50-H48",
+   "replayed_as": "WGRID-F50-H48",
+   "caller": {
+    "_fence": 50.0,
+    "_cap": 48,
+    "_par": null
+   },
+   "control": {
+    "closes": 145,
+    "expectancy": 0.074112,
+    "ci_lo": 0.065543,
+    "ci_hi": 0.08268
+   },
+   "shuffled_per_seed": {
+    "20261206": {
+     "closes": 270,
+     "expectancy": 0.144605,
+     "ci_lo": 0.126565,
+     "ci_hi": 0.162645
+    },
+    "20261207": {
+     "closes": 252,
+     "expectancy": 0.14804,
+     "ci_lo": 0.12787,
+     "ci_hi": 0.168209
+    },
+    "20261208": {
+     "closes": 242,
+     "expectancy": 0.147213,
+     "ci_lo": 0.126631,
+     "ci_hi": 0.167795
+    }
+   },
+   "shuffled_pooled": {
+    "closes": 764,
+    "expectancy": 0.146564,
+    "ci_lo": 0.135291,
+    "ci_hi": 0.157837
+   },
+   "still_wins_on_shuffled_tape": true
+  },
+  {
+   "book": "WIDE-FLOOR35",
+   "replayed_as": "WIDE-FLOOR35",
+   "caller": {
+    "entry_floor_bps": 35.0,
+    "slot_auction": true,
+    "auction_label": "WIDE-FLOOR35"
+   },
+   "control": {
+    "closes": 169,
+    "expectancy": 0.049299,
+    "ci_lo": 0.04251,
+    "ci_hi": 0.056087
+   },
+   "shuffled_per_seed": {
+    "20261206": {
+     "closes": 299,
+     "expectancy": 0.105069,
+     "ci_lo": 0.089182,
+     "ci_hi": 0.120955
+    },
+    "20261207": {
+     "closes": 281,
+     "expectancy": 0.106536,
+     "ci_lo": 0.090509,
+     "ci_hi": 0.122564
+    },
+    "20261208": {
+     "closes": 266,
+     "expectancy": 0.107872,
+     "ci_lo": 0.090569,
+     "ci_hi": 0.125176
+    }
+   },
+   "shuffled_pooled": {
+    "closes": 846,
+    "expectancy": 0.106438,
+    "ci_lo": 0.09699,
+    "ci_hi": 0.115885
+   },
+   "still_wins_on_shuffled_tape": true
+  },
+  {
+   "book": "WIDE-FLOOR45",
+   "replayed_as": "WIDE-FLOOR45",
+   "caller": {
+    "entry_floor_bps": 45.0,
+    "slot_auction": true,
+    "auction_label": "WIDE-FLOOR45"
+   },
+   "control": {
+    "closes": 164,
+    "expectancy": 0.065578,
+    "ci_lo": 0.057921,
+    "ci_hi": 0.073235
+   },
+   "shuffled_per_seed": {
+    "20261206": {
+     "closes": 293,
+     "expectancy": 0.125046,
+     "ci_lo": 0.108575,
+     "ci_hi": 0.141516
+    },
+    "20261207": {
+     "closes": 276,
+     "expectancy": 0.13548,
+     "ci_lo": 0.116997,
+     "ci_hi": 0.153963
+    },
+    "20261208": {
+     "closes": 262,
+     "expectancy": 0.126332,
+     "ci_lo": 0.107728,
+     "ci_hi": 0.144935
+    }
+   },
+   "shuffled_pooled": {
+    "closes": 831,
+    "expectancy": 0.128917,
+    "ci_lo": 0.118638,
+    "ci_hi": 0.139196
+   },
+   "still_wins_on_shuffled_tape": true
+  },
+  {
+   "book": "WIDE-RACE-B",
+   "replayed_as": "WIDE-RACE-B",
+   "caller": {
+    "_fence": 30.0,
+    "_cap": null,
+    "_par": 1
+   },
+   "control": {
+    "closes": 166,
+    "expectancy": 0.038646,
+    "ci_lo": 0.033424,
+    "ci_hi": 0.043868
+   },
+   "shuffled_per_seed": {
+    "20261206": {
+     "closes": 288,
+     "expectancy": 0.090832,
+     "ci_lo": 0.073886,
+     "ci_hi": 0.107777
+    },
+    "20261207": {
+     "closes": 305,
+     "expectancy": 0.091208,
+     "ci_lo": 0.074173,
+     "ci_hi": 0.108244
+    },
+    "20261208": {
+     "closes": 277,
+     "expectancy": 0.09148,
+     "ci_lo": 0.073671,
+     "ci_hi": 0.109289
+    }
+   },
+   "shuffled_pooled": {
+    "closes": 870,
+    "expectancy": 0.09117,
+    "ci_lo": 0.081217,
+    "ci_hi": 0.101123
+   },
+   "still_wins_on_shuffled_tape": true
+  },
+  {
+   "book": "WIDEFENCE50",
+   "replayed_as": "WIDEFENCE50",
+   "caller": {
+    "entry_floor_bps": 50.0,
+    "slot_auction": true,
+    "auction_label": "WIDEFENCE50"
+   },
+   "control": {
+    "closes": 145,
+    "expectancy": 0.074112,
+    "ci_lo": 0.065543,
+    "ci_hi": 0.08268
+   },
+   "shuffled_per_seed": {
+    "20261206": {
+     "closes": 270,
+     "expectancy": 0.144605,
+     "ci_lo": 0.126565,
+     "ci_hi": 0.162645
+    },
+    "20261207": {
+     "closes": 252,
+     "expectancy": 0.14804,
+     "ci_lo": 0.12787,
+     "ci_hi": 0.168209
+    },
+    "20261208": {
+     "closes": 242,
+     "expectancy": 0.147213,
+     "ci_lo": 0.126631,
+     "ci_hi": 0.167795
+    }
+   },
+   "shuffled_pooled": {
+    "closes": 764,
+    "expectancy": 0.146564,
+    "ci_lo": 0.135291,
+    "ci_hi": 0.157837
+   },
+   "still_wins_on_shuffled_tape": true
+  },
+  {
+   "book": "WIDESMALL",
+   "replayed_as": "WIDESMALL",
+   "caller": {
+    "entry_floor_bps": 30.0,
+    "entry_deny_symbols": [
+     "BNBUSDT",
+     "BTCUSDT",
+     "DOGEUSDT",
+     "ETHUSDT",
+     "SOLUSDT",
+     "XRPUSDT"
+    ],
+    "slot_auction": true,
+    "auction_label": "WIDESMALL"
+   },
+   "control": {
+    "closes": 182,
+    "expectancy": 0.042689,
+    "ci_lo": 0.03657,
+    "ci_hi": 0.048808
+   },
+   "shuffled_per_seed": {
+    "20261206": {
+     "closes": 310,
+     "expectancy": 0.099441,
+     "ci_lo": 0.08393,
+     "ci_hi": 0.114951
+    },
+    "20261207": {
+     "closes": 306,
+     "expectancy": 0.100748,
+     "ci_lo": 0.08469,
+     "ci_hi": 0.116807
+    },
+    "20261208": {
+     "closes": 292,
+     "expectancy": 0.10019,
+     "ci_lo": 0.084053,
+     "ci_hi": 0.116326
+    }
+   },
+   "shuffled_pooled": {
+    "closes": 908,
+    "expectancy": 0.100122,
+    "ci_lo": 0.090953,
+    "ci_hi": 0.109291
+   },
+   "still_wins_on_shuffled_tape": true
+  },
+  {
+   "book": "WIDESTAGED",
+   "replayed_as": "WIDESTAGED",
+   "caller": {
+    "entry_floor_bps": 30.0,
+    "staged_exit_hour": 12.0,
+    "staged_narrow_frac": 0.5,
+    "staged_portion": 0.5,
+    "slot_auction": true,
+    "auction_label": "WIDESTAGED"
+   },
+   "control": {
+    "closes": 182,
+    "expectancy": 0.042717,
+    "ci_lo": 0.0366,
+    "ci_hi": 0.048833
+   },
+   "shuffled_per_seed": {
+    "20261206": {
+     "closes": 310,
+     "expectancy": 0.099441,
+     "ci_lo": 0.08393,
+     "ci_hi": 0.114951
+    },
+    "20261207": {
+     "closes": 306,
+     "expectancy": 0.100748,
+     "ci_lo": 0.08469,
+     "ci_hi": 0.116807
+    },
+    "20261208": {
+     "closes": 292,
+     "expectancy": 0.10019,
+     "ci_lo": 0.084053,
+     "ci_hi": 0.116326
+    }
+   },
+   "shuffled_pooled": {
+    "closes": 908,
+    "expectancy": 0.100122,
+    "ci_lo": 0.090953,
+    "ci_hi": 0.109291
+   },
+   "still_wins_on_shuffled_tape": true
+  },
+  {
+   "book": "SEAT",
+   "replayed_as": "BASISX",
+   "caller": {
+    "slot_auction": true,
+    "auction_label": "BASISX"
+   },
+   "control": {
+    "closes": 214,
+    "expectancy": 0.029372,
+    "ci_lo": 0.023136,
+    "ci_hi": 0.035607
+   },
+   "shuffled_per_seed": {
+    "20261206": {
+     "closes": 383,
+     "expectancy": 0.071631,
+     "ci_lo": 0.058195,
+     "ci_hi": 0.085067
+    },
+    "20261207": {
+     "closes": 353,
+     "expectancy": 0.069977,
+     "ci_lo": 0.056982,
+     "ci_hi": 0.082972
+    },
+    "20261208": {
+     "closes": 366,
+     "expectancy": 0.072179,
+     "ci_lo": 0.059083,
+     "ci_hi": 0.085274
+    }
+   },
+   "shuffled_pooled": {
+    "closes": 1102,
+    "expectancy": 0.071283,
+    "ci_lo": 0.063671,
+    "ci_hi": 0.078895
+   },
+   "still_wins_on_shuffled_tape": true
+  }
+ ],
+ "still_wins_named": [
+  {
+   "book": "BASISX",
+   "shuffled_expectancy": 0.071283
+  },
+  {
+   "book": "BASISXSMALL",
+   "shuffled_expectancy": 0.079833
+  },
+  {
+   "book": "BASISXWIDE",
+   "shuffled_expectancy": 0.100122
+  },
+  {
+   "book": "WGRID-F30-H36",
+   "shuffled_expectancy": 0.100122
+  },
+  {
+   "book": "WGRID-F30-H48",
+   "shuffled_expectancy": 0.100122
+  },
+  {
+   "book": "WGRID-F35-H12",
+   "shuffled_expectancy": 0.106438
+  },
+  {
+   "book": "WGRID-F35-H36",
+   "shuffled_expectancy": 0.106438
+  },
+  {
+   "book": "WGRID-F35-H48",
+   "shuffled_expectancy": 0.106438
+  },
+  {
+   "book": "WGRID-F40-H12",
+   "shuffled_expectancy": 0.113647
+  },
+  {
+   "book": "WGRID-F40-H24",
+   "shuffled_expectancy": 0.113647
+  },
+  {
+   "book": "WGRID-F40-H36",
+   "shuffled_expectancy": 0.113647
+  },
+  {
+   "book": "WGRID-F40-H48",
+   "shuffled_expectancy": 0.113647
+  },
+  {
+   "book": "WGRID-F45-H12",
+   "shuffled_expectancy": 0.128917
+  },
+  {
+   "book": "WGRID-F45-H36",
+   "shuffled_expectancy": 0.128917
+  },
+  {
+   "book": "WGRID-F45-H48",
+   "shuffled_expectancy": 0.128917
+  },
+  {
+   "book": "WGRID-F50-H12",
+   "shuffled_expectancy": 0.146564
+  },
+  {
+   "book": "WGRID-F50-H36",
+   "shuffled_expectancy": 0.146564
+  },
+  {
+   "book": "WGRID-F50-H48",
+   "shuffled_expectancy": 0.146564
+  },
+  {
+   "book": "WIDE-FLOOR35",
+   "shuffled_expectancy": 0.106438
+  },
+  {
+   "book": "WIDE-FLOOR45",
+   "shuffled_expectancy": 0.128917
+  },
+  {
+   "book": "WIDE-RACE-B",
+   "shuffled_expectancy": 0.09117
+  },
+  {
+   "book": "WIDEFENCE50",
+   "shuffled_expectancy": 0.146564
+  },
+  {
+   "book": "WIDESMALL",
+   "shuffled_expectancy": 0.100122
+  },
+  {
+   "book": "WIDESTAGED",
+   "shuffled_expectancy": 0.100122
+  },
+  {
+   "book": "SEAT",
+   "shuffled_expectancy": 0.071283
+  }
+ ],
+ "interpretation_printed_on_the_face": "Every PROVEN book still wins on time-shuffled tape, most with shuffled expectancy ABOVE its control replay. For a convergence rule this is the test's own artefact, printed rather than smoothed: shuffling destroys the real tape's persistence (an extreme basis print in the real series tends to stay extreme), so a shuffled extreme is followed by an unrelated, usually milder print and the rule books 'convergence' mechanically \u2014 closes multiply (pooled shuffled closes far exceed control closes) and the harvested spread is the cross-sectional dispersion itself, not timing. A still-wins result here therefore does NOT refute any stamp and does NOT confirm one either: the tick-shuffle null is not this mechanism's null. The verdict published exactly as measured is that the shuffle test, as specified, is uninformative against the basis family \u2014 the desk's timing question must be asked with a null that preserves persistence (e.g. block shuffles at the persistence scale), which is a future registered act, not this item.",
+ "verdict_line": "Every PROVEN stamp's official verdict is UNCHANGED by this item; the still-wins list above is published exactly as measured."
+}

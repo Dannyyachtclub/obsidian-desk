@@ -1,0 +1,20 @@
+{
+ "artefact": "w34_holdout_seal",
+ "hypothesis": "H-777",
+ "sealed_file": "sealed/holdout_w34/HOLDOUT_BASIS_W34.jsonl (engine sealed directory; never copied to snapshots or the display)",
+ "sha256": "0702e5287aad8c973634faea983cb4191c448563ed5ad9ea70b42bd27ceaf001",
+ "ticks": 8,
+ "first_ts_ms": 1796584932814,
+ "last_ts_ms": 1796585400101,
+ "window_definition": "Every recorded basis tick with ts_ms strictly after 1796584872651 (the Wave 34 Tranche 1 lane release \u2014 the last moment any gate, bench, or grading act of this desk had consumed the basis tape) up to the seal moment in this landing.",
+ "symbols_in_last_tick": 54,
+ "quarantine": "No gate, bench, or grading act may consume ticks inside this window except under the final-proof protocol below. At seal time no grading act in this tranche had consumed the window; the live engine's ordinary trading reads ticks in real time, which is production, not grading.",
+ "final_proof_protocol": [
+  "The holdout may be opened exactly once, for one named book's final proof, by a separately registered act.",
+  "(a) verify the sha256 above against the sealed file before opening \u2014 a mismatch voids the act;",
+  "(b) grade that one book on the window under its own frozen rule;",
+  "(c) publish the result with the window's sha256;",
+  "(d) the window is then retired forever \u2014 never re-opened, never re-used for a second book."
+ ],
+ "graded_on_it_in_this_item": "NONE \u2014 no book was graded on the holdout in this item."
+}
