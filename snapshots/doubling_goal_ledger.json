@@ -1,88 +1,119 @@
 {
  "artefact": "doubling_goal_ledger",
- "hypothesis": "H-670",
- "one_number_context": "non-basis proven $/day = $0.00 (one_number.json trailing-30d $3.5826/day, all basis)",
+ "hypothesis": "H-692",
+ "supersedes": "H-670",
+ "one_number_context": "non-basis proven $/day = $0 (one_number.json trailing-30d $5.7043/day, all basis)",
  "goal": {
-  "current_proven_per_day": 3.5826,
+  "current_proven_per_day": 5.7043,
   "all_from": "basis (one mechanism)",
-  "non_basis_proven_per_day": 0.0,
+  "non_basis_proven_per_day": 0,
   "doubling_goal_per_day": 6.33,
-  "gap_second_payer_must_close": 2.7474,
-  "gap_note": "the goal is reached when proven dollars total $6.33/day; on top of the current $3.5826/day basis line, a second payer must add $2.7474/day of PROVEN non-basis dollars"
+  "gap_second_payer_must_close": 0.6257,
+  "gap_note": "restated from THIS run's numbers only: the goal is reached when proven dollars total $6.33/day; on top of the current $5.7043/day basis line (one_number.json at this run \u2014 the board now refreshes hourly under H-673, so this figure is the run's own read, not H-670's $3.5826), a second payer must add $0.6257/day of PROVEN non-basis dollars"
  },
  "candidates": [
   {
    "candidate": "PMK-JOIN",
    "kind": "live book (prediction market making)",
    "dollars_per_day_if_proven": 26.2923,
-   "rate_basis": "pmk_proof_race.json (H-658): net +$49.1660 over a 1.8698-day live span at 83 closes \u2014 a very large rate on a very thin base, printed with that base; W29T1's span convention read +$25.6250/day on the same ledger",
+   "rate_basis": "REFRESHED at this run from its own ledger (fleet_books_ledgers/PMK-JOIN.jsonl): 83 closes, net $49.166, expectancy $0.592361, 95% CI [$0.509221, $0.675502], live span 1.87 days at 44.3855 closes/day \u2014 the $/day is that ledger's own rate on its thin base, printed with the base",
    "closes": 83,
    "expectancy": 0.592361,
-   "blocking_fact": "7 closes short of the 90-close proof bar (83/90 at the last verdict read); nothing else blocks it \u2014 the closes must simply land with the interval holding"
+   "verdict_state": "NOT YET GRADED \u2014 7 closes short of the 90-close bar",
+   "blocking_fact": "Nothing but closes: NOT YET GRADED \u2014 7 closes short of the 90-close bar \u2014 the law grades at 90 and the book's own market resolutions are the only path (H-672 read 83/90; this refresh re-derives the count from the ledger)",
+   "moved_by_wave30": "Item 1 (H-672) third identical audit; item 17 (this refresh) re-derivation"
+  },
+  {
+   "candidate": "JOIN-POLITICS",
+   "kind": "live book (prediction market making) \u2014 NEW ROW added by this refresh",
+   "dollars_per_day_if_proven": 51.7666,
+   "rate_basis": "pmk_sibling_audit.json (H-682) audited it at 30 closes / +$51.7666/day on a 0.45-day base; REFRESHED at this run from its own ledger: 30 closes, net $23.5346, expectancy $0.784488, CI [$0.731548, $0.837428], span 0.4546 days \u2014 an extremely thin base, printed wherever the figure appears",
+   "closes": 30,
+   "expectancy": 0.784488,
+   "verdict_state": "NOT YET GRADED \u2014 60 closes short of the 90-close bar",
+   "blocking_fact": "60 closes short of the 90-close bar \u2014 accruing fastest in the family at its live rate, on the family's thinnest base",
+   "moved_by_wave30": "Item 10 (H-682) sibling audit \u2014 the row did not exist in H-670's ledger"
   },
   {
    "candidate": "PMK-PARALLEL",
-   "kind": "live book (prediction market making)",
+   "kind": "RETIRED live book (prediction market making) \u2014 closed history",
    "dollars_per_day_if_proven": null,
-   "rate_basis": "not estimable as a payer: pmk_proof_race.json (H-658) \u2014 full ledger 69 closes, expectancy -$0.236211, CI spans zero from below; a negative-expectancy book has no honest $/day-if-proven",
+   "rate_basis": "not estimable as a payer: expectancy -$0.236211 over 69 closes (H-658); a negative-expectancy book has no honest $/day-if-proven",
    "closes": 69,
    "expectancy": -0.236211,
-   "blocking_fact": "Expectancy is negative after its perfect 38/38 start broke (closes 39-69 brought 4 losses); it must first return to a positive expectancy, then accrue to 90 closes \u2014 it is not in a proof race"
+   "verdict_state": "RETIRED (H-675) \u2014 ledger closed",
+   "blocking_fact": "RETIRED in the Wave 30 compute-retirement act (item 4, H-675): its ledger is closed history at 69 closes and it is no longer an accrual path or a candidate. Re-entry: none under this registration \u2014 a revival would be a new registration on a new specification.",
+   "moved_by_wave30": "Item 4 (H-675) retirement act"
   },
   {
    "candidate": "PREDATOR",
    "kind": "live book (seat-leak mirror)",
-   "dollars_per_day_if_proven": 1.3538,
-   "rate_basis": "predator_grading.json (H-660): net 0.7773 over its ledger span (0.574 days) \u2014 its own live rate; at its current expectancy it lands UNPROVEN at 90 on the centre case",
-   "closes": 56,
-   "expectancy": 0.01388,
-   "blocking_fact": "34 closes short of 90; the remaining closes must average +$0.016706 (above its current +$0.013880 expectancy) for its interval to clear zero"
+   "dollars_per_day_if_proven": 1.3632,
+   "rate_basis": "predator_grading.json REFRESHED by item 11 (H-684): 60 closes, net $0.8406, expectancy $0.01401, CI [$-0.003862, $0.031882]; the $/day is its net over its first-to-last-close span (0.617 days), printed with that span; centre case at 90 remains UNPROVEN",
+   "closes": 60,
+   "expectancy": 0.01401,
+   "verdict_state": "UNPROVEN \u2014 accruing",
+   "blocking_fact": "30 closes short of 90; the remaining closes must average +$0.015758 to prove (eased from +$0.016706 at H-660 by item 11's re-derivation)",
+   "moved_by_wave30": "Item 11 (H-684) accrual mid-check"
   },
   {
    "candidate": "LEAD-LAG ALGO->STRK (H-494)",
-   "kind": "gate-passed, not deployed",
+   "kind": "benched, not deployed",
    "dollars_per_day_if_proven": null,
-   "rate_basis": "gate figure only, no live $/day: frozen-gate replay expectancy +$0.1975/trade over 331 events on the screened minute tape (in-corpus replay, not fresh evidence) \u2014 no live close rate exists, so no daily rate is invented",
-   "blocking_fact": "Deployment PARKED (W29T1, H-649): 9 deployment-ready books stand ahead in slot_queue order, the candidates hold no queue position, and no benched lead-lag engine build exists"
+   "rate_basis": "no live $/day: BENCH figure only \u2014 leadlag_bench.json (H-679, item 7): 162 closes on the banked minute tape, expectancy +$0.014346/trade, 95% CI [-$0.068304, +$0.096997] spans zero, coin -$0.017960, both era halves positive. A bench is not a live rate, so no daily rate is invented",
+   "verdict_state": "BENCHED (H-679) \u2014 no gate run, no deployment",
+   "blocking_fact": "The bench now EXISTS (item 7 closed H-649's second blocking fact for this pair) and meets the PREDATOR precedent's letter on expectancy with its interval spanning zero; still blocked by queue order (9 books ahead, no queue position) and by the absence of a gate run and any deployment act",
+   "moved_by_wave30": "Item 7 (H-679) lead-lag engine build, benched"
   },
   {
    "candidate": "LEAD-LAG EQT->STRK (H-495)",
-   "kind": "gate-passed, not deployed",
+   "kind": "unbenchable on the banked tape, not deployed",
    "dollars_per_day_if_proven": null,
-   "rate_basis": "gate figure only, no live $/day: frozen-gate replay expectancy +$0.1630/trade over 395 events (in-corpus replay) \u2014 no live close rate exists",
-   "blocking_fact": "Same as H-494: queue order (9 books ahead, no queue position) and no benched lead-lag engine build"
+   "rate_basis": "no live $/day and now no bench either: leadlag_bench.json (H-679) \u2014 EQTUSDT has no series in the HF2 minute bank's 56 symbols; the frozen-gate replay figure (+$0.1630/trade, in-corpus) stands as its only number and is not fresh evidence",
+   "verdict_state": "UNBENCHABLE on the banked tape (H-679)",
+   "blocking_fact": "No EQTUSDT series exists in the banked tape, so no bench can run; plus the standing blocks (queue order, no gate, no deployment act). Re-entry: a tape source carrying EQTUSDT minute bars",
+   "moved_by_wave30": "Item 7 (H-679) \u2014 named unbenchable, not invented"
   },
   {
    "candidate": "LEAD-LAG ORCL->STRK (H-496)",
-   "kind": "gate-passed, not deployed",
+   "kind": "unbenchable on the banked tape, not deployed",
    "dollars_per_day_if_proven": null,
-   "rate_basis": "gate figure only, no live $/day: frozen-gate replay expectancy +$0.2186/trade over 373 events (in-corpus replay) \u2014 no live close rate exists",
-   "blocking_fact": "Same as H-494: queue order (9 books ahead, no queue position) and no benched lead-lag engine build"
+   "rate_basis": "no live $/day and now no bench either: leadlag_bench.json (H-679) \u2014 ORCLUSDT has no series in the HF2 minute bank's 56 symbols; the frozen-gate replay figure (+$0.2186/trade, in-corpus) stands as its only number",
+   "verdict_state": "UNBENCHABLE on the banked tape (H-679)",
+   "blocking_fact": "No ORCLUSDT series exists in the banked tape, so no bench can run; plus the standing blocks (queue order, no gate, no deployment act). Re-entry: a tape source carrying ORCLUSDT minute bars",
+   "moved_by_wave30": "Item 7 (H-679) \u2014 named unbenchable, not invented"
   },
   {
    "candidate": "HF6 SUB-HOURLY",
    "kind": "gate-run, refuted",
    "dollars_per_day_if_proven": null,
    "rate_basis": "refuted: hf6_subhourly_gate.json (H-651) \u2014 2,546 closes, expectancy -$0.020656, CI wholly below zero; the hourly grain was likewise refuted (H-548). A refuted book has no $/day-if-proven",
-   "blocking_fact": "REFUTED at both grains \u2014 closed, not blocked; re-entry would require a new registration on a new specification, not a wait"
+   "verdict_state": "REFUTED \u2014 unchanged by this wave",
+   "blocking_fact": "REFUTED at both grains \u2014 closed, not blocked; re-entry would require a new registration on a new specification, not a wait",
+   "moved_by_wave30": "nothing \u2014 no Wave 30 artefact moves this row"
   },
   {
    "candidate": "WHALE (H-489 gate)",
-   "kind": "recorder accruing, gate not yet runnable",
+   "kind": "recorder accruing, gate refreshed and runnable",
    "dollars_per_day_if_proven": null,
-   "rate_basis": "not estimable: no gate has run and no expectancy exists \u2014 whale_midcheck.json (H-662) carries recorder accrual only (days 0.667/14, events 309/30)",
-   "blocking_fact": "The 14-day tape bar: ~13.3 days remain at the W29T3 read, projected gate date ~2026-12-19; the events leg (309/30) is already 10x over \u2014 only the calendar binds"
+   "rate_basis": "not estimable: no gate has run and no expectancy exists \u2014 whale_gate_readiness.json (H-685, item 12) carries recorder accrual only",
+   "verdict_state": "ACCRUING \u2014 gate registration refreshed (H-685)",
+   "blocking_fact": "The 14-day tape bar: 0.710 days accrued, 13.290 remaining, projected gate date 2026-12-19; the events leg stands MET (337 of 30). Item 12 refreshed the H-489 gate into a runnable artefact, so no registration work remains at the gate date; deployment remains a separate overseer act",
+   "moved_by_wave30": "Item 12 (H-685) whale gate readiness"
   },
   {
    "candidate": "BORING SALARY (H-628)",
-   "kind": "banked backfill, gate not yet runnable",
-   "dollars_per_day_if_proven": 0.0176,
-   "rate_basis": "cash_carry.json (H-628): best symbol SPXUSDT net annualised 6.41% on a $100 wallet = $0.0176/day IF the gate passes and the rate holds \u2014 a banked-backfill figure, not a live rate",
-   "blocking_fact": "The 180-day bank leg: 66.3/180 days banked, 113.7 remaining \u2014 and the bank is NOT time-accruing (W29T3, H-663): the remaining days require a backfill-extension act, not a wait"
+   "kind": "bank extended, full gate grading now unblocked and owed",
+   "dollars_per_day_if_proven": 0.0277,
+   "rate_basis": "cash_carry.json REPUBLISHED from the extended bank (H-681, item 9): best symbol HYPEUSDT net annualised 10.12% over its full banked span on a $100 wallet = $0.0277/day IF the full H-628 gate passes and the rate holds \u2014 a banked-backfill figure, not a live rate",
+   "verdict_state": "DAYS LEG CLOSED as an evidence problem (H-681) \u2014 gate ungraded",
+   "blocking_fact": "The 180-day bank leg is CLOSED: item 9 extended the deepest bank 66.3 -> 728.5 days (151,723 prints, zero contradictions), remaining 0.0 days. What blocks it now is the full H-628 gate grading itself (pooled net annualised > 2% AND worst-30d net >= 0), which has not been run \u2014 that grading act is unblocked and owed",
+   "moved_by_wave30": "Item 9 (H-681) salary backfill extension"
   }
  ],
- "who_closes_the_gap_alone": "PMK-JOIN alone \u2014 at its honest live rate (+$26.2923/day on a 1.8698-day base) it would close the $2.7474/day gap many times over IF it proves; that rate rests on under two days of trading and is printed with its base wherever quoted. No other candidate closes the gap alone at any honest rate: PREDATOR's live rate is ~$1.3538/day, the salary's banked figure is ~$0.0176/day, the lead-lag three carry no live rate, and PMK-PARALLEL, HF6, and the whale carry no positive rate at all.",
- "verdict": "LANDED: the wave's scoreboard \u2014 9 candidate rows (lead-lag counted as three); one candidate (PMK-JOIN, 7 closes out) would close the doubling gap alone at its thin-base live rate; proven non-basis dollars remain $0.00 and the goal stands unreached at this tranche landing",
+ "who_closes_the_gap_alone": "PMK-JOIN alone \u2014 at its refreshed ledger rate (+$26.2923/day on a 1.87-day base) it closes the $0.6257/day gap many times over IF it proves (NOT YET GRADED \u2014 7 closes short of the 90-close bar). JOIN-POLITICS alone would also close it at its refreshed rate (+$51.7666/day on a 0.4546-day base) IF it proves (NOT YET GRADED \u2014 60 closes short of the 90-close bar). Both rates rest on thin bases and are printed with them. No other candidate closes the gap alone at any honest rate.",
+ "wave30_moves_printed": "Item 6 (ANTI-WIDEFENCE50 deployment) PARKED under H-678 \u2014 no candidate row moves for it: the deployment queue's first book still cannot be expressed by the engine (no _basisx_core mirror parameter), so no new live book joins this ledger this wave; its re-entry (a benched mirror-parameter build + verified restart) is the queue's first unblock.",
+ "verdict": "LANDED (refresh of H-670): 10 candidate rows (H-670's nine, with JOIN-POLITICS added from H-682 and PMK-PARALLEL closed by its H-675 retirement); every $/day and blocking fact restated from Wave 30's own artefacts; goal arithmetic restated from this run's one number ($5.7043/day all basis, non-basis $0) \u2014 gap to the $6.33/day doubling goal is $0.6257/day of proven non-basis dollars; proven non-basis dollars remain $0.00 and the goal stands unreached",
  "proof_closes_per_day_effect": 0,
- "generated_ms": 1796567106100
+ "generated_ms": 1796570733664
 }

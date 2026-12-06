@@ -1,16 +1,67 @@
 {
  "artefact": "ruin_probability_refresh",
- "hypothesis": "H-668",
- "one_number_context": "non-basis proven $/day = $0.00 (one_number.json trailing-30d $3.5826/day, all basis)",
+ "hypothesis": "H-693",
+ "one_number_context": "non-basis proven $/day = $0 (one_number.json trailing-30d $5.7043/day, all basis)",
  "method": "Empirical bootstrap, frozen at H-639 and re-used exactly: 10,000 simulated 90-day futures (seed 28); each day drawn with replacement from the recorded Calgary-day totals of all ledger-covered closes; ruin = running cumulative sum <= -equity within the 90 days.",
  "prior_read": {
-  "hypothesis": "H-639",
-  "ruin_probability_90d": 0.1466,
+  "hypothesis": "H-668",
+  "ruin_probability_90d": 0.121,
   "recorded_days": 3,
-  "closes_counted": 1553,
-  "covered_books": 62,
-  "starting_equity_covered_books": 5936.6572
+  "closes_counted": 1588,
+  "covered_books": 68,
+  "starting_equity_covered_books": 5937.0851
  },
+ "coverage_investigation": [
+  {
+   "source": "fleet_books_ledgers/ (frozen H-639 ledger dir)",
+   "earliest_calgary_day": "2026-12-04",
+   "latest_calgary_day": "2026-12-06",
+   "closes": 798
+  },
+  {
+   "source": "second_books_ledgers/ (frozen H-639 ledger dir)",
+   "earliest_calgary_day": "2026-12-04",
+   "latest_calgary_day": "2026-12-06",
+   "closes": 64
+  },
+  {
+   "source": "champions_ledgers/ (frozen H-639 ledger dir)",
+   "earliest_calgary_day": "2026-12-04",
+   "latest_calgary_day": "2026-12-06",
+   "closes": 701
+  },
+  {
+   "source": "second_engine_ledgers/ (frozen H-639 ledger dir)",
+   "earliest_calgary_day": "2026-12-05",
+   "latest_calgary_day": "2026-12-06",
+   "closes": 55
+  },
+  {
+   "source": "engine state.json trade_ledger (seat; NOT a frozen H-639 ledger dir)",
+   "earliest_calgary_day": "2026-11-30",
+   "latest_calgary_day": "2026-12-06",
+   "closes": 889,
+   "usable_for_ruin_base": false,
+   "why_not": "the seat ledger is not one of the four frozen ledger dirs and carries no per-close net field in the H-639 shape; adding it would change the frozen method, not thicken its base"
+  },
+  {
+   "source": "snapshots/balance_history.json",
+   "earliest_calgary_day": null,
+   "latest_calgary_day": null,
+   "closes": null,
+   "usable_for_ruin_base": false,
+   "why_not": "balance snapshots are balances, not closes: day totals derived from them would be inferred, not recorded \u2014 the H-693 frozen rule forbids reconstructing closes from balances (and this publisher is the parked H-657 surface)"
+  },
+  {
+   "source": "repo git history of the ledger files",
+   "earliest_calgary_day": null,
+   "closes": null,
+   "usable_for_ruin_base": false,
+   "why_not": "git history preserves the same ledger files (their first commits postdate the ledgers' first closes); it carries no closes the ledgers themselves do not"
+  }
+ ],
+ "coverage_verdict": "NO honest ledger coverage for any Calgary day before 2026-12-04 exists in any artefact searched. The four frozen ledger dirs' earliest covered day is 2026-12-04; every other candidate source either is not a close ledger (balance_history \u2014 balances, not closes), is outside the frozen method (the seat trade_ledger), or preserves the same files (git history). The base therefore CANNOT be honestly extended today.",
+ "standing_limit": "STANDING LIMIT (H-693): the ruin base is 3 recorded Calgary days (2026-12-04..2026-12-06) because ledger-covered closes begin 2026-12-04. The base thickens on its own at one new recorded Calgary day per calendar day: 4 days on 2026-12-07, 5 on 2026-12-08, and so on, with no act required \u2014 each future refresh on a later date reads a thicker base by construction. No earlier day may be manufactured from balances, state, or history.",
  "recorded_days": 3,
  "day_span": [
   "2026-12-04",
@@ -19,20 +70,20 @@
  "day_totals": {
   "2026-12-04": -127.7901,
   "2026-12-05": -52.8986,
-  "2026-12-06": 2.4027
+  "2026-12-06": -14.2812
  },
- "closes_counted": 1588,
- "covered_books": 68,
- "starting_equity_covered_books": 5937.0851,
- "ruin_probability_90d": 0.121,
- "ruined_paths": 1210,
+ "earlier_days_found": [],
+ "closes_counted": 1618,
+ "covered_books": 72,
+ "starting_equity_covered_books": 6319.6663,
+ "ruin_probability_90d": 0.149,
+ "ruined_paths": 1490,
  "paths": 10000,
- "terminal_cum_pnl_median": -5348.582,
- "terminal_cum_pnl_p5": -5987.1637,
- "day_total_mean": -59.4287,
+ "terminal_cum_pnl_median": -5849.0996,
+ "terminal_cum_pnl_p5": -6375.6833,
+ "day_total_mean": -64.99,
  "day_total_min": -127.7901,
- "day_total_max": 2.4027,
- "base_change_vs_prior": "The base has NOT thickened in day count since H-639: the ledger-covered closes still span the same recorded Calgary days (the fleet ledgers' first days); closes counted and covered books are re-read at this run and printed above. A same-day refresh on the same day base can move only through new closes landing inside those same days and through equity moving \u2014 it is not a deeper base, and the artefact says so rather than dressing a re-read as new evidence.",
+ "day_total_max": -14.2812,
  "excluded_by_desk_counting_law": [
   "COIN",
   "FXCOIN",
@@ -50,7 +101,7 @@
   "XAU-COIN"
  ],
  "limits": "Only ledger-covered books are in scope (engine shadow books without ledger files are EXCLUDED); the desk_number counting law's exclusions (voided PREDMOM + control placebo books) are applied to both day totals and equity. BINDING LIMIT: the day base is very thin and era-bound (the count is printed on the artefact's face); iid resampling ignores regime change, correlation shifts and book births/deaths; ruin means the covered books' combined recorded equity, not the whole desk's paper capital.",
- "verdict": "LANDED: P(ruin within 90 days) = 0.121 on a base of 3 recorded Calgary days (1588 closes, 68 covered books, equity $5937.09) \u2014 prior H-639 read 0.1466 on 3 days; the refresh is published either way, with its base beside it",
+ "verdict": "LANDED: coverage boundary investigated across 7 sources \u2014 no honest pre-2026-12-04 ledger coverage exists; the standing limit is published with its self-thickening schedule (one recorded day per calendar day from 2026-12-07). Frozen re-run on the current base: P(ruin within 90 days) = 0.149 on 3 recorded Calgary days (1618 closes, 72 covered books, equity $6319.67) \u2014 prior H-668 read 0.1210 on the same 3 days",
  "proof_closes_per_day_effect": 0,
- "generated_ms": 1796567106100
+ "generated_ms": 1796570733664
 }
