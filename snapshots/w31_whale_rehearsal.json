@@ -1,0 +1,71 @@
+{
+ "artefact": "w31_whale_rehearsal",
+ "hypothesis": "H-708",
+ "one_number_context": "one_number.json at this run: +$5.7043/day trailing-30d, ALL basis; non-basis proven $0.00 exactly",
+ "item": "Wave 31 item 11 \u2014 H-489 whale gate pre-run rehearsal on the accrued recorder tape",
+ "verdict": "WITHHELD \u2014 REHEARSAL, BY REGISTRATION (H-708). No verdict on the whale claim is published by this artefact; the gate date is 2026-12-19.",
+ "gate_registration": "H-489 frozen stack: GATE-5 exp > -0.005; GATE-4 mc_p < 0.05 vs hashed-side coin; TWO-ERA both halves positive; tape bar >=30 events AND >=14 days",
+ "accrual_state": {
+  "days_accrued_recomputed": 0.74,
+  "days_needed": 14,
+  "days_remaining": 13.26,
+  "h685_read": "0.710/14 days, events leg MET, gate runnable 2026-12-19"
+ },
+ "stages": {
+  "1_tape_parse": {
+   "status": "COMPLETE",
+   "runtime_s": 0.085,
+   "trades_rows": 2847,
+   "position_poll_rows": 474,
+   "recorder_cycles": 110,
+   "recorder_entry_events_total": 348,
+   "recorder_first_cycle_ms": 1796508888457,
+   "recorder_last_cycle_ms": 1796572800330
+  },
+  "2_entry_event_derivation": {
+   "status": "COMPLETE",
+   "runtime_s": 0.009,
+   "events_derived": 169,
+   "recorder_entry_events_total": 348,
+   "note": "the derivation runs only where a later positions poll exists for the same wallet+token; events whose increase is visible only in the recorder's live poll state are counted by the recorder's own total, printed here \u2014 the two counts are reported side by side, never averaged"
+  },
+  "3_plus1h_price_join": {
+   "status": "COMPLETE",
+   "runtime_s": 58.875,
+   "events": 169,
+   "joined_with_plus1h_price": 57,
+   "no_price_row_at_or_after_plus1h": 5,
+   "token_absent_from_prediction_tape": 107,
+   "assets_on_prediction_tape": 792
+  },
+  "4_exit_simulation": {
+   "status": "COMPLETE",
+   "runtime_s": 0.242,
+   "early_exit_closes_producible": 26,
+   "open_unresolved": 31,
+   "named_limit": "resolution exits cannot be produced from the price tape (it carries no resolution field); at 0.71 days of accrual essentially every joined position is still open \u2014 this is the expected rehearsal state, named not smoothed"
+  },
+  "5_gate_stack_computation": {
+   "status": "COMPLETE \u2014 functions executed end-to-end on the producible closes; outputs are rehearsal telemetry only",
+   "runtime_s": 0.018,
+   "closes_fed": 26,
+   "telemetry": {
+    "expectancy": 8.176846153846153,
+    "gate5_function_output": true,
+    "gate4_mc_p": 0.0036,
+    "two_era_halves": [
+     14.985569230769231,
+     1.3681230769230768
+    ]
+   },
+   "note": "with 26 producible closes the stack's outputs carry no grading meaning; they are printed to prove the pipeline computes, and the verdict is withheld below"
+  }
+ },
+ "total_runtime_s": 59.233,
+ "defects_found": [
+  "prediction-tape coverage: 107 derived entry events name tokens absent from tape/prediction \u2014 at gate time the join must name these again (coverage gap in the recorded corpus, not a pipeline failure)"
+ ],
+ "reading": "Rehearsal complete: all five pipeline stages ran end-to-end on the accrued tape in 59.234s (parse 2847 trades / 474 polls; 169 entry events derived beside the recorder's own 348; 57 joined at +1h; 26 early-exit closes producible, the rest open/unresolved as expected at this accrual). Verdict WITHHELD by registration. Defects named on the artefact: ['prediction-tape coverage: 107 derived entry events name tokens absent from tape/prediction \u2014 at gate time the join must name these again (coverage gap in the recorded corpus, not a pipeline failure)'].",
+ "proof_closes_per_day_effect": 0,
+ "generated_ms": 1796573149515
+}

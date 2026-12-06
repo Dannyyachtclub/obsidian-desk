@@ -1,0 +1,78 @@
+{
+ "artefact": "w31_leadlag_gate_proposal",
+ "hypothesis": "H-712",
+ "one_number_context": "one_number.json at this run: +$5.7043/day trailing-30d, ALL basis; non-basis proven $0.00 exactly",
+ "item": "Wave 31 item 15 \u2014 ALGO->STRK gate proposal under its own registration (H-712), H-494 precondition checked FIRST",
+ "precondition": {
+  "source_registration": "H-494 TAPE-INTEGRITY PRECONDITION (frozen): STRK's recorded prints must be checked against the independent witness (OKX path) before this gate's numbers may be read; if STRK's tape is stale in our record the candidate is VOID as a recording artefact",
+  "witness_census": [
+   {
+    "source": "tape/okxdeep (OKX deep tape)",
+    "files_total": 3,
+    "strk_series_present": false,
+    "strk_files": [],
+    "note": "the desk's OKX price tape \u2014 BTC/ETH/SOL only at this read"
+   },
+   {
+    "source": "tape/okxspotdeep (OKX spot deep tape)",
+    "files_total": 3,
+    "strk_series_present": false,
+    "strk_files": [],
+    "note": "BTC/ETH/SOL only at this read"
+   },
+   {
+    "source": "tape/funding_okx (OKX funding)",
+    "files_total": 27,
+    "strk_series_present": false,
+    "strk_files": [],
+    "note": "funding prints, not a price witness for minute prints"
+   },
+   {
+    "source": "tape/minute/bybit_linear (the gate corpus itself)",
+    "files_total": 1,
+    "strk_series_present": true,
+    "strk_files": [
+     "STRKUSDT.jsonl"
+    ],
+    "note": "the recorded STRK series the precondition would check \u2014 it is the subject, not the witness"
+   },
+   {
+    "source": "tape/minute/gate_futures (Gate venue, NOT OKX)",
+    "files_total": 1,
+    "strk_series_present": true,
+    "strk_files": [
+     "STRKUSDT.jsonl"
+    ],
+    "note": "an independent venue series EXISTS here, but H-494 names the OKX path; a Gate series may not be substituted under the frozen registration"
+   }
+  ],
+  "okx_strk_price_series_found": false,
+  "state": "CANNOT BE SATISFIED from the recorded artefacts: no OKX STRK price series exists in any OKX tape the desk records (okxdeep and okxspotdeep carry BTC/ETH/SOL only; funding_okx carries funding prints, not prices). The check therefore cannot be run, and under H-494 the gate's numbers may not be read.",
+  "bench_tape_integrity_on_record": {
+   "missing_minutes_total": 0,
+   "gap_runs": 0,
+   "max_gap_minutes": 0,
+   "note": "gap census on the recorded STRKUSDT minute series itself; the OKX witness check named in H-494 remains a precondition of any future GATE run \u2014 this bench makes no gate claim"
+  }
+ },
+ "bench_reference": {
+  "hypothesis": "H-679",
+  "closes": 162,
+  "expectancy": 0.014346,
+  "ci95": [
+   -0.068304,
+   0.096997
+  ],
+  "coin_expectancy": -0.01796,
+  "era_halves": [
+   0.003855,
+   0.024837
+  ]
+ },
+ "gate_run": "NOT RUN \u2014 parked on the unsatisfied precondition, by registration. No gate number is published by this item.",
+ "verdict": "PARKED \u2014 the H-494 OKX-witness precondition cannot be satisfied: no OKX STRK price series exists in the recorded artefacts to check the bench tape against (OKX tapes carry BTC/ETH/SOL only). The Gate-venue STRK series that does exist is not the witness H-494 names and was not substituted. No gate was run and no gate verdict is claimed; the H-679 bench stands as a bench, nothing more.",
+ "re_entry": "an OKX STRK price series recorded alongside the bench corpus (e.g. an OKX minute/deep recorder extended to STRKUSDT over a comparable span), after which the witness check runs and, if satisfied, the gate runs under this registration on the banked tape, verdict published either way",
+ "deployment": "none",
+ "proof_closes_per_day_effect": 0,
+ "generated_ms": 1796573149515
+}

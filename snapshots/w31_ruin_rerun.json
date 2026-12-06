@@ -1,0 +1,58 @@
+{
+ "artefact": "w31_ruin_rerun",
+ "hypothesis": "H-711",
+ "one_number_context": "one_number.json at this run: +$5.7043/day trailing-30d, ALL basis; non-basis proven $0.00 exactly",
+ "item": "Wave 31 item 14 \u2014 frozen ruin simulation re-run on the thickened base (method unchanged, H-639/H-693)",
+ "method": "Empirical bootstrap, frozen at H-639 and re-used exactly: 10,000 simulated 90-day futures (seed 28); each day drawn with replacement from the recorded Calgary-day totals of all ledger-covered closes; ruin = running cumulative sum <= -equity within the 90 days.",
+ "old_base": {
+  "hypothesis": "H-693",
+  "recorded_days": 3,
+  "ruin_probability_90d": 0.149,
+  "closes_counted": 1618,
+  "covered_books": 72,
+  "starting_equity_covered_books": 6319.6663
+ },
+ "new_base": {
+  "recorded_days": 3,
+  "day_span": [
+   "2026-12-04",
+   "2026-12-06"
+  ],
+  "day_totals": {
+   "2026-12-04": -128.2475,
+   "2026-12-05": -52.7178,
+   "2026-12-06": -27.0199
+  },
+  "closes_counted": 1635,
+  "covered_books": 72,
+  "starting_equity_covered_books": 6305.6663
+ },
+ "ruin_probability_90d": 0.4369,
+ "ruined_paths": 4369,
+ "paths": 10000,
+ "terminal_cum_pnl_median": -6239.5541,
+ "terminal_cum_pnl_p5": -6407.8954,
+ "day_total_mean": -69.3284,
+ "day_total_min": -128.2475,
+ "day_total_max": -27.0199,
+ "excluded_by_desk_counting_law": [
+  "COIN",
+  "FXCOIN",
+  "FXCOIN-COUNCIL1",
+  "FXCOIN-COUNCIL4",
+  "FXCOIN-MOM",
+  "FXCOIN-RANGE",
+  "FXCOIN-REVERT",
+  "FXCOIN-SLOW",
+  "FXCOIN-TREND",
+  "FXCOIN-VOL",
+  "PREDCOIN",
+  "PREDMOM",
+  "RAW",
+  "XAU-COIN"
+ ],
+ "base_note": "H-693 standing limit: the base thickens one recorded Calgary day per calendar day from 2026-12-07. This re-run is dated 2026-12-06 (Calgary), so the day count printed is the base as it honestly stands today; no day was manufactured from balances, state, or history.",
+ "verdict": "LANDED: P(ruin within 90 days) = 0.4369 on 3 recorded Calgary days (1635 closes, 72 covered books, equity $6305.67) \u2014 old base 3 days, P = 0.1490 (H-693)",
+ "proof_closes_per_day_effect": 0,
+ "generated_ms": 1796573149515
+}
