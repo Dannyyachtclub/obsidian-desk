@@ -1,0 +1,297 @@
+{
+ "artefact": "w32_f13_cutover_attempt2",
+ "hypothesis": "H-726",
+ "one_number_context": "non-basis proven $/day = $0.00 (one_number.json trailing-30d +$5.9437/day at W32T2 registration, all basis)",
+ "prior_read": {
+  "hypothesis": "H-706",
+  "time_normalised_diff": "14 of 20 blocks differing",
+  "remaining_causes_named_then": [
+   "ordering (carried segments append at mount end, not baked positions)",
+   "dynamic values (digit-bearing values unmasked)",
+   "still-missing segments (learned 7, awareness 7; mounts rebuilt by late tab-click re-renders)"
+  ]
+ },
+ "build": "shell4 (hidden_files/w32t2_build/f13/, server scratch /opt/obsidian-engine/scratch_w32t2_f13/): __obsidianStaticCarry v4 over the same 44-segment H-680 static-carry set, implementing all three H-706 re-entry mechanics: (a) anchor-based insertion \u2014 each segment's baked position in the fresh control render recorded as before/after anchor text, the segment div inserted after the deepest mount element containing its before-anchor (or before the after-anchor element), append only as fallback; 27 of 44 segments anchor-located in the fresh control under masking, 17 unanchored because their baked text has drifted in state/prose since the carry was baked (named in build log). (b) digit-masking \u2014 anchors, the presence check and the harness comparison all work on digit-masked text; a carried div whose masked segment the shell renders itself is never duplicated (presence check) and is removed if the live render later supplies it (dedupe: the carry yields to the live render). compare4.js publishes BOTH counts. (c) tab-click re-injection \u2014 a capture-phase document click listener re-runs injection on the click event itself and at 50/200/500/1000/2000 ms after it; DOMContentLoaded + 500 ms interval backstop kept; no MutationObserver (attempt 1 reverted it for starving the jsdom render loop).",
+ "harness": "preserved jsdom harness (harness_compare.js, H-656/H-680 method), fresh control (page.html) and shell4 runs this tranche on the same frozen feed snapshot, time-normalised comparison (classify.js timeNorm verbatim) published unmasked, and the same comparison plus digit-masking published masked. Baseline re-run of shell3 under the same fresh control in this build: unmasked 14/20 differing, masked 13/20 differing (reproduces H-706's 14/20). Note: block equality for today/money/#pill/#top flipped between runs in this build (live-digit timing at inventory capture); the counts below are the final fresh control+shell4 pair.",
+ "result": {
+  "blocks_total": 20,
+  "blocks_differing_unmasked": 14,
+  "blocks_differing_masked": 11,
+  "baseline_shell3_blocks_differing_unmasked": 14,
+  "baseline_shell3_blocks_differing_masked": 13,
+  "blocks_equal_masked": [
+   "arena",
+   "ranks",
+   "proof",
+   "tape",
+   "money",
+   "real",
+   "#stagePanel",
+   "#pill",
+   "#top"
+  ],
+  "blocks_equal_unmasked": [
+   "arena",
+   "ranks",
+   "proof",
+   "tape",
+   "money",
+   "real"
+  ],
+  "missing_segments_total_masked": 20,
+  "per_block": {
+   "live": {
+    "unmasked_equal": false,
+    "masked_equal": false,
+    "control_chars": 1981,
+    "shell_chars": 1952,
+    "segments": 3,
+    "missing_segments_masked": 1,
+    "missing_sample_masked": [
+     "EXPLORER 46,736.60 \u2014 pick a symbol LIVE \u00b7 OKX stream \u2014 last tick 0.2s ago AGENT FIREHOSE HOLD ENGINE 0 Hz \u00b7 53"
+    ],
+    "cause": "fused dynamic header: the control's EXPLORER/firehose segment fuses the explorer line with 'AGENT FIREHOSE HOLD ENGINE # Hz \u00b7 # DECISIONS/MIN'; the shell renders the same lines in a different fusion, so the control segment is absent as contiguous text (1 segment missing under masking)",
+    "unmasked_only_note": null
+   },
+   "desks": {
+    "unmasked_equal": false,
+    "masked_equal": false,
+    "control_chars": 14322,
+    "shell_chars": 14626,
+    "segments": 5,
+    "missing_segments_masked": 0,
+    "missing_sample_masked": [],
+    "cause": "ordering: every control segment present (0 missing under masking) but the shell carries an extra timestamped triage-feed header segment and the segment order differs",
+    "unmasked_only_note": null
+   },
+   "positions": {
+    "unmasked_equal": false,
+    "masked_equal": false,
+    "control_chars": 30764,
+    "shell_chars": 30558,
+    "segments": 2,
+    "missing_segments_masked": 1,
+    "missing_sample_masked": [
+     "POSITIONS OPEN POSITIONS 286 OPEN ACROSS THE FLEET \u00b7 286 WITH DETAIL \u00b7 IF ALL CLOSED NOW +$119.79 (SNAPSHOT) F"
+    ],
+    "cause": "fused header: the shell's positions header fuses without the control's 'POSITIONS OPEN POSITIONS \u2026 FILTER \u00b7 SIDE' prefix form (1 segment missing under masking)",
+    "unmasked_only_note": null
+   },
+   "learned": {
+    "unmasked_equal": false,
+    "masked_equal": false,
+    "control_chars": 61022,
+    "shell_chars": 84100,
+    "segments": 40,
+    "missing_segments_masked": 5,
+    "missing_sample_masked": [
+     "Bars above are the countdown board's own progress figures, printed exactly as recorded.DATA THE SYSTEM HAS CON",
+     "PRACTICE snapshot \u00b7 2.8 h old \u00b7 refresh OVERDUE by 2.5 h HOW AN EDGE IS CREATED Every idea must pass the same ",
+     "Every trading desk restarted at $100 on 2026-11-26; each desk's real wallet balance today is its balance_now.C"
+    ],
+    "cause": "snapshot-state prose drift + shell-native double render: the carry-baked snapshot prose ('next harvest \u2026 in # min') has changed state in the fresh control ('refresh OVERDUE by # h') \u2014 the segment text itself changed, not only its digits \u2014 and the shell's own render duplicates large learned chunks (control chunks appear twice in the shell render) (5 segments missing under masking)",
+    "unmasked_only_note": null
+   },
+   "awareness": {
+    "unmasked_equal": false,
+    "masked_equal": false,
+    "control_chars": 12376,
+    "shell_chars": 18497,
+    "segments": 11,
+    "missing_segments_masked": 7,
+    "missing_sample_masked": [
+     "AWARENESS BOARD \u2014 what the system watches and how fast its senses fire: scout findings, the attention ranker, ",
+     "snapshot \u00b7 140.5 h old \u00b7 refresh OVERDUE by 1.8 h ATTENTION RANKER \u00b7 PROMOTIONS10 PROMOTED \u00b7 RUN #187 #1 FIGHT",
+     "snapshot \u00b7 2.8 h old \u00b7 refresh OVERDUE by 2.7 h UPCOMING EVENTS43 ITEMS AHEAD \u00b7 EVERY EVENT ON THE BOARD \u00b7 COU"
+    ],
+    "cause": "snapshot-state prose drift + shell-native double render: snapshot/attention-ranker header prose changed state since the carry was baked, and the shell's own render duplicates awareness chunks (7 segments missing under masking)",
+    "unmasked_only_note": null
+   },
+   "ecosystem": {
+    "unmasked_equal": false,
+    "masked_equal": false,
+    "control_chars": 2643,
+    "shell_chars": 2735,
+    "segments": 9,
+    "missing_segments_masked": 0,
+    "missing_sample_masked": [],
+    "cause": "shell-native double render: gate-pass lines repeat x2-x5 in the shell's own render, plus an extra timestamped header segment (0 control segments missing under masking \u2014 the difference is extra shell text)",
+    "unmasked_only_note": null
+   },
+   "log": {
+    "unmasked_equal": false,
+    "masked_equal": false,
+    "control_chars": 1466,
+    "shell_chars": 1582,
+    "segments": 2,
+    "missing_segments_masked": 1,
+    "missing_sample_masked": [
+     "FROM THE DESK SNAPSHOT FUTILITY_LAW5:10:26 AM CalgaryCHOIRCHOIR retired by the futility law (H-396): n=328 exp"
+    ],
+    "cause": "fused snapshot log lines: the shell fuses/orders the FUTILITY_LAW snapshot entries differently from the control (1 segment missing under masking)",
+    "unmasked_only_note": null
+   },
+   "arena": {
+    "unmasked_equal": true,
+    "masked_equal": true,
+    "control_chars": 3788,
+    "shell_chars": 3788,
+    "segments": 3,
+    "missing_segments_masked": 0,
+    "missing_sample_masked": [],
+    "cause": null,
+    "unmasked_only_note": null
+   },
+   "ranks": {
+    "unmasked_equal": true,
+    "masked_equal": true,
+    "control_chars": 13803,
+    "shell_chars": 13803,
+    "segments": 6,
+    "missing_segments_masked": 0,
+    "missing_sample_masked": [],
+    "cause": null,
+    "unmasked_only_note": null
+   },
+   "proof": {
+    "unmasked_equal": true,
+    "masked_equal": true,
+    "control_chars": 6975,
+    "shell_chars": 6975,
+    "segments": 7,
+    "missing_segments_masked": 0,
+    "missing_sample_masked": [],
+    "cause": null,
+    "unmasked_only_note": null
+   },
+   "tape": {
+    "unmasked_equal": true,
+    "masked_equal": true,
+    "control_chars": 949,
+    "shell_chars": 949,
+    "segments": 5,
+    "missing_segments_masked": 0,
+    "missing_sample_masked": [],
+    "cause": null,
+    "unmasked_only_note": null
+   },
+   "today": {
+    "unmasked_equal": false,
+    "masked_equal": false,
+    "control_chars": 4575,
+    "shell_chars": 4575,
+    "segments": 15,
+    "missing_segments_masked": 2,
+    "missing_sample_masked": [
+     "YOUR MAIN WALLET \u2014 THE MONEY STORY\u25cf LIVE \u00b7 7:57 a.m.$107.38Today: +$1.87\u25cf Running fine, updating live.DRIVING ",
+     "Most of the fleet descends from that one idea; the date is the deadline for it to earn its keep.@keyframes tdy"
+    ],
+    "cause": "the shell's seat-story block carries different fused prose (an extra 'THE SEAT \u2014 BACK AT WORK, ON PROBAT\u2026' chunk; the control's in-block @keyframes style text absent from the shell block) (2 segments missing under masking)",
+    "unmasked_only_note": null
+   },
+   "money": {
+    "unmasked_equal": true,
+    "masked_equal": true,
+    "control_chars": 3884,
+    "shell_chars": 3884,
+    "segments": 17,
+    "missing_segments_masked": 0,
+    "missing_sample_masked": [],
+    "cause": null,
+    "unmasked_only_note": null
+   },
+   "lab": {
+    "unmasked_equal": false,
+    "masked_equal": false,
+    "control_chars": 5764,
+    "shell_chars": 6468,
+    "segments": 30,
+    "missing_segments_masked": 2,
+    "missing_sample_masked": [
+     "This generation's parents: T03-3, T02-1, T05-1, T03-5, T03-6 \u2014 and the spawn tax applied: they pooled negative",
+     "Worst: MARKETMAKER -$248.0793 per $100 of dollar-days (94 trades).THE FOUNDRY\u25cf LIVEReading the latest record\u2026T"
+    ],
+    "cause": "snapshot-prose segments the shell leaves as 'Reading the latest record\u2026' placeholders where the control resolved them, plus a shell-only overseer-grade card (2 segments missing under masking)",
+    "unmasked_only_note": null
+   },
+   "system": {
+    "unmasked_equal": false,
+    "masked_equal": false,
+    "control_chars": 3952,
+    "shell_chars": 4084,
+    "segments": 20,
+    "missing_segments_masked": 0,
+    "missing_sample_masked": [],
+    "cause": "ordering: every control segment present (0 missing under masking) but an extra fused sentence ('The checker caught the old way\u2026') sits at a different position",
+    "unmasked_only_note": null
+   },
+   "real": {
+    "unmasked_equal": true,
+    "masked_equal": true,
+    "control_chars": 5074,
+    "shell_chars": 5074,
+    "segments": 26,
+    "missing_segments_masked": 0,
+    "missing_sample_masked": [],
+    "cause": null,
+    "unmasked_only_note": null
+   },
+   "#winBanner": {
+    "unmasked_equal": false,
+    "masked_equal": false,
+    "control_chars": 177,
+    "shell_chars": 173,
+    "segments": 1,
+    "missing_segments_masked": 1,
+    "missing_sample_masked": [
+     "$ TAKE-PROFITS BANKED $ STREAK \u00d70 SYSTEM VIEW +$7.45 WINNING CLOSES \u00b7 AFTER FEES WINS BANKED145 WIN RATE89.0% "
+    ],
+    "cause": "dynamic NON-digit value: the nearest-to-money symbol the shell's own live banner renders differs from the control's (a symbol name, not a digit, so digit-masking does not cover it); the baked carry segment is correctly not duplicated (masked presence check + dedupe yield to the shell's own render)",
+    "unmasked_only_note": null
+   },
+   "#stagePanel": {
+    "unmasked_equal": false,
+    "masked_equal": true,
+    "control_chars": 2501,
+    "shell_chars": 2502,
+    "segments": 3,
+    "missing_segments_masked": 0,
+    "missing_sample_masked": [],
+    "cause": null,
+    "unmasked_only_note": "dynamic values only: equal under digit-masking, differing unmasked (live digits)"
+   },
+   "#pill": {
+    "unmasked_equal": false,
+    "masked_equal": true,
+    "control_chars": 24,
+    "shell_chars": 25,
+    "segments": 0,
+    "missing_segments_masked": 0,
+    "missing_sample_masked": [],
+    "cause": null,
+    "unmasked_only_note": "dynamic values only: equal under digit-masking, differing unmasked (live digits)"
+   },
+   "#top": {
+    "unmasked_equal": false,
+    "masked_equal": true,
+    "control_chars": 22,
+    "shell_chars": 23,
+    "segments": 0,
+    "missing_segments_masked": 0,
+    "missing_sample_masked": [],
+    "cause": null,
+    "unmasked_only_note": "dynamic values only: equal under digit-masking, differing unmasked (live digits)"
+   }
+  }
+ },
+ "verdict": "PARKED AGAIN \u2014 NOT a clean pass (masked 11 of 20 blocks differing; unmasked 14 of 20). The frozen bar (0/20 masked AND empty unmasked structural diff) is not met, so dual-publish is NOT taken; cutover remains a separate gated act per H-623 and is NOT taken. Improvement over attempt 1 is real but insufficient: masked differing fell 13\u219211 against the same fresh control (shell3 baseline re-run), #stagePanel and money now read equal (anchor insertion + dedupe), and the winBanner duplication is gone.",
+ "remaining_causes_named": [
+  "shell-native double render (learned, awareness, ecosystem): the shell's own JS render paths emit large chunks twice into the same mount \u2014 no carry mechanic can remove shell-native duplicates; the mounts must be cleared (or the duplicate render path fixed) in the shell renderer itself",
+  "snapshot-state prose drift (learned 5, awareness 7 missing segments): snapshot prose baked into the carry ('next harvest \u2026 in # min') has changed state in the fresh control ('refresh OVERDUE by # h') \u2014 the segment text changed state, not only its digits, so neither masking nor anchoring can reproduce it; the carry must be re-baked against current snapshot state or this prose reclassified from static to parametric/dynamic",
+  "fused dynamic headers (live, positions, log): the shell fuses adjacent dynamic lines differently from the control, so control segments are absent as contiguous text even though the lines are present",
+  "dynamic non-digit values (#winBanner): the nearest-to-money symbol differs between renders \u2014 a symbol name, outside digit-masking's scope",
+  "ordering/extras (desks, system, today, lab): shell-only cards and headers (overseer-grade card, triage-feed header, seat-story prose) and segment order differences in the shell's own render"
+ ],
+ "re_entry": "a build that (i) clears/dedupes the shell renderer's own double-rendered mounts (learned/awareness/ecosystem) at the renderer, (ii) re-bakes the static carry against the current snapshot-state prose or reclassifies snapshot-age prose as parametric, (iii) renders the fused dynamic headers (live/positions/log) with the control's fusion, and (iv) extends the comparison or the carry to non-digit dynamic values (nearest symbol) \u2014 then this harness again; dual-publish only on 0/20 masked with the unmasked structural diff empty, cutover only per H-623",
+ "proof_closes_per_day_effect": 0
+}
