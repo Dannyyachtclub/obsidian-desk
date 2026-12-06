@@ -1,7 +1,7 @@
 {
  "artefact": "doubling_goal_ledger",
- "hypothesis": "H-717",
- "supersedes": "H-692",
+ "hypothesis": "H-736",
+ "supersedes": "H-717",
  "one_number_context": "one_number.json at this run: +$5.9437/day trailing-30d, ALL basis; non-basis proven $0 exactly",
  "goal": {
   "current_proven_per_day": 5.9437,
@@ -17,23 +17,23 @@
    "candidate": "PMK-JOIN",
    "kind": "live book (prediction market making)",
    "dollars_per_day_if_proven": 26.2923,
-   "rate_basis": "Wave 31 H-696 (w31_pmk_join_verdict.json): 83 closes, 83W/0L, net +$49.1660, expectancy +$0.592361, CI [+$0.509221, +$0.675502] \u2014 fifth identical audit; $/day at its live rate on its 1.87-day base",
+   "rate_basis": "Wave 32 H-720 (W32T1): 83 closes, 83W/0L, net +$49.1660, expectancy +$0.592361, CI [+$0.509221, +$0.675502] \u2014 sixth identical audit; $/day at its live rate on its 1.87-day base",
    "closes": 83,
    "expectancy": 0.592361,
    "verdict_state": "NOT YET GRADED \u2014 7 closes short of the 90-close bar",
-   "blocking_fact": "Nothing but closes: 7 short; its one open position (market 1144471, Satoshi) and any new joins must touch/resolve \u2014 no desk act can force them (H-696)",
-   "moved_by_wave31": "Item 1 (H-696) fifth identical audit \u2014 count unchanged"
+   "blocking_fact": "Nothing but closes: 7 short; its one open position (market 1144471, Satoshi/2026, long YES @0.057) has recorded market end 2027-01-01 04:59 UTC \u2014 the awaited resolution is now dated; remaining closes land only from that position and new joins touching/resolving (H-720)",
+   "moved_by_wave32": "Item 1 (H-720) sixth identical audit \u2014 count unchanged, awaited resolution dated"
   },
   {
    "candidate": "JOIN-POLITICS",
    "kind": "live book (prediction market making)",
    "dollars_per_day_if_proven": 51.7666,
-   "rate_basis": "Wave 31 H-697 (w31_join_politics_check.json): 30 closes, net +$23.5346, expectancy +$0.784488, CI [+$0.731548, +$0.837428]; $/day on the unchanged 0.4546-day base",
+   "rate_basis": "Wave 32 H-721 (W32T1): 30 closes, 30W/0L, net +$23.5346, expectancy +$0.784488, CI [+$0.731548, +$0.837428]; $/day on the unchanged 0.4546-day base",
    "closes": 30,
    "expectancy": 0.784488,
    "verdict_state": "NOT YET GRADED \u2014 60 closes short of the 90-close bar",
-   "blocking_fact": "60 closes short AND accrual HALTED at 30 since H-682 \u2014 one open Fed-meeting position (market 3215007); closes land only when its joined markets touch/resolve (H-697)",
-   "moved_by_wave31": "Item 2 (H-697) mid-check \u2014 the halt named"
+   "blocking_fact": "60 closes short AND accrual halted by a RULE ARTEFACT (H-721): the single-slot _maker_slot_tick's exit_quote carries the held Fed position's exit quote, so no new market can be quoted while it is held, even though MAX_OPEN is 4. The halt lifts on its own when the held position closes (market 3215007, recorded end 2026-12-09 23:59 UTC, or an earlier touch/exit); a durable fix (multi-slot routing or a differing-market exemption) is a separate registration \u2014 none taken",
+   "moved_by_wave32": "Item 2 (H-721) halt diagnosis \u2014 the blocker is now a named code defect with a dated self-lift, not only a market wait"
   },
   {
    "candidate": "PMK-PARALLEL",
@@ -44,87 +44,139 @@
    "expectancy": -0.236211,
    "verdict_state": "RETIRED (H-675) \u2014 ledger closed",
    "blocking_fact": "RETIRED in the Wave 30 compute-retirement act (item 4, H-675): its ledger is closed history at 69 closes and it is no longer an accrual path or a candidate. Re-entry: none under this registration \u2014 a revival would be a new registration on a new specification.",
-   "moved_by_wave31": "nothing \u2014 carried from H-692 unchanged; no Wave 31 artefact moves this row"
+   "moved_by_wave32": "nothing \u2014 carried from H-717 unchanged; no Wave 32 artefact moves this row"
   },
   {
    "candidate": "PREDATOR",
    "kind": "live book (seat-leak mirror)",
    "dollars_per_day_if_proven": 1.3632,
-   "rate_basis": "Wave 31 H-704 (w31_predator_read.json): 60 closes, 33W/27L, net +$0.8406, expectancy +$0.014010, CI [\u2212$0.003862, +$0.031882] \u2014 identical to H-684; $/day carried from H-692's span basis (no new closes landed to re-derive a span)",
-   "closes": 60,
-   "expectancy": 0.01401,
-   "verdict_state": "UNPROVEN \u2014 accruing (0 closes accrued since H-684)",
-   "blocking_fact": "30 closes short; the remaining 30 must average +$0.015758 to prove; at the current expectancy the book lands UNPROVEN at 90 (H-704)",
-   "moved_by_wave31": "Item 8 (H-704) final-stretch read \u2014 required average recomputed, unchanged"
+   "rate_basis": "Wave 32 H-722 (W32T1): 64 closes, 35W/29L, net +$0.9003 on the net_full grading basis, expectancy +$0.014067, CI [-$0.002862, +$0.030996]; $/day carried from H-692's span basis as printed at H-717 (the Wave 32 read re-derives the ledger, not a new span rate)",
+   "closes": 64,
+   "expectancy": 0.014067,
+   "verdict_state": "UNPROVEN \u2014 accruing again (+4 closes since H-704; the Wave 31 silence was rule silence on qualifying pairs, not a recorder gap)",
+   "blocking_fact": "26 closes short; the remaining 26 must average +$0.014789 to prove (eased from +$0.015758 on 30); if they merely repeat the current expectancy the book lands UNPROVEN at 90 (H-722)",
+   "moved_by_wave32": "Item 3 (H-722) accrual re-read \u2014 accrual resumed, required average recomputed"
   },
   {
    "candidate": "ANTI-WIDEFENCE50",
-   "kind": "live book (basis mirror \u2014 NEW ROW created by Wave 31's deployment)",
+   "kind": "live book (basis mirror)",
    "dollars_per_day_if_proven": null,
-   "rate_basis": "no live rate yet: deployed under H-705 with 0 closes; its pre-registered next-90 forecast is staged under H-716 (w31_forecast_staged.json) \u2014 a forecast is not a rate, so no $/day is invented",
-   "closes": 0,
+   "rate_basis": "no live rate: 1 live close at H-723 (a loss, -$0.090836 net_full); its pre-registered next-90 forecast stays frozen at 0.01 (H-716) \u2014 a forecast is not a rate, so no $/day is invented",
+   "closes": 1,
+   "expectancy": -0.090836,
+   "verdict_state": "UNPROVEN \u2014 accruing from zero under the 90-close law (expectancy printed UNGRADED below 90)",
+   "blocking_fact": "89 live closes short (1 at this refresh, 3 open pairs standing); judged from zero, no inherited discount (H-705)",
+   "moved_by_wave32": "Item 4 (H-723) first accrual read \u2014 first close landed, a loss in the mirror bench's own direction, smaller than the bench mean"
+  },
+  {
+   "candidate": "PMK-SPORTS",
+   "kind": "RETIRED live book (prediction market making) \u2014 NEW ROW closed by Wave 32",
+   "dollars_per_day_if_proven": null,
+   "rate_basis": "not estimable as a payer: retired under H-724 on the H-669 frozen threshold as named at H-715 (CAE -$0.413981, 35 closes); balance at retirement $85.512428, ledger preserved, 1 open position's exits continue",
+   "closes": 35,
    "expectancy": null,
-   "verdict_state": "UNPROVEN \u2014 accruing from zero under the 90-close law",
-   "blocking_fact": "90 live closes short (0 at this refresh, open pairs standing); judged from zero, no inherited discount (H-705)",
-   "moved_by_wave31": "Items 4/9 (H-699 bench, H-705 deployment) and item 18 (H-716 forecast) \u2014 the row did not exist in H-692"
+   "verdict_state": "RETIRED (H-724) \u2014 ledger closed",
+   "blocking_fact": "RETIRED in the Wave 32 compute act (item 5, H-724) through its owning daemon (obsidian-fleetbooks) in the H-675 pattern, persistence verified. Not an accrual path. Re-entry: none under this registration",
+   "moved_by_wave32": "Item 5 (H-724) compute act \u2014 retired; fleet 260/7 -> 259/8 at that act"
+  },
+  {
+   "candidate": "ORACLEHYPEREV4",
+   "kind": "live main-engine book \u2014 NEW ROW parked by Wave 32",
+   "dollars_per_day_if_proven": null,
+   "rate_basis": "no payer rate: a compute-screen name (H-715: CAE -$0.000588 on 72 closes), not a proof candidate; at H-724: balance $99.949700, expectancy -$0.0006, CI [-$0.0708, +$0.0696], UNPROVEN",
+   "closes": 72,
+   "expectancy": -0.0006,
+   "verdict_state": "UNPROVEN \u2014 PARKED from retirement (H-724), not from proof",
+   "blocking_fact": "No benched retirement channel exists for a main-engine book, and no standing retirement law binds it (H-396/H-151/H-152 all unmet at H-724). Re-entry: the main-engine retirement channel once built and benched \u2014 Wave 32 item 16 is that bench, and its landing act is this park's re-entry",
+   "moved_by_wave32": "Item 5 (H-724) act-or-park \u2014 parked with the specific blocking fact"
   },
   {
    "candidate": "LEAD-LAG ALGO->STRK (H-494)",
    "kind": "benched, not deployed",
    "dollars_per_day_if_proven": null,
    "rate_basis": "no live $/day: BENCH figure only \u2014 leadlag_bench.json (H-679, item 7): 162 closes on the banked minute tape, expectancy +$0.014346/trade, 95% CI [-$0.068304, +$0.096997] spans zero, coin -$0.017960, both era halves positive. A bench is not a live rate, so no daily rate is invented",
-   "verdict_state": "PARKED (H-712) \u2014 gate not run",
-   "blocking_fact": "The H-494 OKX-witness precondition cannot be satisfied: no OKX STRK price series exists in the recorded artefacts (OKX tapes carry BTC/ETH/SOL only); Gate-venue series not substituted. Re-entry: an OKX STRK series recorded over a comparable span (H-712)",
-   "moved_by_wave31": "Item 15 (H-712) gate proposal \u2014 parked on the frozen precondition"
+   "closes": null,
+   "expectancy": null,
+   "verdict_state": "PARKED (H-712) \u2014 gate not run; precondition state CHANGED by Wave 32 item 7",
+   "blocking_fact": "The H-494 OKX-witness precondition could not be satisfied at H-712 (no OKX STRK series existed). Wave 32 item 7 (H-727) stood the witness recorder up: tape/okxstrk/STRKUSDT.jsonl now holds 44,401 gap-free 1m bars covering the whole bench span (30 of 30 comparable days), and the witness check is runnable from 2026-12-06 \u2014 the gate itself remains a future act under its own registration and has NOT run",
+   "moved_by_wave32": "Item 7 (H-727) witness recording started \u2014 the park's re-entry precondition is now satisfiable; the gate is the next act, not this one"
   },
   {
    "candidate": "LEAD-LAG EQT->STRK (H-495)",
    "kind": "unbenchable on the banked tape, not deployed",
    "dollars_per_day_if_proven": null,
    "rate_basis": "no live $/day and now no bench either: leadlag_bench.json (H-679) \u2014 EQTUSDT has no series in the HF2 minute bank's 56 symbols; the frozen-gate replay figure (+$0.1630/trade, in-corpus) stands as its only number and is not fresh evidence",
+   "closes": null,
+   "expectancy": null,
    "verdict_state": "UNBENCHABLE on the banked tape (H-679)",
    "blocking_fact": "No EQTUSDT series exists in the banked tape, so no bench can run; plus the standing blocks (queue order, no gate, no deployment act). Re-entry: a tape source carrying EQTUSDT minute bars",
-   "moved_by_wave31": "nothing \u2014 carried from H-692 unchanged"
+   "moved_by_wave32": "nothing \u2014 carried from H-717 unchanged; no Wave 32 artefact moves this row"
   },
   {
    "candidate": "LEAD-LAG ORCL->STRK (H-496)",
    "kind": "unbenchable on the banked tape, not deployed",
    "dollars_per_day_if_proven": null,
    "rate_basis": "no live $/day and now no bench either: leadlag_bench.json (H-679) \u2014 ORCLUSDT has no series in the HF2 minute bank's 56 symbols; the frozen-gate replay figure (+$0.2186/trade, in-corpus) stands as its only number",
+   "closes": null,
+   "expectancy": null,
    "verdict_state": "UNBENCHABLE on the banked tape (H-679)",
    "blocking_fact": "No ORCLUSDT series exists in the banked tape, so no bench can run; plus the standing blocks (queue order, no gate, no deployment act). Re-entry: a tape source carrying ORCLUSDT minute bars",
-   "moved_by_wave31": "nothing \u2014 carried from H-692 unchanged"
+   "moved_by_wave32": "nothing \u2014 carried from H-717 unchanged; no Wave 32 artefact moves this row"
   },
   {
    "candidate": "HF6 SUB-HOURLY",
    "kind": "gate-run, refuted",
    "dollars_per_day_if_proven": null,
    "rate_basis": "refuted: hf6_subhourly_gate.json (H-651) \u2014 2,546 closes, expectancy -$0.020656, CI wholly below zero; the hourly grain was likewise refuted (H-548). A refuted book has no $/day-if-proven",
+   "closes": null,
+   "expectancy": null,
    "verdict_state": "REFUTED \u2014 unchanged by this wave",
    "blocking_fact": "REFUTED at both grains \u2014 closed, not blocked; re-entry would require a new registration on a new specification, not a wait",
-   "moved_by_wave31": "nothing \u2014 carried from H-692 unchanged; refuted and closed before Wave 31"
+   "moved_by_wave32": "nothing \u2014 carried from H-717 unchanged; no Wave 32 artefact moves this row"
   },
   {
    "candidate": "WHALE (H-489 gate)",
    "kind": "recorder accruing, gate refreshed and runnable",
    "dollars_per_day_if_proven": null,
    "rate_basis": "not estimable: no gate has run and no expectancy exists \u2014 Wave 31 H-708 rehearsed the pipeline only, verdict withheld by registration",
-   "verdict_state": "ACCRUING \u2014 gate runnable 2026-12-19; rehearsal LANDED (H-708)",
-   "blocking_fact": "The 14-day tape bar: 0.740/14 days accrued at the H-708 rehearsal (13.26 remaining), events leg MET; one coverage defect named \u2014 107 of 169 derived entry events name tokens absent from the prediction tape (H-708)",
-   "moved_by_wave31": "Item 11 (H-708) gate pre-run rehearsal \u2014 pipeline proven end-to-end, defect named early"
+   "closes": null,
+   "expectancy": null,
+   "verdict_state": "ACCRUING \u2014 gate runnable 2026-12-19; coverage-defect repair attempted and re-rehearsed at H-732 (this tranche)",
+   "blocking_fact": "The 14-day tape bar (days accrued and remaining printed in w32_whale_coverage_repair.json) AND the coverage defect: at H-732's re-rehearsal 109 of 176 derived events name tokens absent from the prediction tape; the defect is NOT REPAIRABLE from recorded artefacts (no recorded source carries the absent tokens), so the gate-day disposition is FAIL-CLOSED \u2014 uncovered events excluded and named on the gate artefact's face, the gate grading only the covered subset (max 62 closes producible from it at this rehearsal)",
+   "moved_by_wave32": "Item 11 (H-732) coverage-defect repair attempt + full gate-stack re-rehearsal \u2014 verdict withheld by registration"
   },
   {
    "candidate": "BORING SALARY (H-628)",
    "kind": "bank-graded claim \u2014 CLOSED by Wave 31's grading",
    "dollars_per_day_if_proven": null,
    "rate_basis": "no payer rate: the full H-628 gate was graded at H-698 and FAILED \u2014 pooled net annualised \u22122.5851% vs the frozen >+2% bar (fails by 4.5851 points); the per-symbol leader (HYPEUSDT +10.12% = +$0.0277/day on $100) does not rescue the pool the frozen gate grades",
+   "closes": null,
+   "expectancy": null,
    "verdict_state": "REFUTED under H-628's own condition (H-698) \u2014 pooled leg FAIL; days leg PASS; worst-30d leg PASS on the primary frozen-cost reading",
    "blocking_fact": "Not blocked \u2014 CLOSED: the claim stands refuted at this scale. Re-entry: none under H-628; a revival would be a new registration on a new specification (H-698)",
-   "moved_by_wave31": "Item 3 (H-698) full gate grading \u2014 the row's blocker is discharged by a verdict, not a wait"
+   "moved_by_wave32": "nothing \u2014 carried from H-717 unchanged; no Wave 32 artefact moves this row"
+  },
+  {
+   "candidate": "CHAIN BANK (H-626 gate)",
+   "kind": "accrual bank \u2014 NEW ROW tracked since H-717's whale/salary coverage",
+   "dollars_per_day_if_proven": null,
+   "rate_basis": "not estimable: no gate has run and no expectancy exists \u2014 the bank accrues the dated tape a future dated-basis gate will judge",
+   "verdict_state": "ACCRUING \u2014 mid-check 3 LANDED (H-733)",
+   "blocking_fact": "The frozen H-626 bar: 5/30 banked days (25 remaining, projected ~2026-12-31) AND 4/8 distinct front expiries (4 remaining); gap days none; the days leg binds",
+   "moved_by_wave32": "Item 12 (H-733) accrual mid-check 3 \u2014 both legs re-counted from the bank's artefacts"
+  },
+  {
+   "candidate": "VOLSELL (H-92) / Wave 21 item 12 gate",
+   "kind": "options-episode book \u2014 read staged by Wave 32",
+   "dollars_per_day_if_proven": null,
+   "rate_basis": "not estimable as a payer rate: VOLSELL is judged on H-92's episode standard, not the 90-close law; its 2026-12-11 settlement read gates Wave 21 item 12 (Ethereum insurance)",
+   "verdict_state": "READ STAGED (H-734) \u2014 2 open episodes expire 2026-12-11T08:00:00Z; the read does not grade early and has not run",
+   "blocking_fact": "The calendar: the read runs on its date (settlement produced by volsell.py's first post-expiry run, 2026-12-12 07:05 UTC, per the frozen convention printed at H-734); below 8 settled episodes the episode standard proves nothing either way",
+   "moved_by_wave32": "Item 13 (H-734) read preparation \u2014 inputs, frozen rule, and grading artefact staged and verified complete"
   }
  ],
- "reading": "Doubling-goal ledger refreshed from Wave 31's artefacts only: proven $5.9437/day, ALL basis; non-basis proven $0; goal $6.33/day; gap $0.3863/day. PMK-JOIN 83/90 (7 short, fifth identical audit), JOIN-POLITICS 30/90 and halted, PREDATOR 60/90 (0 new closes), ANTI-WIDEFENCE50 newly deployed at 0/90, salary REFUTED by its own gate (H-698), lead-lag ALGO->STRK parked on the OKX-witness precondition (H-712), whale gate rehearsed for 2026-12-19 (H-708). No candidate proved; the non-basis split is printed on the goal block's face.",
+ "reading": "Doubling-goal ledger refreshed mid-wave from Wave 32's artefacts only: proven $5.9437/day, ALL basis; non-basis proven $0; goal $6.33/day; gap $0.3863/day. PMK-JOIN 83/90 (7 short, sixth identical audit, awaited resolution dated 2027-01-01), JOIN-POLITICS 30/90 (halt diagnosed as a rule artefact, self-lifting at the 2026-12-09 market end), PREDATOR 64/90 (accrual resumed, remaining 26 must average +$0.014789), ANTI-WIDEFENCE50 1/90, PMK-SPORTS retired and ORACLEHYPEREV4 parked by the compute act, lead-lag's witness precondition now satisfiable (gate not run), whale gate re-rehearsed for 2026-12-19 with its coverage defect's fail-closed disposition published, chain bank mid-check 3 and the VOLSELL 2026-12-11 read staged in this tranche. No candidate proved; the non-basis split is printed on the goal block's face.",
  "verdict": "LANDED \u2014 ledger republished from this wave's artefacts only; gap to $6.33/day restated at $0.3863/day; no candidate proved, non-basis split printed on the face",
  "proof_closes_per_day_effect": 0,
- "generated_ms": 1796574123153
+ "generated_ms": 1796577137744
 }

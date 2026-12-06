@@ -1,0 +1,115 @@
+{
+ "artefact": "w32_volsell_read_prep",
+ "hypothesis": "H-734",
+ "one_number_context": "one_number.json at this run: +$5.9437/day trailing-30d, ALL basis; non-basis proven $0 exactly",
+ "item": "Wave 32 item 13 \u2014 VOLSELL read preparation for the 2026-12-11 read gating Wave 21 item 12 (staging only; the item does NOT grade early)",
+ "read_date_and_gate": {
+  "read_date": "2026-12-11 (the open episodes' expiry date)",
+  "gates": "Wave 21 item 12 \u2014 Ethereum insurance: does not start before this read; if the family lives, ETH is the second market, gated the same hard way (WAVE21_FULL_SEND.md item 12)"
+ },
+ "inputs": {
+  "state_file": "volsell_state.json (engine tree)",
+  "balance": "67.483",
+  "ledger_closed_episodes": 0,
+  "open_episodes": [
+   {
+    "instrument": "BTC-11DEC26-55000-P",
+    "strike": 55000.0,
+    "expiry": "2026-12-11T08:00:00+00:00",
+    "opened_day": "2026-12-03",
+    "premium_per_contract_usd": 1166.3405,
+    "contracts": 0.0025721476042678544,
+    "premium_total": 3.0,
+    "mark_liability_at_state_update": 28.9869,
+    "skew_at_open": 13.87,
+    "rule_at_open": "RULE A: BTC put skew above +8 vol points"
+   },
+   {
+    "instrument": "BTC-11DEC26-50000-P",
+    "strike": 50000.0,
+    "expiry": "2026-12-11T08:00:00+00:00",
+    "opened_day": "2026-12-04",
+    "premium_per_contract_usd": 2070.6924,
+    "contracts": 0.0014487907523106764,
+    "premium_total": 3.0,
+    "mark_liability_at_state_update": 9.5301,
+    "skew_at_open": 27.43,
+    "rule_at_open": "RULE A: BTC put skew above +8 vol points"
+   }
+  ],
+  "entries_frozen": true,
+  "entries_freeze_note": "H-399 freeze: VOLSELL is in the engine state's retired_books, so volsell.py makes NO new sales (fail-closed if the state cannot be read); settlement and marking of open episodes are NOT gated \u2014 the live episodes settle on their own exactly as before",
+  "active_rule": "RULE A: BTC put skew above +8 vol points",
+  "skew_history": [
+   {
+    "day": "2026-12-02",
+    "skew": 5.65
+   },
+   {
+    "day": "2026-12-03",
+    "skew": 13.87
+   },
+   {
+    "day": "2026-12-04",
+    "skew": 27.43
+   },
+   {
+    "day": "2026-12-05",
+    "skew": 32.96
+   },
+   {
+    "day": "2026-12-06",
+    "skew": 22.57
+   }
+  ],
+  "state_updated_ms": 1796540700159,
+  "settlement_print_source": "the chain tape (tape/chain-*.jsonl*): at expiry volsell.py settles against the first snapshot at or after expiry \u2014 the latest snapshot of the settling run day (volsell.py docstring, frozen)",
+  "latest_chain_file_today": "chain-2026-12-06.jsonl",
+  "chain_files_present": [
+   "chain-2026-12-02.jsonl.gz",
+   "chain-2026-12-03.jsonl.gz",
+   "chain-2026-12-04.jsonl.gz",
+   "chain-2026-12-05.jsonl.gz",
+   "chain-2026-12-06.jsonl"
+  ],
+  "open_instruments_present_in_latest_chain_snapshot": {
+   "BTC-11DEC26-55000-P": true,
+   "BTC-11DEC26-50000-P": true
+  },
+  "chain_recent": {
+   "present": true,
+   "updated_ms": 1796574838931,
+   "btc_skew25": 16.91
+  }
+ },
+ "standing_job_liveness": {
+  "job": "volsell.py via obsidian-volsell.timer (daily 07:05 UTC)",
+  "timer_is_active": "active",
+  "service_is_active": "inactive",
+  "timer_listing": "NEXT LEFT LAST PASSED UNIT ACTIVATES Mon 2026-12-07 07:05:00 UTC 13h Sun 2026-12-06 07:05:00 UTC 10h ago obsidian-volsell.timer obsidian-volsell.service 1 timers listed.",
+  "settlement_timing_fact": "both open episodes expire 2026-12-11T08:00:00Z; the timer fires daily at 07:05 UTC, so the 2026-12-11 07:05 run precedes expiry and the settling run is the first run after expiry (2026-12-12 07:05 UTC), settling against the latest snapshot of that run day per the frozen convention \u2014 the read is dated by the 2026-12-11 expiry, and its grading artefact is written from the settled ledger after that run"
+ },
+ "frozen_rule": {
+  "source": "H-92 (frozen 2026-12-02) as implemented by volsell.py",
+  "settlement": "at expiry a put settles at intrinsic value max(0, K - S) x contracts, S from the settlement print above",
+  "ledger": "net_full = premium kept - final liability; balance = 100 + closed pnl + open premiums received - open marked liabilities",
+  "episode_standard": "premium kept over >= 8 settled episodes with no single episode losing more than 5x its premium; until 8 episodes have settled, the record proves nothing either way \u2014 the ordinary proof standard does not apply (options episodes)",
+  "tail_risk": "this book sells insurance: in a crash it loses multiples of its premiums \u2014 stated plainly per H-92"
+ },
+ "grading_artefact_frozen_here": {
+  "name": "snapshots/volsell_settlement_read_20261211.json",
+  "written_by": "the 2026-12-11 read act (its own registration), from volsell_state.json's settled ledger after the settling run",
+  "fields": [
+   "per-episode: instrument, strike, expiry, premium_total, settlement_print (snapshot ts and underlying S), final_liability, net_full",
+   "episodes_settled_total (toward the 8-episode standard)",
+   "worst_episode_loss_multiple_of_premium",
+   "episode_standard_state (proves nothing below 8 settled, printed as such)",
+   "wave21_item12_gate_state (the read's outcome for the Ethereum-insurance gate, stated either way)"
+  ],
+  "note": "the field list is frozen by this staging; the read act fills it, it does not redesign it"
+ },
+ "completeness_verdict": "COMPLETE \u2014 every input the 2026-12-11 read needs is staged and verified present today: both open episodes' full records, the settlement print source (chain tape accruing daily, latest file present), the standing job live on its timer, the frozen rule and the grading artefact's fields frozen here. No settlement number is published by this staging and nothing was graded early.",
+ "verdict": "LANDED \u2014 read staged and verified complete for 2026-12-11; the item itself does not grade early (Wave 21 item 12 remains gated on that read)",
+ "proof_closes_per_day_effect": 0,
+ "generated_ms": 1796577137744
+}

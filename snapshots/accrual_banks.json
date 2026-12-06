@@ -1,6 +1,6 @@
 {
  "artefact": "accrual_banks",
- "hypothesis": "H-709 (chain block); salary block carried from H-663 as noted",
+ "hypothesis": "H-733 (chain block); salary block carried from H-663 as noted",
  "salary_bank": {
   "source": "tape/funding_backfill/*.jsonl (H-628 counting method)",
   "symbols": 54,
@@ -16,7 +16,7 @@
   "latest_funding_file_write_age_hours": 31.45,
   "stall_verdict": "NAMED - NOT TIME-ACCRUING: the span is unchanged at 66.3 days since the W28T2 read and the backfill files were last written 31.45 hours ago; the 180-day leg cannot be met by waiting - days remaining stays 113.7 until a future backfill extension lands. This is a bank that is stalled as a time-accrual, named plainly; it is not a recorder failure, because no daily salary file exists or was ever promised by the H-628 artefact.",
   "days_remaining_basis": "113.7 days of additional banked span, obtainable only by extending the funding backfill, not by calendar time",
-  "carried_forward_note": "carried as published at H-663 and NOT re-graded by H-709; the bank itself was extended by H-681 (W30T2, deepest span 728.5 days, remaining vs the 180-day leg 0.0 \u2014 snapshots/salary_backfill_extension.json); the H-628 gate was graded REFUTED at H-698"
+  "carried_forward_note": "carried as published at H-663 and NOT re-graded by H-733; the bank itself was extended by H-681 (W30T2, deepest span 728.5 days, remaining vs the 180-day leg 0.0 \u2014 snapshots/salary_backfill_extension.json); the H-628 gate was graded REFUTED at H-698"
  },
  "chain_bank": {
   "source": "tape/chain-* (H-626 counting method)",
@@ -57,15 +57,22 @@
   "bar": ">=30 banked days AND >=8 distinct front expiries",
   "days_remaining_to_30": 25,
   "gap_days_in_span": [],
-  "prior_read": {
-   "hypothesis": "H-686",
-   "banked_days": 5,
-   "distinct_front_count": 4
-  },
+  "prior_reads": [
+   {
+    "hypothesis": "H-686",
+    "banked_days": 5,
+    "distinct_front_count": 4
+   },
+   {
+    "hypothesis": "H-709",
+    "banked_days": 5,
+    "distinct_front_count": 4
+   }
+  ],
   "projected_bar_date": "at one file per day, the 30-day leg completes ~2026-12-31; the front-expiry leg (4/8) accrues with each new day and is not the binding leg",
   "stall_verdict": "NO STALL \u2014 today's chain file is present and the span has no gap days"
  },
- "reading": "Chain bank mid-check 2: 5 of 30 days (25 remaining, ~2026-12-31 at one file/day), 4 distinct front expiries of 8 needed (4 remaining), gap days none. The days leg binds. The salary block is carried as published, not re-graded here. Neither gate was read in this item.",
+ "reading": "Chain bank mid-check 3: 5 of 30 days (25 remaining, ~2026-12-31 at one file/day), 4 distinct front expiries of 8 needed (4 remaining), gap days none. The days leg binds. The salary block is carried as published, not re-graded here. Neither gate was read in this item.",
  "proof_closes_per_day_effect": 0,
- "generated_ms": 1796573149515
+ "generated_ms": 1796577137744
 }
