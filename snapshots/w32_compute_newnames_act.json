@@ -1,0 +1,86 @@
+{
+ "artefact": "w32_compute_newnames_act",
+ "hypothesis": "H-724",
+ "one_number_context": "non-basis proven $/day = $0 (one_number.json trailing-30d $5.9437/day, all basis)",
+ "threshold": "compute-adjusted expectancy < $0.00 AND >= 30 closes (frozen at H-669, consumed as published at H-715)",
+ "candidates": [
+  {
+   "book": "ORACLEHYPEREV4",
+   "status": "PARKED \u2014 no benched retirement channel (main-engine book)",
+   "h715": {
+    "book": "ORACLEHYPEREV4",
+    "verdict": "UNPROVEN",
+    "closes": 72,
+    "lifetime_profit": -0.042,
+    "compute_cpu_seconds": 108.675,
+    "compute_usd": 0.000302,
+    "compute_adjusted_expectancy": -0.000588,
+    "flag": "RETIREMENT CANDIDATE"
+   },
+   "verdicts_now": {
+    "verdict": "UNPROVEN",
+    "retired": false,
+    "balance": 99.94970003445088,
+    "closes": 25,
+    "expectancy": -0.0006,
+    "ci": [
+     -0.0708,
+     0.0696
+    ]
+   },
+   "owning_daemon_channel": "the main engine (obsidian-engine.service / engine.py) \u2014 the book lives in state.json (key oraclehyperev4) and is written only by engine.py; no daemon state file carries it and no overseer retirement channel exists for main-engine books short of a benched main-engine restart",
+   "detail": "PARKED on exactly the fact that spared the four carried names at H-675: main-engine book, no benched retirement channel; no standing retirement law binds it \u2014 H-396 futility requires exp < -$0.005 AND ci_hi < +$0.005 (its ci_hi is +$0.0696 on the verdicts read); H-151(b) requires balance <= $80 (its balance is $99.9497); its H-152 kill date (2027-03-02) has not arrived. The compute screen does not outrank the desk's retirement laws. No invented channel was used.",
+   "re_entry": "retire through the main-engine retirement channel once it is built and benched (Wave 32 item 16 is that bench; its landing act is the re-entry), or the moment any standing law (H-396/H-151/H-152) binds it"
+  },
+  {
+   "book": "PMK-SPORTS",
+   "status": "RETIRED",
+   "h715": {
+    "book": "PMK-SPORTS",
+    "verdict": "FORWARD",
+    "closes": 35,
+    "lifetime_profit": -14.4876,
+    "compute_cpu_seconds": 620.159,
+    "compute_usd": 0.001723,
+    "compute_adjusted_expectancy": -0.413981,
+    "flag": "RETIREMENT CANDIDATE"
+   },
+   "owning_daemon_channel": "obsidian-fleetbooks.service (fleet_books.py, Round 54 parity fleet) \u2014 the book is a maker book in fleet_books_state.json (makers[PMK-SPORTS]) with its ledger at fleet_books_ledgers/PMK-SPORTS.jsonl; the H-675 retirement path for this daemon is the retired_books stamp + halted_books entry in that state file, loaded by a daemon restart",
+   "act": {
+    "pattern": "H-675 court format: retired_books stamp + halted_books entry in fleet_books_state.json, daemon (obsidian-fleetbooks) restarted to load the stamp, persistence verified across publish cycles; entries frozen forever, exits continue, balance and ledger preserved as history",
+    "stamp_in_state": {
+     "law": "H-724 compute-retirement act on the H-669 frozen threshold (named at H-715)",
+     "line": "retired under the compute-retirement act \u2014 compute-adjusted expectancy below $0.00 on >=30 closes under the threshold frozen at H-669 registration (H-715 re-rank: CAE -$0.413981, 35 closes); entries frozen forever, exits continue, the record keeps accruing",
+     "note": "Overseer retirement executed 2026-12-06 (W32T1) under H-724, consuming the H-715 candidate list as published; reversible by overseer act on new evidence, as H-396 provides.",
+     "ts": 1796574875206,
+     "balance_at_retirement": 85.512428,
+     "closes_at_retirement": 35,
+     "open_at_retirement": 1
+    },
+    "in_halted_books": true,
+    "balance_at_act": "85.512428",
+    "closes_at_act": 35,
+    "open_at_act": 1,
+    "wallet_after": {
+     "retired": true,
+     "balance": "85.512428",
+     "closes": 35
+    },
+    "verdicts_after": {
+     "verdict": "RETIRED",
+     "retired": true
+    }
+   }
+  }
+ ],
+ "retired_count": 1,
+ "parked_count": 1,
+ "fleet_count_after": {
+  "definition": "H-455 (verdicts.json fleet_cap)",
+  "active": 259,
+  "free_slots": 8,
+  "cap": 267
+ },
+ "proof_closes_per_day_effect": 0,
+ "generated_ms": 1796574911868
+}
