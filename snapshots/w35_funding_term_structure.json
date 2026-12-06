@@ -1,0 +1,44 @@
+{
+ "artefact": "w35_funding_term_structure",
+ "hypothesis": "H-809",
+ "item": "Wave 35 item 3 \u2014 funding term structure gate (Idea 14)",
+ "tape": {
+  "dated_legs": "tape/datedfut/<SYM>-<EXP>.jsonl hourly closes",
+  "perp_leg": "tape/deep/<SYM>.jsonl hourly closes",
+  "construction": "annualised basis per contract = (dated/perp - 1) x (365 / days_to_expiry); slope = far minus near annualised basis, in bps",
+  "per_symbol_trades": {
+   "BTCUSDT": 85,
+   "ETHUSDT": 107,
+   "SOLUSDT": 12,
+   "XRPUSDT": 12,
+   "DOGEUSDT": 12,
+   "HYPEUSDT": 12
+  }
+ },
+ "gate_file": "snapshots/gate/FUNDTERM.json",
+ "gate": {
+  "gate": "pass",
+  "pass": true,
+  "fragile": false,
+  "letter_pass": false,
+  "gate4_blocked": false,
+  "mc_p": 0.0,
+  "mc_pass": true,
+  "book_exp": 0.0606,
+  "book_n": 240,
+  "book_net": 14.5443,
+  "book_wr": 0.7167,
+  "book_max_dd": -1.0261,
+  "coin_exp": -0.022,
+  "coin_n": 240,
+  "coin_net": -5.2875,
+  "era_first_exp": 0.1153,
+  "era_first_n": 35,
+  "era_second_exp": 0.0513,
+  "era_second_n": 205,
+  "support_met": null,
+  "reason": null
+ },
+ "verdict_line": "GATE PASS exactly as graded: book expectancy +$0.0606/trade (n=240, net +$14.5443, WR 0.7167, max DD -$1.0261) vs hashed coin -$0.0220 (n=240); era halves both positive (+$0.1153 n=35 / +$0.0513 n=205); GATE-5 cleared; GATE-4 mc_p 0.0. A replay verdict, NOT proof and NOT a deployment \u2014 nothing deployed in this item; any deployment is a later act under standing law, and the live 90-close law stands between this PASS and a dollar of proven money. The mechanism is a dated-futures calendar slope, genuinely independent of the spot/perp basis family \u2014 a second-payer candidate, not a second payer yet.",
+ "deployed": false
+}

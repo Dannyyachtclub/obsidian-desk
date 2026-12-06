@@ -1,0 +1,26 @@
+{
+ "artefact": "w35_deribit_put_spreads",
+ "hypothesis": "H-810",
+ "item": "Wave 35 item 4 \u2014 systematic Deribit put-spreads gate (Idea 15)",
+ "chain_bank_inventory": {
+  "chain_bank_files": [
+   "2026-12-02",
+   "2026-12-03",
+   "2026-12-04",
+   "2026-12-05",
+   "2026-12-06"
+  ],
+  "chain_bank_span_days": 5,
+  "options_daily_snapshots": [
+   "options_daily-2026-12-04.jsonl",
+   "options_daily-2026-12-05.jsonl",
+   "options_daily-2026-12-06.jsonl"
+  ],
+  "frozen_bar_days": 90,
+  "frozen_bar_complete_weekly_cycles": 12,
+  "verdict": "PARKED \u2014 the Deribit chain bank spans 5 days (2026-12-02..2026-12-06) of the frozen 90, and options_daily carries 3 single daily snapshots; no weekly put-spread cycle can be honestly priced entry-to-expiry from this bank (the IV-RANK / H-92 lesson). Gate not run."
+ },
+ "gate_run": "NONE \u2014 the frozen bar (>=90 days of chain bank AND >=12 complete weekly cycles with both strikes' bid/ask at entry and the expiry settlement print) is nowhere near met; pricing spreads from 5 days of chain would be the faked historical pricing the IV-RANK lesson (H-92) forbids.",
+ "verdict_line": "PARKED \u2014 named reason: the Deribit chain bank spans 5 days (2026-12-02..2026-12-06) of the frozen 90, and options_daily carries 3 single daily snapshots (2026-12-04/05/06). Re-entry: the chain bank reaching >=90 days with >=12 complete weekly cycles banked, after which this gate re-runs under a fresh registration with the hard caps as registered in H-810 ($15 maximum loss per spread).",
+ "deployed": false
+}

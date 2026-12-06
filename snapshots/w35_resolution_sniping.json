@@ -1,0 +1,19 @@
+{
+ "artefact": "w35_resolution_sniping",
+ "hypothesis": "H-807",
+ "item": "Wave 35 item 1 \u2014 resolution sniping gate (Idea 11)",
+ "tape_check": {
+  "history_price_files": 125,
+  "resolved_index_rows": 200,
+  "overlap_ids": [],
+  "overlap_count": 0,
+  "index_markets": 125,
+  "index_closed_true": 0,
+  "final6h_eligible_markets": 0,
+  "verdict": "PARKED \u2014 join empty: 0 of 200 resolved markets carry a recorded price history, and 0 of 125 INDEX markets are marked closed; the frozen bar (>=30 resolved markets with final-6h price points) cannot be met from the recorded tape."
+ },
+ "gate_run": "NONE \u2014 the frozen tape check failed: the join of recorded price histories to resolved markets is empty, so no final-hours entry can be priced honestly.",
+ "pmk_join_note": "PMK-JOIN frozen and unaltered (83 closes, H-672); its record was not used as this gate's closes.",
+ "verdict_line": "PARKED \u2014 named reason: no resolved-market price-history tape exists on the engine (125 price-history files for unresolved markets; 200 resolved-index rows with no price files; overlap 0; INDEX closed flags 0 of 125). Re-entry: a recorder (or backfill join) that banks price histories for markets that later resolve \u2014 at least 30 resolved markets with price points inside their final 6 hours \u2014 after which this gate re-runs under a fresh registration.",
+ "deployed": false
+}
