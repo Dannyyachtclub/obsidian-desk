@@ -1,0 +1,50 @@
+{
+ "artefact": "w34_violent_basis_gate",
+ "hypothesis": "H-788",
+ "item": "Wave 34 item 13 \u2014 weather-conditional basis gate (Idea 13)",
+ "weather": {
+  "hours_classified": 16899,
+  "violent_hours_total": 715,
+  "tape_ticks": 2042,
+  "violent_ticks_in_tape_window": 1988,
+  "tape_first_ms": 1796448542123,
+  "tape_last_ms": 1796588205663
+ },
+ "weather_note": "H-488 rule recomputed from recorded BTCUSDT hourly closes (tape/deep + main-tape tail): 16899 hours classified, 715 VIOLENT; 1988 of 2042 basis-tape ticks fall in VIOLENT hours \u2014 the desk's recent tape window is a violent-weather window, which is why the gated book (196 closes) sits so close to the unconditional control (204 closes). The comparison is printed, not smoothed.",
+ "book": {
+  "closes": 196,
+  "expectancy": 0.029665,
+  "net": 5.8144,
+  "ci_lo": 0.023235,
+  "ci_hi": 0.036096
+ },
+ "coin": {
+  "closes": 196,
+  "expectancy": -0.032299,
+  "net": -6.3306,
+  "ci_lo": -0.043194,
+  "ci_hi": -0.021404
+ },
+ "control_unconditional": {
+  "closes": 204,
+  "expectancy": 0.028885,
+  "net": 5.8926,
+  "ci_lo": 0.022671,
+  "ci_hi": 0.0351
+ },
+ "mc": {
+  "mc_p": 0.0,
+  "mc_pass": true,
+  "mc_seed": 20261202,
+  "mc_shuffles": 10000,
+  "mc_block": 5,
+  "mc_n": 196
+ },
+ "caller_kwargs": {
+  "slot_auction": true,
+  "auction_label": "BASISX-VIOLENT"
+ },
+ "verdict": "PASS",
+ "verdict_line": "GATE PASS exactly as graded under the registered stack: VIOLENT-only book expectancy +$0.029665/trade (196 closes, net +$5.8144, 95% CI +$0.023235..+$0.036096) beats its hash-coin twin (-$0.032299), clears the GATE-5 floor, GATE-4 mc_p 0.0, support 196 >= 90. Printed beside it, unsmoothed: the unconditional control on the same tape reads +$0.028885 (204 closes) \u2014 in THIS window the weather gate adds almost nothing, because the window is itself mostly violent. The variant's claim (it should shine across mixed weather) is untested by this window and is NOT claimed. A replay verdict, not proof; nothing deployed.",
+ "deployed": false
+}

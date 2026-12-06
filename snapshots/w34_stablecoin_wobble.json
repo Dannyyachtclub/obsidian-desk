@@ -1,0 +1,17 @@
+{
+ "artefact": "w34_stablecoin_wobble",
+ "hypothesis": "H-789",
+ "item": "Wave 34 item 14 \u2014 stablecoin wobble gate (Idea 18)",
+ "tape_coverage_verdict": "FAIL \u2014 no recorded stablecoin price series exists on this engine at any grain.",
+ "search_record": {
+  "searched": "every directory under tape/ (basis, deep, spotdeep, gatedeep, gatespotdeep, gate_spot, gate_perp, kraken_spot, okxdeep, okxspotdeep, okxstrk, minute, depth, datedbasis, datedfut, quarterly, funding*, forex, forex_daily, forex_gc, forex_stream, metals, whales, predbook, prediction*, chain, flow, bigprint, liq, xvenue_tick, tape-*.jsonl symbol keys)",
+  "filename_matches": "none for any stablecoin price pair (the only 'USDC' filenames are forex USDCAD/USDCHF \u2014 Canadian-dollar and Swiss-franc FX, not stablecoin prices)",
+  "main_tape_symbol_scan": "no USDC symbol and no USDT/USD pair in the recorded main tape's price keys on any of 2026-12-02..06",
+  "supply_series_is_not_price": "stables.py (H-133a) records USDT/USDC circulating SUPPLY from DefiLlama, fetched with includePrices=false \u2014 a supply series (stable_supply.json: days=1 at this read), not a price series; it cannot express a depeg.",
+  "prior_read": "gate_check.py's NOT_APPLICABLE['PEG'] already records the desk's earlier peg read: no stablecoin printed >= 30 bps below $1.00 on any watched venue \u2014 consistent with there being no peg price tape to gate."
+ },
+ "gate_run": "NONE \u2014 no gate was run; a gate on a nonexistent series would be fabricated.",
+ "correlation_to_basis_family": "NOT MEASURABLE \u2014 printed as undefined, not as zero: a correlation against a series that does not exist cannot be computed, and the claimed near-zero correlation remains an unmeasured claim.",
+ "verdict_line": "PARKED \u2014 named reason: no recorded stablecoin price tape exists on the engine, so neither the gate nor the correlation can be measured. Re-entry: a separately registered recorder accruing a stablecoin price series (USDT/USD and/or USDC/USDT, minute grain or finer) for at least 30 days, after which this gate re-runs under a fresh registration.",
+ "deployed": false
+}
