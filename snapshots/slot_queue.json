@@ -1,17 +1,19 @@
 {
  "artefact": "slot_queue",
- "generated_ms": 1796553859728,
+ "generated_ms": 1796578817687,
  "note": "Re-created 2026-12-06 under H-574: no slot_queue.json was present on the box at this tranche read (the H-557 queue was published in W21T5A per its outcome record). Entries carry their own registrations; deployment is in queue order, one per freed H-455 slot, by the ordinary shadow-book act under each registration, judged from zero under the 90-close law.",
  "fleet_cap": {
   "law": "H-455",
   "cap": 267,
-  "active": 259,
-  "free_slots": 8,
+  "active": 260,
+  "free_slots": 7,
   "corrected_by": "H-674 overseer act (W30T1, 2026-12-06)",
   "correction_source": "snapshots/slot_reconciliation.json (H-648): 264 active / 3 free under the H-455 definition; the 267/0 block was the stale weaker count (live wallet and not retired-flag), differing books COIN, RAW, PREDMOM named in the reconciliation artefact",
   "corrected_ms": 1796567882066,
   "post_act_update": "H-675 (W30T1): after the compute-retirement act retired 5 of the reconciled 264 (PMK-OTHER, PMK-CRYPTO, PMK-PARALLEL, PMV-ALL, PREDMAKER), verdict_service --full recomputes the H-455 count at 259 active / 8 free; this block follows the act. The H-674 correction to the H-648 reconciliation (264/3) stands as executed above.",
-  "post_act_ms": 1796568022382
+  "post_act_ms": 1796568022382,
+  "post_h744_update": "H-744 (W33T1, 2026-12-06): ANTI-WIDE-FLOOR45 deployed through the H-557 act in the H-705 pattern (ONE benched + verified restart); the H-455 count moves 259 active / 8 free -> 260 active / 7 free on the deployment. Status fields below refreshed in the same act, as H-740 owed.",
+  "post_h744_ms": 1796578817687
  },
  "queue": [
   {
@@ -19,62 +21,62 @@
    "registration": "H-557",
    "parent": "WIDEFENCE50",
    "parent_floor": 0.0594,
-   "status": "IN LINE \u2014 SLOT-BLOCKED"
+   "status": "DEPLOYED (H-705, Wave 31)"
   },
   {
    "book": "ANTI-WIDE-FLOOR45",
    "registration": "H-557",
    "parent": "WIDE-FLOOR45",
    "parent_floor": 0.0455,
-   "status": "IN LINE \u2014 SLOT-BLOCKED"
+   "status": "DEPLOYED (H-744, Wave 33)"
   },
   {
    "book": "ANTI-BASISXWIDE",
    "registration": "H-557",
    "parent": "BASISXWIDE",
    "parent_floor": 0.0369,
-   "status": "IN LINE \u2014 SLOT-BLOCKED"
+   "status": "IN LINE \u2014 slot available (fleet 260 active / 7 free after H-744); deploys in queue order by the ordinary H-557 act under its own landing registration"
   },
   {
    "book": "ANTI-WIDE-FLOOR35",
    "registration": "H-557",
    "parent": "WIDE-FLOOR35",
    "parent_floor": 0.0397,
-   "status": "IN LINE \u2014 SLOT-BLOCKED"
+   "status": "IN LINE \u2014 slot available (fleet 260 active / 7 free after H-744); deploys in queue order by the ordinary H-557 act under its own landing registration"
   },
   {
    "book": "ANTI-WIDESMALL",
    "registration": "H-557",
    "parent": "WIDESMALL",
    "parent_floor": 0.037,
-   "status": "IN LINE \u2014 SLOT-BLOCKED"
+   "status": "IN LINE \u2014 slot available (fleet 260 active / 7 free after H-744); deploys in queue order by the ordinary H-557 act under its own landing registration"
   },
   {
    "book": "ANTI-WIDESTAGED",
    "registration": "H-557",
    "parent": "WIDESTAGED",
    "parent_floor": 0.037,
-   "status": "IN LINE \u2014 SLOT-BLOCKED"
+   "status": "IN LINE \u2014 slot available (fleet 260 active / 7 free after H-744); deploys in queue order by the ordinary H-557 act under its own landing registration"
   },
   {
    "book": "ANTI-BASISXSMALL",
    "registration": "H-557",
    "parent": "BASISXSMALL",
    "parent_floor": 0.0268,
-   "status": "IN LINE \u2014 SLOT-BLOCKED"
+   "status": "IN LINE \u2014 slot available (fleet 260 active / 7 free after H-744); deploys in queue order by the ordinary H-557 act under its own landing registration"
   },
   {
    "book": "ANTI-BASISX",
    "registration": "H-557",
    "parent": "BASISX",
    "parent_floor": 0.0203,
-   "status": "IN LINE \u2014 SLOT-BLOCKED"
+   "status": "IN LINE \u2014 slot available (fleet 260 active / 7 free after H-744); deploys in queue order by the ordinary H-557 act under its own landing registration"
   },
   {
    "book": "WORLD-FUNDZ",
    "registration": "H-574",
    "gate": "PASS (H-306 stack): exp +0.0925/trade, n=333, coin -0.0378, mc_p 0.0382, era halves +0.1344/+0.0438",
-   "status": "GATE PASSED \u2014 PARKED AT SLOT QUEUE (free slots 0)"
+   "status": "GATE PASSED \u2014 IN LINE behind the H-557 twins (free slots 7 after H-744); deploys in queue order by its own act"
   },
   {
    "book": "BASISX-GATE",

@@ -1,0 +1,182 @@
+{
+ "artefact": "w33_antiwidefloor45_deployment",
+ "hypothesis": "H-744",
+ "item": "Wave 33 item 1 \u2014 ANTI-WIDE-FLOOR45 deployment (H-557 shadow-book act in the H-705 pattern)",
+ "book": "ANTI-WIDE-FLOOR45",
+ "registration": "H-557 (twin institution); deployment act H-744; queue audit H-740 (deployable, no blocker)",
+ "bench_first": {
+  "pre_patch_bench": {
+   "parent_entries": 163,
+   "parent_closes": 160,
+   "mirror_entries": 163,
+   "mirror_closes": 160,
+   "parent_path_bit_identical": true,
+   "mirror_verified": true,
+   "bench_pass": true,
+   "tape_ticks": 1897,
+   "tape_span_hours": 36.11,
+   "note": "run on the live core extracted verbatim BEFORE the patch; full result in scratch_w33t1/mirror_floor45_bench_result.json at bench time (overwritten by the landed re-bench below; printed summary preserved in the coordinator record)"
+  },
+  "landed_core_rebench": {
+   "tape": {
+    "ticks": 1899,
+    "symbols": 54,
+    "span_hours": 36.15,
+    "first_ts_ms": 1796448542123,
+    "last_ts_ms": 1796578671921
+   },
+   "caller": "WIDE-FLOOR45's own call: entry_floor_bps=45.0, slot_auction=True, auction_label='WIDE-FLOOR45', accrue_dist=False, entries_ok=True",
+   "parent_path_bit_identical": true,
+   "state_sha256_parent_caller": "c5b4113d5b4b8a69e8db3d9f62c0133814b1e834d097c77d1edc083c844aefc7",
+   "state_sha256_mirror_false": "c5b4113d5b4b8a69e8db3d9f62c0133814b1e834d097c77d1edc083c844aefc7",
+   "parent_entries": 163,
+   "parent_closes": 159,
+   "mirror_entries": 163,
+   "mirror_closes": 159,
+   "mirror_state_sha256": "51bfd1f6dd475a8da1326a17707284e5e8a0ef5e059fb15071cd38a26458239e",
+   "mirror_pairs_checked": 163,
+   "mirror_side_reversed": 163,
+   "mirror_mismatches": [],
+   "mirror_verified": true,
+   "sample_parent_entries": [
+    {
+     "symbol": "MNTUSDT",
+     "opened_ms": 1796448542123,
+     "entry_bps": -49.4,
+     "trigger_bps": 42.6,
+     "perp_side": "long"
+    },
+    {
+     "symbol": "ERAUSDT",
+     "opened_ms": 1796449354383,
+     "entry_bps": -80.2,
+     "trigger_bps": 68.7,
+     "perp_side": "long"
+    },
+    {
+     "symbol": "ICPUSDT",
+     "opened_ms": 1796449354383,
+     "entry_bps": -64.7,
+     "trigger_bps": 44.3,
+     "perp_side": "long"
+    },
+    {
+     "symbol": "ALGOUSDT",
+     "opened_ms": 1796449758846,
+     "entry_bps": -50.4,
+     "trigger_bps": 43.8,
+     "perp_side": "long"
+    },
+    {
+     "symbol": "CRVUSDT",
+     "opened_ms": 1796449894876,
+     "entry_bps": -52.8,
+     "trigger_bps": 46.5,
+     "perp_side": "long"
+    }
+   ],
+   "sample_mirror_entries": [
+    {
+     "symbol": "MNTUSDT",
+     "opened_ms": 1796448542123,
+     "entry_bps": -49.4,
+     "trigger_bps": 42.6,
+     "perp_side": "short"
+    },
+    {
+     "symbol": "ERAUSDT",
+     "opened_ms": 1796449354383,
+     "entry_bps": -80.2,
+     "trigger_bps": 68.7,
+     "perp_side": "short"
+    },
+    {
+     "symbol": "ICPUSDT",
+     "opened_ms": 1796449354383,
+     "entry_bps": -64.7,
+     "trigger_bps": 44.3,
+     "perp_side": "short"
+    },
+    {
+     "symbol": "ALGOUSDT",
+     "opened_ms": 1796449758846,
+     "entry_bps": -50.4,
+     "trigger_bps": 43.8,
+     "perp_side": "short"
+    },
+    {
+     "symbol": "CRVUSDT",
+     "opened_ms": 1796449894876,
+     "entry_bps": -52.8,
+     "trigger_bps": 46.5,
+     "perp_side": "short"
+    }
+   ],
+   "bench_pass": true
+  }
+ },
+ "landing": {
+  "engine_py": "6 patch points: (1) new _antiwidefloor45_update (WIDE-FLOOR45's caller settings entry_floor_bps=45.0, slot_auction=True, auction_label='ANTI-WIDE-FLOOR45', accrue_dist=False, plus mirror=True); (2) tick-loop call site beside _widefloor45_update; (3) wallet-row tuple gains ('antiwidefloor45', 'ANTI-WIDE-FLOOR45'); (4) unrealised-pnl name tuple gains 'ANTI-WIDE-FLOOR45'; (5) unrealised key-map entry; (6) dd-brake name set gains 'ANTI-WIDE-FLOOR45'; engine v1.69. The _basisx_core itself is UNCHANGED by this act (the mirror parameter landed at H-705).",
+  "book_tags_py": "BASIS_PAIRS gains 'ANTI-WIDE-FLOOR45'",
+  "backups": [
+   "engine.py.bak-pre-w33t1-deploy-20261206",
+   "book_tags.py.bak-pre-w33t1-deploy-20261206",
+   "scratch_w33t1/state_pre_deploy.json"
+  ],
+  "rollback_rehearsal": "restore-from-backup rehearsed on a scratch copy (scratch_w33t1/rollback_rehearsal/): py_compile rc 0 for both restored files BEFORE the live restart; rollback not needed",
+  "restarts": "ONE (this item's): obsidian-engine restarted once after the patch; service active after",
+  "seat_balance_before_restart": "108.2284519633444780278399398",
+  "seat_balance_after_restart": "108.2284519633444780278399398",
+  "seat_attribution": "identical across the restart \u2014 no seat trade landed inside the restart window, so there is no window move to attribute. (The seat's move from $108.1897281701362461688014977 at the tranche's first read to $108.2284\u2026 at the pre-restart read is its own trading between reads, outside the restart window.)",
+  "auditor_before": "ok \u2014 21,041 closes checked, 0 mismatches",
+  "auditor_after": "ok \u2014 21,041 closes checked, 0 mismatches",
+  "engine_sha256_before_patch": "d95a56beb711673d1f38bdb70bbb26e96c90df7b717b95fef2052aa41efc2c7d",
+  "engine_sha256_after_patch": "bf32a10fbec03d025dd62003a3bc7cd558ff8be86c6fce8b31198cfea959a6db"
+ },
+ "deployment": {
+  "state_key": "antiwidefloor45",
+  "balance_now": "99.95050",
+  "realised_pnl": "-0.04950",
+  "fees_paid": "0.04950",
+  "wins": 0,
+  "losses": 0,
+  "closes": 0,
+  "open_pairs": [
+   {
+    "symbol": "HYPERUSDT",
+    "perp_side": "short",
+    "entry_bps": -203.7,
+    "opened_ms": 1796578735229
+   },
+   {
+    "symbol": "JUPUSDT",
+    "perp_side": "short",
+    "entry_bps": -46.5,
+    "opened_ms": 1796578735229
+   },
+   {
+    "symbol": "SPXUSDT",
+    "perp_side": "short",
+    "entry_bps": -63.0,
+    "opened_ms": 1796578735229
+   }
+  ],
+  "in_live_feed_at_write": true,
+  "live_mirror_evidence": [
+   {
+    "symbol": "JUPUSDT",
+    "parent_opened_ms": 1796578674626,
+    "twin_opened_ms": 1796578735229,
+    "parent_perp_side": "long",
+    "twin_perp_side": "short",
+    "parent_entry_bps": -46.5,
+    "twin_entry_bps": -46.5,
+    "note": "same symbol at the same entry_bps print with the perp side reversed, one tick apart \u2014 the parent took JUP on the tick before the twin was born; the twin took the mirror side at its birth tick. The exact same-tick evidence is the bench (163/163 side-reversed), printed on this artefact; the live observation is consistent with it and is not overstated as same-tick."
+   }
+  ],
+  "judged_from": "zero, under the standard 90-close law \u2014 no inherited discount claimed or applied",
+  "open_pairs_note": "all three birth-tick pairs are short (HYPERUSDT -203.7, JUPUSDT -46.5, SPXUSDT -63.0) \u2014 the mirror side of the long triggers the parent rule takes at negative basis prints"
+ },
+ "verdict": "LANDED + DEPLOYED \u2014 ANTI-WIDE-FLOOR45 accruing from zero on the shared core with mirror=True; parent path bit-identical on the bench; ONE benched and verified restart",
+ "proof_closes_per_day_effect": "zero from the act itself \u2014 the book's own future closes are its accrual, not this act's claim. A new independent accrual clock now runs toward the 90-close bar."
+}
