@@ -1,0 +1,43 @@
+{
+ "artefact": "w34_pit22_deployment_audit",
+ "hypothesis": "H-803",
+ "item": "Wave 34 item 18 \u2014 pit position 22 deployment audit (COMBO-BASIS-FENCE-TIMECAP-FLAT15, H-753 gate PASS)",
+ "gate_record": {
+  "closes": 2593,
+  "expectancy": 1.654268,
+  "ci": [
+   1.392943,
+   1.915592
+  ],
+  "coin_expectancy": -0.225812,
+  "gate4_mc_p": 0.0,
+  "era_halves": [
+   1.536354,
+   1.756793
+  ],
+  "geometry": "H-158(ii) corpus (tape/deep + tape/spotdeep 1h closes), canonical basis-pair geometry \u2014 the gate file itself carries verdict PASS / deployment none (snapshots/gate/COMBO-BASIS-FENCE-TIMECAP-FLAT15.json); summary in snapshots/w33_pit_timecap_gates.json and doubling_goal_ledger.json"
+ },
+ "audit_reads": [
+  {
+   "read": "1. Gate geometry vs live geometry",
+   "finding": "The gate's expectancy (+$1.654268/close) is denominated in the H-158(ii) canonical basis-pair geometry on hourly closes \u2014 two orders of magnitude above every live basis book's expectancy (BASISX +$0.0248, BASISXWIDE +$0.0409 on the one-number board). It is a replay figure in a different geometry, printed as such in every artefact that carries it; it forecasts no live rate."
+  },
+  {
+   "read": "2. Live wiring path in the H-705 pattern",
+   "finding": "BLOCKING: no live wiring path exists. grep of live engine.py finds zero COMBO references and no TIME-CAP caller; book_tags.py carries no entry for the combination. The H-705-pattern deployments (H-705/H-744/H-771) each flipped ONE dial (mirror=True) on the shared _basisx_core. This combination needs a DIFFERENT EXIT \u2014 the fence-close price trigger removed, exit only at age >= 24h \u2014 which is not a dial the live core exposes to any caller. Deploying it means writing and benching a new exit path in the live core (or a standalone runner in the H-782 pattern), i.e. a build, not a deployment act."
+  },
+  {
+   "read": "3. Queue order",
+   "finding": "The combination appears in no deployment queue: slot_queue.json carries the H-557 mirror line (ANTI-WIDE-FLOOR35 next among mirrors) and WORLD-FUNDZ ahead of any new book, and the close-rate re-score (H-799) orders the PIT for gating, not deployment. No queue artefact names this combination deployable."
+  },
+  {
+   "read": "4. Fleet room",
+   "finding": "NOT blocking: 246 active / 21 free (cap 267, verdicts.json fleet_cap at the build read)."
+  }
+ ],
+ "decision": "PARK \u2014 not deployed in this item.",
+ "blocking_fact": "No live wiring path exists for the TIME-CAP exit: the live engine has no caller, dial, or book_tags entry expressing 'fence-close removed, exit only at age >= 24h', and the H-705 pattern (the only deployment pattern this item authorises) covers single-dial mirror flips of the shared core, not a new exit path. Reads 1 and 3 support the park (replay geometry forecasts no live rate; no queue names it deployable); read 4 does not block.",
+ "re_entry": "A separately registered deployment build that (a) implements the TIME-CAP exit as a benched caller of the shared core or a standalone runner in the H-782 pattern, bench-proven to reproduce the gate's exit rule on the H-158(ii) corpus and bit-identical on the parent path, and (b) takes its place in queue order \u2014 after which deployment proceeds under the H-705 pattern (own landing registration, one verified restart if the core is wired, live ledger published).",
+ "deployed": false,
+ "proof_claimed": "none \u2014 a gate PASS is not proof under either branch"
+}
