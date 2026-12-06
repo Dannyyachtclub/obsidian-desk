@@ -1,0 +1,246 @@
+{
+ "artefact": "law_check",
+ "hypothesis": "H-634",
+ "generated_ms": 1796563071988,
+ "one_number_context": "non-basis proven $/day = $0.00 (one_number.json trailing-30d $3.5826/day, all basis)",
+ "laws": [
+  {
+   "id": "L1",
+   "law": "Proof bar: PROVEN only at >=90 live closes with the whole 95% interval above zero",
+   "grade": "CHECKABLE-FAIL",
+   "evidence": {
+    "proven_books": 18,
+    "violations": [
+     {
+      "book": "WGRID-F30-H36",
+      "closes": 68,
+      "ci_lo": 0.0294,
+      "ci_hi": 0.0507,
+      "verdict_wide": null,
+      "reasons": [
+       "closes 68 < 90"
+      ]
+     },
+     {
+      "book": "WGRID-F30-H48",
+      "closes": 68,
+      "ci_lo": 0.0294,
+      "ci_hi": 0.0507,
+      "verdict_wide": null,
+      "reasons": [
+       "closes 68 < 90"
+      ]
+     },
+     {
+      "book": "WGRID-F35-H12",
+      "closes": 63,
+      "ci_lo": 0.0334,
+      "ci_hi": 0.0617,
+      "verdict_wide": null,
+      "reasons": [
+       "closes 63 < 90"
+      ]
+     },
+     {
+      "book": "WGRID-F35-H36",
+      "closes": 63,
+      "ci_lo": 0.036,
+      "ci_hi": 0.0637,
+      "verdict_wide": null,
+      "reasons": [
+       "closes 63 < 90"
+      ]
+     },
+     {
+      "book": "WGRID-F35-H48",
+      "closes": 63,
+      "ci_lo": 0.036,
+      "ci_hi": 0.0637,
+      "verdict_wide": null,
+      "reasons": [
+       "closes 63 < 90"
+      ]
+     },
+     {
+      "book": "WGRID-F40-H12",
+      "closes": 60,
+      "ci_lo": 0.035,
+      "ci_hi": 0.0632,
+      "verdict_wide": null,
+      "reasons": [
+       "closes 60 < 90"
+      ]
+     },
+     {
+      "book": "WGRID-F40-H24",
+      "closes": 60,
+      "ci_lo": 0.0377,
+      "ci_hi": 0.0653,
+      "verdict_wide": null,
+      "reasons": [
+       "closes 60 < 90"
+      ]
+     },
+     {
+      "book": "WGRID-F40-H36",
+      "closes": 60,
+      "ci_lo": 0.0377,
+      "ci_hi": 0.0653,
+      "verdict_wide": null,
+      "reasons": [
+       "closes 60 < 90"
+      ]
+     },
+     {
+      "book": "WGRID-F40-H48",
+      "closes": 60,
+      "ci_lo": 0.0377,
+      "ci_hi": 0.0653,
+      "verdict_wide": null,
+      "reasons": [
+       "closes 60 < 90"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "L2",
+   "law": "Fleet cap (H-455): active books <= 267",
+   "grade": "CHECKABLE-PASS",
+   "evidence": {
+    "active": 267,
+    "cap": 267,
+    "fleet_cap_block": {
+     "law": "H-455",
+     "cap": 267,
+     "definition": "Active fleet: books holding a live wallet with a verdict of PROVEN, UNPROVEN or FORWARD, excluding retired and busted books.",
+     "ruling": "Owner ruling 2026-12-05: 'Yes -- fix the count to live books only.' The cap (267) and the one-in-one-out discipline are unchanged; books retired before the cap law existed are excluded from the count permanently, and every retirement now moves the count by one.",
+     "active_fleet": 264,
+     "free_slots": 3,
+     "excluded_retired": [
+      "ADV",
+      "CARRYSTACK",
+      "CHOIR",
+      "FUNDDRIFT",
+      "FUNDX2",
+      "GRAVEYARD",
+      "INVEST",
+      "LIQ",
+      "MAGNET",
+      "MAKER2",
+      "MOGATE",
+      "ORACLEHYPELEAD",
+      "PFD-ALL",
+      "PFD-CRYPTO",
+      "PFD-SPORTS",
+      "PFD6-ALL",
+      "PFD6-SPORTS",
+      "PILEUP",
+      "SLOWREFLEX",
+      "SPOTBASIS",
+      "T10-1",
+      "T10-2",
+      "T10-3",
+      "T10-4",
+      "T10-5",
+      "T10-6",
+      "T10-7",
+      "T10-8",
+      "T11-1",
+      "T11-2",
+      "T11-3",
+      "T11-4",
+      "VOLSELL"
+     ]
+    }
+   }
+  },
+  {
+   "id": "L3",
+   "law": "Wallet floor (H-298): a book at $0 or below stops opening trades",
+   "grade": "CHECKABLE-FAIL",
+   "evidence": {
+    "live_trading_at_or_below_zero": [
+     {
+      "book": "PREDMOM",
+      "balance": -43905.036711
+     }
+    ],
+    "books_flagged_busted": 2
+   }
+  },
+  {
+   "id": "L4",
+   "law": "H-403 kill criteria: THE SHRINK triggers only at/after the frozen review dates when their conditions read true",
+   "grade": "CHECKABLE-PASS",
+   "evidence": {
+    "today_utc": "2026-12-06",
+    "line1_review": "2027-03-02",
+    "line2_review": "2027-06-01",
+    "note": "Neither review date reached; no shrink can have triggered. At/after a review date the shrink read itself needs the tracker's own figures, graded then."
+   }
+  },
+  {
+   "id": "L5",
+   "law": "One number (H-487): published non-basis $/day equals the sum over non-basis PROVEN mechanism groups",
+   "grade": "CHECKABLE-PASS",
+   "evidence": {
+    "published_non_basis": 0,
+    "recomputed_from_groups": 0,
+    "groups": [
+     "basis (spot/perp gap convergence)"
+    ],
+    "headline_30d": 3.5826
+   }
+  },
+  {
+   "id": "L6",
+   "law": "Foundry protocol: registrations reserved before any number is computed (checked for H-630..H-635)",
+   "grade": "CHECKABLE-PASS",
+   "evidence": {
+    "reservations": {
+     "630": "2026-12-06T13:14:29Z",
+     "631": "2026-12-06T13:14:29Z",
+     "632": "2026-12-06T13:14:29Z",
+     "633": "2026-12-06T13:14:30Z",
+     "634": "2026-12-06T13:14:30Z",
+     "635": "2026-12-06T13:14:30Z"
+    },
+    "artefact_generation": "law_check.json is generated after all six reservations; the other four W28T3 artefacts are likewise written after reservation"
+   }
+  }
+ ],
+ "not_checkable": [
+  {
+   "id": "NC1",
+   "law": "Basis breeding capped at one item in five builds (Wave 28 item 2)",
+   "reason": "Build-vs-breeding classification lives in tranche reports (prose), not in a structured artefact a script can count without interpretation.",
+   "rewrite_proposal": "OWNER DECISION PROPOSAL (not enacted): every tranche registration carries a machine-readable line 'basis_breeding: true/false' per item; the cap then checks as breeding_items <= ceil(total_items/5) per wave from the registry alone."
+  },
+  {
+   "id": "NC2",
+   "law": "No real money without the owner's explicit start word",
+   "reason": "The start word is an owner speech event; no artefact records its absence in a form a script can verify (real_money.json records state, not authorisation).",
+   "rewrite_proposal": "OWNER DECISION PROPOSAL (not enacted): a signed owner-word artefact (date, scope, hash entered by the owner) that real-money activation must cite; the checker then verifies citation-before-activation ordering."
+  },
+  {
+   "id": "NC3",
+   "law": "Continuity law: trading never pauses for a build",
+   "reason": "Partially checkable only in retrospect (engine restart counts and heartbeat gaps are recorded, but 'for a build' is intent, not data). The restart-count leg is reported as evidence, not graded.",
+   "rewrite_proposal": "OWNER DECISION PROPOSAL (not enacted): builds log lane acquire/release with engine NRestarts snapshots (lane_lock already records holder/purpose); the checker then verifies NRestarts delta == 0 across every lane window unless the window's registration declares a restart."
+  },
+  {
+   "id": "NC4",
+   "law": "A half-win stays on the same rung (DI Quantum Core law)",
+   "reason": "DI law, not an Obsidian Desk artefact; out of this desk's checker scope by the shared-box boundary.",
+   "rewrite_proposal": "None proposed here \u2014 DI laws are the main chat's to formalise."
+  }
+ ],
+ "summary": {
+  "checkable_pass": 4,
+  "checkable_fail": 2,
+  "not_checkable": 4
+ },
+ "proof_closes_per_day_effect": 0
+}

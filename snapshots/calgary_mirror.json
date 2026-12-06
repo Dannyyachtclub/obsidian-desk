@@ -1,0 +1,55 @@
+{
+ "artefact": "calgary_mirror",
+ "hypothesis": "H-633",
+ "one_number_context": "non-basis proven $/day = $0.00 (one_number.json trailing-30d $3.5826/day, all basis)",
+ "server_side_prepared": [
+  {
+   "component": "engine code (/opt/obsidian-engine/*.py)",
+   "files": 299,
+   "bytes": 5959277,
+   "direction": "server -> PC, hash-verified"
+  },
+  {
+   "component": "registry (repo-system/records/HYPOTHESES.md)",
+   "bytes": 1955852,
+   "sha256": "107fec5cc9ca400589d78eedb362647a04b1c1125a646e3c86d47e21cecd0080",
+   "direction": "server -> PC, hash-verified"
+  },
+  {
+   "component": "snapshots (repo/snapshots)",
+   "files": 180,
+   "bytes": 7724637,
+   "direction": "server -> PC"
+  },
+  {
+   "component": "tapes (tape/)",
+   "files": 1633,
+   "bytes": 3705580110,
+   "direction": "read-only copies server -> PC (H-598 contract)"
+  },
+  {
+   "component": "repo checkout (site + records)",
+   "bytes": 25267201,
+   "direction": "server -> PC"
+  },
+  {
+   "component": "replay results",
+   "direction": "PC -> server, hash-verified both ways (H-598 contract)"
+  }
+ ],
+ "replay_farm_h598": {
+  "queue_file": "replay_farm_queue.jsonl",
+  "queued_jobs": 0,
+  "state": "scaffolding landed under H-598 (queue + heartbeat contract + frozen degrade rule, bench PASS both modes)"
+ },
+ "readiness": {
+  "server_manifest": "DONE in this artefact",
+  "sync_contract": "DONE \u2014 H-598 contract stands (read-only tape copies out, results back, hash-verified both ways; server never waits on the PC)",
+  "pc_leg": "PARKED \u2014 OWNER-SIDE SETUP NEEDED (ask once, below). No probe made in this tranche: the single Q6 probe already established no connection and was not retried; nothing installed on the PC."
+ },
+ "ask_once_owner_note": "To light the Calgary mirror: turn the PC (yachtclub-box) on, confirm it is reachable on the tailnet, and approve a one-time worker install; then the first hash-verified copy round-trip proves the mirror. Until then the desk's continuity rests on the server alone plus the warm spare (H-609, load-only).",
+ "re_entry": "PC on + TCP reachable on the tailnet + owner-approved worker install -> heartbeat live, manifest copied hash-verified, first replay job round-trips",
+ "verdict": "SERVER SIDE LANDED (manifest + contract + ask-once note); PC LEG PARKED with the named re-entry above",
+ "proof_closes_per_day_effect": 0,
+ "generated_ms": 1796563071921
+}
