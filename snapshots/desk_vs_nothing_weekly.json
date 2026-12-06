@@ -1,71 +1,73 @@
 {
  "artefact": "desk_vs_nothing_weekly",
- "hypothesis": "H-710",
- "edition": 3,
+ "hypothesis": "H-729",
+ "edition": 4,
  "cadence": "weekly",
- "early_read_note": "edition 3 was due 2026-12-13 under H-667's weekly cadence; this early read is taken 2026-12-06 under Wave 31 item 13's order \u2014 the next weekly edition remains due 2026-12-13",
+ "early_read_note": "edition 4 was due 2026-12-13 under H-667's weekly cadence (edition 3's stated next date); this read is taken 2026-12-06 under Wave 32 item 9's order \u2014 the next weekly edition remains due 2026-12-13",
  "next_edition_due": "2026-12-13",
  "measure_definition": "H-403 frozen, literal: sum of balances minus sum of $100 starts over the verdict service's live population in verdicts.json (live flag set; busted and voided excluded and named)",
  "population_count": 341,
- "sum_balances": 33869.8594,
+ "sum_balances": 33854.0064,
  "sum_starts": 34100.0,
- "desk_vs_nothing": -230.1406,
- "per_wallet": -0.6749,
- "edition2_reference": {
-  "hypothesis": "H-687",
-  "desk_vs_nothing": -230.4952,
-  "population": 340,
-  "line1_distance": 95.2548,
-  "generated_ms": 1796570192306
+ "desk_vs_nothing": -245.9936,
+ "per_wallet": -0.7214,
+ "edition3_reference": {
+  "hypothesis": "H-710",
+  "desk_vs_nothing": -230.1406,
+  "population": 341,
+  "line1_distance": 95.6094,
+  "generated_ms": 1796573149515
  },
- "move_since_edition2": {
-  "method": "edition 2's population and balances recovered from the repo git history (snapshots/verdicts.json at the last commit at or before edition 2's generated_ms 1796570192306); the shared population's balance move is TRADING; books entering contribute (balance - $100) and books leaving remove their edition-2 (balance - $100) \u2014 POPULATION CHANGE; the two parts sum to the printed move",
-  "edition2_population_recovered": 340,
-  "edition2_measure_recomputed_from_history": -230.4952,
-  "shared_population": 340,
-  "entered": [
-   "ANTI-WIDEFENCE50"
-  ],
+ "move_since_edition3": {
+  "method": "edition 3's population and balances recovered from the repo git history (snapshots/verdicts.json at the last commit at or before edition 3's generated_ms 1796573149515); the shared population's balance move is TRADING; books entering contribute (balance - $100) and books leaving remove their edition-3 (balance - $100) \u2014 POPULATION CHANGE; the two parts sum to the printed move",
+  "edition3_population_recovered": 341,
+  "edition3_measure_recomputed_from_history": -230.1406,
+  "shared_population": 341,
+  "entered": [],
   "left": [],
-  "entered_note": "ANTI-WIDEFENCE50 was deployed under H-705 after edition 2 was computed; if it appears in the entered list its (balance - $100) contribution is the population-change part, attributed honestly as such",
-  "trading_move": 0.4041,
-  "population_change_move": -0.0495,
-  "total_move_vs_published_edition2": 0.3546,
-  "total_move_vs_recovered_snapshot": 0.3546,
-  "parts_sum_check": 0.3546,
+  "pmk_sports_population_event": {
+   "book": "PMK-SPORTS",
+   "event": "still carried in the live population at this read (not in the left list); no population event is attributed for it",
+   "current_balance": 85.512428
+  },
+  "trading_move": -15.853,
+  "population_change_move": 0,
+  "total_move_vs_published_edition3": -15.853,
+  "total_move_vs_recovered_snapshot": -15.853,
+  "parts_sum_check": -15.853,
   "snapshot_timing_difference": {
-   "published_edition2": -230.4952,
-   "recovered_snapshot_measure": -230.4952,
+   "published_edition3": -230.1406,
+   "recovered_snapshot_measure": -230.1406,
    "difference": -0.0,
-   "explanation": "REPORTED, NOT AVERAGED: the nearest git commit at or before edition 2 generation may carry a verdicts.json refreshed moments apart from the file edition 2 was computed on; any difference is that refresh timing, named here. The two attribution parts sum to the move against the RECOVERED snapshot."
+   "explanation": "REPORTED, NOT AVERAGED: the nearest git commit at or before edition 3 generation may carry a verdicts.json refreshed moments apart from the file edition 3 was computed on; any difference is that refresh timing, named here. The two attribution parts sum to the move against the RECOVERED snapshot."
   }
  },
  "population_variants_reported_not_averaged": [
   {
    "variant": "H-403 literal (THE measure)",
    "population": 341,
-   "desk_vs_nothing": -230.1406
+   "desk_vs_nothing": -245.9936
   },
   {
    "variant": "H-455 fleet population (live, not retired/busted, verdict PROVEN/UNPROVEN/FORWARD only)",
-   "population": 260,
-   "desk_vs_nothing": 301.1666,
+   "population": 259,
+   "desk_vs_nothing": 315.4382,
    "note": "printed as a named variant, never averaged with the H-403 headline; the gap between the two readings is entirely the REFUTED/RETIRED-flagged live books the variant excludes"
   }
  ],
  "line1": {
   "date": "2027-03-02",
   "bar": -325.75,
-  "current": -230.1406,
-  "distance": 95.6094,
+  "current": -245.9936,
+  "distance": 79.7564,
   "status": "AHEAD of the Line 1 bar at this weekly read"
  },
  "line2": {
   "date": "2027-06-01",
   "prong_a_bar": 0.0,
-  "prong_a_current": -230.1406,
-  "prong_a_distance": -230.1406,
-  "prong_a_status": "NOT MET at this weekly read \u2014 short by $230.14",
+  "prong_a_current": -245.9936,
+  "prong_a_distance": -245.9936,
+  "prong_a_status": "NOT MET at this weekly read \u2014 short by $245.99",
   "prong_b": ">=2 independent PROVEN mechanisms",
   "independent_proven_mechanisms": 1,
   "proven_books": 21,
@@ -87,9 +89,9 @@
  ],
  "cushion_watch": {
   "artefact": "snapshots/line1_cushion_watch.json",
-  "script": "line1_cushion_watch.py (engine tree; copy in scratch_w31t3/)",
+  "script": "line1_cushion_watch.py (engine tree; standing script installed under H-710)",
   "cadence": "nightly",
-  "note": "installed by this item (H-710); republishes the Line 1 distance nightly so a breach trajectory is visible between weekly editions"
+  "note": "re-run end-to-end by this item (H-729, the watch's second read under this programme); its refreshed Line 1 distance must agree with edition 4 at this read \u2014 the agreement is printed in the W32T2 result file and checked at runtime below"
  },
  "reconciliation_cross_check": {
   "artefact": "reconciliation.json (H-397, nightly)",
@@ -106,7 +108,7 @@
   ],
   "result": "AGREEMENT: the nightly reconciliation reads 109/109 checks clean with no standing differences; its one known case (the seat ledger-vs-money drift, +$0.2840) is EXPLAINED as a permanent reconciling item and does not touch this measure's population arithmetic. No disagreement is found at this read \u2014 reported as agreement, not averaged into one."
  },
- "verdict": "LANDED (weekly edition 3, early read): desk-vs-nothing = $-230.14 over 341 live wallets on the H-403 literal population \u2014 Line 1 distance $95.61, Line 2 prong (a) short by $230.14, prong (b) unmet (1 independent proven mechanism); move since edition 2 attributed in the move_since_edition2 block; H-455 variant ($301.17 over 260) printed not averaged; reconciliation cross-check 109/109 clean",
+ "verdict": "LANDED (weekly edition 4): desk-vs-nothing = $-245.99 over 341 live wallets on the H-403 literal population \u2014 Line 1 distance $79.76, Line 2 prong (a) short by $245.99, prong (b) unmet (1 independent proven mechanism); move since edition 3 attributed in the move_since_edition3 block; H-455 variant ($315.44 over 259) printed not averaged; reconciliation cross-check 109/109 clean",
  "proof_closes_per_day_effect": 0,
- "generated_ms": 1796573149515
+ "generated_ms": 1796575471835
 }

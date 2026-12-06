@@ -1,0 +1,74 @@
+{
+ "artefact": "w32_ruin_rerun2",
+ "hypothesis": "H-730",
+ "one_number_context": "one_number.json at this run: +$5.9437/day trailing-30d, ALL basis; non-basis proven $0.00 exactly",
+ "item": "Wave 32 item 10 \u2014 frozen ruin simulation re-run 2 on the base as it stands today (method unchanged, H-639/H-693/H-711)",
+ "method": "Empirical bootstrap, frozen at H-639 and re-used exactly: 10,000 simulated 90-day futures (seed 28); each day drawn with replacement from the recorded Calgary-day totals of all ledger-covered closes; ruin = running cumulative sum <= -equity within the 90 days.",
+ "old_base": {
+  "hypothesis": "H-711",
+  "recorded_days": 3,
+  "ruin_probability_90d": 0.4369,
+  "closes_counted": 1635,
+  "covered_books": 72,
+  "starting_equity_covered_books": 6305.6663,
+  "day_totals": {
+   "2026-12-04": -128.2475,
+   "2026-12-05": -52.7178,
+   "2026-12-06": -27.0199
+  }
+ },
+ "new_base": {
+  "recorded_days": 3,
+  "day_span": [
+   "2026-12-04",
+   "2026-12-06"
+  ],
+  "day_totals": {
+   "2026-12-04": -128.2475,
+   "2026-12-05": -52.7178,
+   "2026-12-06": -38.1694
+  },
+  "closes_counted": 1655,
+  "covered_books": 72,
+  "starting_equity_covered_books": 6298.0483
+ },
+ "recorded_days_old_vs_new": {
+  "old_H-711": 3,
+  "new_H-730": 3,
+  "days_added": 0
+ },
+ "ruin_probability_90d": 0.7811,
+ "ruined_paths": 7811,
+ "paths": 10000,
+ "ruin_probability_old_vs_new": {
+  "old_H-711": 0.4369,
+  "new_H-730": 0.7811,
+  "move": 0.3442
+ },
+ "move_size_statement": "PLAIN MOVE STATEMENT: the recorded-day count is UNCHANGED at 3 (0 days added since H-711), so the P move of +0.3442 (from 0.4369 to 0.7811) is NOT a thickening effect at all \u2014 it is entirely the recorded day totals and starting equity as they stand today moving under the unchanged frozen method; relative to days added the move is undefined-by-division and is therefore stated absolutely: +0.3442 of P on zero added days.",
+ "terminal_cum_pnl_median": -6323.8307,
+ "terminal_cum_pnl_p5": -6410.6721,
+ "day_total_mean": -73.0449,
+ "day_total_min": -128.2475,
+ "day_total_max": -38.1694,
+ "excluded_by_desk_counting_law": [
+  "COIN",
+  "FXCOIN",
+  "FXCOIN-COUNCIL1",
+  "FXCOIN-COUNCIL4",
+  "FXCOIN-MOM",
+  "FXCOIN-RANGE",
+  "FXCOIN-REVERT",
+  "FXCOIN-SLOW",
+  "FXCOIN-TREND",
+  "FXCOIN-VOL",
+  "PREDCOIN",
+  "PREDMOM",
+  "RAW",
+  "XAU-COIN"
+ ],
+ "base_note": "H-693 standing limit: the base thickens one recorded Calgary day per calendar day from 2026-12-07. This re-run is dated 2026-12-06 (Calgary), so the day count printed is the base as it honestly stands today; no day was manufactured from balances, state, or history.",
+ "verdict": "LANDED: P(ruin within 90 days) = 0.7811 on 3 recorded Calgary days (1655 closes, 72 covered books, equity $6298.05) \u2014 old base (H-711) 3 days, P = 0.4369; PLAIN MOVE STATEMENT: the recorded-day count is UNCHANGED at 3 (0 days added since H-711), so the P move of +0.3442 (from 0.4369 to 0.7811) is NOT a thickening effect at all \u2014 it is entirely the recorded day totals and starting equity as they stand today moving under the unchanged frozen method; relative to days added the move is undefined-by-division and is therefore stated absolutely: +0.3442 of P on zero added days.",
+ "proof_closes_per_day_effect": 0,
+ "generated_ms": 1796575471835
+}
