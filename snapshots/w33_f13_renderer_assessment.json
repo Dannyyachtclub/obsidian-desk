@@ -1,0 +1,129 @@
+{
+ "artefact": "w33_f13_renderer_assessment",
+ "hypothesis": "H-765",
+ "item": "Wave 33 item 16 \u2014 F13 renderer-level re-entry assessment (no cutover attempt)",
+ "one_number_context": "Wave 33 closing numbers from this wave's artefacts only: one number +$6.6885/day trailing-30d, ALL basis; non-basis proven $0.00 exactly (H-748 reconciliation; publisher generation unchanged across W33T3/W33T4 reads)",
+ "evidence_base": "snapshots/w32_f13_cutover_attempt2.json (H-726) \u2014 the preserved jsdom harness's fresh control + shell4 pair on the same frozen feed, with shell3 re-run like-for-like in the same build",
+ "frozen_bar": "0/20 masked differing AND the unmasked structural diff empty; dual-publish only on a clean pass; cutover only per H-623's terms as a separate gated act",
+ "counts": {
+  "blocks_total": 20,
+  "blocks_differing_masked": 11,
+  "blocks_differing_unmasked": 14,
+  "baseline_shell3_masked": 13,
+  "baseline_shell3_unmasked": 14,
+  "blocks_equal_masked": [
+   "arena",
+   "ranks",
+   "proof",
+   "tape",
+   "money",
+   "real",
+   "#stagePanel",
+   "#pill",
+   "#top"
+  ],
+  "missing_segments_total_masked": 20
+ },
+ "mechanics_already_built_and_exhausted": "all three H-706 re-entry mechanics were built in shell4 (__obsidianStaticCarry v4, same 44-segment set) and measured: (a) anchor-based insertion at baked positions (27/44 segments anchor-located under masking; 17 unanchored because their baked text had itself drifted in state/prose), (b) digit-masking comparison with carry-yields-to-live-render dedupe, (c) tab-click re-injection. The masked diff improved 13 -> 11 and the unmasked diff did not move (14 -> 14). What remains after those three mechanics is, block by block, below.",
+ "differing_blocks_classified": {
+  "live": {
+   "masked_equal": false,
+   "unmasked_equal": false,
+   "missing_segments_masked": 1,
+   "cause_as_recorded_at_H726": "fused dynamic header: the control's EXPLORER/firehose segment fuses the explorer line with 'AGENT FIREHOSE HOLD ENGINE # Hz \u00b7 # DECISIONS/MIN'; the shell renders the same lines in a different fusion, so the control segment is absent as contiguous text (1 segment missing under masking)",
+   "classification": "renderer-level (fusion)",
+   "why_no_carry_mechanic_closes_it": "the control fuses the explorer line with the firehose line into one contiguous segment; the shell renders the same lines in a different fusion \u2014 segment contiguity is decided by the renderer's own text assembly, not by anything the carry inserts"
+  },
+  "desks": {
+   "masked_equal": false,
+   "unmasked_equal": false,
+   "missing_segments_masked": 0,
+   "cause_as_recorded_at_H726": "ordering: every control segment present (0 missing under masking) but the shell carries an extra timestamped triage-feed header segment and the segment order differs",
+   "classification": "renderer-level (shell-only content + ordering)",
+   "why_no_carry_mechanic_closes_it": "every control segment is present (0 missing) yet the blocks differ: the shell emits an extra timestamped triage-feed header segment of its own and orders segments differently \u2014 the carry cannot remove content the shell itself renders, nor reorder the shell's own render"
+  },
+  "positions": {
+   "masked_equal": false,
+   "unmasked_equal": false,
+   "missing_segments_masked": 1,
+   "cause_as_recorded_at_H726": "fused header: the shell's positions header fuses without the control's 'POSITIONS OPEN POSITIONS \u2026 FILTER \u00b7 SIDE' prefix form (1 segment missing under masking)",
+   "classification": "renderer-level (fusion)",
+   "why_no_carry_mechanic_closes_it": "the shell's positions header fuses without the control's prefix form \u2014 the header's fused shape is produced by the renderer, not the carry"
+  },
+  "learned": {
+   "masked_equal": false,
+   "unmasked_equal": false,
+   "missing_segments_masked": 5,
+   "cause_as_recorded_at_H726": "snapshot-state prose drift + shell-native double render: the carry-baked snapshot prose ('next harvest \u2026 in # min') has changed state in the fresh control ('refresh OVERDUE by # h') \u2014 the segment text itself changed, not only its digits \u2014 and the shell's own render duplicates large learned chunks (control chunks appear twice in the shell render) (5 segments missing under masking)",
+   "classification": "renderer-level (shell-native double rendering + snapshot-prose drift)",
+   "why_no_carry_mechanic_closes_it": "the shell's own render duplicates large learned chunks (control chunks appear twice in the shell render; shell 84,100 chars vs control 61,022) and the carry-baked snapshot prose changed state in the fresh control ('next harvest in # min' -> 'refresh OVERDUE by # h') \u2014 the segment text itself changed, not only its digits; no carry mechanic can dedupe the renderer's own mounts or freeze prose the snapshot itself rewrites"
+  },
+  "awareness": {
+   "masked_equal": false,
+   "unmasked_equal": false,
+   "missing_segments_masked": 7,
+   "cause_as_recorded_at_H726": "snapshot-state prose drift + shell-native double render: snapshot/attention-ranker header prose changed state since the carry was baked, and the shell's own render duplicates awareness chunks (7 segments missing under masking)",
+   "classification": "renderer-level (shell-native double rendering + snapshot-prose drift)",
+   "why_no_carry_mechanic_closes_it": "same two causes as learned: duplicated mounts emitted by the shell's own JS and snapshot/attention-ranker header prose that changed state between bakes"
+  },
+  "ecosystem": {
+   "masked_equal": false,
+   "unmasked_equal": false,
+   "missing_segments_masked": 0,
+   "cause_as_recorded_at_H726": "shell-native double render: gate-pass lines repeat x2-x5 in the shell's own render, plus an extra timestamped header segment (0 control segments missing under masking \u2014 the difference is extra shell text)",
+   "classification": "renderer-level (shell-native double rendering)",
+   "why_no_carry_mechanic_closes_it": "named at H-726 among the blocks the shell's own JS double-renders; the duplication is emitted by the renderer, so a carry-side dedupe (which only yields carried divs to the live render) cannot remove it"
+  },
+  "log": {
+   "masked_equal": false,
+   "unmasked_equal": false,
+   "missing_segments_masked": 1,
+   "cause_as_recorded_at_H726": "fused snapshot log lines: the shell fuses/orders the FUTILITY_LAW snapshot entries differently from the control (1 segment missing under masking)",
+   "classification": "renderer-level (fused dynamic header)",
+   "why_no_carry_mechanic_closes_it": "named at H-726 among the fused dynamic headers (live, positions, log): the header's fused form is the renderer's assembly"
+  },
+  "today": {
+   "masked_equal": false,
+   "unmasked_equal": false,
+   "missing_segments_masked": 2,
+   "cause_as_recorded_at_H726": "the shell's seat-story block carries different fused prose (an extra 'THE SEAT \u2014 BACK AT WORK, ON PROBAT\u2026' chunk; the control's in-block @keyframes style text absent from the shell block) (2 segments missing under masking)",
+   "classification": "renderer-level (shell-only cards/ordering)",
+   "why_no_carry_mechanic_closes_it": "named at H-726 among shell-only cards/ordering (desks, system, today, lab): content and order the shell itself produces beyond the 44-segment carry set"
+  },
+  "lab": {
+   "masked_equal": false,
+   "unmasked_equal": false,
+   "missing_segments_masked": 2,
+   "cause_as_recorded_at_H726": "snapshot-prose segments the shell leaves as 'Reading the latest record\u2026' placeholders where the control resolved them, plus a shell-only overseer-grade card (2 segments missing under masking)",
+   "classification": "renderer-level (shell-only cards/ordering)",
+   "why_no_carry_mechanic_closes_it": "named at H-726 among shell-only cards/ordering (desks, system, today, lab)"
+  },
+  "system": {
+   "masked_equal": false,
+   "unmasked_equal": false,
+   "missing_segments_masked": 0,
+   "cause_as_recorded_at_H726": "ordering: every control segment present (0 missing under masking) but an extra fused sentence ('The checker caught the old way\u2026') sits at a different position",
+   "classification": "renderer-level (shell-only cards/ordering)",
+   "why_no_carry_mechanic_closes_it": "named at H-726 among shell-only cards/ordering (desks, system, today, lab)"
+  },
+  "#winBanner": {
+   "masked_equal": false,
+   "unmasked_equal": false,
+   "missing_segments_masked": 1,
+   "cause_as_recorded_at_H726": "dynamic NON-digit value: the nearest-to-money symbol the shell's own live banner renders differs from the control's (a symbol name, not a digit, so digit-masking does not cover it); the baked carry segment is correctly not duplicated (masked presence check + dedupe yield to the shell's own render)",
+   "classification": "renderer-level (non-digit dynamic value)",
+   "why_no_carry_mechanic_closes_it": "the banner's nearest symbol is a non-digit dynamic value: digit-masking cannot mask it and anchor text built on it drifts with the feed \u2014 closing it needs the comparison/carry to model symbol-valued dynamics, a renderer/comparison-level change, not another carry mechanic"
+  }
+ },
+ "classification_summary": {
+  "differing_blocks_masked": 11,
+  "carry_addressable": 0,
+  "renderer_level": 11,
+  "statement": "every one of the 11 masked-differing blocks is attributable, on its H-726 recorded cause, to the renderer itself \u2014 shell-native double rendering, snapshot-state prose drift, fused dynamic headers, a non-digit (symbol-valued) dynamic value, or shell-only cards/ordering. The carry operates on segments it inserts; it cannot dedupe mounts the shell's own JS emits twice, cannot hold prose the snapshot rewrites between bakes, cannot re-fuse headers the renderer assembles differently, and digit-masking cannot mask a symbol. No desk-side (carry-side) mechanic can close this diff \u2014 that is the exact evidence for the park, printed block by block above, not smoothed."
+ },
+ "decision": "PARK CONFIRMED \u2014 no renderer-level fix is registered by this item, because the fix is not a desk-side build: it is a change to the shell renderer itself (dedupe its own double-rendered mounts at the renderer, re-bake or reclassify snapshot-age prose at the snapshot, render fused headers with the control's fusion, extend comparison to non-digit dynamic values), which is a separate build programme outside this wave's scope. NO cutover attempt and NO dual-publish were taken in this item, as ordered.",
+ "re_entry": "a separately registered renderer-level build that (i) dedupes the renderer's own double-rendered mounts at the renderer, (ii) re-bakes the carry against current snapshot prose or reclassifies snapshot-age prose as parametric, (iii) renders the fused headers with the control's fusion, and (iv) extends carry/comparison to non-digit dynamic values \u2014 then the preserved jsdom harness (H-656/H-680 method) re-run against the frozen bar (0/20 masked, unmasked structural diff empty); dual-publish only on a clean pass, cutover only per H-623's terms as its own gated act",
+ "verdict": "LANDED as an assessment \u2014 PARK CONFIRMED with the exact evidence that no desk-side mechanic can close the diff (11/11 differing blocks renderer-level on their recorded causes); no cutover attempt",
+ "proof_closes_per_day_effect": 0,
+ "generated_ms": 1796581200468
+}

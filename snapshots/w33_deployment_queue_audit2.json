@@ -1,0 +1,189 @@
+{
+ "artefact": "w33_deployment_queue_audit2",
+ "hypothesis": "H-767",
+ "item": "Wave 33 item 18 \u2014 next deployment-queue audit 2 (no deployment taken)",
+ "one_number_context": "Wave 33 closing numbers from this wave's artefacts only: one number +$6.6885/day trailing-30d, ALL basis; non-basis proven $0.00 exactly (H-748 reconciliation; publisher generation unchanged across W33T3/W33T4 reads)",
+ "fleet_at_audit": {
+  "cap": 267,
+  "active_live_cross_check": 245,
+  "free_live_cross_check": 22,
+  "source": "verdicts.json fleet_cap block at this read (generated 2026-12-06T19:05:01Z)",
+  "queue_artefact_fleet_block": {
+   "law": "H-455",
+   "cap": 267,
+   "active": 255,
+   "free_slots": 12,
+   "corrected_by": "H-674 overseer act (W30T1, 2026-12-06)",
+   "correction_source": "snapshots/slot_reconciliation.json (H-648): 264 active / 3 free under the H-455 definition; the 267/0 block was the stale weaker count (live wallet and not retired-flag), differing books COIN, RAW, PREDMOM named in the reconciliation artefact",
+   "corrected_ms": 1796567882066,
+   "post_act_update": "H-675 (W30T1): after the compute-retirement act retired 5 of the reconciled 264 (PMK-OTHER, PMK-CRYPTO, PMK-PARALLEL, PMV-ALL, PREDMAKER), verdict_service --full recomputes the H-455 count at 259 active / 8 free; this block follows the act. The H-674 correction to the H-648 reconciliation (264/3) stands as executed above.",
+   "post_act_ms": 1796568022382,
+   "post_h744_update": "H-744 (W33T1, 2026-12-06): ANTI-WIDE-FLOOR45 deployed through the H-557 act in the H-705 pattern (ONE benched + verified restart); the H-455 count moves 259 active / 8 free -> 260 active / 7 free on the deployment. Status fields below refreshed in the same act, as H-740 owed.",
+   "post_h744_ms": 1796578817687,
+   "post_h745_update": "H-745 (W33T1, 2026-12-06): the main-engine retirement channel landed and TRENDDIP, FUNDX3, ORACLEPEPEFND, ORACLEHYPEREV, ORACLEHYPEREV4 retired through it; the verdict service recomputes the H-455 count at 255 active / 12 free. The H-744 deployment note above stands as the record of that act (260 / 7 at its moment).",
+   "post_h745_ms": 1796581186765
+  },
+  "staleness_named": "the refreshed queue artefact's fleet_cap block still reads 255 active / 12 free \u2014 its post-H-745 state. The verdict service's current count is 245 active / 22 free: the concurrent H-750 duplicate retirements (10 byte-identical WGRID duplicates) moved the count after the queue artefact's last update. The block's staleness is named, not smoothed; it does not change any queue entry's deployability (slots are more free, not fewer)."
+ },
+ "queue_in_order": [
+  {
+   "position": 1,
+   "book": "ANTI-WIDEFENCE50",
+   "registration": "H-557",
+   "parent": "WIDEFENCE50",
+   "parent_floor": 0.0594,
+   "status_as_printed_in_refreshed_queue": "DEPLOYED (H-705, Wave 31)",
+   "current_state": "DEPLOYED"
+  },
+  {
+   "position": 2,
+   "book": "ANTI-WIDE-FLOOR45",
+   "registration": "H-557",
+   "parent": "WIDE-FLOOR45",
+   "parent_floor": 0.0455,
+   "status_as_printed_in_refreshed_queue": "DEPLOYED (H-744, Wave 33)",
+   "current_state": "DEPLOYED"
+  },
+  {
+   "position": 3,
+   "book": "ANTI-BASISXWIDE",
+   "registration": "H-557",
+   "parent": "BASISXWIDE",
+   "parent_floor": 0.0369,
+   "status_as_printed_in_refreshed_queue": "IN LINE \u2014 slot available (fleet 260 active / 7 free after H-744); deploys in queue order by the ordinary H-557 act under its own landing registration",
+   "current_state": "NOT DEPLOYED"
+  },
+  {
+   "position": 4,
+   "book": "ANTI-WIDE-FLOOR35",
+   "registration": "H-557",
+   "parent": "WIDE-FLOOR35",
+   "parent_floor": 0.0397,
+   "status_as_printed_in_refreshed_queue": "IN LINE \u2014 slot available (fleet 260 active / 7 free after H-744); deploys in queue order by the ordinary H-557 act under its own landing registration",
+   "current_state": "NOT DEPLOYED"
+  },
+  {
+   "position": 5,
+   "book": "ANTI-WIDESMALL",
+   "registration": "H-557",
+   "parent": "WIDESMALL",
+   "parent_floor": 0.037,
+   "status_as_printed_in_refreshed_queue": "IN LINE \u2014 slot available (fleet 260 active / 7 free after H-744); deploys in queue order by the ordinary H-557 act under its own landing registration",
+   "current_state": "NOT DEPLOYED"
+  },
+  {
+   "position": 6,
+   "book": "ANTI-WIDESTAGED",
+   "registration": "H-557",
+   "parent": "WIDESTAGED",
+   "parent_floor": 0.037,
+   "status_as_printed_in_refreshed_queue": "IN LINE \u2014 slot available (fleet 260 active / 7 free after H-744); deploys in queue order by the ordinary H-557 act under its own landing registration",
+   "current_state": "NOT DEPLOYED"
+  },
+  {
+   "position": 7,
+   "book": "ANTI-BASISXSMALL",
+   "registration": "H-557",
+   "parent": "BASISXSMALL",
+   "parent_floor": 0.0268,
+   "status_as_printed_in_refreshed_queue": "IN LINE \u2014 slot available (fleet 260 active / 7 free after H-744); deploys in queue order by the ordinary H-557 act under its own landing registration",
+   "current_state": "NOT DEPLOYED"
+  },
+  {
+   "position": 8,
+   "book": "ANTI-BASISX",
+   "registration": "H-557",
+   "parent": "BASISX",
+   "parent_floor": 0.0203,
+   "status_as_printed_in_refreshed_queue": "IN LINE \u2014 slot available (fleet 260 active / 7 free after H-744); deploys in queue order by the ordinary H-557 act under its own landing registration",
+   "current_state": "NOT DEPLOYED"
+  },
+  {
+   "position": 9,
+   "book": "WORLD-FUNDZ",
+   "registration": "H-574",
+   "parent": null,
+   "parent_floor": null,
+   "status_as_printed_in_refreshed_queue": "GATE PASSED \u2014 IN LINE behind the H-557 twins (free slots 7 after H-744); deploys in queue order by its own act",
+   "current_state": "NOT DEPLOYED"
+  },
+  {
+   "position": 10,
+   "book": "BASISX-GATE",
+   "registration": "H-579",
+   "parent": null,
+   "parent_floor": null,
+   "status_as_printed_in_refreshed_queue": "PARKED \u2014 NO STREAMING PAIR FEED (hourly prints only); re-entry: streaming Gate pair feed + 30d banked pair tape + H-306 gate pass",
+   "current_state": "NOT DEPLOYED"
+  },
+  {
+   "position": 11,
+   "book": "BASISX-OKX",
+   "registration": "H-579",
+   "parent": null,
+   "parent_floor": null,
+   "status_as_printed_in_refreshed_queue": "PARKED \u2014 OKX tape stale (2026-12-03, 3 symbols), no live pair feed; re-entry: >=30d banked OKX pair tape + H-306 gate pass",
+   "current_state": "NOT DEPLOYED"
+  },
+  {
+   "position": 12,
+   "book": "CASCADE-ECHO",
+   "registration": "H-580",
+   "parent": null,
+   "parent_floor": null,
+   "status_as_printed_in_refreshed_queue": "PARKED \u2014 corpus banks no forward prices (0/40 priced paths); re-entry: >=40 complete cascade paths with banked forward prices, frozen gate runs unchanged",
+   "current_state": "NOT DEPLOYED"
+  },
+  {
+   "position": 13,
+   "book": "BETA-OVERLAY",
+   "registration": "H-581",
+   "parent": null,
+   "parent_floor": null,
+   "status_as_printed_in_refreshed_queue": "PARKED \u2014 lean history 2.86d < 30d bar; re-entry: >=30d lean history + >=20% fleet drawdown reduction at $150 cap",
+   "current_state": "NOT DEPLOYED"
+  },
+  {
+   "position": 14,
+   "book": "NEWLIST-WIDE",
+   "registration": "H-585",
+   "parent": null,
+   "parent_floor": null,
+   "status_as_printed_in_refreshed_queue": "PARKED \u2014 0/40 complete wide-fence paths banked on new-listing candidates; re-entry: >=40 complete paths banked -> frozen H-306 gate, then a free slot in queue order",
+   "current_state": "NOT DEPLOYED"
+  },
+  {
+   "position": 15,
+   "book": "EVENTVOL",
+   "registration": "H-588",
+   "parent": null,
+   "parent_floor": null,
+   "status_as_printed_in_refreshed_queue": "PARKED \u2014 2027 candidate, tape-first: chain bank 5 days of 90 required; re-entry: >=90d chain bank + >=4 events with pre-event snapshots -> gate design runs, then a free slot in queue order",
+   "current_state": "NOT DEPLOYED"
+  },
+  {
+   "position": 16,
+   "book": "ADV-NEWEST",
+   "registration": "H-589",
+   "parent": null,
+   "parent_floor": null,
+   "status_as_printed_in_refreshed_queue": "PARKED \u2014 adversary wallet awaiting a free H-455 slot in queue order; re-entry: slot reaches it -> permanent shadow deployment under H-589",
+   "current_state": "NOT DEPLOYED"
+  }
+ ],
+ "next_book": {
+  "book": "ANTI-BASISXWIDE",
+  "registration": "H-557",
+  "queue_position": 3,
+  "parent": "BASISXWIDE",
+  "parent_floor_at_registration": 0.0369,
+  "blocking_fact": "NONE under standing law \u2014 DEPLOYABLE in queue order. Its only registered blocker was a free H-455 slot (H-557 gate: one free slot per twin, claimed in queue order); the fleet stands at 245 active / 22 free, so the slot block does not bind. No gate is owed (H-557's mirror machinery was proven in-engine before registration and the same path has now landed twice \u2014 ANTI-WIDEFENCE50 at H-705 and ANTI-WIDE-FLOOR45 at H-744), no definition is missing, and no slot is lacking.",
+  "the_ordinary_act_that_deploys_it": "the ordinary shadow-book act under H-557, in the H-705 pattern: a landing registration of its own, the per-book mirror wiring benched first, and ONE benched and verified restart. That engineering act is the deployment itself, not a blocker \u2014 it is stated here for the next wave; NO deployment is taken in this item.",
+  "deployable_in_queue_order": true
+ },
+ "programme_premise_corrected": "WAVE33_DEPLOY_AND_LAND.md item 18 carried that 'ANTI-WIDE-FLOOR35 stands next among the H-557 twins'. The refreshed queue artefact's own order \u2014 re-read in full for this audit \u2014 places ANTI-BASISXWIDE (parent BASISXWIDE, floor 0.0369) ahead of ANTI-WIDE-FLOOR35 (parent WIDE-FLOOR35, floor 0.0397): FLOOR35 is the SECOND undeployed twin, not the next. The artefact order governs; the correction is printed here, not smoothed.",
+ "behind_the_next_book": "in artefact order behind ANTI-BASISXWIDE: ANTI-WIDE-FLOOR35, ANTI-WIDESMALL, ANTI-WIDESTAGED, ANTI-BASISXSMALL, ANTI-BASISX (the remaining H-557 twins, each with the same slot-only blocker that no longer binds), then WORLD-FUNDZ (H-574, gate PASSED, in line behind the twins), then the parked entries BASISX-GATE, BASISX-OKX, CASCADE-ECHO, BETA-OVERLAY, NEWLIST-WIDE, EVENTVOL, ADV-NEWEST, each carrying its own named re-entry in the queue artefact",
+ "verdict": "LANDED \u2014 the queue re-read in order from the refreshed artefact; the next book is ANTI-BASISXWIDE (H-557) and it is DEPLOYABLE in queue order under standing law (no gate, definition, or slot block; the remaining act is its ordinary H-705-pattern landing registration, stated for the next wave); no deployment taken",
+ "proof_closes_per_day_effect": 0,
+ "generated_ms": 1796581200468
+}

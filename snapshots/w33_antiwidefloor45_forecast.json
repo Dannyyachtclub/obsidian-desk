@@ -1,0 +1,82 @@
+{
+ "artefact": "w33_antiwidefloor45_forecast",
+ "hypothesis": "H-766",
+ "item": "Wave 33 item 17 \u2014 ANTI-WIDE-FLOOR45 forecast staging (frozen price, reproducible inputs; no early grade)",
+ "one_number_context": "Wave 33 closing numbers from this wave's artefacts only: one number +$6.6885/day trailing-30d, ALL basis; non-basis proven $0.00 exactly (H-748 reconciliation; publisher generation unchanged across W33T3/W33T4 reads)",
+ "book": "ANTI-WIDE-FLOOR45",
+ "registration": "H-557 (twin institution); deployment act H-744; this staging H-766",
+ "live_accrual_at_staging": {
+  "closes": 8,
+  "of_bar": 90,
+  "remaining": 82,
+  "wins": 0,
+  "losses": 8,
+  "balance": "98.92950683087832784728442745",
+  "open_pairs": [
+   "ATOMUSDT"
+  ],
+  "expectancy_status": "UNGRADED below 90 closes \u2014 counted, not graded; no $/day invented"
+ },
+ "bench_reverification": {
+  "tape": {
+   "ticks": 1980,
+   "symbols": 54,
+   "span_hours": 37.65,
+   "first_ts_ms": 1796448542123,
+   "last_ts_ms": 1796584067832
+  },
+  "caller": "WIDE-FLOOR45's own call: entry_floor_bps=45.0, slot_auction=True, auction_label='WIDE-FLOOR45', accrue_dist=False, entries_ok=True",
+  "parent_path_bit_identical": true,
+  "parent_entries": 165,
+  "parent_closes": 163,
+  "mirror_entries": 165,
+  "mirror_closes": 163,
+  "mirror_pairs_checked": 165,
+  "mirror_side_reversed": 165,
+  "mirror_verified": true,
+  "bench_pass": true,
+  "note": "the H-744 bench re-run at this act on the recorded basis tape as it now stands (the tape accrues, so counts differ from H-744's landed re-bench \u2014 163 entries / 159 closes then; the frozen forecast below is priced from THIS run's mirror ledger, whose serialised files are named so the run reproduces to the digit)"
+ },
+ "forecast": {
+  "question": "ANTI-WIDE-FLOOR45's next 90 live closes have positive expectancy",
+  "method": "H-632 frozen: price = Phi( mu / (sigma/sqrt(90)) ), sigma from the recorded 95% interval, clipped [0.01, 0.99]",
+  "inputs_basis": "the mirror rule's recorded pre-deployment history \u2014 this act's bench mirror ledger on the recorded basis tape (re-derived at this run, files below); the book's own live history is not the input",
+  "n": 163,
+  "expectancy": -0.132574,
+  "net_full_total": -21.609496,
+  "sd": 0.050299,
+  "ci_lo": -0.140296,
+  "ci_hi": -0.124852,
+  "sigma_recovered": 0.0503,
+  "sigma_matches_ledger_sd": false,
+  "wins_losses_on_bench": {
+   "wins": 0,
+   "losses": 163
+  },
+  "price_next90_positive": 0.01,
+  "status": "FROZEN at this act (H-766), before the book's live closes reach the bar; not revisable when live closes land; grading re-opens at the book's 90th live close (H-666 pattern)"
+ },
+ "reproducibility": {
+  "canonical_state_sha256_parent": "abbddb4f3e1504c5b6f0fa986b12a9fc8426d32a92dab613e85374798e102669",
+  "canonical_state_sha256_mirror": "d87bc5f0b0c509a7676636209e84fdd7eb67148e53464af7ded9728f83ea98ad",
+  "serialised_files": {
+   "parent_book_file": "scratch_w33t4/mirror_floor45_parent_book.json",
+   "parent_book_file_sha256": "abbddb4f3e1504c5b6f0fa986b12a9fc8426d32a92dab613e85374798e102669",
+   "parent_file_sha_equals_canonical_state_sha": true,
+   "mirror_book_file": "scratch_w33t4/mirror_floor45_mirror_book.json",
+   "mirror_book_file_sha256": "d87bc5f0b0c509a7676636209e84fdd7eb67148e53464af7ded9728f83ea98ad",
+   "mirror_file_sha_equals_canonical_state_sha": true,
+   "serialisation": "json.dumps(book, sort_keys=True, default=str) \u2014 the exact byte string the canonical state sha256 digests, written to the named file by this act"
+  },
+  "gap_closed": "H-739 named on the sibling artefact (w31_forecast_staged.json) that its two sha256 values did not name the serialised files they digest, so a file-level re-check could not be re-run from the artefact alone. This artefact names them: the parent and mirror book-state files written by this act's bench (scratch_w33t4/mirror_floor45_parent_book.json, scratch_w33t4/mirror_floor45_mirror_book.json), each file's sha256 printed beside the canonical state sha it equals (verified equal in the same run).",
+  "method_cross_check": {
+   "inputs": "expectancy -0.124932, sigma 0.050115, n=153 (H-716 frozen)",
+   "recomputed_price": 0.01,
+   "h716_frozen_price": 0.01,
+   "matches": true
+  }
+ },
+ "verdict": "LANDED \u2014 ANTI-WIDE-FLOOR45's next-90 forecast FROZEN at 0.01 from its mirror bench under the H-632 formula (n=163, expectancy -0.132574, CI [-0.140296, -0.124852], sigma 0.0503), inputs recorded so the price reproduces to the digit including the serialised files the digests name; NO early grade",
+ "proof_closes_per_day_effect": 0,
+ "generated_ms": 1796581200468
+}
