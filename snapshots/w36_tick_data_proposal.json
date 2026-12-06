@@ -1,0 +1,37 @@
+{
+ "artefact": "w36_tick_data_proposal",
+ "hypothesis": "H-844",
+ "item": "Wave 36 item 12 \u2014 bought tick data proposal (Idea 47). PROPOSAL ONLY.",
+ "gap_1": {
+  "name": "No tick/BBO history before the desk's own recorders started",
+  "measured": "The BBO tape (tape/tape-*.jsonl) holds 5 daily files; costlab (H-157) at its latest run scored only part of the fleet: unscored closes are those before the tape's first snapshot (tape_coverage printed on costlab.json). Maker/fill gates that need historical BBO (H-327 lineage) cannot be run on any window before the recorders started.",
+  "tape_coverage": {
+   "first_ms": 1796193723416,
+   "last_ms": 1796592793596,
+   "snapshots": 5612,
+   "note": "the BBO recorder's tape; closes before its first snapshot are unscored by construction and counted, never dropped"
+  }
+ },
+ "gap_2": {
+  "name": "Deribit options chain history is accrual-bound at days, not the 90 days the parked acts need",
+  "measured": "tape/chain-*.jsonl* files banked: 5 (the desk's own chain recorder started 2026-12-02). W35 items 4/10 (Deribit put spreads H-812 lineage / expiry pin) are parked on this accrual; no act can hurry the desk's own recorder."
+ },
+ "exact_product": "Tardis.dev \u2014 historical tick data, Perpetuals + Options data plans (Bybit perpetuals tick trades + L2 book updates; Deribit options chains incl. expired strikes, full instrument lifecycle), Solo access tier (downloadable CSV), billed quarterly (12 months of history reach) as the minimum term that reaches back past the desk's recorder start. Per-exchange alternative printed for comparison: Tardis per-exchange feeds Bybit $50/mo and Deribit $50/mo (published Q1 2026 list).",
+ "price": {
+  "solo_perpetuals_usd_per_month": 700,
+  "solo_options_note": "Options plan priced on the same grid as Perpetuals (Academic $350 / Solo $700 / Professional $1,000 / Business $3,000 per month, tardis.dev grid checked 2026-11-05 by aperiodic.io's published comparison); per-exchange Bybit $50/mo + Deribit $50/mo per the published Q1 2026 per-exchange list (holysheep.cn buyer's guide).",
+  "sources": [
+   "https://aperiodic.io/compare/aperiodic-vs-tardis",
+   "https://www.holysheep.cn/articles/en-jiamishuju-api-yuefeiduibitardis-anjiaoyisuo-vs-da-2026-07-26-0002.html"
+  ],
+  "caveat": "Third-party published summaries of the vendor's grid, checked 2026-12-06. Pricing MUST be re-confirmed on tardis.dev's own order form before any purchase; the order form carries a $300 minimum and no refunds per the vendor's FAQ as summarised by the sources."
+ },
+ "what_it_would_unblock": [
+  "Costlab/fill-realism scoring of the pre-tape closes (gap 1) \u2014 the fill-realism lab (H-841) and slippage diary (H-843) gain a full-history window instead of a recorder-bound one.",
+  "The H-327 maker lineage: maker/fill gates re-runnable on historical BBO instead of modelled fills.",
+  "W35 items 4/10 Deribit acts: chain history at 90+ days immediately instead of ~85 more days of accrual (gap 2).",
+  "NOT unblocked: the Kalshi tape (Tardis does not carry Kalshi) and prediction price-history overlap \u2014 those gaps stay named and unfilled by this product."
+ ],
+ "purchase_made": false,
+ "verdict_line": "LANDED AS A PROPOSAL \u2014 NO PURCHASE MADE; the purchase needs the owner's word. NO PURCHASE MADE \u2014 OWNER'S WORD REQUIRED."
+}

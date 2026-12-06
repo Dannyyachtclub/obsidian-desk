@@ -1,0 +1,33 @@
+{
+ "artefact": "w36_weather_v2",
+ "hypothesis": "H-846",
+ "item": "Wave 36 item 14 \u2014 weather classifier v2 (Idea 49): add a choppy/range class",
+ "v1_rule_H488_control": "BTCUSDT hourly closes. VIOLENT: trailing-24h annualised realised vol >= 100% OR |24h move| >= 6%. TRENDING: |30d move| >= 15%. Else CALM. <720h prior history = unclassified.",
+ "v2_rule_frozen_H846": "Identical to v1 except a v1-CALM hour is reclassified CHOPPY when BOTH (a) trailing-24h efficiency ratio ER24 = |close_t - close_{t-24}| / sum|hourly close diffs, trailing 24h| < 0.15 AND (b) trailing-24h annualised realised vol >= 30%. True stillness stays CALM.",
+ "series": {
+  "source": "tape/deep/BTCUSDT.jsonl",
+  "points": 17520,
+  "from_ms": 1733162400000,
+  "to_ms": 1796230800000
+ },
+ "v1_counts": {
+  "unclassified": 720,
+  "CALM": 12501,
+  "VIOLENT": 630,
+  "TRENDING": 3669
+ },
+ "v2_counts": {
+  "unclassified": 720,
+  "CHOPPY": 2721,
+  "CALM": 9780,
+  "VIOLENT": 630,
+  "TRENDING": 3669
+ },
+ "reclassified_CALM_to_CHOPPY": 2721,
+ "choppy_hours_stats": {
+  "rv_ann_pct_mean": 44.24,
+  "er24_mean": 0.0732
+ },
+ "control_statement": "v1 (H-488) is KEPT as the control and remains the live stamp. v2 is built and back-applied only; no live stamp, book, or gate was changed in this act.",
+ "verdict_line": "LANDED \u2014 v2 built and back-applied to the full recorded BTC hourly tape; reclassification counts printed; v1 kept as control."
+}
