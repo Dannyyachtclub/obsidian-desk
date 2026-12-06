@@ -1,0 +1,1537 @@
+{
+ "artefact": "w35_anti_martingale_guard",
+ "hypothesis": "H-825",
+ "item": "Wave 35 item 16 \u2014 anti-martingale guard study (Idea 36)",
+ "rule": "N=3 frozen: after 3 consecutive losses (net_full<0), size multiplier 0.5 from the next close while streak>=3; any win resets; net_full==0 neither breaks nor extends; STUDY ONLY, no wiring",
+ "source": {
+  "file": "feature_foundry/closes_stamped.jsonl",
+  "closes": 28112,
+  "books": 209,
+  "span_days": 5.85,
+  "note": "the stamped closes ledger is deep, so the shallow balance_history defect that parked W35 items 13/14 does NOT bind here"
+ },
+ "totals": {
+  "books_with_episodes": 168,
+  "books_without_episodes": 41,
+  "episodes": 1767,
+  "halved_closes": 5867,
+  "recorded_net_of_halved": -220.1124,
+  "guard_net": -110.0562,
+  "pnl_delta_guard_minus_recorded": 110.0562
+ },
+ "books_with_episodes_table": [
+  {
+   "book": "T05-1",
+   "closes": 484,
+   "episodes": 42,
+   "halved_closes": 231,
+   "recorded_net_of_halved": -5.3877,
+   "guard_net": -2.6939,
+   "pnl_delta_guard_minus_recorded": 2.6939
+  },
+  {
+   "book": "T01-5",
+   "closes": 620,
+   "episodes": 51,
+   "halved_closes": 182,
+   "recorded_net_of_halved": -5.8663,
+   "guard_net": -2.9331,
+   "pnl_delta_guard_minus_recorded": 2.9331
+  },
+  {
+   "book": "SLOW",
+   "closes": 692,
+   "episodes": 58,
+   "halved_closes": 175,
+   "recorded_net_of_halved": -7.9705,
+   "guard_net": -3.9853,
+   "pnl_delta_guard_minus_recorded": 3.9853
+  },
+  {
+   "book": "CASCADE",
+   "closes": 443,
+   "episodes": 41,
+   "halved_closes": 146,
+   "recorded_net_of_halved": -4.8024,
+   "guard_net": -2.4012,
+   "pnl_delta_guard_minus_recorded": 2.4012
+  },
+  {
+   "book": "TRAIL",
+   "closes": 538,
+   "episodes": 53,
+   "halved_closes": 140,
+   "recorded_net_of_halved": -1.9085,
+   "guard_net": -0.9542,
+   "pnl_delta_guard_minus_recorded": 0.9542
+  },
+  {
+   "book": "POSITIONING",
+   "closes": 438,
+   "episodes": 27,
+   "halved_closes": 135,
+   "recorded_net_of_halved": -8.1219,
+   "guard_net": -4.061,
+   "pnl_delta_guard_minus_recorded": 4.061
+  },
+  {
+   "book": "ROUTER",
+   "closes": 609,
+   "episodes": 43,
+   "halved_closes": 133,
+   "recorded_net_of_halved": -5.6038,
+   "guard_net": -2.8019,
+   "pnl_delta_guard_minus_recorded": 2.8019
+  },
+  {
+   "book": "T01-6",
+   "closes": 579,
+   "episodes": 45,
+   "halved_closes": 123,
+   "recorded_net_of_halved": -3.2143,
+   "guard_net": -1.6071,
+   "pnl_delta_guard_minus_recorded": 1.6071
+  },
+  {
+   "book": "MOGATE",
+   "closes": 601,
+   "episodes": 43,
+   "halved_closes": 118,
+   "recorded_net_of_halved": -3.8718,
+   "guard_net": -1.9359,
+   "pnl_delta_guard_minus_recorded": 1.9359
+  },
+  {
+   "book": "MONKFUND",
+   "closes": 414,
+   "episodes": 27,
+   "halved_closes": 118,
+   "recorded_net_of_halved": -7.1844,
+   "guard_net": -3.5922,
+   "pnl_delta_guard_minus_recorded": 3.5922
+  },
+  {
+   "book": "RAW",
+   "closes": 565,
+   "episodes": 50,
+   "halved_closes": 114,
+   "recorded_net_of_halved": -2.0245,
+   "guard_net": -1.0122,
+   "pnl_delta_guard_minus_recorded": 1.0122
+  },
+  {
+   "book": "GEO",
+   "closes": 297,
+   "episodes": 31,
+   "halved_closes": 111,
+   "recorded_net_of_halved": -3.2205,
+   "guard_net": -1.6103,
+   "pnl_delta_guard_minus_recorded": 1.6103
+  },
+  {
+   "book": "T03-3",
+   "closes": 255,
+   "episodes": 22,
+   "halved_closes": 110,
+   "recorded_net_of_halved": -2.822,
+   "guard_net": -1.411,
+   "pnl_delta_guard_minus_recorded": 1.411
+  },
+  {
+   "book": "MARKETMAKER",
+   "closes": 94,
+   "episodes": 1,
+   "halved_closes": 91,
+   "recorded_net_of_halved": -4.3012,
+   "guard_net": -2.1506,
+   "pnl_delta_guard_minus_recorded": 2.1506
+  },
+  {
+   "book": "SEAT",
+   "closes": 922,
+   "episodes": 40,
+   "halved_closes": 90,
+   "recorded_net_of_halved": -1.3707,
+   "guard_net": -0.6853,
+   "pnl_delta_guard_minus_recorded": 0.6853
+  },
+  {
+   "book": "FUNDX",
+   "closes": 94,
+   "episodes": 5,
+   "halved_closes": 79,
+   "recorded_net_of_halved": -2.415,
+   "guard_net": -1.2075,
+   "pnl_delta_guard_minus_recorded": 1.2075
+  },
+  {
+   "book": "FADE",
+   "closes": 415,
+   "episodes": 31,
+   "halved_closes": 78,
+   "recorded_net_of_halved": -2.2103,
+   "guard_net": -1.1051,
+   "pnl_delta_guard_minus_recorded": 1.1051
+  },
+  {
+   "book": "CHOIR",
+   "closes": 328,
+   "episodes": 20,
+   "halved_closes": 76,
+   "recorded_net_of_halved": -6.8536,
+   "guard_net": -3.4268,
+   "pnl_delta_guard_minus_recorded": 3.4268
+  },
+  {
+   "book": "T06-7",
+   "closes": 299,
+   "episodes": 24,
+   "halved_closes": 76,
+   "recorded_net_of_halved": -2.7867,
+   "guard_net": -1.3934,
+   "pnl_delta_guard_minus_recorded": 1.3934
+  },
+  {
+   "book": "FADE1H",
+   "closes": 226,
+   "episodes": 17,
+   "halved_closes": 71,
+   "recorded_net_of_halved": -7.6448,
+   "guard_net": -3.8224,
+   "pnl_delta_guard_minus_recorded": 3.8224
+  },
+  {
+   "book": "T01-3",
+   "closes": 172,
+   "episodes": 14,
+   "halved_closes": 71,
+   "recorded_net_of_halved": -3.4583,
+   "guard_net": -1.7292,
+   "pnl_delta_guard_minus_recorded": 1.7292
+  },
+  {
+   "book": "T04-12",
+   "closes": 290,
+   "episodes": 21,
+   "halved_closes": 69,
+   "recorded_net_of_halved": -2.9391,
+   "guard_net": -1.4695,
+   "pnl_delta_guard_minus_recorded": 1.4695
+  },
+  {
+   "book": "COIN",
+   "closes": 358,
+   "episodes": 29,
+   "halved_closes": 67,
+   "recorded_net_of_halved": -1.1755,
+   "guard_net": -0.5878,
+   "pnl_delta_guard_minus_recorded": 0.5878
+  },
+  {
+   "book": "T01-1",
+   "closes": 303,
+   "episodes": 26,
+   "halved_closes": 64,
+   "recorded_net_of_halved": -1.7386,
+   "guard_net": -0.8693,
+   "pnl_delta_guard_minus_recorded": 0.8693
+  },
+  {
+   "book": "SCRATCH60",
+   "closes": 96,
+   "episodes": 8,
+   "halved_closes": 63,
+   "recorded_net_of_halved": -1.2674,
+   "guard_net": -0.6337,
+   "pnl_delta_guard_minus_recorded": 0.6337
+  },
+  {
+   "book": "T06-1",
+   "closes": 103,
+   "episodes": 9,
+   "halved_closes": 62,
+   "recorded_net_of_halved": -1.405,
+   "guard_net": -0.7025,
+   "pnl_delta_guard_minus_recorded": 0.7025
+  },
+  {
+   "book": "T04-2",
+   "closes": 428,
+   "episodes": 27,
+   "halved_closes": 61,
+   "recorded_net_of_halved": -1.8698,
+   "guard_net": -0.9349,
+   "pnl_delta_guard_minus_recorded": 0.9349
+  },
+  {
+   "book": "CBLEAD",
+   "closes": 228,
+   "episodes": 18,
+   "halved_closes": 58,
+   "recorded_net_of_halved": -2.487,
+   "guard_net": -1.2435,
+   "pnl_delta_guard_minus_recorded": 1.2435
+  },
+  {
+   "book": "BIGPRINTFOLLOW",
+   "closes": 334,
+   "episodes": 25,
+   "halved_closes": 57,
+   "recorded_net_of_halved": -1.1132,
+   "guard_net": -0.5566,
+   "pnl_delta_guard_minus_recorded": 0.5566
+  },
+  {
+   "book": "CARRYSTACK",
+   "closes": 225,
+   "episodes": 15,
+   "halved_closes": 57,
+   "recorded_net_of_halved": -0.8314,
+   "guard_net": -0.4157,
+   "pnl_delta_guard_minus_recorded": 0.4157
+  },
+  {
+   "book": "T03-8",
+   "closes": 167,
+   "episodes": 16,
+   "halved_closes": 56,
+   "recorded_net_of_halved": -1.0518,
+   "guard_net": -0.5259,
+   "pnl_delta_guard_minus_recorded": 0.5259
+  },
+  {
+   "book": "T01-4",
+   "closes": 160,
+   "episodes": 14,
+   "halved_closes": 52,
+   "recorded_net_of_halved": -1.9353,
+   "guard_net": -0.9677,
+   "pnl_delta_guard_minus_recorded": 0.9677
+  },
+  {
+   "book": "CALM",
+   "closes": 207,
+   "episodes": 18,
+   "halved_closes": 51,
+   "recorded_net_of_halved": -1.6046,
+   "guard_net": -0.8023,
+   "pnl_delta_guard_minus_recorded": 0.8023
+  },
+  {
+   "book": "T06-3",
+   "closes": 109,
+   "episodes": 9,
+   "halved_closes": 51,
+   "recorded_net_of_halved": -1.7483,
+   "guard_net": -0.8741,
+   "pnl_delta_guard_minus_recorded": 0.8741
+  },
+  {
+   "book": "WHALEFOLLOW",
+   "closes": 379,
+   "episodes": 24,
+   "halved_closes": 51,
+   "recorded_net_of_halved": -0.8266,
+   "guard_net": -0.4133,
+   "pnl_delta_guard_minus_recorded": 0.4133
+  },
+  {
+   "book": "TRENDDIP",
+   "closes": 148,
+   "episodes": 9,
+   "halved_closes": 50,
+   "recorded_net_of_halved": -7.5417,
+   "guard_net": -3.7709,
+   "pnl_delta_guard_minus_recorded": 3.7709
+  },
+  {
+   "book": "T04-7",
+   "closes": 96,
+   "episodes": 5,
+   "halved_closes": 49,
+   "recorded_net_of_halved": -2.3653,
+   "guard_net": -1.1826,
+   "pnl_delta_guard_minus_recorded": 1.1826
+  },
+  {
+   "book": "CURDLE",
+   "closes": 96,
+   "episodes": 11,
+   "halved_closes": 47,
+   "recorded_net_of_halved": -1.1704,
+   "guard_net": -0.5852,
+   "pnl_delta_guard_minus_recorded": 0.5852
+  },
+  {
+   "book": "T07-1",
+   "closes": 97,
+   "episodes": 8,
+   "halved_closes": 47,
+   "recorded_net_of_halved": -2.6106,
+   "guard_net": -1.3053,
+   "pnl_delta_guard_minus_recorded": 1.3053
+  },
+  {
+   "book": "CARRY",
+   "closes": 242,
+   "episodes": 23,
+   "halved_closes": 45,
+   "recorded_net_of_halved": -0.356,
+   "guard_net": -0.178,
+   "pnl_delta_guard_minus_recorded": 0.178
+  },
+  {
+   "book": "CAP",
+   "closes": 306,
+   "episodes": 21,
+   "halved_closes": 44,
+   "recorded_net_of_halved": -0.7283,
+   "guard_net": -0.3641,
+   "pnl_delta_guard_minus_recorded": 0.3641
+  },
+  {
+   "book": "T01-2",
+   "closes": 288,
+   "episodes": 16,
+   "halved_closes": 44,
+   "recorded_net_of_halved": -1.5263,
+   "guard_net": -0.7631,
+   "pnl_delta_guard_minus_recorded": 0.7631
+  },
+  {
+   "book": "T07-3",
+   "closes": 185,
+   "episodes": 14,
+   "halved_closes": 44,
+   "recorded_net_of_halved": -1.582,
+   "guard_net": -0.791,
+   "pnl_delta_guard_minus_recorded": 0.791
+  },
+  {
+   "book": "SPOTBASIS",
+   "closes": 68,
+   "episodes": 7,
+   "halved_closes": 43,
+   "recorded_net_of_halved": -6.4063,
+   "guard_net": -3.2031,
+   "pnl_delta_guard_minus_recorded": 3.2031
+  },
+  {
+   "book": "T03-5",
+   "closes": 176,
+   "episodes": 13,
+   "halved_closes": 43,
+   "recorded_net_of_halved": -1.2799,
+   "guard_net": -0.6399,
+   "pnl_delta_guard_minus_recorded": 0.6399
+  },
+  {
+   "book": "SCRATCH120",
+   "closes": 96,
+   "episodes": 9,
+   "halved_closes": 42,
+   "recorded_net_of_halved": -0.4315,
+   "guard_net": -0.2157,
+   "pnl_delta_guard_minus_recorded": 0.2157
+  },
+  {
+   "book": "REVERT",
+   "closes": 177,
+   "episodes": 15,
+   "halved_closes": 41,
+   "recorded_net_of_halved": -1.3912,
+   "guard_net": -0.6956,
+   "pnl_delta_guard_minus_recorded": 0.6956
+  },
+  {
+   "book": "SPOTCTRL",
+   "closes": 96,
+   "episodes": 6,
+   "halved_closes": 41,
+   "recorded_net_of_halved": -3.9886,
+   "guard_net": -1.9943,
+   "pnl_delta_guard_minus_recorded": 1.9943
+  },
+  {
+   "book": "FLIPX",
+   "closes": 94,
+   "episodes": 9,
+   "halved_closes": 40,
+   "recorded_net_of_halved": -2.3533,
+   "guard_net": -1.1767,
+   "pnl_delta_guard_minus_recorded": 1.1767
+  },
+  {
+   "book": "XVENUE",
+   "closes": 177,
+   "episodes": 13,
+   "halved_closes": 38,
+   "recorded_net_of_halved": -1.0115,
+   "guard_net": -0.5057,
+   "pnl_delta_guard_minus_recorded": 0.5057
+  },
+  {
+   "book": "T06-6",
+   "closes": 96,
+   "episodes": 8,
+   "halved_closes": 36,
+   "recorded_net_of_halved": -1.1648,
+   "guard_net": -0.5824,
+   "pnl_delta_guard_minus_recorded": 0.5824
+  },
+  {
+   "book": "T03-4",
+   "closes": 117,
+   "episodes": 11,
+   "halved_closes": 34,
+   "recorded_net_of_halved": -0.8281,
+   "guard_net": -0.4141,
+   "pnl_delta_guard_minus_recorded": 0.4141
+  },
+  {
+   "book": "SCRATCH300",
+   "closes": 99,
+   "episodes": 7,
+   "halved_closes": 33,
+   "recorded_net_of_halved": -1.0416,
+   "guard_net": -0.5208,
+   "pnl_delta_guard_minus_recorded": 0.5208
+  },
+  {
+   "book": "SPOTMOM",
+   "closes": 96,
+   "episodes": 7,
+   "halved_closes": 33,
+   "recorded_net_of_halved": -2.796,
+   "guard_net": -1.398,
+   "pnl_delta_guard_minus_recorded": 1.398
+  },
+  {
+   "book": "ANTIWIDE",
+   "closes": 92,
+   "episodes": 10,
+   "halved_closes": 32,
+   "recorded_net_of_halved": -0.3734,
+   "guard_net": -0.1867,
+   "pnl_delta_guard_minus_recorded": 0.1867
+  },
+  {
+   "book": "BASISX",
+   "closes": 700,
+   "episodes": 18,
+   "halved_closes": 32,
+   "recorded_net_of_halved": 0.455,
+   "guard_net": 0.2275,
+   "pnl_delta_guard_minus_recorded": -0.2275
+  },
+  {
+   "book": "T08-6",
+   "closes": 90,
+   "episodes": 6,
+   "halved_closes": 32,
+   "recorded_net_of_halved": -1.2758,
+   "guard_net": -0.6379,
+   "pnl_delta_guard_minus_recorded": 0.6379
+  },
+  {
+   "book": "LIQ",
+   "closes": 126,
+   "episodes": 8,
+   "halved_closes": 31,
+   "recorded_net_of_halved": -1.9951,
+   "guard_net": -0.9976,
+   "pnl_delta_guard_minus_recorded": 0.9976
+  },
+  {
+   "book": "T03-1",
+   "closes": 96,
+   "episodes": 10,
+   "halved_closes": 31,
+   "recorded_net_of_halved": -1.3381,
+   "guard_net": -0.6691,
+   "pnl_delta_guard_minus_recorded": 0.6691
+  },
+  {
+   "book": "T04-6",
+   "closes": 94,
+   "episodes": 10,
+   "halved_closes": 31,
+   "recorded_net_of_halved": -0.9076,
+   "guard_net": -0.4538,
+   "pnl_delta_guard_minus_recorded": 0.4538
+  },
+  {
+   "book": "REALGATE",
+   "closes": 96,
+   "episodes": 7,
+   "halved_closes": 30,
+   "recorded_net_of_halved": -1.4807,
+   "guard_net": -0.7404,
+   "pnl_delta_guard_minus_recorded": 0.7404
+  },
+  {
+   "book": "SQUEEZE",
+   "closes": 90,
+   "episodes": 8,
+   "halved_closes": 30,
+   "recorded_net_of_halved": -1.0696,
+   "guard_net": -0.5348,
+   "pnl_delta_guard_minus_recorded": 0.5348
+  },
+  {
+   "book": "T05-4",
+   "closes": 99,
+   "episodes": 8,
+   "halved_closes": 30,
+   "recorded_net_of_halved": -1.8912,
+   "guard_net": -0.9456,
+   "pnl_delta_guard_minus_recorded": 0.9456
+  },
+  {
+   "book": "T05-5",
+   "closes": 112,
+   "episodes": 7,
+   "halved_closes": 30,
+   "recorded_net_of_halved": -1.5917,
+   "guard_net": -0.7959,
+   "pnl_delta_guard_minus_recorded": 0.7959
+  },
+  {
+   "book": "T06-5",
+   "closes": 112,
+   "episodes": 8,
+   "halved_closes": 30,
+   "recorded_net_of_halved": -1.1067,
+   "guard_net": -0.5534,
+   "pnl_delta_guard_minus_recorded": 0.5534
+  },
+  {
+   "book": "T07-4",
+   "closes": 97,
+   "episodes": 10,
+   "halved_closes": 30,
+   "recorded_net_of_halved": -1.0888,
+   "guard_net": -0.5444,
+   "pnl_delta_guard_minus_recorded": 0.5444
+  },
+  {
+   "book": "THIN",
+   "closes": 96,
+   "episodes": 8,
+   "halved_closes": 30,
+   "recorded_net_of_halved": -1.4149,
+   "guard_net": -0.7075,
+   "pnl_delta_guard_minus_recorded": 0.7075
+  },
+  {
+   "book": "T04-13",
+   "closes": 96,
+   "episodes": 8,
+   "halved_closes": 29,
+   "recorded_net_of_halved": -1.3216,
+   "guard_net": -0.6608,
+   "pnl_delta_guard_minus_recorded": 0.6608
+  },
+  {
+   "book": "TGM4H",
+   "closes": 96,
+   "episodes": 10,
+   "halved_closes": 29,
+   "recorded_net_of_halved": -1.0741,
+   "guard_net": -0.5371,
+   "pnl_delta_guard_minus_recorded": 0.5371
+  },
+  {
+   "book": "T04-5",
+   "closes": 96,
+   "episodes": 6,
+   "halved_closes": 28,
+   "recorded_net_of_halved": -1.0519,
+   "guard_net": -0.5259,
+   "pnl_delta_guard_minus_recorded": 0.5259
+  },
+  {
+   "book": "T07-2",
+   "closes": 110,
+   "episodes": 11,
+   "halved_closes": 28,
+   "recorded_net_of_halved": -0.7804,
+   "guard_net": -0.3902,
+   "pnl_delta_guard_minus_recorded": 0.3902
+  },
+  {
+   "book": "INVEST",
+   "closes": 51,
+   "episodes": 4,
+   "halved_closes": 27,
+   "recorded_net_of_halved": -6.7861,
+   "guard_net": -3.393,
+   "pnl_delta_guard_minus_recorded": 3.393
+  },
+  {
+   "book": "REALOKX",
+   "closes": 104,
+   "episodes": 9,
+   "halved_closes": 27,
+   "recorded_net_of_halved": -0.9173,
+   "guard_net": -0.4586,
+   "pnl_delta_guard_minus_recorded": 0.4586
+  },
+  {
+   "book": "T06-2",
+   "closes": 125,
+   "episodes": 9,
+   "halved_closes": 27,
+   "recorded_net_of_halved": -0.99,
+   "guard_net": -0.495,
+   "pnl_delta_guard_minus_recorded": 0.495
+  },
+  {
+   "book": "T09-2",
+   "closes": 114,
+   "episodes": 5,
+   "halved_closes": 27,
+   "recorded_net_of_halved": -2.4726,
+   "guard_net": -1.2363,
+   "pnl_delta_guard_minus_recorded": 1.2363
+  },
+  {
+   "book": "TEMPSIZE",
+   "closes": 102,
+   "episodes": 8,
+   "halved_closes": 27,
+   "recorded_net_of_halved": -1.1054,
+   "guard_net": -0.5527,
+   "pnl_delta_guard_minus_recorded": 0.5527
+  },
+  {
+   "book": "LAG",
+   "closes": 95,
+   "episodes": 9,
+   "halved_closes": 26,
+   "recorded_net_of_halved": -0.7263,
+   "guard_net": -0.3632,
+   "pnl_delta_guard_minus_recorded": 0.3632
+  },
+  {
+   "book": "LIQRIDE",
+   "closes": 130,
+   "episodes": 11,
+   "halved_closes": 26,
+   "recorded_net_of_halved": -0.0771,
+   "guard_net": -0.0386,
+   "pnl_delta_guard_minus_recorded": 0.0386
+  },
+  {
+   "book": "ADV",
+   "closes": 134,
+   "episodes": 8,
+   "halved_closes": 25,
+   "recorded_net_of_halved": -0.9609,
+   "guard_net": -0.4804,
+   "pnl_delta_guard_minus_recorded": 0.4804
+  },
+  {
+   "book": "APPRENTICE",
+   "closes": 94,
+   "episodes": 7,
+   "halved_closes": 25,
+   "recorded_net_of_halved": -1.1656,
+   "guard_net": -0.5828,
+   "pnl_delta_guard_minus_recorded": 0.5828
+  },
+  {
+   "book": "GHOSTDEAD",
+   "closes": 94,
+   "episodes": 5,
+   "halved_closes": 25,
+   "recorded_net_of_halved": -1.8069,
+   "guard_net": -0.9034,
+   "pnl_delta_guard_minus_recorded": 0.9034
+  },
+  {
+   "book": "T03-9",
+   "closes": 81,
+   "episodes": 6,
+   "halved_closes": 25,
+   "recorded_net_of_halved": -1.7365,
+   "guard_net": -0.8682,
+   "pnl_delta_guard_minus_recorded": 0.8682
+  },
+  {
+   "book": "T05-6",
+   "closes": 96,
+   "episodes": 7,
+   "halved_closes": 25,
+   "recorded_net_of_halved": -1.1369,
+   "guard_net": -0.5684,
+   "pnl_delta_guard_minus_recorded": 0.5684
+  },
+  {
+   "book": "MAKER",
+   "closes": 99,
+   "episodes": 6,
+   "halved_closes": 24,
+   "recorded_net_of_halved": -1.1927,
+   "guard_net": -0.5964,
+   "pnl_delta_guard_minus_recorded": 0.5964
+  },
+  {
+   "book": "T03-10",
+   "closes": 87,
+   "episodes": 6,
+   "halved_closes": 24,
+   "recorded_net_of_halved": -1.9046,
+   "guard_net": -0.9523,
+   "pnl_delta_guard_minus_recorded": 0.9523
+  },
+  {
+   "book": "T03-2",
+   "closes": 96,
+   "episodes": 10,
+   "halved_closes": 24,
+   "recorded_net_of_halved": -0.4959,
+   "guard_net": -0.2479,
+   "pnl_delta_guard_minus_recorded": 0.2479
+  },
+  {
+   "book": "T04-1",
+   "closes": 124,
+   "episodes": 9,
+   "halved_closes": 24,
+   "recorded_net_of_halved": -0.719,
+   "guard_net": -0.3595,
+   "pnl_delta_guard_minus_recorded": 0.3595
+  },
+  {
+   "book": "TGMD",
+   "closes": 96,
+   "episodes": 10,
+   "halved_closes": 24,
+   "recorded_net_of_halved": -0.5093,
+   "guard_net": -0.2547,
+   "pnl_delta_guard_minus_recorded": 0.2547
+  },
+  {
+   "book": "ENSEMBLE",
+   "closes": 93,
+   "episodes": 8,
+   "halved_closes": 23,
+   "recorded_net_of_halved": -0.7652,
+   "guard_net": -0.3826,
+   "pnl_delta_guard_minus_recorded": 0.3826
+  },
+  {
+   "book": "GRAVEYARD",
+   "closes": 275,
+   "episodes": 15,
+   "halved_closes": 22,
+   "recorded_net_of_halved": 0.5199,
+   "guard_net": 0.26,
+   "pnl_delta_guard_minus_recorded": -0.26
+  },
+  {
+   "book": "T02-4",
+   "closes": 46,
+   "episodes": 3,
+   "halved_closes": 22,
+   "recorded_net_of_halved": -1.1011,
+   "guard_net": -0.5505,
+   "pnl_delta_guard_minus_recorded": 0.5505
+  },
+  {
+   "book": "T10-3",
+   "closes": 36,
+   "episodes": 4,
+   "halved_closes": 22,
+   "recorded_net_of_halved": -0.8635,
+   "guard_net": -0.4317,
+   "pnl_delta_guard_minus_recorded": 0.4317
+  },
+  {
+   "book": "MAKER2",
+   "closes": 118,
+   "episodes": 7,
+   "halved_closes": 21,
+   "recorded_net_of_halved": -0.612,
+   "guard_net": -0.306,
+   "pnl_delta_guard_minus_recorded": 0.306
+  },
+  {
+   "book": "T03-7",
+   "closes": 97,
+   "episodes": 8,
+   "halved_closes": 21,
+   "recorded_net_of_halved": -0.5734,
+   "guard_net": -0.2867,
+   "pnl_delta_guard_minus_recorded": 0.2867
+  },
+  {
+   "book": "T06-4",
+   "closes": 96,
+   "episodes": 10,
+   "halved_closes": 21,
+   "recorded_net_of_halved": -0.5443,
+   "guard_net": -0.2722,
+   "pnl_delta_guard_minus_recorded": 0.2722
+  },
+  {
+   "book": "T10-1",
+   "closes": 36,
+   "episodes": 3,
+   "halved_closes": 21,
+   "recorded_net_of_halved": -0.6691,
+   "guard_net": -0.3345,
+   "pnl_delta_guard_minus_recorded": 0.3345
+  },
+  {
+   "book": "FUNDDRIFT",
+   "closes": 86,
+   "episodes": 9,
+   "halved_closes": 19,
+   "recorded_net_of_halved": 0.0468,
+   "guard_net": 0.0234,
+   "pnl_delta_guard_minus_recorded": -0.0234
+  },
+  {
+   "book": "T06-8",
+   "closes": 96,
+   "episodes": 7,
+   "halved_closes": 19,
+   "recorded_net_of_halved": -0.4744,
+   "guard_net": -0.2372,
+   "pnl_delta_guard_minus_recorded": 0.2372
+  },
+  {
+   "book": "T04-11",
+   "closes": 137,
+   "episodes": 9,
+   "halved_closes": 18,
+   "recorded_net_of_halved": -0.1531,
+   "guard_net": -0.0766,
+   "pnl_delta_guard_minus_recorded": 0.0766
+  },
+  {
+   "book": "T08-1",
+   "closes": 36,
+   "episodes": 4,
+   "halved_closes": 18,
+   "recorded_net_of_halved": -0.3346,
+   "guard_net": -0.1673,
+   "pnl_delta_guard_minus_recorded": 0.1673
+  },
+  {
+   "book": "T08-3",
+   "closes": 36,
+   "episodes": 3,
+   "halved_closes": 18,
+   "recorded_net_of_halved": -0.6983,
+   "guard_net": -0.3491,
+   "pnl_delta_guard_minus_recorded": 0.3491
+  },
+  {
+   "book": "T09-1",
+   "closes": 48,
+   "episodes": 4,
+   "halved_closes": 18,
+   "recorded_net_of_halved": -0.7826,
+   "guard_net": -0.3913,
+   "pnl_delta_guard_minus_recorded": 0.3913
+  },
+  {
+   "book": "WHALEFADE",
+   "closes": 91,
+   "episodes": 9,
+   "halved_closes": 18,
+   "recorded_net_of_halved": -0.2201,
+   "guard_net": -0.11,
+   "pnl_delta_guard_minus_recorded": 0.11
+  },
+  {
+   "book": "ANTIFLEET",
+   "closes": 94,
+   "episodes": 7,
+   "halved_closes": 17,
+   "recorded_net_of_halved": -0.3306,
+   "guard_net": -0.1653,
+   "pnl_delta_guard_minus_recorded": 0.1653
+  },
+  {
+   "book": "T02-2",
+   "closes": 42,
+   "episodes": 4,
+   "halved_closes": 17,
+   "recorded_net_of_halved": -1.0319,
+   "guard_net": -0.5159,
+   "pnl_delta_guard_minus_recorded": 0.5159
+  },
+  {
+   "book": "T10-6",
+   "closes": 47,
+   "episodes": 6,
+   "halved_closes": 17,
+   "recorded_net_of_halved": -0.0792,
+   "guard_net": -0.0396,
+   "pnl_delta_guard_minus_recorded": 0.0396
+  },
+  {
+   "book": "BIGPRINTFADE",
+   "closes": 103,
+   "episodes": 6,
+   "halved_closes": 15,
+   "recorded_net_of_halved": -0.6467,
+   "guard_net": -0.3234,
+   "pnl_delta_guard_minus_recorded": 0.3234
+  },
+  {
+   "book": "DRIFT",
+   "closes": 93,
+   "episodes": 5,
+   "halved_closes": 15,
+   "recorded_net_of_halved": -0.5137,
+   "guard_net": -0.2568,
+   "pnl_delta_guard_minus_recorded": 0.2568
+  },
+  {
+   "book": "MAGNET",
+   "closes": 85,
+   "episodes": 7,
+   "halved_closes": 15,
+   "recorded_net_of_halved": -0.1627,
+   "guard_net": -0.0813,
+   "pnl_delta_guard_minus_recorded": 0.0813
+  },
+  {
+   "book": "MICROXVENUE",
+   "closes": 92,
+   "episodes": 5,
+   "halved_closes": 15,
+   "recorded_net_of_halved": -0.5384,
+   "guard_net": -0.2692,
+   "pnl_delta_guard_minus_recorded": 0.2692
+  },
+  {
+   "book": "PULSE",
+   "closes": 93,
+   "episodes": 5,
+   "halved_closes": 15,
+   "recorded_net_of_halved": -0.5137,
+   "guard_net": -0.2568,
+   "pnl_delta_guard_minus_recorded": 0.2568
+  },
+  {
+   "book": "T03-12",
+   "closes": 103,
+   "episodes": 5,
+   "halved_closes": 15,
+   "recorded_net_of_halved": -0.6758,
+   "guard_net": -0.3379,
+   "pnl_delta_guard_minus_recorded": 0.3379
+  },
+  {
+   "book": "T03-6",
+   "closes": 99,
+   "episodes": 6,
+   "halved_closes": 15,
+   "recorded_net_of_halved": -0.3245,
+   "guard_net": -0.1622,
+   "pnl_delta_guard_minus_recorded": 0.1622
+  },
+  {
+   "book": "T08-2",
+   "closes": 42,
+   "episodes": 4,
+   "halved_closes": 15,
+   "recorded_net_of_halved": -0.8346,
+   "guard_net": -0.4173,
+   "pnl_delta_guard_minus_recorded": 0.4173
+  },
+  {
+   "book": "T10-2",
+   "closes": 52,
+   "episodes": 4,
+   "halved_closes": 15,
+   "recorded_net_of_halved": -0.7395,
+   "guard_net": -0.3697,
+   "pnl_delta_guard_minus_recorded": 0.3697
+  },
+  {
+   "book": "FUNDX2",
+   "closes": 45,
+   "episodes": 4,
+   "halved_closes": 14,
+   "recorded_net_of_halved": -0.0197,
+   "guard_net": -0.0099,
+   "pnl_delta_guard_minus_recorded": 0.0099
+  },
+  {
+   "book": "T02-6",
+   "closes": 109,
+   "episodes": 8,
+   "halved_closes": 14,
+   "recorded_net_of_halved": -0.2081,
+   "guard_net": -0.1041,
+   "pnl_delta_guard_minus_recorded": 0.1041
+  },
+  {
+   "book": "T08-7",
+   "closes": 49,
+   "episodes": 4,
+   "halved_closes": 13,
+   "recorded_net_of_halved": -0.5049,
+   "guard_net": -0.2524,
+   "pnl_delta_guard_minus_recorded": 0.2524
+  },
+  {
+   "book": "T09-3",
+   "closes": 49,
+   "episodes": 4,
+   "halved_closes": 13,
+   "recorded_net_of_halved": -0.5131,
+   "guard_net": -0.2566,
+   "pnl_delta_guard_minus_recorded": 0.2566
+  },
+  {
+   "book": "T10-8",
+   "closes": 108,
+   "episodes": 8,
+   "halved_closes": 13,
+   "recorded_net_of_halved": 0.1926,
+   "guard_net": 0.0963,
+   "pnl_delta_guard_minus_recorded": -0.0963
+  },
+  {
+   "book": "T11-1",
+   "closes": 36,
+   "episodes": 4,
+   "halved_closes": 13,
+   "recorded_net_of_halved": -0.3225,
+   "guard_net": -0.1612,
+   "pnl_delta_guard_minus_recorded": 0.1612
+  },
+  {
+   "book": "T08-8",
+   "closes": 39,
+   "episodes": 3,
+   "halved_closes": 12,
+   "recorded_net_of_halved": -0.5794,
+   "guard_net": -0.2897,
+   "pnl_delta_guard_minus_recorded": 0.2897
+  },
+  {
+   "book": "T09-4",
+   "closes": 39,
+   "episodes": 3,
+   "halved_closes": 12,
+   "recorded_net_of_halved": -0.5959,
+   "guard_net": -0.2979,
+   "pnl_delta_guard_minus_recorded": 0.2979
+  },
+  {
+   "book": "GEO4HTRAIL",
+   "closes": 32,
+   "episodes": 1,
+   "halved_closes": 11,
+   "recorded_net_of_halved": -3.4041,
+   "guard_net": -1.7021,
+   "pnl_delta_guard_minus_recorded": 1.7021
+  },
+  {
+   "book": "T08-5",
+   "closes": 42,
+   "episodes": 4,
+   "halved_closes": 11,
+   "recorded_net_of_halved": -0.3096,
+   "guard_net": -0.1548,
+   "pnl_delta_guard_minus_recorded": 0.1548
+  },
+  {
+   "book": "T11-2",
+   "closes": 70,
+   "episodes": 6,
+   "halved_closes": 11,
+   "recorded_net_of_halved": 0.0125,
+   "guard_net": 0.0062,
+   "pnl_delta_guard_minus_recorded": -0.0062
+  },
+  {
+   "book": "T11-3",
+   "closes": 36,
+   "episodes": 3,
+   "halved_closes": 11,
+   "recorded_net_of_halved": -0.4881,
+   "guard_net": -0.2441,
+   "pnl_delta_guard_minus_recorded": 0.2441
+  },
+  {
+   "book": "FLOWETF",
+   "closes": 53,
+   "episodes": 5,
+   "halved_closes": 10,
+   "recorded_net_of_halved": -0.172,
+   "guard_net": -0.086,
+   "pnl_delta_guard_minus_recorded": 0.086
+  },
+  {
+   "book": "T02-1",
+   "closes": 39,
+   "episodes": 3,
+   "halved_closes": 10,
+   "recorded_net_of_halved": -0.6974,
+   "guard_net": -0.3487,
+   "pnl_delta_guard_minus_recorded": 0.3487
+  },
+  {
+   "book": "T10-7",
+   "closes": 52,
+   "episodes": 6,
+   "halved_closes": 10,
+   "recorded_net_of_halved": 0.1043,
+   "guard_net": 0.0522,
+   "pnl_delta_guard_minus_recorded": -0.0522
+  },
+  {
+   "book": "FUNDX3",
+   "closes": 46,
+   "episodes": 4,
+   "halved_closes": 9,
+   "recorded_net_of_halved": -0.0476,
+   "guard_net": -0.0238,
+   "pnl_delta_guard_minus_recorded": 0.0238
+  },
+  {
+   "book": "ORACLEPEPEFND",
+   "closes": 69,
+   "episodes": 5,
+   "halved_closes": 9,
+   "recorded_net_of_halved": -1.0476,
+   "guard_net": -0.5238,
+   "pnl_delta_guard_minus_recorded": 0.5238
+  },
+  {
+   "book": "T02-5",
+   "closes": 114,
+   "episodes": 4,
+   "halved_closes": 8,
+   "recorded_net_of_halved": -0.2214,
+   "guard_net": -0.1107,
+   "pnl_delta_guard_minus_recorded": 0.1107
+  },
+  {
+   "book": "T08-4",
+   "closes": 39,
+   "episodes": 4,
+   "halved_closes": 8,
+   "recorded_net_of_halved": -0.1877,
+   "guard_net": -0.0938,
+   "pnl_delta_guard_minus_recorded": 0.0938
+  },
+  {
+   "book": "T10-4",
+   "closes": 36,
+   "episodes": 3,
+   "halved_closes": 8,
+   "recorded_net_of_halved": -0.4668,
+   "guard_net": -0.2334,
+   "pnl_delta_guard_minus_recorded": 0.2334
+  },
+  {
+   "book": "ANTIWIDEFENCE50",
+   "closes": 10,
+   "episodes": 1,
+   "halved_closes": 7,
+   "recorded_net_of_halved": -0.8298,
+   "guard_net": -0.4149,
+   "pnl_delta_guard_minus_recorded": 0.4149
+  },
+  {
+   "book": "ANTIWIDEFLOOR45",
+   "closes": 10,
+   "episodes": 1,
+   "halved_closes": 7,
+   "recorded_net_of_halved": -0.959,
+   "guard_net": -0.4795,
+   "pnl_delta_guard_minus_recorded": 0.4795
+  },
+  {
+   "book": "ORACLEHYPEREV",
+   "closes": 71,
+   "episodes": 4,
+   "halved_closes": 7,
+   "recorded_net_of_halved": 1.0582,
+   "guard_net": 0.5291,
+   "pnl_delta_guard_minus_recorded": -0.5291
+  },
+  {
+   "book": "ORACLEHYPEREV4",
+   "closes": 73,
+   "episodes": 4,
+   "halved_closes": 7,
+   "recorded_net_of_halved": 0.9249,
+   "guard_net": 0.4624,
+   "pnl_delta_guard_minus_recorded": -0.4624
+  },
+  {
+   "book": "ORACLEXRPFND",
+   "closes": 62,
+   "episodes": 2,
+   "halved_closes": 7,
+   "recorded_net_of_halved": -0.6497,
+   "guard_net": -0.3249,
+   "pnl_delta_guard_minus_recorded": 0.3249
+  },
+  {
+   "book": "PILEUP",
+   "closes": 47,
+   "episodes": 6,
+   "halved_closes": 7,
+   "recorded_net_of_halved": 0.3328,
+   "guard_net": 0.1664,
+   "pnl_delta_guard_minus_recorded": -0.1664
+  },
+  {
+   "book": "T03-11",
+   "closes": 97,
+   "episodes": 5,
+   "halved_closes": 7,
+   "recorded_net_of_halved": 0.0595,
+   "guard_net": 0.0297,
+   "pnl_delta_guard_minus_recorded": -0.0297
+  },
+  {
+   "book": "ORACLEBTCFND",
+   "closes": 66,
+   "episodes": 4,
+   "halved_closes": 6,
+   "recorded_net_of_halved": 0.0487,
+   "guard_net": 0.0243,
+   "pnl_delta_guard_minus_recorded": -0.0243
+  },
+  {
+   "book": "ORACLEHYPELEAD",
+   "closes": 53,
+   "episodes": 3,
+   "halved_closes": 6,
+   "recorded_net_of_halved": 0.7034,
+   "guard_net": 0.3517,
+   "pnl_delta_guard_minus_recorded": -0.3517
+  },
+  {
+   "book": "T10-5",
+   "closes": 39,
+   "episodes": 4,
+   "halved_closes": 6,
+   "recorded_net_of_halved": 0.0697,
+   "guard_net": 0.0349,
+   "pnl_delta_guard_minus_recorded": -0.0349
+  },
+  {
+   "book": "T11-4",
+   "closes": 49,
+   "episodes": 4,
+   "halved_closes": 6,
+   "recorded_net_of_halved": 0.0994,
+   "guard_net": 0.0497,
+   "pnl_delta_guard_minus_recorded": -0.0497
+  },
+  {
+   "book": "ANTIRAW",
+   "closes": 32,
+   "episodes": 4,
+   "halved_closes": 4,
+   "recorded_net_of_halved": 0.3164,
+   "guard_net": 0.1582,
+   "pnl_delta_guard_minus_recorded": -0.1582
+  },
+  {
+   "book": "BASISXSMALL",
+   "closes": 389,
+   "episodes": 3,
+   "halved_closes": 4,
+   "recorded_net_of_halved": 0.0408,
+   "guard_net": 0.0204,
+   "pnl_delta_guard_minus_recorded": -0.0204
+  },
+  {
+   "book": "CARRYMAX",
+   "closes": 20,
+   "episodes": 2,
+   "halved_closes": 4,
+   "recorded_net_of_halved": -0.0257,
+   "guard_net": -0.0129,
+   "pnl_delta_guard_minus_recorded": 0.0129
+  },
+  {
+   "book": "FUNDTREND",
+   "closes": 52,
+   "episodes": 3,
+   "halved_closes": 4,
+   "recorded_net_of_halved": 0.2738,
+   "guard_net": 0.1369,
+   "pnl_delta_guard_minus_recorded": -0.1369
+  },
+  {
+   "book": "PREDATOR",
+   "closes": 80,
+   "episodes": 2,
+   "halved_closes": 4,
+   "recorded_net_of_halved": 0.1679,
+   "guard_net": 0.0839,
+   "pnl_delta_guard_minus_recorded": -0.0839
+  },
+  {
+   "book": "RVIV",
+   "closes": 31,
+   "episodes": 2,
+   "halved_closes": 4,
+   "recorded_net_of_halved": -0.039,
+   "guard_net": -0.0195,
+   "pnl_delta_guard_minus_recorded": 0.0195
+  },
+  {
+   "book": "SESSION",
+   "closes": 8,
+   "episodes": 1,
+   "halved_closes": 4,
+   "recorded_net_of_halved": -0.3997,
+   "guard_net": -0.1999,
+   "pnl_delta_guard_minus_recorded": 0.1999
+  },
+  {
+   "book": "SQUEEZE1H",
+   "closes": 16,
+   "episodes": 2,
+   "halved_closes": 4,
+   "recorded_net_of_halved": 0.4781,
+   "guard_net": 0.2391,
+   "pnl_delta_guard_minus_recorded": -0.2391
+  },
+  {
+   "book": "T02-3",
+   "closes": 31,
+   "episodes": 2,
+   "halved_closes": 4,
+   "recorded_net_of_halved": -0.028,
+   "guard_net": -0.014,
+   "pnl_delta_guard_minus_recorded": 0.014
+  },
+  {
+   "book": "ADVNOW",
+   "closes": 29,
+   "episodes": 2,
+   "halved_closes": 3,
+   "recorded_net_of_halved": 0.0491,
+   "guard_net": 0.0245,
+   "pnl_delta_guard_minus_recorded": -0.0245
+  },
+  {
+   "book": "ANTIBASISXWIDE",
+   "closes": 6,
+   "episodes": 1,
+   "halved_closes": 3,
+   "recorded_net_of_halved": -0.3084,
+   "guard_net": -0.1542,
+   "pnl_delta_guard_minus_recorded": 0.1542
+  },
+  {
+   "book": "BASKET",
+   "closes": 9,
+   "episodes": 1,
+   "halved_closes": 3,
+   "recorded_net_of_halved": 0.2867,
+   "guard_net": 0.1433,
+   "pnl_delta_guard_minus_recorded": -0.1433
+  },
+  {
+   "book": "LIQ2",
+   "closes": 19,
+   "episodes": 2,
+   "halved_closes": 3,
+   "recorded_net_of_halved": -0.1376,
+   "guard_net": -0.0688,
+   "pnl_delta_guard_minus_recorded": 0.0688
+  },
+  {
+   "book": "ORACLEANTREV",
+   "closes": 48,
+   "episodes": 3,
+   "halved_closes": 3,
+   "recorded_net_of_halved": 1.219,
+   "guard_net": 0.6095,
+   "pnl_delta_guard_minus_recorded": -0.6095
+  },
+  {
+   "book": "FEARGAUGE",
+   "closes": 15,
+   "episodes": 1,
+   "halved_closes": 2,
+   "recorded_net_of_halved": 0.0127,
+   "guard_net": 0.0064,
+   "pnl_delta_guard_minus_recorded": -0.0064
+  },
+  {
+   "book": "ORACLEANTFND",
+   "closes": 27,
+   "episodes": 1,
+   "halved_closes": 2,
+   "recorded_net_of_halved": 0.1229,
+   "guard_net": 0.0614,
+   "pnl_delta_guard_minus_recorded": -0.0614
+  },
+  {
+   "book": "BASISXMAKER",
+   "closes": 79,
+   "episodes": 1,
+   "halved_closes": 1,
+   "recorded_net_of_halved": 0.0142,
+   "guard_net": 0.0071,
+   "pnl_delta_guard_minus_recorded": -0.0071
+  },
+  {
+   "book": "BASISXWIDE",
+   "closes": 493,
+   "episodes": 1,
+   "halved_closes": 1,
+   "recorded_net_of_halved": 0.0249,
+   "guard_net": 0.0125,
+   "pnl_delta_guard_minus_recorded": -0.0125
+  },
+  {
+   "book": "MAKERWIDE",
+   "closes": 49,
+   "episodes": 1,
+   "halved_closes": 1,
+   "recorded_net_of_halved": 0.1923,
+   "guard_net": 0.0961,
+   "pnl_delta_guard_minus_recorded": -0.0961
+  },
+  {
+   "book": "TRENDUNIVERSE",
+   "closes": 4,
+   "episodes": 1,
+   "halved_closes": 1,
+   "recorded_net_of_halved": -0.5722,
+   "guard_net": -0.2861,
+   "pnl_delta_guard_minus_recorded": 0.2861
+  },
+  {
+   "book": "WIDESMALL",
+   "closes": 391,
+   "episodes": 1,
+   "halved_closes": 1,
+   "recorded_net_of_halved": 0.0249,
+   "guard_net": 0.0125,
+   "pnl_delta_guard_minus_recorded": -0.0125
+  },
+  {
+   "book": "WIDESTAGED",
+   "closes": 393,
+   "episodes": 1,
+   "halved_closes": 1,
+   "recorded_net_of_halved": 0.0249,
+   "guard_net": 0.0125,
+   "pnl_delta_guard_minus_recorded": -0.0125
+  }
+ ],
+ "verdict_line": "STUDY LANDED, NOTHING WIRED \u2014 on 28,112 stamped closes across 209 books over 5.9 days, the frozen N=3 halving guard would have fired in 1767 episodes across 168 books, halving 5867 closes whose recorded net was $-220.11; halved, those closes net $-110.06 \u2014 a PnL delta of $+110.06 (what halving would have SAVED on the halved closes, in-sample arithmetic on recorded closes, never a forecast). The full per-book table is on this artefact."
+}

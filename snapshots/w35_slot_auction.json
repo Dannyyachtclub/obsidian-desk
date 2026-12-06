@@ -1,0 +1,256 @@
+{
+ "artefact": "w35_slot_auction",
+ "hypothesis": "H-826",
+ "item": "Wave 35 item 17 \u2014 slot auction rule + dry-run (Idea 38)",
+ "rule": "frozen H-826: registered candidates first; higher measured proof closes/day (H-798/H-799 re-score) first; non-basis before basis at equal rate; ties by name; unmeasured rate = null, ranks below measured. NO deployment in this item.",
+ "note_distinct_from": "slot_auction.json (H-203) is intra-tick symbol contention inside the taker pair books \u2014 a different mechanism, untouched",
+ "queues_read": {
+  "slot_queue_generated_ms": 1796581186765,
+  "slot_queue_entries": 16,
+  "pit_queue": "evolution_pit_priority.json (H-664): 24 queued combinations, all ungated/unregistered \u2014 by the frozen rule they rank below every registered candidate and are not dry-run winners"
+ },
+ "fleet_at_dry_run": {
+  "active": 246,
+  "free": 21,
+  "cap": 267
+ },
+ "candidates": [
+  {
+   "book": "ANTI-WIDEFENCE50",
+   "registration": "H-557",
+   "status": "DEPLOYED (H-705, Wave 31)",
+   "class": "deployed-already",
+   "proof_closes_per_day_30d_ledger": null,
+   "note": null
+  },
+  {
+   "book": "ANTI-WIDE-FLOOR45",
+   "registration": "H-557",
+   "status": "DEPLOYED (H-744, Wave 33)",
+   "class": "deployed-already",
+   "proof_closes_per_day_30d_ledger": null,
+   "note": null
+  },
+  {
+   "book": "ANTI-BASISXWIDE",
+   "registration": "H-557",
+   "status": "DEPLOYED (H-771, Wave 34)",
+   "class": "deployed-already",
+   "proof_closes_per_day_30d_ledger": null,
+   "note": null
+  },
+  {
+   "book": "ANTI-WIDE-FLOOR35",
+   "registration": "H-557",
+   "status": "IN LINE \u2014 slot available (fleet 260 active / 7 free after H-744); deploys in queue order by the ordinary H-557 act under its own landing registration",
+   "class": "registered-awaiting-slot",
+   "proof_closes_per_day_30d_ledger": null,
+   "note": "candidate has no closes of its own; its rate is null by the frozen rule (parent closes are not the candidate's)"
+  },
+  {
+   "book": "ANTI-WIDESMALL",
+   "registration": "H-557",
+   "status": "IN LINE \u2014 slot available (fleet 260 active / 7 free after H-744); deploys in queue order by the ordinary H-557 act under its own landing registration",
+   "class": "registered-awaiting-slot",
+   "proof_closes_per_day_30d_ledger": null,
+   "note": "candidate has no closes of its own; its rate is null by the frozen rule (parent closes are not the candidate's)"
+  },
+  {
+   "book": "ANTI-WIDESTAGED",
+   "registration": "H-557",
+   "status": "IN LINE \u2014 slot available (fleet 260 active / 7 free after H-744); deploys in queue order by the ordinary H-557 act under its own landing registration",
+   "class": "registered-awaiting-slot",
+   "proof_closes_per_day_30d_ledger": null,
+   "note": "candidate has no closes of its own; its rate is null by the frozen rule (parent closes are not the candidate's)"
+  },
+  {
+   "book": "ANTI-BASISXSMALL",
+   "registration": "H-557",
+   "status": "IN LINE \u2014 slot available (fleet 260 active / 7 free after H-744); deploys in queue order by the ordinary H-557 act under its own landing registration",
+   "class": "registered-awaiting-slot",
+   "proof_closes_per_day_30d_ledger": null,
+   "note": "candidate has no closes of its own; its rate is null by the frozen rule (parent closes are not the candidate's)"
+  },
+  {
+   "book": "ANTI-BASISX",
+   "registration": "H-557",
+   "status": "IN LINE \u2014 slot available (fleet 260 active / 7 free after H-744); deploys in queue order by the ordinary H-557 act under its own landing registration",
+   "class": "registered-awaiting-slot",
+   "proof_closes_per_day_30d_ledger": null,
+   "note": "candidate has no closes of its own; its rate is null by the frozen rule (parent closes are not the candidate's)"
+  },
+  {
+   "book": "WORLD-FUNDZ",
+   "registration": "H-574",
+   "status": "GATE PASSED \u2014 IN LINE behind the H-557 twins (free slots 7 after H-744); deploys in queue order by its own act",
+   "class": "registered-awaiting-slot",
+   "proof_closes_per_day_30d_ledger": null,
+   "note": "candidate has no closes of its own; its rate is null by the frozen rule (parent closes are not the candidate's)"
+  },
+  {
+   "book": "BASISX-GATE",
+   "registration": "H-579",
+   "status": "PARKED \u2014 NO STREAMING PAIR FEED (hourly prints only); re-entry: streaming Gate pair feed + 30d banked pair tape + H-306 gate pass",
+   "class": "registered-awaiting-slot",
+   "proof_closes_per_day_30d_ledger": null,
+   "note": "candidate has no closes of its own; its rate is null by the frozen rule (parent closes are not the candidate's)"
+  },
+  {
+   "book": "BASISX-OKX",
+   "registration": "H-579",
+   "status": "PARKED \u2014 OKX tape stale (2026-12-03, 3 symbols), no live pair feed; re-entry: >=30d banked OKX pair tape + H-306 gate pass",
+   "class": "registered-awaiting-slot",
+   "proof_closes_per_day_30d_ledger": null,
+   "note": "candidate has no closes of its own; its rate is null by the frozen rule (parent closes are not the candidate's)"
+  },
+  {
+   "book": "CASCADE-ECHO",
+   "registration": "H-580",
+   "status": "PARKED \u2014 corpus banks no forward prices (0/40 priced paths); re-entry: >=40 complete cascade paths with banked forward prices, frozen gate runs unchanged",
+   "class": "registered-awaiting-slot",
+   "proof_closes_per_day_30d_ledger": null,
+   "note": "candidate has no closes of its own; its rate is null by the frozen rule (parent closes are not the candidate's)"
+  },
+  {
+   "book": "BETA-OVERLAY",
+   "registration": "H-581",
+   "status": "PARKED \u2014 lean history 2.86d < 30d bar; re-entry: >=30d lean history + >=20% fleet drawdown reduction at $150 cap",
+   "class": "registered-awaiting-slot",
+   "proof_closes_per_day_30d_ledger": null,
+   "note": "candidate has no closes of its own; its rate is null by the frozen rule (parent closes are not the candidate's)"
+  },
+  {
+   "book": "NEWLIST-WIDE",
+   "registration": "H-585",
+   "status": "PARKED \u2014 0/40 complete wide-fence paths banked on new-listing candidates; re-entry: >=40 complete paths banked -> frozen H-306 gate, then a free slot in queue order",
+   "class": "registered-awaiting-slot",
+   "proof_closes_per_day_30d_ledger": null,
+   "note": "candidate has no closes of its own; its rate is null by the frozen rule (parent closes are not the candidate's)"
+  },
+  {
+   "book": "EVENTVOL",
+   "registration": "H-588",
+   "status": "PARKED \u2014 2027 candidate, tape-first: chain bank 5 days of 90 required; re-entry: >=90d chain bank + >=4 events with pre-event snapshots -> gate design runs, then a free slot in queue order",
+   "class": "registered-awaiting-slot",
+   "proof_closes_per_day_30d_ledger": null,
+   "note": "candidate has no closes of its own; its rate is null by the frozen rule (parent closes are not the candidate's)"
+  },
+  {
+   "book": "ADV-NEWEST",
+   "registration": "H-589",
+   "status": "PARKED \u2014 adversary wallet awaiting a free H-455 slot in queue order; re-entry: slot reaches it -> permanent shadow deployment under H-589",
+   "class": "registered-awaiting-slot",
+   "proof_closes_per_day_30d_ledger": null,
+   "note": "candidate has no closes of its own; its rate is null by the frozen rule (parent closes are not the candidate's)"
+  }
+ ],
+ "dry_run_ranked_awaiting": [
+  {
+   "book": "ADV-NEWEST",
+   "registration": "H-589",
+   "status": "PARKED \u2014 adversary wallet awaiting a free H-455 slot in queue order; re-entry: slot reaches it -> permanent shadow deployment under H-589",
+   "class": "registered-awaiting-slot",
+   "proof_closes_per_day_30d_ledger": null,
+   "note": "candidate has no closes of its own; its rate is null by the frozen rule (parent closes are not the candidate's)"
+  },
+  {
+   "book": "BETA-OVERLAY",
+   "registration": "H-581",
+   "status": "PARKED \u2014 lean history 2.86d < 30d bar; re-entry: >=30d lean history + >=20% fleet drawdown reduction at $150 cap",
+   "class": "registered-awaiting-slot",
+   "proof_closes_per_day_30d_ledger": null,
+   "note": "candidate has no closes of its own; its rate is null by the frozen rule (parent closes are not the candidate's)"
+  },
+  {
+   "book": "CASCADE-ECHO",
+   "registration": "H-580",
+   "status": "PARKED \u2014 corpus banks no forward prices (0/40 priced paths); re-entry: >=40 complete cascade paths with banked forward prices, frozen gate runs unchanged",
+   "class": "registered-awaiting-slot",
+   "proof_closes_per_day_30d_ledger": null,
+   "note": "candidate has no closes of its own; its rate is null by the frozen rule (parent closes are not the candidate's)"
+  },
+  {
+   "book": "EVENTVOL",
+   "registration": "H-588",
+   "status": "PARKED \u2014 2027 candidate, tape-first: chain bank 5 days of 90 required; re-entry: >=90d chain bank + >=4 events with pre-event snapshots -> gate design runs, then a free slot in queue order",
+   "class": "registered-awaiting-slot",
+   "proof_closes_per_day_30d_ledger": null,
+   "note": "candidate has no closes of its own; its rate is null by the frozen rule (parent closes are not the candidate's)"
+  },
+  {
+   "book": "WORLD-FUNDZ",
+   "registration": "H-574",
+   "status": "GATE PASSED \u2014 IN LINE behind the H-557 twins (free slots 7 after H-744); deploys in queue order by its own act",
+   "class": "registered-awaiting-slot",
+   "proof_closes_per_day_30d_ledger": null,
+   "note": "candidate has no closes of its own; its rate is null by the frozen rule (parent closes are not the candidate's)"
+  },
+  {
+   "book": "ANTI-BASISX",
+   "registration": "H-557",
+   "status": "IN LINE \u2014 slot available (fleet 260 active / 7 free after H-744); deploys in queue order by the ordinary H-557 act under its own landing registration",
+   "class": "registered-awaiting-slot",
+   "proof_closes_per_day_30d_ledger": null,
+   "note": "candidate has no closes of its own; its rate is null by the frozen rule (parent closes are not the candidate's)"
+  },
+  {
+   "book": "ANTI-BASISXSMALL",
+   "registration": "H-557",
+   "status": "IN LINE \u2014 slot available (fleet 260 active / 7 free after H-744); deploys in queue order by the ordinary H-557 act under its own landing registration",
+   "class": "registered-awaiting-slot",
+   "proof_closes_per_day_30d_ledger": null,
+   "note": "candidate has no closes of its own; its rate is null by the frozen rule (parent closes are not the candidate's)"
+  },
+  {
+   "book": "ANTI-WIDE-FLOOR35",
+   "registration": "H-557",
+   "status": "IN LINE \u2014 slot available (fleet 260 active / 7 free after H-744); deploys in queue order by the ordinary H-557 act under its own landing registration",
+   "class": "registered-awaiting-slot",
+   "proof_closes_per_day_30d_ledger": null,
+   "note": "candidate has no closes of its own; its rate is null by the frozen rule (parent closes are not the candidate's)"
+  },
+  {
+   "book": "ANTI-WIDESMALL",
+   "registration": "H-557",
+   "status": "IN LINE \u2014 slot available (fleet 260 active / 7 free after H-744); deploys in queue order by the ordinary H-557 act under its own landing registration",
+   "class": "registered-awaiting-slot",
+   "proof_closes_per_day_30d_ledger": null,
+   "note": "candidate has no closes of its own; its rate is null by the frozen rule (parent closes are not the candidate's)"
+  },
+  {
+   "book": "ANTI-WIDESTAGED",
+   "registration": "H-557",
+   "status": "IN LINE \u2014 slot available (fleet 260 active / 7 free after H-744); deploys in queue order by the ordinary H-557 act under its own landing registration",
+   "class": "registered-awaiting-slot",
+   "proof_closes_per_day_30d_ledger": null,
+   "note": "candidate has no closes of its own; its rate is null by the frozen rule (parent closes are not the candidate's)"
+  },
+  {
+   "book": "BASISX-GATE",
+   "registration": "H-579",
+   "status": "PARKED \u2014 NO STREAMING PAIR FEED (hourly prints only); re-entry: streaming Gate pair feed + 30d banked pair tape + H-306 gate pass",
+   "class": "registered-awaiting-slot",
+   "proof_closes_per_day_30d_ledger": null,
+   "note": "candidate has no closes of its own; its rate is null by the frozen rule (parent closes are not the candidate's)"
+  },
+  {
+   "book": "BASISX-OKX",
+   "registration": "H-579",
+   "status": "PARKED \u2014 OKX tape stale (2026-12-03, 3 symbols), no live pair feed; re-entry: >=30d banked OKX pair tape + H-306 gate pass",
+   "class": "registered-awaiting-slot",
+   "proof_closes_per_day_30d_ledger": null,
+   "note": "candidate has no closes of its own; its rate is null by the frozen rule (parent closes are not the candidate's)"
+  },
+  {
+   "book": "NEWLIST-WIDE",
+   "registration": "H-585",
+   "status": "PARKED \u2014 0/40 complete wide-fence paths banked on new-listing candidates; re-entry: >=40 complete paths banked -> frozen H-306 gate, then a free slot in queue order",
+   "class": "registered-awaiting-slot",
+   "proof_closes_per_day_30d_ledger": null,
+   "note": "candidate has no closes of its own; its rate is null by the frozen rule (parent closes are not the candidate's)"
+  }
+ ],
+ "dry_run_winner_if_one_slot_freed": "ADV-NEWEST",
+ "fleet_unchanged": true,
+ "verdict_line": "RULE REGISTERED + DRY-RUN ONLY, NO DEPLOYMENT \u2014 applied to slot_queue.json exactly as it stands (16 entries, 13 registered-and-awaiting), the frozen auction order names ADV-NEWEST as the winner if exactly one slot freed; every awaiting candidate's own closes/day is null (a candidate's parent's closes are not its own), so the order fell through rate to the non-basis/basis and name tie-breaks exactly as registered. Fleet unchanged at 246 active / 21 free. No slot was filled."
+}
