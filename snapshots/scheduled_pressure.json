@@ -1,0 +1,62 @@
+{
+ "artefact": "scheduled_pressure",
+ "hypothesis": "H-625",
+ "one_number_context": "non-basis proven $/day = $0.00 (one_number.json trailing-30d $3.5826/day, all basis)",
+ "subfamilies": {
+  "token_unlocks": {
+   "source": "snapshots/unlocks.json (H-177)",
+   "events_in_file": 0,
+   "source_status": "No free unlock calendar is reachable from this server: DefiLlama's emissions API now charges for it (it answers 'paid plan only'), and the other calendars sit behind sign-up keys. Checked 2026-12-03.",
+   "gate_status": "PARKED - DATA SOURCE MISSING: the proof test needs at least 20 past unlocks with prices; the calendar file holds 0.",
+   "verdict": "PARKED \u2014 DATA SOURCE MISSING (DefiLlama paywalled; 0 events vs 20-event bar)",
+   "re_entry": "a free unlock calendar reachable from the server with >=20 past unlocks with prices"
+  },
+  "options_expiry_maxpain": {
+   "chain_files": [
+    "chain-2026-12-02.jsonl.gz",
+    "chain-2026-12-03.jsonl.gz",
+    "chain-2026-12-04.jsonl.gz",
+    "chain-2026-12-05.jsonl.gz",
+    "chain-2026-12-06.jsonl"
+   ],
+   "banked_days": 5,
+   "btc_expiries_in_latest_file": {
+    "2026-12-09T08:00:00+00:00": 522,
+    "2026-12-18T08:00:00+00:00": 936,
+    "2026-12-25T08:00:00+00:00": 1898,
+    "2027-09-24T08:00:00+00:00": 1742,
+    "2026-12-06T08:00:00+00:00": 848,
+    "2027-06-25T08:00:00+00:00": 1664,
+    "2026-12-11T08:00:00+00:00": 988,
+    "2027-01-29T08:00:00+00:00": 1976,
+    "2026-12-07T08:00:00+00:00": 1196,
+    "2027-03-26T08:00:00+00:00": 1586,
+    "2026-12-08T08:00:00+00:00": 1014,
+    "2027-02-26T08:00:00+00:00": 1300,
+    "2026-12-10T08:00:00+00:00": 158
+   },
+   "max_pain_nearest": {
+    "expiry": "2026-12-06T08:00:00+00:00",
+    "max_pain_strike": 51000.0,
+    "underlying_at_snapshot": 43216.74
+   },
+   "gate_bar": ">=12 distinct expiry dates banked",
+   "distinct_expiry_dates_in_latest_file": 13,
+   "verdict": "PARKED-ACCRUING \u2014 banked chain days 5; the daily snapshot names many expiries but only 5 banked days of history exist, so an expiry-effect gate cannot be read honestly yet",
+   "re_entry": ">=12 banked daily chain files spanning >=12 distinct expiry dates, then run the frozen expiry gate"
+  },
+  "etf_rebalances": {
+   "recorded_sources_found": [],
+   "verdict": "PARKED \u2014 DATA SOURCE MISSING (no recorded rebalance calendar/tape on the box)",
+   "re_entry": "a recorded rebalance calendar with >=20 past events lands on the box"
+  },
+  "earnings_tokenised_stocks": {
+   "recorded_sources_found": [],
+   "verdict": "PARKED \u2014 DATA SOURCE MISSING (no recorded earnings calendar on the box)",
+   "re_entry": "a recorded earnings calendar for tokenised stocks with >=20 past events lands on the box"
+  }
+ },
+ "fed_cpi": "already live per programme \u2014 NOT duplicated",
+ "proof_closes_per_day_effect": 0,
+ "generated_ms": 1796562410112
+}

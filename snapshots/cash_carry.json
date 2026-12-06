@@ -1,0 +1,133 @@
+{
+ "artefact": "cash_carry",
+ "hypothesis": "H-628",
+ "cost_model_frozen": "entry+exit 0.055% taker on BOTH legs (4 fee legs = 0.22% of notional per round trip) + 0.10%/yr drag; funding paid when rate<0, collected when rate>0",
+ "symbols_measured": 54,
+ "rows": [
+  {
+   "symbol": "SPXUSDT",
+   "prints": 200,
+   "banked_days": 33.2,
+   "gross_funding_pct": 0.811,
+   "net_pct_over_hold": 0.582,
+   "net_annualised_pct": 6.41,
+   "worst_30d_gross_pct": 0.29
+  },
+  {
+   "symbol": "GRASSUSDT",
+   "prints": 200,
+   "banked_days": 33.2,
+   "gross_funding_pct": 0.685,
+   "net_pct_over_hold": 0.456,
+   "net_annualised_pct": 5.02,
+   "worst_30d_gross_pct": 0.234
+  },
+  {
+   "symbol": "GALAUSDT",
+   "prints": 200,
+   "banked_days": 66.3,
+   "gross_funding_pct": 1.056,
+   "net_pct_over_hold": 0.817,
+   "net_annualised_pct": 4.5,
+   "worst_30d_gross_pct": 0.299
+  },
+  {
+   "symbol": "BTCUSDT",
+   "prints": 200,
+   "banked_days": 66.3,
+   "gross_funding_pct": 0.859,
+   "net_pct_over_hold": 0.621,
+   "net_annualised_pct": 3.42,
+   "worst_30d_gross_pct": 0.339
+  },
+  {
+   "symbol": "CRVUSDT",
+   "prints": 200,
+   "banked_days": 66.3,
+   "gross_funding_pct": 0.854,
+   "net_pct_over_hold": 0.615,
+   "net_annualised_pct": 3.39,
+   "worst_30d_gross_pct": 0.185
+  },
+  {
+   "symbol": "HYPEUSDT",
+   "prints": 200,
+   "banked_days": 66.3,
+   "gross_funding_pct": 0.836,
+   "net_pct_over_hold": 0.598,
+   "net_annualised_pct": 3.29,
+   "worst_30d_gross_pct": 0.283
+  },
+  {
+   "symbol": "STXUSDT",
+   "prints": 200,
+   "banked_days": 66.3,
+   "gross_funding_pct": 0.824,
+   "net_pct_over_hold": 0.586,
+   "net_annualised_pct": 3.22,
+   "worst_30d_gross_pct": 0.253
+  },
+  {
+   "symbol": "ALGOUSDT",
+   "prints": 200,
+   "banked_days": 66.3,
+   "gross_funding_pct": 0.667,
+   "net_pct_over_hold": 0.429,
+   "net_annualised_pct": 2.36,
+   "worst_30d_gross_pct": 0.221
+  },
+  {
+   "symbol": "ICPUSDT",
+   "prints": 200,
+   "banked_days": 66.3,
+   "gross_funding_pct": 0.668,
+   "net_pct_over_hold": 0.43,
+   "net_annualised_pct": 2.36,
+   "worst_30d_gross_pct": 0.124
+  },
+  {
+   "symbol": "APTUSDT",
+   "prints": 200,
+   "banked_days": 66.3,
+   "gross_funding_pct": 0.645,
+   "net_pct_over_hold": 0.406,
+   "net_annualised_pct": 2.24,
+   "worst_30d_gross_pct": 0.135
+  },
+  {
+   "symbol": "LTCUSDT",
+   "prints": 200,
+   "banked_days": 66.3,
+   "gross_funding_pct": 0.59,
+   "net_pct_over_hold": 0.352,
+   "net_annualised_pct": 1.94,
+   "worst_30d_gross_pct": 0.159
+  },
+  {
+   "symbol": "HBARUSDT",
+   "prints": 200,
+   "banked_days": 66.3,
+   "gross_funding_pct": 0.589,
+   "net_pct_over_hold": 0.351,
+   "net_annualised_pct": 1.93,
+   "worst_30d_gross_pct": 0.128
+  }
+ ],
+ "best_symbol": {
+  "symbol": "SPXUSDT",
+  "prints": 200,
+  "banked_days": 33.2,
+  "gross_funding_pct": 0.811,
+  "net_pct_over_hold": 0.582,
+  "net_annualised_pct": 6.41,
+  "worst_30d_gross_pct": 0.29
+ },
+ "max_banked_days": 66.3,
+ "gate_bar_frozen": "pooled net annualised >2% AND worst-30d net >=0 on >=180 banked days for at least one symbol",
+ "gate_days_leg": "NOT MET \u2014 deepest symbol banks 66.3 days vs 180",
+ "deployment": "NONE \u2014 gate bar not met (days leg); fleet status also binds: verdict service 264 active / 3 free of 267 cap while slot_queue.json reads 267/267 with a queue ahead (disagreement printed, not averaged); a future pass parks AT THE SLOT QUEUE in queue order",
+ "verdict": "PARKED-ACCRUING \u2014 carry measured honestly over the banked tape (best SPXUSDT net annualised 6.41% over 33.2 days) but the frozen 180-day leg fails, so no gate pass is claimed and no book deploys",
+ "re_entry": "funding bank reaches >=180 days for at least one symbol with pooled net annualised >2% and worst-30d net >=0; then deployment only via a free H-455 slot in slot-queue order",
+ "proof_closes_per_day_effect": 0,
+ "generated_ms": 1796562383981
+}

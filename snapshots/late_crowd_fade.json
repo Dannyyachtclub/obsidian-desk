@@ -1,0 +1,23 @@
+{
+ "artefact": "late_crowd_fade",
+ "hypothesis": "H-627",
+ "tape_records": 10294,
+ "events_by_type": {
+  "other": 8739,
+  "macro_print": 21,
+  "market_anomaly": 1534
+ },
+ "latency_census": {
+  "scored": 4780,
+  "late": 2994,
+  "late_share_pct": 62.6,
+  "rows_verdict_LATE": 7
+ },
+ "linkable_loud_events": 0,
+ "linkage_gap": "news_board.json publishes only aggregate latency labels; its underlying tape records carry no per-event (symbol, report_ts, price_at_report) triple joinable to the price tape, so the frozen >=40-linkable-loud-event bar cannot be met from recorded artefacts without inventing a join",
+ "gate_bar_frozen": ">=40 linkable loud events (reported move >=3%, symbol + report timestamp + recorded price at report)",
+ "verdict": "PARKED \u2014 LINKAGE GAP NAMED: feed lateness re-confirmed (2994 of 4780 scored tape records LATE, 62.6%) but zero honestly linkable loud events exist in the published artefacts",
+ "re_entry": "the news tape publishes per-event records with symbol, report timestamp and price-at-report (or an equivalent recorded join), yielding >=40 loud events; then run the frozen H-627 fade gate (fade vs follow, 60-min hold, 0.055% per leg)",
+ "proof_closes_per_day_effect": 0,
+ "generated_ms": 1796562383945
+}
