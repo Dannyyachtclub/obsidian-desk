@@ -1,0 +1,33 @@
+## Generation 11 boundary — 2026-12-06
+
+- Judge in force: calmar
+- Spawned (12):
+  - T10-1 (chase, take-profit 0.0090, stop 0.0030, move filter funding_calm) — child of T03-3; mutation: stop_step; bred under H-155
+  - T10-2 (chase, take-profit 0.0075, stop 0.0060, move filter funding_calm) — child of T02-1; mutation: filter_step; bred under H-155
+  - T10-3 (chase, take-profit 0.0090, stop 0.0030, move filter funding_calm) — child of T05-1; mutation: trail_toggle; bred under H-155
+  - T10-4 (chase, take-profit 0.0035, stop 0.0045, move filter flow_fade) — seeded book; control spawn (H-155)
+  - T10-5 (chase, take-profit 0.0040, stop 0.0030, move filter funding_calm) — child of T03-5; mutation: movecap_step; bred under H-155
+  - T10-6 (fade, take-profit 0.0075, stop 0.0030, move filter funding_calm) — child of T03-6; mutation: tp_step; bred under H-155
+  - T10-7 (chase, take-profit 0.0055, stop 0.0045) — league-boosted spawn
+  - T10-8 (fade, take-profit 0.0055, stop 0.0045) — league-boosted spawn
+  - T11-1 (chase, take-profit 0.0090, stop 0.0045, move filter funding_calm) — child of T03-3; mutation: trail_toggle; bred under H-155
+  - T11-2 (fade, take-profit 0.0075, stop 0.0060) — child of T02-1; mutation: mode_flip; bred under H-155
+  - T11-3 (chase, take-profit 0.0055, stop 0.0045) — league-boosted spawn
+  - T11-4 (fade, take-profit 0.0055, stop 0.0045) — league-boosted spawn
+- Breeding law (H-155, first generation 4): parents T03-3, T02-1, T05-1, T03-5, T03-6; pooled expectancy -$0.0071; spawn tax APPLIED — the generation spawned at half size; bred 2, control 0
+- Turned away at the deep gate (0):
+- League pick: CAP (backed by 15 books); boosted spawns: T10-7, T10-8, T11-3, T11-4
+- Culled (12):
+  - T08-1: 36 closes, -$0.0204 a trade — lowest on the calmar judge at the boundary
+  - T08-2: 42 closes, -$0.0329 a trade — lowest on the calmar judge at the boundary
+  - T08-3: 36 closes, -$0.0290 a trade — lowest on the calmar judge at the boundary
+  - T08-4: 39 closes, -$0.0236 a trade — lowest on the calmar judge at the boundary
+  - T08-5: 42 closes, -$0.0172 a trade — lowest on the calmar judge at the boundary
+  - T08-6: 90 closes, -$0.0159 a trade — lowest on the calmar judge at the boundary
+  - T08-7: 49 closes, -$0.0195 a trade — lowest on the calmar judge at the boundary
+  - T08-8: 39 closes, -$0.0225 a trade — lowest on the calmar judge at the boundary
+  - T09-1: 48 closes, -$0.0265 a trade — lowest on the calmar judge at the boundary
+  - T09-2: 114 closes, -$0.0225 a trade — lowest on the calmar judge at the boundary
+  - T09-3: 49 closes, -$0.0206 a trade — lowest on the calmar judge at the boundary
+  - T09-4: 39 closes, -$0.0242 a trade — lowest on the calmar judge at the boundary
+
