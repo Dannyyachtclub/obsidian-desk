@@ -1,0 +1,47 @@
+{
+ "artefact": "w36_recorder_wiring",
+ "hypothesis": "H-834",
+ "item": "Wave 36 item 4 \u2014 recorder-wiring act (ETF-flow H-47 + on-chain H-48)",
+ "root_cause_measured": "The recorders were never unwired at the timer layer: obsidian-etf.timer (daily 23:30 UTC) and obsidian-onchain.timer (daily 23:45 UTC) ran and banked+committed rows (journal + git commits on record, e.g. 'etf flows through 2026-12-04'). The banked files were then DELETED from the repo checkout by the live push path: push_feeds.sh (obsidian-push.service, ~45s cadence) rsyncs the allowlist-only staging tree over repo/ with rsync --delete, and snapshots/etf_flows.jsonl + snapshots/onchain.jsonl were not in the export allowlist. Deletion commits on record: 1a9507b50 (onchain.jsonl, 403 rows) and 22ddd27c9 (etf_flows.jsonl, 14 rows), both 'Obsidian Desk \u2014 display refresh' 2026-12-05.",
+ "fix_landed": "Both series files allowlisted in BOTH export_display.py copies (engine root + repo-system/code, backups *.bak-w36t1-20261206, AST-verified) BEFORE any new write; both recorders then run once through their own systemd services; banked files verified present in repo/ AND in staging-display after at least one full push cycle; export_display --check OK (537 staging files). The series are public-source data (Farside / CoinMetrics community) already present in the public repo's own git history.",
+ "etf_recorder": {
+  "recorder": "etf_flows.py (H-47)",
+  "service": "obsidian-etf.service / timer daily 23:30 UTC",
+  "source": "farside.co.uk (US spot ETF daily flows table)",
+  "banked_rows": 13,
+  "first_date": "2026-11-17",
+  "last_date": "2026-12-04",
+  "rows_with_btc_net": 13
+ },
+ "onchain_recorder": {
+  "recorder": "onchain.py (H-48)",
+  "service": "obsidian-onchain.service / timer daily 23:45 UTC",
+  "source": "coinmetrics-community (flash, publication-lagged)",
+  "banked_rows": 404,
+  "first_date": "2025-10-28",
+  "last_date": "2026-12-05",
+  "rows_with_btc_net": 404
+ },
+ "banking_honesty": "Banked history is each recorder's own first-run backfill, first-seen at banking time (2026-12-06 21:23 UTC) \u2014 the ETF table Farside currently publishes (13 rows) and the CoinMetrics community series from 2025-10-28 (404 rows). These are NOT values the desk saw on those days; the W35 items 8/9 gates remain parked on their own bars and are not re-run by this act.",
+ "books_armed_state_honest": {
+  "FLOWETF": {
+   "balance": "100.2908860354774181432706162",
+   "wins": 25,
+   "losses": 28,
+   "closes": 53,
+   "open_positions": 1,
+   "armed_in_running_engine": false,
+   "note": "The running engine reads etf_flows.jsonl only at startup; its in-memory series is empty (file absent at its last start), so FLOWETF is DISARMED in the running engine. It arms at the next engine start under its own rule (needs >=10 recorded days: 13 now banked) \u2014 no restart was taken for this item."
+  },
+  "ONCHAIN": {
+   "balance": "99.97958789261549149650380237",
+   "wins": 1,
+   "losses": 1,
+   "closes": 2,
+   "open_positions": 0,
+   "armed_in_running_engine": false,
+   "note": "Same startup-only read: ONCHAIN is DISARMED in the running engine (empty in-memory series). It arms at the next engine start (needs >=31 recorded days for its z-score: 404 now banked) \u2014 no restart was taken for this item."
+  }
+ },
+ "verdict_line": "LANDED \u2014 root cause measured (push-path rsync --delete of two non-allowlisted series files), fix allowlisted in both export copies before first write, both recorders banked through their own services and verified surviving a full push cycle. FLOWETF and ONCHAIN are printed DISARMED in the running engine until its next start; their ledgers stand at FLOWETF $100.2991 (53 closes) / ONCHAIN $99.9796 (2 closes)."
+}

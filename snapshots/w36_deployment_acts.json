@@ -1,0 +1,41 @@
+{
+ "artefact": "w36_deployment_acts",
+ "hypotheses": [
+  "H-831",
+  "H-832",
+  "H-833"
+ ],
+ "item": "Wave 36 items 1-3 \u2014 deployment acts for the three replay gate passes",
+ "acts": [
+  {
+   "item": 1,
+   "hypothesis": "H-831",
+   "book": "BASISX-XPERP",
+   "gate": "H-787 PASS +$0.0111/trade (n=6,314, mc_p 0.0)",
+   "verdict": "PARKED",
+   "blocking_fact": "No live wiring exists and none can be benched in this act: the mechanism is perp-vs-perp (Gate perp vs Bybit perp hourly closes, replayed by gate_check.replay_basisx_features over tape/gatedeep + tape/deep). engine.py's only basis pair core (_basisx_core) trades a spot/perp pair on Bybit prices; it cannot express a perp-vs-perp pair. The live Gate perp price exists only as an unbanked in-memory last-tick in VENUE_PRICES (fetch_venue_prices sweep) \u2014 there is no banked live Gate series, no cross-venue pair state, and no hourly sampling of the Gate leg in the tick loop, so a live book's bench cannot reproduce the H-787 gate identity (n=6,314, net +$70.1296) from live wiring.",
+   "re_entry": "A separately registered live-core build: a cross-venue pair core sampling VENUE_PRICES on the hour for the Gate leg and engine prices for the Bybit leg, benched to identity against snapshots/gate/BASISX-XPERP.json on the recorded tapes; then the H-705 deployment act (one verified restart, live ledger) under a fresh registration."
+  },
+  {
+   "item": 2,
+   "hypothesis": "H-832",
+   "book": "FUNDTERM",
+   "gate": "H-809 PASS +$0.0606/trade (n=240, mc_p 0.0)",
+   "verdict": "PARKED",
+   "blocking_fact": "No live dated-futures feed exists in the engine: the H-809 slope needs two live dated expiries per symbol plus the perp leg, hourly. tape/datedfut is a recorder archive (last banked 2026-12-05 19:21 UTC) that the tick loop never reads, and no engine code path fetches live dated-contract prices; carry_board.py reads the archive for a board and trades nothing. With no live legs, no wiring can be benched against the H-809 gate identity (n=240, net +$14.5443).",
+   "re_entry": "A separately registered live-feed build: a dated-futures recorder wired into the tick loop (near+far expiry closes per symbol, banked live), a slope book benched to identity against snapshots/gate/FUNDTERM.json; then the H-705 deployment act under a fresh registration."
+  },
+  {
+   "item": 3,
+   "hypothesis": "H-833",
+   "book": "BASISX-GATE-REC",
+   "gate": "H-786 PASS +$0.0263/trade (n=898, mc_p 0.0)",
+   "verdict": "PARKED",
+   "basis_adjacent": "1 of 4 in Wave 36 (a deployment of an existing gate pass, not new breeding)",
+   "blocking_fact": "The book's spot leg is Gate spot. engine.py carries NO live Gate spot feed anywhere in its tick loop: VENUE_PRICES/fetch_venue_prices and the price fallback chain read Gate FUTURES tickers only, and tape/gatespotdeep is a recorder archive the tick loop never reads. The shared _basisx_core is fed Bybit spot/perp prices, so wiring this book on Bybit prices would trade a different mechanism than the one H-786 gated (Gate recorder tape, 6 symbols) \u2014 its bench could not reproduce the gate identity (n=898, net +$23.6586) as the same book.",
+   "re_entry": "A separately registered live-feed build: Gate spot tickers wired into the venue sweep and banked, the book benched to identity against snapshots/gate/BASISX-GATE-REC.json on the recorder tapes; then the H-705 deployment act under a fresh registration."
+  }
+ ],
+ "fleet_effect": "No book deployed; fleet unchanged. No engine restart was taken in this tranche \u2014 with all three acts parked on unbenchable wiring, the H-705 restart condition never arose.",
+ "verdict_line": "All three deployment acts PARKED with measured blocking facts: each candidate was gated on recorded hourly tape by replay machinery, and none has a live core or a complete live feed in engine.py. Deployment remains owed; the re-entry for each is a registered live-core/live-feed build benched to its gate identity, then the H-705 act."
+}
