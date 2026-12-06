@@ -1,0 +1,28 @@
+{
+ "artefact": "ruin_probability",
+ "hypothesis": "H-639",
+ "one_number_context": "non-basis proven $/day = $0.00 (one_number.json trailing-30d $3.5826/day, all basis)",
+ "method": "Empirical bootstrap, frozen: 10,000 simulated 90-day futures (seed 28); each day drawn with replacement from the recorded Calgary-day totals of all ledger-covered closes; ruin = running cumulative sum <= -equity within the 90 days.",
+ "recorded_days": 3,
+ "day_span": [
+  "2026-12-04",
+  "2026-12-06"
+ ],
+ "closes_counted": 4600,
+ "covered_books": 72,
+ "starting_equity_covered_books": -37076.9617,
+ "ruin_probability_90d": 1.0,
+ "ruined_paths": 10000,
+ "paths": 10000,
+ "terminal_cum_pnl_median": -42.5278,
+ "terminal_cum_pnl_p5": -44148.7359,
+ "day_total_mean": -14731.3504,
+ "day_total_min": -44148.7359,
+ "day_total_max": -2.7876,
+ "cadence_frozen": "monthly",
+ "next_due": "2027-01-06",
+ "limits": "Only ledger-covered books are in scope (engine shadow books without ledger files are EXCLUDED); recorded days are few and era-bound; iid resampling ignores regime change, correlation shifts and book births/deaths; ruin means the covered books' combined recorded equity, not the whole desk's paper capital.",
+ "verdict": "LANDED: P(ruin within 90 days) = 1.0 from 3 recorded Calgary days across 72 covered books (equity $-37076.96)",
+ "proof_closes_per_day_effect": 0,
+ "generated_ms": 1796563549458
+}

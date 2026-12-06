@@ -1,0 +1,49 @@
+{
+ "artefact": "succession_plan",
+ "hypothesis": "H-638",
+ "one_number_context": "non-basis proven $/day = $0.00 (one_number.json trailing-30d $3.5826/day, all basis)",
+ "assumption": "The basis gap dies within 18 months (by 2028-06). Stated as an assumption, never a forecast.",
+ "basis_now": {
+  "mechanism": "basis (spot/perp gap convergence)",
+  "books": [
+   "BASISX",
+   "BASISXSMALL",
+   "BASISXWIDE",
+   "WIDE-FLOOR35",
+   "WIDE-FLOOR45",
+   "WIDEFENCE50",
+   "WIDESMALL",
+   "WIDESTAGED",
+   "SEAT (basis segment)"
+  ],
+  "proven_dollars_per_day_30d": 3.5826,
+  "closes_30d": 2785,
+  "net_30d": 107.4772
+ },
+ "discovery_now": {
+  "live_nonbasis_books_accruing": 255,
+  "combined_recorded_balance_nonbasis_live": -18374.9021,
+  "nonbasis_board_rows": 13,
+  "best_nonbasis_board_row": {
+   "book": "PMK-JOIN",
+   "status": "NEAR-PROVEN",
+   "reason": "FORWARD verdict",
+   "mechanism": "prediction market making",
+   "source": "fleet_books_ledgers",
+   "closes_30d": 71,
+   "net_30d": 45.7241,
+   "dollars_per_day": 1.5241,
+   "dollars_per_day_per_100_at_risk": 1.5241,
+   "expectancy": 0.644001,
+   "ci_lo": 0.558112,
+   "ci_hi": 0.729889,
+   "closes_all": 71
+  }
+ },
+ "funding_rule_frozen_in_plan": "While basis proven $/day (trailing-30d) is positive, discovery is funded first: new non-basis books take slot priority over any new basis clone. If basis proven $/day falls to $0 or below on a trailing-30d read, the succession trigger fires: basis clones freeze, and the best non-basis FORWARD book by recorded expectancy becomes the seat challenger under the standing 90-close law. THIS IS A PLAN, NOT ENACTED LAW \u2014 enacting it is an owner decision (routed via owner_agenda.json, H-641).",
+ "succession_trigger": "basis proven $/day trailing-30d <= 0",
+ "challenger_rule": "best non-basis FORWARD book by recorded expectancy, judged under the standing 90-close law",
+ "verdict": "LANDED as measured plan artefact: basis proven $3.5826/day is the desk's only proven income; 255 live non-basis books accrue toward a successor; the funding rule and trigger are frozen in the plan's terms for the owner to enact or refuse",
+ "proof_closes_per_day_effect": 0,
+ "generated_ms": 1796563549458
+}
