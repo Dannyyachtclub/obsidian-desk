@@ -1,0 +1,57 @@
+{
+ "artefact": "w31_mirror_landing",
+ "hypothesis": "H-705",
+ "one_number_context": "non-basis proven $/day = $0 (one_number.json trailing-30d $5.7043/day, all basis)",
+ "book": "ANTI-WIDEFENCE50",
+ "registration": "H-557 (twin institution); deployment act H-678 queue position 1; bench precondition H-699",
+ "landed_diff": {
+  "engine_py": "8 patch points: (1) _basisx_core signature gains mirror=False and (2) the entry-side derivation reads it \u2014 H-699's exact benched 2 lines; (3) new _antiwidefence50_update (WIDEFENCE50's caller settings entry_floor_bps=50.0, slot_auction=True, auction_label='ANTI-WIDEFENCE50', accrue_dist=False, plus mirror=True); (4) tick-loop call site beside _widefence50_update; (5) wallet-row tuple gains ('antiwidefence50', 'ANTI-WIDEFENCE50'); (6) unrealised-pnl name tuple + key map entry; (7) dd-brake name set; engine v1.68",
+  "book_tags_py": "BASIS_PAIRS gains 'ANTI-WIDEFENCE50'",
+  "backups": [
+   "engine.py.bak-pre-w31t2-20261206",
+   "book_tags.py.bak-pre-w31t2-20261206",
+   "scratch_w31t2/state.json.bak-pre-w31t2"
+  ],
+  "py_compile": "engine.py and book_tags.py both rc 0 after patching"
+ },
+ "landing_bench_on_landed_code": {
+  "method": "the LANDED _basisx_core extracted from the patched engine.py and driven through the H-699 bench tape window (1,791 ticks, <= the bench's own last tick 1796571307388)",
+  "mirror_off_state_sha256": "400bdd6028b11b5a847db5595ac932691366bc41664bb027732460553f6994f7",
+  "expected_bench_parent_sha256": "400bdd6028b11b5a847db5595ac932691366bc41664bb027732460553f6994f7",
+  "off_matches_bench": true,
+  "mirror_on_state_sha256": "6d0e80b7fff08553ba74d86cfc2d265b78765b157c1ebed3792c1574b07149cc",
+  "expected_bench_mirror_sha256": "6d0e80b7fff08553ba74d86cfc2d265b78765b157c1ebed3792c1574b07149cc",
+  "on_matches_bench": true,
+  "entries": 157,
+  "closes": 153,
+  "side_reversed": 157,
+  "verdict": "PASS \u2014 the landed code reproduces the bench to the digit on both paths"
+ },
+ "rollback": {
+  "rehearsal": "backup engine.py copied to scratch_w31t2/rollback_rehearsal_engine.py and py_compile-verified BEFORE the live restart (rc 0); the rollback act itself is: restore engine.py.bak-pre-w31t2-20261206 (+ book_tags backup) and restart \u2014 not needed, the landing verified",
+  "executed": false
+ },
+ "restart": {
+  "service": "obsidian-engine (systemctl restart, ONE restart)",
+  "active_after": true,
+  "seat_balance_before": "107.9364167653370029891033849",
+  "seat_balance_after": "107.9364167653370029891033849",
+  "seat_continuity": "IDENTICAL across the restart \u2014 no seat trade landed inside the restart window, so there is no window move to attribute",
+  "auditor_after": {
+   "ok": true,
+   "checked": 21024,
+   "mismatches": 0
+  }
+ },
+ "deployment": {
+  "state_key": "antiwidefence50",
+  "balance_at_birth": "100",
+  "pairs_at_birth": 0,
+  "ledger_closes_at_birth": 0,
+  "judged": "from zero under the standard 90-close law (90 fresh closes, whole 95% CI above zero); no inherited discount claimed or applied; proof-or-die, DD brake and kill date (first-seen + 90 days) under the ordinary law",
+  "fleet": "deployed first in queue order; fleet count moves 259 -> 260 active / 7 free on the verdict service's next republication"
+ },
+ "verdict": "LANDED + DEPLOYED \u2014 mirror parameter live in the shared core (parent path bit-identical), ANTI-WIDEFENCE50 accruing from zero",
+ "proof_closes_per_day_effect": 0,
+ "generated_ms": 1796572388480
+}
