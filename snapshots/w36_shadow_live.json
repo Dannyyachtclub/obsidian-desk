@@ -1,0 +1,125 @@
+{
+ "artefact": "w36_shadow_live",
+ "hypothesis": "H-850",
+ "item": "Wave 36 item 17 \u2014 shadow-live mode (Idea 52). PREPARATION ONLY \u2014 simulator on live public feeds, zero money, no keys, no order sent to any venue.",
+ "simulator_rule": "Standalone scratch simulator: reads ONLY public unauthenticated endpoints (Kraken public Ticker; Hyperliquid public info API incl. l2Book). Fires WIDE-shaped test pairs (spot buy $15 at Kraken ask + perp short $15 at Hyperliquid bid) for each coin listed on both venues, fills at the public book's own bid/ask at fire time. Nothing is signed; nothing leaves the box except public reads.",
+ "feeds": {
+  "kraken": {
+   "state": "REACHABLE",
+   "round_trip_ms": 65,
+   "books": {
+    "BTC": {
+     "bid": 46483.7,
+     "ask": 46483.8
+    },
+    "ETH": {
+     "bid": 1439.36,
+     "ask": 1439.37
+    },
+    "SOL": {
+     "bid": 61.51,
+     "ask": 61.52
+    }
+   }
+  },
+  "hyperliquid": {
+   "state": "REACHABLE",
+   "round_trip_ms": 775,
+   "books": {
+    "BTC": {
+     "mark": 46516.0,
+     "bid": 46523.0,
+     "ask": 46524.0
+    },
+    "ETH": {
+     "mark": 1439.7,
+     "bid": 1439.7,
+     "ask": 1439.8
+    },
+    "SOL": {
+     "mark": 61.534,
+     "bid": 61.538,
+     "ask": 61.539
+    }
+   }
+  }
+ },
+ "first_session_fills": [
+  {
+   "venue": "kraken-spot-sim",
+   "symbol": "BTC",
+   "side": "buy",
+   "qty_usd": 15,
+   "fill_price": 46483.8,
+   "book_at_fire": {
+    "bid": 46483.7,
+    "ask": 46483.8
+   },
+   "stamp_ms": 1796594220117
+  },
+  {
+   "venue": "hyperliquid-perp-sim",
+   "symbol": "BTC",
+   "side": "short",
+   "qty_usd": 15,
+   "fill_price": 46523.0,
+   "book_at_fire": {
+    "mark": 46516.0,
+    "bid": 46523.0,
+    "ask": 46524.0
+   },
+   "stamp_ms": 1796594220117
+  },
+  {
+   "venue": "kraken-spot-sim",
+   "symbol": "ETH",
+   "side": "buy",
+   "qty_usd": 15,
+   "fill_price": 1439.37,
+   "book_at_fire": {
+    "bid": 1439.36,
+    "ask": 1439.37
+   },
+   "stamp_ms": 1796594220117
+  },
+  {
+   "venue": "hyperliquid-perp-sim",
+   "symbol": "ETH",
+   "side": "short",
+   "qty_usd": 15,
+   "fill_price": 1439.7,
+   "book_at_fire": {
+    "mark": 1439.7,
+    "bid": 1439.7,
+    "ask": 1439.8
+   },
+   "stamp_ms": 1796594220117
+  },
+  {
+   "venue": "kraken-spot-sim",
+   "symbol": "SOL",
+   "side": "buy",
+   "qty_usd": 15,
+   "fill_price": 61.52,
+   "book_at_fire": {
+    "bid": 61.51,
+    "ask": 61.52
+   },
+   "stamp_ms": 1796594220117
+  },
+  {
+   "venue": "hyperliquid-perp-sim",
+   "symbol": "SOL",
+   "side": "short",
+   "qty_usd": 15,
+   "fill_price": 61.538,
+   "book_at_fire": {
+    "mark": 61.534,
+    "bid": 61.538,
+    "ask": 61.539
+   },
+   "stamp_ms": 1796594220117
+  }
+ ],
+ "verdict_line": "LANDED \u2014 simulator ran on live public Kraken + Hyperliquid feeds; first session fills published (6 fills over 3 coins)."
+}

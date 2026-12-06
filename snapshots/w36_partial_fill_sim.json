@@ -1,0 +1,69 @@
+{
+ "artefact": "w36_partial_fill_sim",
+ "hypothesis": "H-852",
+ "item": "Wave 36 item 19 \u2014 partial-fill / rejection simulator (Idea 54). PREPARATION ONLY, from recorded BBO.",
+ "frozen_rule": "A close FILLS only if the recorded BBO spread at its instant is at or under its own book's median recorded spread (fill-probability proxy, printed as a proxy). A filled close books its stated net minus the full recorded half-spread cost on $15 (an upper-bound crossing charge). An unfilled close books $0 (rejection). Degradation = simulated expectancy - stated expectancy over the same closes.",
+ "tape": {
+  "files": 5,
+  "snapshots": 5633,
+  "from_ms": 1796193723416,
+  "to_ms": 1796594190580
+ },
+ "proven_books_total": 26,
+ "books_simulated": [
+  {
+   "book": "BASISX",
+   "closes_replayed": 700,
+   "median_spread_bps": 4.028,
+   "fill_rate": 0.5,
+   "stated_exp": 0.041349,
+   "simulated_exp": 0.010876,
+   "degradation_per_close": -0.030474
+  },
+  {
+   "book": "BASISXWIDE",
+   "closes_replayed": 496,
+   "median_spread_bps": 4.395,
+   "fill_rate": 0.5,
+   "stated_exp": 0.057213,
+   "simulated_exp": 0.021056,
+   "degradation_per_close": -0.036157
+  },
+  {
+   "book": "SEAT",
+   "closes_replayed": 925,
+   "median_spread_bps": 2.882,
+   "fill_rate": 0.5005,
+   "stated_exp": 0.027992,
+   "simulated_exp": 0.003281,
+   "degradation_per_close": -0.02471
+  }
+ ],
+ "books_unmeasured_named": [
+  "BASISXSMALL",
+  "WGRID-F30-H36",
+  "WGRID-F30-H48",
+  "WGRID-F35-H12",
+  "WGRID-F35-H36",
+  "WGRID-F35-H48",
+  "WGRID-F40-H12",
+  "WGRID-F40-H24",
+  "WGRID-F40-H36",
+  "WGRID-F40-H48",
+  "WGRID-F45-H12",
+  "WGRID-F45-H36",
+  "WGRID-F45-H48",
+  "WGRID-F50-H12",
+  "WGRID-F50-H36",
+  "WGRID-F50-H48",
+  "WIDE-FLOOR35",
+  "WIDE-FLOOR45",
+  "WIDE-RACE-A",
+  "WIDE-RACE-B",
+  "WIDEFENCE50",
+  "WIDESMALL",
+  "WIDESTAGED"
+ ],
+ "caveat": "Upper-bound stress proxy from the recorded BBO only \u2014 not a venue's actual fill behaviour.",
+ "verdict_line": "LANDED \u2014 simulator built and run against the recorded BBO tape for the PROVEN books whose ledgers are on record; fill-rate degradation per book printed; books the tape/ledger cannot score are named, not estimated."
+}
