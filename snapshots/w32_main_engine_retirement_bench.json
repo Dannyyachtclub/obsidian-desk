@@ -1,0 +1,69 @@
+{
+ "artefact": "w32_main_engine_retirement_bench",
+ "hypothesis": "H-738",
+ "item": "Wave 32 item 16 \u2014 main-engine retirement channel, BENCHED (no live retirement, no live restart)",
+ "channel": {
+  "implementation": "scratch_w32t4/retire_channel.py \u2014 stamp() writes state['retired_books'][book] (law line, balance/closes/wins/losses/open positions preserved from the book's own section, which is retained unaltered); is_retired() is the halt check consulted before a book's tick (stamped book: no new entries; open positions remain in its section so exits/settlement continue); save/load use the engine's own JSON + os.replace convention",
+  "bench_subject": "a scratch COPY of ORACLEHYPEREV4's live state section (the book parked at H-724 awaiting this channel); the other bench sections are copies of TRENDDIP, FUNDX3, ORACLEPEPEFND, ORACLEHYPEREV, seat_basisx, antiwidefence50"
+ },
+ "bench_run": {
+  "stamp_record": {
+   "book": "oraclehyperev4",
+   "channel": "main-engine retirement channel (H-738 bench)",
+   "law": "BENCH ONLY under H-738 \u2014 no live retirement; subject is a scratch copy of ORACLEHYPEREV4 (parked at H-724 pending this channel)",
+   "stamped_ms": 1796577906029,
+   "balance_preserved": "99.94970003445088112700438089",
+   "closes_preserved": 72,
+   "wins_preserved": 37,
+   "losses_preserved": 35,
+   "open_positions_preserved": 1,
+   "effect": "no new entries; open positions exit/settle on the normal path; section retained"
+  },
+  "halt_check": {
+   "oraclehyperev4": true,
+   "trenddip": false,
+   "fundx3": false,
+   "oraclepepefnd": false,
+   "oraclehyperev": false,
+   "seat_basisx": false,
+   "antiwidefence50": false
+  },
+  "non_subject_digests_equal": true,
+  "subject_section_unchanged_by_stamp": true,
+  "engine_sha256_before": "d95a56beb711673d1f38bdb70bbb26e96c90df7b717b95fef2052aa41efc2c7d",
+  "live_state_sha256": "6cf62a9e1b3e5990d022e283da2a87b28f4bbe25537299dac6f168715e4000a4"
+ },
+ "persistence_verify_fresh_process": {
+  "stamp_persists_after_reload": true,
+  "halt_after_reload": {
+   "oraclehyperev4": true,
+   "trenddip": false,
+   "fundx3": false,
+   "oraclepepefnd": false,
+   "oraclehyperev": false,
+   "seat_basisx": false,
+   "antiwidefence50": false
+  },
+  "balance_preserved_after_reload": true,
+  "subject_section_as_saved": true,
+  "subject_copy_was_faithful": true,
+  "non_subject_sections_as_saved": true,
+  "engine_sha256_after": "d95a56beb711673d1f38bdb70bbb26e96c90df7b717b95fef2052aa41efc2c7d"
+ },
+ "checks": {
+  "stamp_written": true,
+  "halt_subject_true_others_false": true,
+  "halt_after_rehearsed_restart": true,
+  "stamp_persists_across_rehearsed_restart": true,
+  "balance_and_closes_preserved": true,
+  "non_subject_sections_bit_identical": true,
+  "subject_section_unaltered_by_stamp": true,
+  "live_engine_py_bit_identical_before_after": true
+ },
+ "bench_result": "PASS",
+ "live_effect": "NONE \u2014 live state.json, live engine.py and every live service untouched by the bench (engine.py sha identical before/after; the bench read state.json read-only)",
+ "named_re_entry_landing_act": "a future registration applying this channel live to a named book (stamp in live state + the is_retired check wired into engine.py's book-tick dispatch + ONE benched and verified restart in the H-705 pattern). That landing act is the re-entry for the parks at H-675/H-715 (TRENDDIP, FUNDX3, ORACLEPEPEFND, ORACLEHYPEREV) and H-724 (ORACLEHYPEREV4). NOT taken in this item.",
+ "verdict": "LANDED \u2014 the main-engine retirement channel is built and benched in the scratch tree: stamp + halt + persistence across a rehearsed restart all verify, and the parent trading path is bit-identical for every other book; no live retirement and no live restart were taken",
+ "proof_closes_per_day_effect": 0,
+ "generated_ms": 1796577905642
+}
