@@ -1,0 +1,268 @@
+{
+ "hypothesis": "H-502",
+ "verdict": "PASS",
+ "generated_utc": "2026-12-06T01:12:41Z",
+ "observation_window_start_utc": "2026-12-06T00:10:56Z",
+ "observation_window_end_utc": "2026-12-06T01:10:59Z",
+ "observation_samples": 31,
+ "observation_sample_seconds": 120,
+ "trading_universe_size": 50,
+ "trading_universe_source": "pred_stream.py GAMMA limit=50 and data[:50]; prediction_state.json counts.markets=50 in all 31 samples; stream state streaming throughout",
+ "recording_universe_size": 100,
+ "recording_universe_source": "predbook_recorder.py BOOK_TOP_N=100; STATUS.json scope TOP 100 MARKETS BY VOLUME; tape/predbook/universe-2026-12-05.json 100 markets",
+ "widening_effective_utc": "2026-12-05T22:17:36Z",
+ "baseline": "bottleneck pass 2026-12-05 (H-461 outcome addendum; deployments.jsonl 2026-12-05T22:21:34Z workstream D): recording universe top-50 -> top-100, ring cap 2.0 -> 4.0 GB, trading stream stays top-50, no live book's market set changed",
+ "baseline_comparison_method": "live fleet_books.py diffed against fleet_books.py.bak-bottleneck-20261205 (pre-pass copy); live pred_stream.py and predbook_recorder.py read directly; live stream counts sampled every 120 s for one hour",
+ "code_diff_vs_bottleneck_backup": "fleet_books.py: 19 diff lines, all retired-flag publishing (lines 1964-1980, the cap-count fix); no maker definition, selection, category, spread, or universe code changed. predbook_recorder.py diff is exactly the widening (BOOK_TOP_N 50->100, ring 2.0->4.0 GB, GAMMA100 supplementary fetch). pred_stream.py mtime 2026-12-04, untouched by the bottleneck pass.",
+ "maker_books_compared": 11,
+ "maker_books_changed": 0,
+ "maker_books_unchanged": [
+  "PMK-SPORTS",
+  "PMK-POLITICS",
+  "PMK-CRYPTO",
+  "PMK-OTHER",
+  "PMK-T2",
+  "PMK-PARALLEL",
+  "PMK-JOIN",
+  "JOIN-SPORTS",
+  "JOIN-POLITICS",
+  "JOIN-CRYPTO",
+  "JOIN-OTHER"
+ ],
+ "per_book": {
+  "PMK-SPORTS": {
+   "kind": "maker",
+   "cat": "sports",
+   "ticks": 1,
+   "max_open": 4,
+   "market_set_vs_baseline": "unchanged",
+   "quoted_markets_in_hour": [],
+   "open_markets_at_window_end": [
+    "7395803"
+   ]
+  },
+  "PMK-POLITICS": {
+   "kind": "maker",
+   "cat": "politics",
+   "ticks": 1,
+   "max_open": 4,
+   "market_set_vs_baseline": "unchanged",
+   "quoted_markets_in_hour": [],
+   "open_markets_at_window_end": [
+    "665374"
+   ]
+  },
+  "PMK-CRYPTO": {
+   "kind": "maker",
+   "cat": "crypto",
+   "ticks": 1,
+   "max_open": 4,
+   "market_set_vs_baseline": "unchanged",
+   "quoted_markets_in_hour": [],
+   "open_markets_at_window_end": [
+    "1144471"
+   ]
+  },
+  "PMK-OTHER": {
+   "kind": "maker",
+   "cat": "other",
+   "ticks": 1,
+   "max_open": 4,
+   "market_set_vs_baseline": "unchanged",
+   "quoted_markets_in_hour": [],
+   "open_markets_at_window_end": [
+    "7287077"
+   ]
+  },
+  "PMK-T2": {
+   "kind": "maker",
+   "cat": null,
+   "ticks": 2,
+   "max_open": 4,
+   "market_set_vs_baseline": "unchanged",
+   "quoted_markets_in_hour": [],
+   "open_markets_at_window_end": [
+    "7395803"
+   ]
+  },
+  "PMK-PARALLEL": {
+   "kind": "maker_par",
+   "cat": null,
+   "ticks": 1,
+   "max_open": 5,
+   "market_set_vs_baseline": "unchanged",
+   "quoted_markets_in_hour": [],
+   "open_markets_at_window_end": [
+    "1144471",
+    "7395803"
+   ],
+   "n_markets": 5
+  },
+  "PMK-JOIN": {
+   "kind": "maker_join",
+   "cat": null,
+   "ticks": 1,
+   "max_open": 4,
+   "market_set_vs_baseline": "unchanged",
+   "quoted_markets_in_hour": [],
+   "open_markets_at_window_end": [
+    "1144471"
+   ]
+  },
+  "JOIN-SPORTS": {
+   "kind": "maker_join",
+   "cat": "sports",
+   "ticks": 1,
+   "max_open": 4,
+   "market_set_vs_baseline": "unchanged",
+   "quoted_markets_in_hour": [],
+   "open_markets_at_window_end": [
+    "7579478"
+   ]
+  },
+  "JOIN-POLITICS": {
+   "kind": "maker_join",
+   "cat": "politics",
+   "ticks": 1,
+   "max_open": 4,
+   "market_set_vs_baseline": "unchanged",
+   "quoted_markets_in_hour": [],
+   "open_markets_at_window_end": [
+    "3215007"
+   ]
+  },
+  "JOIN-CRYPTO": {
+   "kind": "maker_join",
+   "cat": "crypto",
+   "ticks": 1,
+   "max_open": 4,
+   "market_set_vs_baseline": "unchanged",
+   "quoted_markets_in_hour": [],
+   "open_markets_at_window_end": [
+    "1339768"
+   ]
+  },
+  "JOIN-OTHER": {
+   "kind": "maker_join",
+   "cat": "other",
+   "ticks": 1,
+   "max_open": 4,
+   "market_set_vs_baseline": "unchanged",
+   "quoted_markets_in_hour": [],
+   "open_markets_at_window_end": [
+    "7287077"
+   ]
+  }
+ },
+ "market_set_rule": "each maker book draws from the streamed top-50 in volume order (ordered = sorted(pred.markets, -volume24h)), filtered by its category, spread rule (maker: spread >= 2*ticks*TICK; join: 1-tick spread only), and excluding markets it already holds; the set rotates with the stream's volume order, the rules and universe size are unchanged",
+ "observed_quoted_markets_in_hour": [],
+ "observed_quoted_markets_count": 0,
+ "observed_working_markets_in_hour": [],
+ "observed_outside_top50_quote_events": 0,
+ "quoting_note": "All 11 maker books sat on pending exit quotes for the whole hour (exit_quote set on every book; PMK-PARALLEL all 5 slots exit-blocked) in a quiet overnight hour, so no new quotes formed. Most recent maker fill desk-wide was PMK-OTHER close 2026-12-05 22:38 UTC, before the window. Fleet daemon verified alive (fleet_books_state.json mtime 2026-12-06 01:11:35 UTC; obsidian-fleetbooks, obsidian-predstream, obsidian-predbook all active), so the zero-quote hour is genuine inactivity, not a dead daemon. Zero quoting means zero out-of-scope quoting by construction.",
+ "fills_in_window_opens": 0,
+ "fills_in_window_closes": 0,
+ "open_positions_at_window_end": 12,
+ "open_position_markets": [
+  "1144471",
+  "1339768",
+  "3215007",
+  "665374",
+  "7287077",
+  "7395803",
+  "7579478"
+ ],
+ "max_concurrent_maker_positions_one_market": 3,
+ "max_concurrent_maker_positions_market": "7395803",
+ "max_concurrent_maker_positions_note": "3 fleet-book positions on 7395803 (PMK-SPORTS, PMK-T2, PMK-PARALLEL) is fleet-book concurrency, not an H-408 mirror count; H-408 binds mirror daemons per wallet and is reported separately below.",
+ "crowding_cap": "H-408: at most 2 mirrors and at most $30 notional per symbol per wallet",
+ "max_concurrent_mirrors_per_symbol_per_wallet": 2,
+ "max_mirror_notional_per_symbol_per_wallet_usd": 30.0,
+ "crowding_cap_breaches": 0,
+ "wallets_at_cap_final_sample": [
+  "champions/PERPS CCUSDT 2/$30",
+  "champions/PERPS WLFIUSDT 2/$30",
+  "champions/PERPS TIAUSDT 2/$30",
+  "champions/PERPS CFGUSDT 2/$30",
+  "champions/FOREX USDJPY 2/$30"
+ ],
+ "crowding_cap_note": "max 2 mirrors / $30.00 held in all 31 samples across all 6 mirror wallets (champions PERPS/FOREX/PREDICTION/METALS, second-engine PREDICTION/FUNDING); prediction wallets peaked at 1 mirror per symbol. The cap binds exactly at its limit on 5 wallet-symbols, which is compliant.",
+ "h408_skips_total_all_wallets": 160,
+ "h408_skips_in_window": 0,
+ "predbook_store_bytes_start": 226384107,
+ "predbook_store_bytes_end": 250619431,
+ "predbook_growth_bytes_in_window": 24235324,
+ "predbook_growth_gb_per_day_window": 0.5812,
+ "predbook_growth_gb_per_day_top50_era": 0.4,
+ "predbook_growth_gb_per_day_top50_era_note": "Dec 5 21:00 UTC full-hour chunk 16,660,992 bytes (top-50 era 20:50:53-22:17:36 UTC); matches the brief's 0.41 GB/day measured figure",
+ "predbook_growth_gb_per_day_7d_projection": 4.068,
+ "prediction_budget_gb_per_7d": 10,
+ "prediction_budget_used_pct": 40.7,
+ "predbook_worst_case_gb_per_day_h461": 1.01,
+ "predbook_worst_case_7d_gb": 7.06,
+ "ring_cap_bytes": 4000000000,
+ "ring_used_pct": 6.27,
+ "ring_headroom_gb": 3.749,
+ "ring_retention_days_at_measured_rate": 6.9,
+ "ring_retention_days_at_worst_case": 4.0,
+ "status_measured_gb_per_day_so_far_end": 0.2393,
+ "status_measured_note": "STATUS measured_gb_per_day_so_far divides today's bytes by hours since process start, so it understates early in the day; the direct store-delta rate 0.5812 GB/day is the honest figure",
+ "predbook_lines_written_start": 8150467,
+ "predbook_lines_written_end": 12573138,
+ "tranche3_new_maker_books_deployed_in_window": 0,
+ "tranche3_note": "deployments.jsonl tail unchanged through the window (last: wave21-t3 lane acquire 2026-12-06T00:07:06Z); H-498 JOIN-LASTHOURS, H-499 JOIN-PANIC and H-501 JOIN-MULTI remain gates, not deployments. fleet_books.py and pred_stream.py mtimes unchanged during the window.",
+ "predmaker_note": "PREDMAKER (second_books.py, outside the frozen fleet_books.py scope) draws from the same ordered top-50 list; working_market None at the end-of-window read, 1 open position. Not part of the verdict.",
+ "top50_market_ids_final_sample": [
+  "1144471",
+  "7435352",
+  "7590500",
+  "3215007",
+  "3215006",
+  "3215005",
+  "1339768",
+  "701503",
+  "3215008",
+  "7465752",
+  "7435394",
+  "6831495",
+  "7412595",
+  "3215009",
+  "7590514",
+  "7581272",
+  "7590510",
+  "1339769",
+  "7607553",
+  "679022",
+  "7435417",
+  "682705",
+  "1345531",
+  "701504",
+  "1343219",
+  "7287077",
+  "4620900",
+  "679060",
+  "7583334",
+  "7465785",
+  "4370941",
+  "7590515",
+  "7413116",
+  "703257",
+  "7596112",
+  "7559111",
+  "1057883",
+  "7465756",
+  "7415831",
+  "4713962",
+  "7425814",
+  "6871240",
+  "7217919",
+  "7607576",
+  "1057916",
+  "4662693",
+  "7425813",
+  "7401850",
+  "7596118",
+  "7596114"
+ ],
+ "verdict_rule": "PASS iff no maker book market set changed vs baseline AND crowding cap held in every observed window AND tape growth inside budget"
+}
