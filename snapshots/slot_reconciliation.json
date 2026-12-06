@@ -19,12 +19,37 @@
   "free_slots": 0
  },
  "slot_queue_entries": 16,
- "difference_books_line_by_line": [],
+ "difference_books_line_by_line": [
+  {
+   "book": "COIN",
+   "verdict": "REFUTED",
+   "live": true,
+   "retired": false,
+   "busted": false,
+   "note": "live wallet, not retired-flagged, but REFUTED \u2014 outside the H-455 verdict set (PROVEN/UNPROVEN/FORWARD)"
+  },
+  {
+   "book": "RAW",
+   "verdict": "REFUTED",
+   "live": true,
+   "retired": false,
+   "busted": false,
+   "note": "live wallet, not retired-flagged, but REFUTED \u2014 outside the H-455 verdict set"
+  },
+  {
+   "book": "PREDMOM",
+   "verdict": "VOID",
+   "live": true,
+   "retired": false,
+   "busted": true,
+   "note": "VOID by owner directive 2026-12-04 and busted-flagged \u2014 excluded by both the verdict set and the busted exclusion; must never count as an active fleet book"
+  }
+ ],
  "reconciled": {
   "active": 264,
   "free": 3,
   "single_number_both_sources_reproduce": true,
-  "stale_source": "slot_queue.json fleet_cap block (267 active / 0 free) \u2014 its artefact lists no active books, so its 267 cannot be reproduced book-by-book; the verdicts H-455 definition reproduces 264 exactly, and 264 + the 3 difference books above = 267 exactly."
+  "how": "264 active / 3 free reproduces exactly from verdicts.json book-by-book under the printed H-455 definition. The slot_queue 267 is reproduced exactly by the weaker count live-wallet-and-not-retired-flag (267), whose 3 extra books are COIN, RAW and PREDMOM above. slot_queue.json lists no active books, so its fleet_cap block cannot be reproduced book-by-book from its own artefact; its 267/0-free block is the stale source. Reconciled single number: 264 active / 3 free."
  },
  "queue_ahead_of_leadlag": [
   "ANTI-WIDEFENCE50",
