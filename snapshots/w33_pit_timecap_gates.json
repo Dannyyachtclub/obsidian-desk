@@ -1,0 +1,152 @@
+{
+ "artefact": "w33_pit_timecap_gates",
+ "hypothesis": "H-753",
+ "one_number_context": "+$6.6885/day trailing-30d, ALL basis; non-basis proven $0.00 exactly",
+ "frozen_timecap": "TIME-CAP-EXIT 24h (H-728): judged at every 1h close; exit at first 1h close at which age >= 24h; no other exit condition",
+ "position_7": {
+  "item": 7,
+  "position": 7,
+  "name": "COMBO-TREND-TIMECAP-FLAT15",
+  "combination": {
+   "entry": "SLOW-TREND-ENTRY (gate_check.sim_trend_universe entry leg, 75/300 cross on 4h closes, max 10 concurrent)",
+   "exit": "TIME-CAP-EXIT frozen at 24h (H-728): judged at every 1h close; exit at first 1h close at which age >= 24h; no other exit condition",
+   "sizing": "FLAT-15"
+  },
+  "corpus": "feature store v1: 53 symbols >200 aligned hourly samples; span 1733162400000..1796230800000",
+  "cost_model": "$15 flat; taker 0.055% per side ($0.0165 round trip)",
+  "identity_check": {
+   "result": "PASS",
+   "closes": 516
+  },
+  "book": {
+   "closes": 6800,
+   "net": -10.2734,
+   "expectancy": -0.001511,
+   "ci_lo": -0.014796,
+   "ci_hi": 0.011775
+  },
+  "coin": {
+   "closes": 6800,
+   "net": -64.7948,
+   "expectancy": -0.009529,
+   "ci_lo": -0.022818,
+   "ci_hi": 0.003761
+  },
+  "era_halves": {
+   "era1": {
+    "closes": 3150,
+    "net": -12.6744,
+    "expectancy": -0.004024,
+    "ci_lo": -0.024959,
+    "ci_hi": 0.016912
+   },
+   "era2": {
+    "closes": 3650,
+    "net": 2.401,
+    "expectancy": 0.000658,
+    "ci_lo": -0.016262,
+    "ci_hi": 0.017577
+   },
+   "midpoint_ms": 1764696600000
+  },
+  "gate5": {
+   "pass": true,
+   "bar": "expectancy > -$0.005"
+  },
+  "gate4": {
+   "mc_p": 0.5595,
+   "mc_pass": false,
+   "mc_seed": 20261202,
+   "mc_shuffles": 10000,
+   "mc_block": 5,
+   "mc_n": 6800
+  },
+  "two_era": {
+   "pass": false,
+   "bar": "both era halves positive"
+  },
+  "support": {
+   "closes": 6800,
+   "bar": 90,
+   "met": true
+  },
+  "verdict": "FAIL",
+  "deployment": "none",
+  "proof_closes_per_day_effect": 0,
+  "generated_ms": 1796581757472
+ },
+ "position_22": {
+  "item": 7,
+  "position": 22,
+  "name": "COMBO-BASIS-FENCE-TIMECAP-FLAT15",
+  "combination": {
+   "entry": "BASIS-FENCE-ENTRY (live BASISX rule, H-200/H-158(ii) replay form: trailing-2016 p98 trigger, floor 10 bps, max 4 pairs, 1h same-symbol cooldown)",
+   "exit": "TIME-CAP-EXIT frozen at 24h (H-728): exit at first 1h close at which age >= 24h; the fence-close price trigger does NOT apply",
+   "sizing": "FLAT-15 ($15 per leg, basis pair geometry as the canonical replay: gross from basis change, fees as replay_basisx_features)"
+  },
+  "corpus": "tape/deep + tape/spotdeep 1h closes (H-158(ii) corpus), identity vs gate_check.replay_basisx_features",
+  "identity_check": {
+   "result": "PASS",
+   "closes": 5256
+  },
+  "book": {
+   "closes": 2593,
+   "net": 4289.516,
+   "expectancy": 1.654268,
+   "ci_lo": 1.392943,
+   "ci_hi": 1.915592
+  },
+  "coin": {
+   "closes": 2593,
+   "net": -585.5307,
+   "expectancy": -0.225812,
+   "ci_lo": -0.494986,
+   "ci_hi": 0.043362
+  },
+  "era_halves": {
+   "era1": {
+    "closes": 1206,
+    "net": 1852.8434,
+    "expectancy": 1.536354,
+    "ci_lo": 1.16994,
+    "ci_hi": 1.902768
+   },
+   "era2": {
+    "closes": 1387,
+    "net": 2436.6726,
+    "expectancy": 1.756793,
+    "ci_lo": 1.386386,
+    "ci_hi": 2.127201
+   },
+   "midpoint_ms": 1764696600000
+  },
+  "gate5": {
+   "pass": true,
+   "bar": "expectancy > -$0.005"
+  },
+  "gate4": {
+   "mc_p": 0.0,
+   "mc_pass": true,
+   "mc_seed": 20261202,
+   "mc_shuffles": 10000,
+   "mc_block": 5,
+   "mc_n": 2593
+  },
+  "two_era": {
+   "pass": true,
+   "bar": "both era halves positive"
+  },
+  "support": {
+   "closes": 2593,
+   "bar": 90,
+   "met": true
+  },
+  "verdict": "PASS",
+  "deployment": "none",
+  "proof_closes_per_day_effect": 0,
+  "generated_ms": 1796581757472
+ },
+ "deployment": "none \u2014 gate verdicts are not deployments",
+ "proof_closes_per_day_effect": 0,
+ "generated_ms": 1796581757472
+}

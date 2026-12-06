@@ -1,0 +1,47 @@
+{
+ "artefact": "w32_join_politics_diagnosis",
+ "hypothesis": "H-721",
+ "one_number_context": "non-basis proven $/day = $0 (one_number.json trailing-30d $5.9437/day, all basis)",
+ "book": "JOIN-POLITICS",
+ "ledger": "fleet_books_ledgers/JOIN-POLITICS.jsonl",
+ "ledger_at_this_run": {
+  "closes": 30,
+  "wins": 30,
+  "losses": 0,
+  "net": 23.5346,
+  "expectancy": 0.784488,
+  "ci_lo": 0.731548,
+  "ci_hi": 0.837428,
+  "per_close_sd": 0.147941,
+  "first_close_ms": 1796454868616,
+  "last_close_ms": 1796494148614,
+  "span_days": 0.4546,
+  "dollars_per_day_if_proven": 51.7666
+ },
+ "closes_remaining_to_90": 60,
+ "held_position": {
+  "count": 1,
+  "positions": [
+   {
+    "market_id": "3215007",
+    "question": "Will there be no change in Fed interest rates after the December 2026 meeting?",
+    "token_side": "NO",
+    "entry": 0.981,
+    "opened_ms": 1796494541249
+   }
+  ],
+  "market_end_ms": 1796860740000,
+  "market_end_utc": "2026-12-09 23:59 UTC",
+  "resolution_condition": "the market resolves on its question \u2014 'Will there be no change in Fed interest rates after the December 2026 meeting?' \u2014 at/after its recorded end 2026-12-09 23:59 UTC; the held NO @0.981 position closes when the market touches/resolves through the daemon's exit path"
+ },
+ "can_open_new_positions_while_held": false,
+ "rule_gate_as_written": "fleet_books.py maker_tick routes JOIN-POLITICS (kind maker_join) through the SINGLE-slot _maker_slot_tick; its new-quote branch fires only when 'not mk[\"quotes\"] and mk.get(\"exit_quote\") is None and len(b[\"open\"]) < MAX_OPEN[spec[\"kind\"]]' \u2014 while a position is held, mk['exit_quote'] carries the held position's exit quote (JOIN-POLITICS-730 for market 3215007), so the branch cannot fire and no new market can be quoted, even though MAX_OPEN['maker_join'] is 4. The multi-slot form exists in the same file (maker_par_tick, up to N markets) but JOIN-POLITICS is not routed through it.",
+ "diagnosis": "RULE ARTEFACT, not only a market wait: the accrual halt is the single-slot maker_join gate \u2014 one held long-dated position (Fed meeting, market end 2026-12-09 23:59 UTC) blocks every new join for the whole hold. The market wait is real (the position itself can only close at touch/resolution), but the HALT of all other accrual is the rule's one-slot shape.",
+ "defect": {
+  "name": "JOIN single-slot exit-quote block: a maker_join book holding any position cannot quote any new market until that position closes",
+  "re_entry": "the halt lifts on its own when the held position closes (market end 2026-12-09 23:59 UTC, or an earlier touch/exit); a durable fix is a separate registration routing maker_join books through a multi-slot form (maker_par pattern) or exempting the exit_quote gate when the held market differs from the candidate market \u2014 no rule change is taken in this item"
+ },
+ "dollars_per_day_if_proven": 51.7666,
+ "proof_closes_per_day_effect": 0,
+ "generated_ms": 1796574844362
+}

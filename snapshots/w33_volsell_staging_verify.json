@@ -1,0 +1,73 @@
+{
+ "one_number_context": "+$6.6885/day trailing-30d, ALL basis; non-basis proven $0.00 exactly",
+ "staged_prep_artefact_present": true,
+ "state_balance": "67.483",
+ "state_updated_ms": 1796540700159,
+ "prep_state_updated_ms": 1796540700159,
+ "open_episodes_match_staging": true,
+ "open_episodes_now": [
+  {
+   "instrument": "BTC-11DEC26-55000-P",
+   "strike": 55000.0,
+   "expiry": "2026-12-11T08:00:00+00:00",
+   "opened_day": "2026-12-03",
+   "opened_ms": 1796281510922,
+   "premium_per_contract_usd": 1166.3405,
+   "contracts": 0.0025721476042678544,
+   "premium_total": 3.0,
+   "mark_liability": 28.9869,
+   "skew_at_open": 13.87,
+   "rule": "RULE A: BTC put skew above +8 vol points"
+  },
+  {
+   "instrument": "BTC-11DEC26-50000-P",
+   "strike": 50000.0,
+   "expiry": "2026-12-11T08:00:00+00:00",
+   "opened_day": "2026-12-04",
+   "opened_ms": 1796367900178,
+   "premium_per_contract_usd": 2070.6924,
+   "contracts": 0.0014487907523106764,
+   "premium_total": 3.0,
+   "mark_liability": 9.5301,
+   "skew_at_open": 27.43,
+   "rule": "RULE A: BTC put skew above +8 vol points"
+  }
+ ],
+ "ledger_settled_episodes": 0,
+ "entries_frozen": true,
+ "active_rule": "RULE A: BTC put skew above +8 vol points",
+ "chain_files_present": [
+  "chain-2026-12-02.jsonl.gz",
+  "chain-2026-12-03.jsonl.gz",
+  "chain-2026-12-04.jsonl.gz",
+  "chain-2026-12-05.jsonl.gz",
+  "chain-2026-12-06.jsonl"
+ ],
+ "grading_artefact_frozen": {
+  "name": "snapshots/volsell_settlement_read_20261211.json",
+  "written_by": "the 2026-12-11 read act (its own registration), from volsell_state.json's settled ledger after the settling run",
+  "fields": [
+   "per-episode: instrument, strike, expiry, premium_total, settlement_print (snapshot ts and underlying S), final_liability, net_full",
+   "episodes_settled_total (toward the 8-episode standard)",
+   "worst_episode_loss_multiple_of_premium",
+   "episode_standard_state (proves nothing below 8 settled, printed as such)",
+   "wave21_item12_gate_state (the read's outcome for the Ethereum-insurance gate, stated either way)"
+  ],
+  "note": "the field list is frozen by this staging; the read act fills it, it does not redesign it"
+ },
+ "frozen_rule": {
+  "source": "H-92 (frozen 2026-12-02) as implemented by volsell.py",
+  "settlement": "at expiry a put settles at intrinsic value max(0, K - S) x contracts, S from the settlement print above",
+  "ledger": "net_full = premium kept - final liability; balance = 100 + closed pnl + open premiums received - open marked liabilities",
+  "episode_standard": "premium kept over >= 8 settled episodes with no single episode losing more than 5x its premium; until 8 episodes have settled, the record proves nothing either way \u2014 the ordinary proof standard does not apply (options episodes)",
+  "tail_risk": "this book sells insurance: in a crash it loses multiples of its premiums \u2014 stated plainly per H-92"
+ },
+ "settlement_timing": "both open episodes expire 2026-12-11T08:00:00Z; the timer fires daily at 07:05 UTC, so the 2026-12-11 07:05 run precedes expiry and the settling run is the first run after expiry (2026-12-12 07:05 UTC), settling against the latest snapshot of that run day per the frozen convention \u2014 the read is dated by the 2026-12-11 expiry, and its grading artefact is written from the settled ledger after that run",
+ "proof_closes_per_day_effect": 0,
+ "generated_ms": 1796581757472,
+ "artefact": "w33_volsell_staging_verify",
+ "hypothesis": "H-754",
+ "timer_liveness": "obsidian-volsell.timer active at verification (next run 2026-12-07 07:05 UTC; last 2026-12-06 07:05 UTC)",
+ "dated_read_act": "The 2026-12-11 read act, stated: both open episodes expire 2026-12-11T08:00:00Z; the daily timer fires 07:05 UTC, so the settling run is the first post-expiry run \u2014 2026-12-12 07:05 UTC \u2014 settling against the latest chain snapshot of that run day per the frozen convention; the read act (its own registration) then writes snapshots/volsell_settlement_read_20261211.json from volsell_state.json's settled ledger with the fields frozen at H-734. No build stands in front of that read: staging is verified complete and unmoved by this item, and nothing was graded early.",
+ "verdict": "LANDED \u2014 staged inputs, frozen rule, and grading artefact re-verified complete and unmoved since H-734 staging (state updated_ms identical, both episodes identical field-by-field, balance $67.483, settled ledger 0, entries_frozen true, chain tape span unchanged); the dated read act is stated on this artefact"
+}

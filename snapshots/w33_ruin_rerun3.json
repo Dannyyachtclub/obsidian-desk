@@ -1,0 +1,65 @@
+{
+ "one_number_context": "+$6.6885/day trailing-30d, ALL basis; non-basis proven $0.00 exactly",
+ "method": "Empirical bootstrap frozen at H-639, re-used exactly: 10,000 simulated 90-day futures (seed 28); each day drawn with replacement from recorded Calgary-day totals; ruin = cumulative <= -equity within 90 days.",
+ "old_base_H730": {
+  "recorded_days": 3,
+  "ruin_probability_90d": 0.7811,
+  "closes_counted": 1655,
+  "covered_books": 72,
+  "starting_equity_covered_books": 6298.0483,
+  "day_totals": {
+   "2026-12-04": -128.2475,
+   "2026-12-05": -52.7178,
+   "2026-12-06": -38.1694
+  }
+ },
+ "new_base": {
+  "recorded_days": 3,
+  "day_span": [
+   "2026-12-04",
+   "2026-12-06"
+  ],
+  "day_totals": {
+   "2026-12-04": -128.2475,
+   "2026-12-05": -52.7178,
+   "2026-12-06": -40.1835
+  },
+  "closes_counted": 1689,
+  "covered_books": 72,
+  "starting_equity_covered_books": 6294.2921
+ },
+ "days_added_vs_H730": 0,
+ "ruin_probability_90d": 0.8285,
+ "ruined_paths": 8285,
+ "paths": 10000,
+ "move_vs_H730": 0.0474,
+ "terminal_cum_pnl_median": -6322.9924,
+ "terminal_cum_pnl_p5": -6409.079,
+ "excluded_by_desk_counting_law": [
+  "COIN",
+  "FXCOIN",
+  "FXCOIN-COUNCIL1",
+  "FXCOIN-COUNCIL4",
+  "FXCOIN-MOM",
+  "FXCOIN-RANGE",
+  "FXCOIN-REVERT",
+  "FXCOIN-SLOW",
+  "FXCOIN-TREND",
+  "FXCOIN-VOL",
+  "PREDCOIN",
+  "PREDMOM",
+  "RAW",
+  "XAU-COIN"
+ ],
+ "proof_closes_per_day_effect": 0,
+ "generated_ms": 1796581757472,
+ "artefact": "w33_ruin_rerun3",
+ "hypothesis": "H-756",
+ "old_base_printed_beside_new": "OLD (H-730): 3 recorded days, P(90d) = 0.7811 \u2014 NEW (this re-run): 3 recorded days, P(90d) = 0.8285",
+ "thickening_defect": {
+  "defect": "the ruin base STILL has not thickened: 3 recorded days, 0 added since H-730",
+  "reason": "calendar, named plainly: H-693's standing limit thickens the base one recorded Calgary day per calendar day FROM 2026-12-07; this re-run is dated 2026-12-06 Calgary \u2014 the first thickening day has not yet occurred, so no new recorded day exists to count and none was manufactured. The P move (+0.0474, 0.7811 -> 0.8285) is entirely the still-open 2026-12-06 day deepening (-$38.1694 -> -$40.1835, 1,655 -> 1,689 closes) and slightly lower starting equity ($6,298.0483 -> $6,294.2921) under the unchanged frozen method.",
+  "re_entry": "the next ruin re-run dated on/after 2026-12-07 Calgary must show 4 recorded days; if it does not, the non-thickening is a recorder/ledger defect to be diagnosed, not a calendar fact"
+ },
+ "verdict": "LANDED: P(ruin within 90 days) = 0.8285 on 3 recorded Calgary days (1689 closes, 72 covered books, equity $6294.2921) \u2014 old base (H-730) 3 days, P = 0.7811 printed beside it; days added: 0"
+}
