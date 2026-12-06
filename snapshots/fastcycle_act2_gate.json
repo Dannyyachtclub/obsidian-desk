@@ -1,0 +1,40 @@
+{
+ "artefact": "fastcycle_act2_gate",
+ "hypotheses": [
+  "H-794",
+  "H-795",
+  "H-796"
+ ],
+ "generated_ms": 1796589298042,
+ "act": "FAST-CYCLE ACT 2 \u2014 pre-resolution exit variants (owner-directed 2026-12-06)",
+ "verdicts": {
+  "PMK-MOVE": "PARKED at registration \u2014 gate not run (entry fill cannot be located in tape time: queue_sim H-600 UNCALIBRATED; usable (fill -> exit-window) pairs on tape = 0)",
+  "PMK-CLOCK": "PARKED at registration \u2014 gate not run (same blocking fact: a clock exit is timed from a fill the fill model cannot locate)"
+ },
+ "blocking_facts": {
+  "queue_sim_status": "UNCALIBRATED",
+  "queue_sim_verdict": "UNCALIBRATED \u2014 insufficient fills yet: PMK-JOIN has 81 live fills total (1 in predbook coverage, 1 scored); the frozen bar needs its first 30 fills",
+  "pmk_join_fills_total": 81,
+  "fills_in_predbook_coverage": 1,
+  "fills_scored": 1,
+  "fills_called_within_60s": 0,
+  "predbook_coverage_ms": [
+   1796396962115,
+   1796557849136
+  ],
+  "frozen_bar": ">=30 in-coverage fills, >=70% called within +/-60 s (H-374/H-600)",
+  "usable_fill_exit_pairs_on_tape": 0,
+  "through_fill_precedent": "H-498 (6 closes, INSUFFICIENT DATA) / H-499 (4 triggers, NOT-GATEABLE) predate H-600's frozen closure and landed below support in any case",
+  "daily_history_grain": "tape/prediction_history is daily closes \u2014 cannot price a 3-point intraday move exit or a 60-minute clock exit"
+ },
+ "failure_library_check": "Wave 34 item 19 library ABSENT at this act's read (W34T4 incomplete); manual shape check done: existing move-exit prediction books (PFD family, PMV-ALL) are taker-entry shapes, retired/refuted on their own records; no maker-entry exit-timing shape exists; JOIN-LASTHOURS/JOIN-PANIC keep the parent's resting exit and do not collide",
+ "fleet_at_act": {
+  "cap": 267,
+  "active": 246,
+  "free": 21,
+  "slots_consumed": 0
+ },
+ "deployed": [],
+ "re_entry": "Predbook coverage accrues until queue_sim scores >=30 in-coverage JOIN-family fills; re-validation meets the frozen H-600 bar (>=70% within +/-60 s); then each variant's frozen-stack gate on predbook tape (entries from the calibrated simulator, exits priced from recorded BBO), published exactly as graded; deployment only by a separate act.",
+ "pmk_join_untouched": "PMK-JOIN 83 closes (H-672 verdict artefact: expectancy +0.592361, CI [0.509221, 0.675502], verdict 'NOT YET GRADED \u2014 below the 90-close bar') \u2014 frozen, unaltered by this act"
+}
