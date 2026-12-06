@@ -1,0 +1,127 @@
+{
+ "artefact": "f1_publishers",
+ "hypothesis": "H-657",
+ "generated_ms": 1796565869345,
+ "core": "money_core.py (H-615, landed W27T2)",
+ "publishers": [
+  {
+   "name": "stats_era.py",
+   "state": "MIGRATED (W27T2, H-615)",
+   "facts": {
+    "file": "stats_era.py",
+    "present": true,
+    "bytes": 10912,
+    "imports_money_core": true,
+    "reads_jsonl_ledgers": 2,
+    "service_hint": [
+     "line. The epoch is written to /opt/obsidian-engine/stats_epoch.json",
+     "ENG = \"/opt/obsidian-engine\""
+    ]
+   }
+  },
+  {
+   "name": "desk_number.py",
+   "state": "MIGRATED (W27T2, H-615)",
+   "facts": {
+    "file": "desk_number.py",
+    "present": true,
+    "bytes": 9832,
+    "imports_money_core": true,
+    "reads_jsonl_ledgers": 5,
+    "service_hint": [
+     "HERE = \"/opt/obsidian-engine\""
+    ]
+   }
+  },
+  {
+   "name": "proof_rate.py",
+   "state": "MIGRATED (W27T2, H-615)",
+   "facts": {
+    "file": "proof_rate.py",
+    "present": true,
+    "bytes": 4808,
+    "imports_money_core": true,
+    "reads_jsonl_ledgers": 2,
+    "service_hint": [
+     "BASE = \"/opt/obsidian-engine\""
+    ]
+   }
+  },
+  {
+   "name": "verdict_service.py",
+   "state": "MIGRATED (W27T2, H-615 \u2014 fleet expectancy from ledger slice)",
+   "facts": {
+    "file": "verdict_service.py",
+    "present": true,
+    "bytes": 29207,
+    "imports_money_core": true,
+    "reads_jsonl_ledgers": 2,
+    "service_hint": []
+   }
+  },
+  {
+   "name": "engine.py",
+   "state": "PARKED \u2014 sharper reason (this leg)",
+   "reason": "The engine is the live trading daemon and the WRITER of the ledgers money_core reads: its in-state accumulators (wins/losses/balance per book) are the intraday book of record that the auditor reconciles against the ledgers. Routing its accumulators through money_core would make the writer read its own output back \u2014 a circular dependency, not a migration; the correct direction is the one already landed (every READER routes to the core). Code fact: engine.py does not import money_core and holds the seat/fleet accumulators the feed publishes.",
+   "re_entry": "Only if the daemon's state model changes so accumulators are derived (not held) \u2014 a daemon redesign with its own registration, frozen bench, and rehearsed restart; not a publisher routing.",
+   "facts": {
+    "file": "engine.py",
+    "present": true,
+    "bytes": 716921,
+    "imports_money_core": false,
+    "reads_jsonl_ledgers": 27,
+    "service_hint": [
+     "* standalone \u2014 runs as its own systemd service on the user's server,",
+     "#   from obsidian-bbo, convergence side on Bybit, max 4.",
+     "req = urllib.request.Request(url, headers={\"User-Agent\": \"obsidian-engine/1.0\"})"
+    ]
+   }
+  },
+  {
+   "name": "champions.py",
+   "state": "PARKED \u2014 sharper reason (this leg)",
+   "reason": "Live mirror daemon: its state counters are its books of record intraday (the W27F1 bench found champions counters agree with ledger slices to the cent at 2dp, so there is no published-figure disagreement to fix). Routing it mid-flight changes no published figure and risks the mirror's intraday state; the migration value is code hygiene only, priced below the restart risk while the daemon is live.",
+   "re_entry": "At the next champions.py version bump for any other reason: route its ledger reads through money_core in the same pass, frozen BEFORE/AFTER bench first, published figures required digit-identical.",
+   "facts": {
+    "file": "champions.py",
+    "present": true,
+    "bytes": 26280,
+    "imports_money_core": false,
+    "reads_jsonl_ledgers": 7,
+    "service_hint": []
+   }
+  },
+  {
+   "name": "second_engine.py",
+   "state": "PARKED \u2014 sharper reason (this leg)",
+   "reason": "Live mirror daemon for the second (prediction/FX) books, same class as champions.py: its counters are the intraday book of record and its wallet publication feeds verdict_service. It is also the daemon whose PREDMOM record H-655 corrects at the verdict layer \u2014 touching its state model in the same tranche as that correction would confound both. No published figure disagreement is on record for its counters.",
+   "re_entry": "At the next second_engine.py version bump: route ledger reads through money_core with a frozen bench, sequenced AFTER the H-655 void-flag correction has survived one full verdict cycle clean.",
+   "facts": {
+    "file": "second_engine.py",
+    "present": true,
+    "bytes": 26922,
+    "imports_money_core": false,
+    "reads_jsonl_ledgers": 4,
+    "service_hint": []
+   }
+  },
+  {
+   "name": "balance_history.py",
+   "state": "PARKED \u2014 sharper reason (this leg)",
+   "reason": "balance_history.py already rebuilds every series from the ledgers themselves (read_ledgers + cum += net, balance = $100 + cumulative ledger net, with prev-point carry-forward and thinning). Its divergence from money_core is definitional, not computational: the core's slice prices a close on net_full where the history series accumulates net, so routing changes published points wherever net_full != net \u2014 the W27T2 bench already refused the identical switch for stats_era all_time (94 wallets differing by fee-multiple amounts, mechanism not reconciled to the cent).",
+   "re_entry": "A reconciliation that explains the per-book net vs net_full gap to the cent for all affected wallets (the same re-entry as the stats_era all_time switch), then a frozen BEFORE/AFTER bench of the history series; if the gap reconciles as fees, the series definition is amended on the record and routed.",
+   "facts": {
+    "file": "balance_history.py",
+    "present": true,
+    "bytes": 7870,
+    "imports_money_core": false,
+    "reads_jsonl_ledgers": 6,
+    "service_hint": [
+     "BASE = \"/opt/obsidian-engine\""
+    ]
+   }
+  }
+ ],
+ "unnamed_publishers_remaining": 0,
+ "proof_closes_per_day_effect": 0
+}
