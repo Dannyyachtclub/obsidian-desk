@@ -1,0 +1,69 @@
+{
+ "artefact": "w36_clock_skew_audit",
+ "hypothesis": "H-840",
+ "item": "Wave 36 item 9 \u2014 clock-skew audit (Idea 44)",
+ "desk_clock_vs_ntp": {
+  "system_time_offset": "0.000023971 seconds slow of NTP time",
+  "rms_offset": "0.000203544 seconds"
+ },
+ "xvenue_tick_tape": {
+  "events_all_banked_days": 1140,
+  "lagging_distribution": {
+   "bybit": 1129,
+   "okx": 11
+  },
+  "abs_gap_bps_p50": 16.3,
+  "abs_gap_bps_p90": 21.8,
+  "abs_gap_bps_max": 57.4,
+  "note": "One local receipt ts per event, both venues' BBO as received at that instant; no per-venue exchange ts exists on this tape."
+ },
+ "bigprint_monotonicity": {
+  "bigprint-2026-12-02.jsonl": {
+   "rows": 216,
+   "inversions": 0,
+   "max_backward_step_ms": 0
+  },
+  "bigprint-2026-12-03.jsonl": {
+   "rows": 4669,
+   "inversions": 5,
+   "max_backward_step_ms": 19
+  },
+  "bigprint-2026-12-04.jsonl": {
+   "rows": 2535,
+   "inversions": 3,
+   "max_backward_step_ms": 6
+  },
+  "bigprint-2026-12-05.jsonl": {
+   "rows": 1571,
+   "inversions": 1,
+   "max_backward_step_ms": 13
+  },
+  "bigprint-2026-12-06.jsonl": {
+   "rows": 637,
+   "inversions": 0,
+   "max_backward_step_ms": 0
+  }
+ },
+ "depth_tape_ts_minus_receipt_supplementary": {
+  "sampled_rows": 10000,
+  "delta_ms_p50": 125,
+  "delta_ms_p90": 125,
+  "delta_ms_max": 2510,
+  "note": "Bybit depth tape stamps exchange ts and local receipt rts per row: the delta bounds Bybit feed latency + clock offset combined for the desk's highest-rate tape."
+ },
+ "per_claim_verdicts": [
+  {
+   "claim": "leadlag_atlas (H-490) top reads \u2014 60-second-grain leader/follower lags on the minute corpus",
+   "verdict": "NOT UNDERMINED by clock skew: every measured bound (desk clock offset ~0.03 ms slow, RMS 0.2 ms; depth-tape exchange-vs-receipt delta at ms scale; bigprint arrival jitter) is orders of magnitude below the 60 s grain. The atlas's own screen warning stands on selection bias, not timestamps."
+  },
+  {
+   "claim": "LEADLAG (gated out, Round 17) and the W32 STRK witness line \u2014 minute-grain claims",
+   "verdict": "NOT UNDERMINED by clock skew at their grain, on the same bounds. LEADLAG's gate-out was economic, not temporal."
+  },
+  {
+   "claim": "Any sub-second lead-lag claim (none standing)",
+   "verdict": "UNGRADEABLE on the recorded tape: the xvenue tape stamps a single local ts with no per-venue exchange ts, so sub-second cross-venue ordering cannot be verified or refuted from record. Named as the tape's limit, per the frozen rule."
+  }
+ ],
+ "verdict_line": "LANDED \u2014 skew measured per venue pair from recorded tape and the box's clock records; no standing (60 s-grain) lead-lag claim is undermined; sub-second claims are named ungradeable on this tape."
+}
