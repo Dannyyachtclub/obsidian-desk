@@ -1,0 +1,17 @@
+{
+ "artefact": "w35_fleet_drawdown_brake",
+ "hypothesis": "H-821",
+ "item": "Wave 35 item 13 \u2014 fleet drawdown brake study (Idea 33)",
+ "rule": "brake ON at fleet_total <= 95% of trailing all-time peak; OFF at >= 98% of the arming peak; back-measured only, never wired live in this item",
+ "series_check": {
+  "points": 2144,
+  "books_in_history": 410,
+  "span_days": 4.59,
+  "frozen_minimum_span_days": 7,
+  "books_entering_after_first_hour": 379,
+  "composition_note": "the fleet total over this window is not a constant-population series: books enter balance_history at their first recorded point, so fleet-total moves mix PnL with fleet composition change and a drawdown cannot be separated from book entry on this file"
+ },
+ "episodes": null,
+ "fire_count": null,
+ "verdict_line": "PARKED \u2014 named reason: balance_history.json holds 4.59 days of fleet history, below the frozen 7-day minimum in H-821, and 379 of 410 books enter the file after its first hour, so the rebuilt fleet total is not a constant-population series and no honest brake episode can be graded from it. No episode table is printed rather than a composition artefact posing as a drawdown. Re-entry: balance_history (or a successor file) holding >= 30 days of constant-population fleet history, after which the brake re-runs under a fresh registration."
+}

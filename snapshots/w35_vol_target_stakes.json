@@ -1,0 +1,18 @@
+{
+ "artefact": "w35_vol_target_stakes",
+ "hypothesis": "H-822",
+ "item": "Wave 35 item 14 \u2014 volatility-targeted stakes study (Idea 34)",
+ "rule": "stake proportional to 1 / own trailing-30d daily-PnL volatility (pstdev), vol floor = 0.25 x population median vol, sizes normalised to population x $100; comparison artefact only, NO live resizing",
+ "population_check": {
+  "books_with_daily_series": 410,
+  "books_with_>=10_daily_changes_in_trailing_30d": 0,
+  "max_daily_changes_any_book": 4,
+  "frozen_minimum_qualifying_books": 30,
+  "history_span_days": 4.59,
+  "note": "balance_history.json spans under 5 days, so no book can carry the frozen 10 daily changes; the population bar is unmet by construction of the source file, not by the books"
+ },
+ "sizes": null,
+ "flat_portfolio": null,
+ "vol_targeted_portfolio": null,
+ "verdict_line": "PARKED \u2014 named reason: 0 books carry the frozen >= 10 daily PnL changes inside the trailing 30 days (maximum on record: 4), against the frozen minimum population of 30 qualifying books \u2014 balance_history.json spans 4.59 days. No volatility was estimated from a sub-5-day window and no size table is printed. Re-entry: balance_history (or a successor daily-PnL file) holding >= 30 days so at least 30 books carry >= 10 daily changes, after which the study re-runs under a fresh registration."
+}
