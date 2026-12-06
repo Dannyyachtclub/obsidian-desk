@@ -1,0 +1,313 @@
+{
+ "artefact": "w33_retirement_landing",
+ "hypothesis": "H-745",
+ "item": "Wave 33 item 2 \u2014 main-engine retirement channel, LANDING ACT (the H-738 re-entry)",
+ "channel_landed": {
+  "engine_py": "4 patch points: (1) new _is_retired(self, label) \u2014 the channel's canonical halt check (label in state['retired_books']) \u2014 inserted before _dd_braked; (2) TRENDDIP's entry guard consults it; (3) FUNDX3's entry guard consults it; (4) _oracle_eval's entry guard consults it \u2014 wiring ORACLEPEPEFND, ORACLEHYPEREV and ORACLEHYPEREV4, whose entries all dispatch through _oracle_eval (exits run before the guard, so open positions still settle). No other line changes; for unstamped books _is_retired is exactly the inline check it replaced. Engine v1.70.",
+  "backups": [
+   "engine.py.bak-pre-w33t1-retire-20261206",
+   "scratch_w33t1/state_pre_retire.json"
+  ],
+  "rollback_rehearsal": "restore-from-backup rehearsed on a scratch copy (scratch_w33t1/rollback_rehearsal/engine_retire.py): py_compile rc 0 BEFORE the live restart; rollback not needed",
+  "restarts": "ONE (this item's): obsidian-engine stopped, the five stamps written into live state.json while stopped, service restarted; service active after; stamps verified present in live state after the restart (the running engine's own state file carries them)",
+  "seat_balance_before_restart": "108.2284519633444780278399398",
+  "seat_balance_after_restart": "108.2284519633444780278399398",
+  "seat_attribution": "identical across the restart \u2014 no seat trade landed inside the restart window",
+  "auditor_before": "ok \u2014 21,041 closes checked, 0 mismatches",
+  "auditor_after": "ok \u2014 21,041 closes checked, 0 mismatches",
+  "engine_sha256_before_patch": "bf32a10fbec03d025dd62003a3bc7cd558ff8be86c6fce8b31198cfea959a6db",
+  "engine_sha256_after_patch": "c562d58dd93ba8e780a050231f910dd0d459407bba321a68f474fa4ca5ffef23"
+ },
+ "bench_of_landed_channel": {
+  "harness": "scratch_w33t1/bench_landed_channel.py \u2014 stamps all five subjects on scratch copies of their live sections and runs the LANDED _is_retired code extracted verbatim from the patched engine.py",
+  "run": {
+   "stamp_records": {
+    "TRENDDIP": {
+     "book": "TRENDDIP",
+     "state_key": "trenddip",
+     "channel": "main-engine retirement channel (H-738 bench, landed H-745)",
+     "law": "Retired under H-745 (Wave 33 item 2) through the main-engine retirement channel benched at H-738 \u2014 the re-entry named by H-675 (compute-retirement act; H-669 screen), re-named at H-715, and for ORACLEHYPEREV4 parked at H-724",
+     "stamped_ms": 1796578893801,
+     "ts_ms": 1796578893801,
+     "balance_preserved": "98.53181548039650022603987183",
+     "closes_preserved": 145,
+     "wins_preserved": 67,
+     "losses_preserved": 78,
+     "open_positions_preserved": 6,
+     "effect": "no new entries; open positions exit/settle on the normal path; section retained"
+    },
+    "FUNDX3": {
+     "book": "FUNDX3",
+     "state_key": "fundx3",
+     "channel": "main-engine retirement channel (H-738 bench, landed H-745)",
+     "law": "Retired under H-745 (Wave 33 item 2) through the main-engine retirement channel benched at H-738 \u2014 the re-entry named by H-675 (compute-retirement act; H-669 screen), re-named at H-715, and for ORACLEHYPEREV4 parked at H-724",
+     "stamped_ms": 1796578893801,
+     "ts_ms": 1796578893801,
+     "balance_preserved": "99.87788929804648226044692645",
+     "closes_preserved": 46,
+     "wins_preserved": 20,
+     "losses_preserved": 26,
+     "open_positions_preserved": 0,
+     "effect": "no new entries; open positions exit/settle on the normal path; section retained"
+    },
+    "ORACLEPEPEFND": {
+     "book": "ORACLEPEPEFND",
+     "state_key": "oraclepepefnd",
+     "channel": "main-engine retirement channel (H-738 bench, landed H-745)",
+     "law": "Retired under H-745 (Wave 33 item 2) through the main-engine retirement channel benched at H-738 \u2014 the re-entry named by H-675 (compute-retirement act; H-669 screen), re-named at H-715, and for ORACLEHYPEREV4 parked at H-724",
+     "stamped_ms": 1796578893801,
+     "ts_ms": 1796578893801,
+     "balance_preserved": "97.54393012884810037327284034",
+     "closes_preserved": 68,
+     "wins_preserved": 30,
+     "losses_preserved": 38,
+     "open_positions_preserved": 1,
+     "effect": "no new entries; open positions exit/settle on the normal path; section retained"
+    },
+    "ORACLEHYPEREV": {
+     "book": "ORACLEHYPEREV",
+     "state_key": "oraclehyperev",
+     "channel": "main-engine retirement channel (H-738 bench, landed H-745)",
+     "law": "Retired under H-745 (Wave 33 item 2) through the main-engine retirement channel benched at H-738 \u2014 the re-entry named by H-675 (compute-retirement act; H-669 screen), re-named at H-715, and for ORACLEHYPEREV4 parked at H-724",
+     "stamped_ms": 1796578893801,
+     "ts_ms": 1796578893801,
+     "balance_preserved": "98.46704774116342277985456075",
+     "closes_preserved": 70,
+     "wins_preserved": 34,
+     "losses_preserved": 36,
+     "open_positions_preserved": 1,
+     "effect": "no new entries; open positions exit/settle on the normal path; section retained"
+    },
+    "ORACLEHYPEREV4": {
+     "book": "ORACLEHYPEREV4",
+     "state_key": "oraclehyperev4",
+     "channel": "main-engine retirement channel (H-738 bench, landed H-745)",
+     "law": "Retired under H-745 (Wave 33 item 2) through the main-engine retirement channel benched at H-738 \u2014 the re-entry named by H-675 (compute-retirement act; H-669 screen), re-named at H-715, and for ORACLEHYPEREV4 parked at H-724",
+     "stamped_ms": 1796578893801,
+     "ts_ms": 1796578893801,
+     "balance_preserved": "99.94970003445088112700438089",
+     "closes_preserved": 72,
+     "wins_preserved": 37,
+     "losses_preserved": 35,
+     "open_positions_preserved": 1,
+     "effect": "no new entries; open positions exit/settle on the normal path; section retained"
+    }
+   },
+   "halt_check": {
+    "TRENDDIP": true,
+    "FUNDX3": true,
+    "ORACLEPEPEFND": true,
+    "ORACLEHYPEREV": true,
+    "ORACLEHYPEREV4": true,
+    "WIDE-FLOOR45": false,
+    "PREDATOR": false,
+    "ANTI-WIDEFENCE50": false,
+    "SEAT": false
+   },
+   "non_subject_digests_equal": true,
+   "subject_sections_unchanged_by_stamp": true,
+   "engine_sha256_patched": "c562d58dd93ba8e780a050231f910dd0d459407bba321a68f474fa4ca5ffef23",
+   "live_state_sha256": "eac101e6b9b2099d1fc3858d78fa723791334768e905a74ec8e3b95ab7351954"
+  },
+  "verify_fresh_process": {
+   "stamps_persist_after_reload": true,
+   "halt_after_reload": {
+    "TRENDDIP": true,
+    "FUNDX3": true,
+    "ORACLEPEPEFND": true,
+    "ORACLEHYPEREV": true,
+    "ORACLEHYPEREV4": true,
+    "WIDE-FLOOR45": false,
+    "PREDATOR": false,
+    "ANTI-WIDEFENCE50": false,
+    "SEAT": false
+   },
+   "balances_preserved_after_reload": true,
+   "subject_sections_as_saved": true,
+   "subject_copies_were_faithful": true,
+   "non_subject_sections_as_saved": true,
+   "engine_sha256_at_verify": "c562d58dd93ba8e780a050231f910dd0d459407bba321a68f474fa4ca5ffef23"
+  },
+  "bench_pass": true
+ },
+ "dispositions": {
+  "TRENDDIP": {
+   "state_key": "trenddip",
+   "disposition": "RETIRED through the landed channel",
+   "stamp_in_live_state_after_restart": true,
+   "stamp_record": {
+    "book": "TRENDDIP",
+    "state_key": "trenddip",
+    "channel": "main-engine retirement channel (H-738 bench, landed H-745)",
+    "law": "Retired under H-745 (Wave 33 item 2) through the main-engine retirement channel benched at H-738 \u2014 the re-entry named by H-675 (compute-retirement act; H-669 screen), re-named at H-715, and for ORACLEHYPEREV4 parked at H-724",
+    "stamped_ms": 1796578914757,
+    "ts_ms": 1796578914757,
+    "balance_preserved": "98.53181548039650022603987183",
+    "closes_preserved": 145,
+    "wins_preserved": 67,
+    "losses_preserved": 78,
+    "open_positions_preserved": 6,
+    "effect": "no new entries; open positions exit/settle on the normal path; section retained"
+   },
+   "balance_preserved": null,
+   "balance_at_stamp": "98.53181548039650022603987183",
+   "balance_now": "98.43283314079831487283183554",
+   "closes_at_stamp": 145,
+   "closes_now": 146,
+   "closes_delta_since_stamp": 1,
+   "closes_delta_note": "any delta is exits of positions open at the stamp, which the channel expressly continues; entries are what the halt forbids",
+   "open_positions_at_stamp": 6,
+   "open_positions_now": 5,
+   "entries_after_stamp": [],
+   "halt_verified_live": true
+  },
+  "FUNDX3": {
+   "state_key": "fundx3",
+   "disposition": "RETIRED through the landed channel",
+   "stamp_in_live_state_after_restart": true,
+   "stamp_record": {
+    "book": "FUNDX3",
+    "state_key": "fundx3",
+    "channel": "main-engine retirement channel (H-738 bench, landed H-745)",
+    "law": "Retired under H-745 (Wave 33 item 2) through the main-engine retirement channel benched at H-738 \u2014 the re-entry named by H-675 (compute-retirement act; H-669 screen), re-named at H-715, and for ORACLEHYPEREV4 parked at H-724",
+    "stamped_ms": 1796578914757,
+    "ts_ms": 1796578914757,
+    "balance_preserved": "99.87788929804648226044692645",
+    "closes_preserved": 46,
+    "wins_preserved": 20,
+    "losses_preserved": 26,
+    "open_positions_preserved": 0,
+    "effect": "no new entries; open positions exit/settle on the normal path; section retained"
+   },
+   "balance_preserved": true,
+   "balance_at_stamp": "99.87788929804648226044692645",
+   "balance_now": "99.87788929804648226044692645",
+   "closes_at_stamp": 46,
+   "closes_now": 46,
+   "closes_delta_since_stamp": 0,
+   "closes_delta_note": "any delta is exits of positions open at the stamp, which the channel expressly continues; entries are what the halt forbids",
+   "open_positions_at_stamp": 0,
+   "open_positions_now": 0,
+   "entries_after_stamp": [],
+   "halt_verified_live": true
+  },
+  "ORACLEPEPEFND": {
+   "state_key": "oraclepepefnd",
+   "disposition": "RETIRED through the landed channel",
+   "stamp_in_live_state_after_restart": true,
+   "stamp_record": {
+    "book": "ORACLEPEPEFND",
+    "state_key": "oraclepepefnd",
+    "channel": "main-engine retirement channel (H-738 bench, landed H-745)",
+    "law": "Retired under H-745 (Wave 33 item 2) through the main-engine retirement channel benched at H-738 \u2014 the re-entry named by H-675 (compute-retirement act; H-669 screen), re-named at H-715, and for ORACLEHYPEREV4 parked at H-724",
+    "stamped_ms": 1796578914757,
+    "ts_ms": 1796578914757,
+    "balance_preserved": "97.54393012884810037327284034",
+    "closes_preserved": 68,
+    "wins_preserved": 30,
+    "losses_preserved": 38,
+    "open_positions_preserved": 1,
+    "effect": "no new entries; open positions exit/settle on the normal path; section retained"
+   },
+   "balance_preserved": null,
+   "balance_at_stamp": "97.54393012884810037327284034",
+   "balance_now": "97.85608485060189463971466159",
+   "closes_at_stamp": 68,
+   "closes_now": 69,
+   "closes_delta_since_stamp": 1,
+   "closes_delta_note": "any delta is exits of positions open at the stamp, which the channel expressly continues; entries are what the halt forbids",
+   "open_positions_at_stamp": 1,
+   "open_positions_now": 0,
+   "entries_after_stamp": [],
+   "halt_verified_live": true
+  },
+  "ORACLEHYPEREV": {
+   "state_key": "oraclehyperev",
+   "disposition": "RETIRED through the landed channel",
+   "stamp_in_live_state_after_restart": true,
+   "stamp_record": {
+    "book": "ORACLEHYPEREV",
+    "state_key": "oraclehyperev",
+    "channel": "main-engine retirement channel (H-738 bench, landed H-745)",
+    "law": "Retired under H-745 (Wave 33 item 2) through the main-engine retirement channel benched at H-738 \u2014 the re-entry named by H-675 (compute-retirement act; H-669 screen), re-named at H-715, and for ORACLEHYPEREV4 parked at H-724",
+    "stamped_ms": 1796578914757,
+    "ts_ms": 1796578914757,
+    "balance_preserved": "98.46704774116342277985456075",
+    "closes_preserved": 70,
+    "wins_preserved": 34,
+    "losses_preserved": 36,
+    "open_positions_preserved": 1,
+    "effect": "no new entries; open positions exit/settle on the normal path; section retained"
+   },
+   "balance_preserved": null,
+   "balance_at_stamp": "98.46704774116342277985456075",
+   "balance_now": "98.33428625897615492674904090",
+   "closes_at_stamp": 70,
+   "closes_now": 71,
+   "closes_delta_since_stamp": 1,
+   "closes_delta_note": "any delta is exits of positions open at the stamp, which the channel expressly continues; entries are what the halt forbids",
+   "open_positions_at_stamp": 1,
+   "open_positions_now": 0,
+   "entries_after_stamp": [],
+   "halt_verified_live": true
+  },
+  "ORACLEHYPEREV4": {
+   "state_key": "oraclehyperev4",
+   "disposition": "RETIRED through the landed channel",
+   "stamp_in_live_state_after_restart": true,
+   "stamp_record": {
+    "book": "ORACLEHYPEREV4",
+    "state_key": "oraclehyperev4",
+    "channel": "main-engine retirement channel (H-738 bench, landed H-745)",
+    "law": "Retired under H-745 (Wave 33 item 2) through the main-engine retirement channel benched at H-738 \u2014 the re-entry named by H-675 (compute-retirement act; H-669 screen), re-named at H-715, and for ORACLEHYPEREV4 parked at H-724",
+    "stamped_ms": 1796578914757,
+    "ts_ms": 1796578914757,
+    "balance_preserved": "99.94970003445088112700438089",
+    "closes_preserved": 72,
+    "wins_preserved": 37,
+    "losses_preserved": 35,
+    "open_positions_preserved": 1,
+    "effect": "no new entries; open positions exit/settle on the normal path; section retained"
+   },
+   "balance_preserved": null,
+   "balance_at_stamp": "99.94970003445088112700438089",
+   "balance_now": "99.87288138475076765642568094",
+   "closes_at_stamp": 72,
+   "closes_now": 73,
+   "closes_delta_since_stamp": 1,
+   "closes_delta_note": "any delta is exits of positions open at the stamp, which the channel expressly continues; entries are what the halt forbids",
+   "open_positions_at_stamp": 1,
+   "open_positions_now": 0,
+   "entries_after_stamp": [],
+   "halt_verified_live": true
+  }
+ },
+ "parent_path_unchanged": {
+  "evidence": "the landed diff is confined to the channel wiring (4 patch points, printed above); the bench's non-subject sections are bit-identical across stamp + reload; live, the unstamped books' sections continue to trade on the normal path after the restart",
+  "unstamped_books_live_now": {
+   "WIDE-FLOOR45": {
+    "balance": "108.2047881873424696089443319",
+    "closes": 145,
+    "open": 4
+   },
+   "PREDATOR": {
+    "balance": "100.7507263717638759858040523",
+    "closes": 70,
+    "open": 4
+   },
+   "ANTI-WIDEFENCE50": {
+    "balance": "99.48999536840575419923922676",
+    "closes": 4,
+    "open": 3
+   },
+   "SEAT": {
+    "balance": "108.3102470429873873158962263",
+    "closes": 1097,
+    "open": 4
+   }
+  }
+ },
+ "fleet_effect": "the five retirements move the H-455 count by five on the verdict service's own republication cadence (260 active / 7 free after H-744, before this act); the count itself is the verdict service's to publish, not this artefact's to stamp",
+ "verdict": "LANDED \u2014 the retirement channel is live in engine.py's tick dispatch paths and all five named books are RETIRED through it (stamp + halt verified live, balances/closes preserved)",
+ "proof_closes_per_day_effect": "zero \u2014 an efficiency act; no compute saving is booked beyond the five names' halted entry paths, as H-738's registration provided"
+}

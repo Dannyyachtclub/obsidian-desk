@@ -1,0 +1,77 @@
+{
+ "artefact": "w33_join_politics_lift_readiness",
+ "hypothesis": "H-746",
+ "item": "Wave 33 item 3 \u2014 JOIN-POLITICS lift readiness (no rule change)",
+ "ledger_rederived": {
+  "closes": 31,
+  "wins": 30,
+  "losses": 1,
+  "net": 23.5041,
+  "expectancy": 0.758195,
+  "ci95": [
+   0.685549,
+   0.830842
+  ],
+  "closes_remaining_to_90": 59,
+  "live_span_days": 1.4614,
+  "dollars_per_day_if_proven": 16.0831,
+  "book_counters": {
+   "closes": 31,
+   "wins": 30,
+   "balance": 123.5040548489605
+  },
+  "counters_agree": true
+ },
+ "held_position": {
+  "market_id": "3215007",
+  "question": "Will there be no change in Fed interest rates after the December 2026 meeting?",
+  "token_side": "NO",
+  "entry": 0.981,
+  "short": true,
+  "pid": "JOIN-POLITICS-730",
+  "opened_ms": 1796494541249,
+  "opened_utc": "2026-12-05 18:15:41 UTC",
+  "recorded_market_end": "2026-12-09 23:59 UTC"
+ },
+ "lift_mechanics_traced_from_code": {
+  "routing": "fleet_books.py maker_tick routes kind maker_join to _maker_slot_tick(join=True) (line 1544 dispatch; maker_tick line 1350)",
+  "the_block": "_maker_slot_tick's new-quote branch fires only when there are no working quotes AND mk['exit_quote'] is None AND open positions < MAX_OPEN['maker_join']=4 AND floor_refusal is None. While JOIN-POLITICS-730 is held, mk['exit_quote'] carries its exit quote (price 0.98, short), so the branch cannot fire \u2014 the H-721 single-slot exit-quote block, confirmed in the live state at this run's first read (working_market null, quotes [], exit_quote present)",
+  "exit_paths_that_clear_the_block": [
+   "TOUCH: the exit quote fills when a trade on the held token prints at/below 0.98 (short exit quote) \u2014 pred_close(kind='touch') closes the position and sets mk['exit_quote'] = None in the same tick",
+   "24H AGE CAP (the path that governs): the same function's cap loop closes ANY open position with ts - opened_ms >= DAY_MS (86,400,000 ms) at the live BBO (short -> ask, bb[1]) as pred_close(kind='cap_24h'), or at the entry price (kind='cap_last_price') if no BBO is recorded \u2014 and clears the exit quote in the same pass when its pos_pid matches the closed position",
+   "the new-quote branch runs AFTER the cap loop within the same _maker_slot_tick call, so on the very tick the cap closes the position, the branch's conditions (no quotes, exit_quote None, open 0 < 4, floor ok) can all hold and the book can quote a new politics market on that same tick"
+  ],
+  "cap_fires_at": "opened_ms + DAY_MS = 1796580941249 = 2026-12-06 18:15:41 UTC \u2014 NOT the 2026-12-09 23:59 UTC market end",
+  "correction_to_h721": "H-721 named the market end (2026-12-09 23:59 UTC) as the lift moment, reading the exit path as touch/resolution only. The code carries a third, earlier path \u2014 the 24h age cap inside the same slot tick \u2014 which closes the held position on 2026-12-06, three days before the market end. The halt therefore lifts on 2026-12-06, not 2026-12-09. H-721's block diagnosis (the exit-quote gate) stands; its lift date is corrected here, from the code, and verified live below.",
+  "what_changes_at_market_end_2026_12_09": "nothing in the book's state by then on this path: the position will already be closed and the exit quote cleared on 2026-12-06. Had the position somehow survived to the market end (it cannot \u2014 the cap is unconditional on age), resolution prints would have filled the exit quote by touch. The market end remains the last possible lift moment, not the operative one."
+ },
+ "live_verification_after_cap": {
+  "read_at_utc": "2026-12-06T18:16:40.501835+00:00",
+  "held_position_closed": true,
+  "book_open_positions": 1,
+  "exit_quote_now": {
+   "token": "42865728742506860386768556888821101266630139112044622335353850919229585308601",
+   "market_id": "3215007",
+   "price": 0.018,
+   "short": false,
+   "pos_pid": "JOIN-POLITICS-951"
+  },
+  "working_market_now": null,
+  "working_quotes_now": 0,
+  "last_ledger_close": {
+   "closed_ms": 1796580943070,
+   "exit_kind": "cap_24h",
+   "net": -0.030581,
+   "entry": 0.981,
+   "exit": 0.983
+  },
+  "closes_now": 31
+ },
+ "dated_verification_act": {
+  "act": "read fleet_books_state.json (JOIN-POLITICS book + maker) and the last ledger rows on the first overseer pass after 2026-12-06 18:15:41 UTC",
+  "proves_lift": "the JOIN-POLITICS-730 position absent from open, exit_quote None, and the book's close count advanced by the cap close (exit_kind cap_24h or cap_last_price) \u2014 with any subsequent new quote/position as further proof the slot is live again",
+  "status": "EXECUTED by this artefact's live_verification_after_cap read (this run, after the cap moment) \u2014 see that block for the result"
+ },
+ "verdict": "LANDED \u2014 the halt WILL lift (and, on this run's post-cap read, HAS lifted) on 2026-12-06 via the daemon's 24h age cap, not on 2026-12-09; no rule change taken; the durable multi-slot fix remains a separate future registration, its re-entry unchanged",
+ "proof_closes_per_day_effect": "zero from this verification \u2014 the cap close and any resumed accrual are the book's own, not this item's act. The book stands at the artefact's close count with 90 - n closes still to prove."
+}
