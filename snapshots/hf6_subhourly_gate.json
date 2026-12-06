@@ -1,0 +1,43 @@
+{
+ "artefact": "hf6_subhourly_gate",
+ "hypothesis": "H-651",
+ "generated_ms": 1796564778028,
+ "tape": {
+  "bybit": "tape/minute/bybit_linear",
+  "gate": "tape/minute/gate_futures",
+  "symbols_admitted_ge200_aligned": 53,
+  "aligned_minutes_total": 421792
+ },
+ "rule": {
+  "trigger": "trailing-1440m p98 |gap|, floor 10 bps, >=100 samples",
+  "exit": "|gap| < 5 bps or 240m",
+  "cooldown_min": 60,
+  "notional": 15.0,
+  "cost_per_close": 0.0615
+ },
+ "book_n": 2546,
+ "book_exp": -0.020656,
+ "book_net": -52.5907,
+ "book_ci95": [
+  -0.021936,
+  -0.019377
+ ],
+ "coin_n": 2546,
+ "coin_exp": -0.061869,
+ "era": {
+  "split_ts": 1796275290000,
+  "era_first_exp": -0.025431,
+  "era_first_n": 1073,
+  "era_second_exp": -0.017178,
+  "era_second_n": 1473
+ },
+ "mc": {
+  "mc_p": 0.4922,
+  "mc_shuffles": 10000,
+  "mc_block": 5,
+  "mc_seed": 20261206
+ },
+ "tape_end_open_uncounted": 0,
+ "checks": {
+  "n_ge_40": true,
+  "gate5_exp_gt_-0.005": 
