@@ -1,7 +1,7 @@
 {
  "artefact": "law_check",
  "hypothesis": "H-634",
- "generated_ms": 1796563071988,
+ "generated_ms": 1796563139938,
  "one_number_context": "non-basis proven $/day = $0.00 (one_number.json trailing-30d $3.5826/day, all basis)",
  "laws": [
   {
@@ -161,13 +161,18 @@
    "law": "Wallet floor (H-298): a book at $0 or below stops opening trades",
    "grade": "CHECKABLE-FAIL",
    "evidence": {
-    "live_trading_at_or_below_zero": [
+    "live_trading_at_or_below_zero": [],
+    "books_flagged_busted": 2,
+    "record_hygiene_violations": [
      {
       "book": "PREDMOM",
-      "balance": -43905.036711
+      "balance": -43905.036711,
+      "verdict": "VOID",
+      "live": true,
+      "retired": false
      }
     ],
-    "books_flagged_busted": 2
+    "reading": "No genuinely trading book sits at or below zero. The FAIL is record hygiene: the owner-voided PREDMOM record still carries live=true / retired=false at a deeply negative balance, so any reader trusting the live flag reads a voided, busted book as trading. Correcting the verdicts-service record is a future named act; this checker is read-only."
    }
   },
   {
