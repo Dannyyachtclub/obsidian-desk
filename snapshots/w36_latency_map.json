@@ -1,0 +1,84 @@
+{
+ "artefact": "w36_latency_map",
+ "hypothesis": "H-851",
+ "item": "Wave 36 item 18 \u2014 latency map (Idea 53): Calgary-side (this VM) -> server -> venue round trips, measured 2026-12-06",
+ "method": "Timed public read-only HTTPS requests, 5 samples per leg (3 for the VM->server SSH leg). VM->venue figures are full HTTPS request times from this VM; server->venue from the server. The VM->server figure is an SSH-through-proxy round trip INCLUDING connection setup \u2014 printed as such, an upper bound on the network leg, not a pure RTT.",
+ "legs": {
+  "vm_to_server_ssh_incl_setup": {
+   "samples_ms": [
+    3016,
+    3079,
+    3287
+   ],
+   "p50_ms": 3079,
+   "max_ms": 3287,
+   "note": "connection setup included; upper bound"
+  },
+  "vm_to_kraken_public_https": {
+   "samples_ms": [
+    899,
+    650,
+    650,
+    604,
+    745
+   ],
+   "p50_ms": 650,
+   "max_ms": 899
+  },
+  "vm_to_hyperliquid_public_https": {
+   "samples_ms": [
+    1040,
+    938,
+    874,
+    988,
+    1008
+   ],
+   "p50_ms": 988,
+   "max_ms": 1040
+  },
+  "server_to_kraken_public": {
+   "samples_ms": [
+    56,
+    65,
+    58,
+    58,
+    54
+   ],
+   "p50_ms": 58,
+   "max_ms": 65,
+   "n_ok": 5
+  },
+  "server_to_hyperliquid_public": {
+   "samples_ms": [
+    363,
+    671,
+    269,
+    336,
+    266
+   ],
+   "p50_ms": 336,
+   "max_ms": 671,
+   "n_ok": 5
+  }
+ },
+ "holding_periods_from_desk_ledgers": {
+  "BASISX-WIDE": {
+   "n": 496,
+   "median_hold_s": 681.4,
+   "p10_hold_s": 132.6
+  },
+  "BASISX": {
+   "n": 700,
+   "median_hold_s": 671.1,
+   "p10_hold_s": 129.4
+  },
+  "SEAT": {
+   "n": 925,
+   "median_hold_s": 668.9,
+   "p10_hold_s": 130.7
+  }
+ },
+ "latency_dead_rule": "An edge is named latency-dead only if its median hold < 60 s AND its per-close expectancy is smaller than one extra round trip's implied cost at the H-843 diary fleet mean slippage.",
+ "edges_that_die_at_real_latency": [],
+ "verdict_line": "LANDED \u2014 map published from measured round trips. NO edge dies at real latency: the shortest median hold on record is 668.9 s (SEAT; WIDE 681.4 s, BASISX 671.1 s; p10 holds ~130 s) against worst measured round trips of ~1.0 s (VM->Hyperliquid) and 0.67 s (server->Hyperliquid) \u2014 latency is three orders of magnitude below the holding periods. It is a cost context, not a killer, for every book the ledgers measure."
+}
