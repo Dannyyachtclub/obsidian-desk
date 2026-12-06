@@ -1,0 +1,53 @@
+{
+ "artefact": "pit_sizing_closure",
+ "hypothesis": "H-700",
+ "one_number_context": "non-basis proven $/day = $0 (one_number.json trailing-30d $5.7043/day, all basis)",
+ "path_taken": "(b) \u2014 positions 2-3 formally CLOSED as dead-by-inheritance from H-676 (the programme file's option (b)); no numeric STAGED/WIDE schedule is frozen, because the evidence below shows a schedule cannot change the outcome it would gate",
+ "h676_evidence_reread_at_this_run": {
+  "closes": 25342,
+  "net": -383.2555,
+  "expectancy": -0.015123,
+  "ci": [
+   -0.01812,
+   -0.012127
+  ],
+  "coin_expectancy": -0.014441,
+  "era1_expectancy": -0.015837,
+  "era2_expectancy": -0.014241,
+  "gate5_pass": false,
+  "gate4_mc_p": 1.0,
+  "gate4_pass": false,
+  "two_era_pass": false,
+  "verdict": "FAIL",
+  "refutation_text": "REFUTED at this specification under H-676's frozen condition: the 95% CI sits wholly below zero; GATE-5, GATE-4 and the two-era clause all fail; both era halves negative. The fence-close exit truncates every slow-trend position within 24h; the combination earns statistically the same as its own hashed-side coin (-$0.014441). Full numeric record: W30T1 outcomes appendix (registry) + scratch_w30t1/gate_w30t1.py run record."
+ },
+ "binding_argument": [
+  "Position 1 is this same pair \u2014 SLOW-TREND-ENTRY (75/300 cross on 4h closes) + FENCE-CLOSE-EXIT (first hourly bar |basis| < 5 bps, or age >= 24h) \u2014 at FLAT-15, the one fully specified sizing. It gated REFUTED on 25,342 closes: expectancy -$0.015123 per $15 close, 95% CI wholly below zero, GATE-5/GATE-4/two-era all FAIL, both era halves negative, expectancy statistically the coin's (-$0.014441).",
+  "The refutation's mechanism is the exit clock: the fence-close exit truncates every slow-trend position within 24h, before the trend the entry buys can pay. The exit rule reads basis and age only \u2014 it never reads the sizing.",
+  "A sizing schedule rescales dollars per close only. Expectancy per dollar, the CI's sign, GATE-5's per-trade bar (-$0.005 at $15 scales exactly with leg size), GATE-4's shuffle test and the two-era clause are all scale-invariant: at STAGED tranches or a WIDE leg, every gate quantity per dollar is position 1's, and position 1's are refuted. STAGED's tranche trigger, if it fired on age or basis, would be an exit change, not a sizing \u2014 and the only concrete STAGED on record (H-228) is a basis-pair staged exit that cannot attach to a trend position whose exit the combination replaces entire (H-690's evidence).",
+  "Therefore positions 2 and 3 inherit position 1's refutation at ANY sizing: dead-by-inheritance. Running their gates on an invented schedule would spend compute to re-derive a scale multiple of a refuted number and would dress it as a new verdict; the Foundry protocol forbids inventing the schedule, and this closure claims no new gate verdict \u2014 H-690/H-691 stand PARKED-NOT-RUN on their own faces, superseded as the pit's standing disposition by this closure."
+ ],
+ "positions_closed": [
+  {
+   "position": 2,
+   "combination": "COMBO-TREND-FENCECLOSE-STAGED",
+   "registration": "H-690",
+   "disposition": "CLOSED \u2014 dead-by-inheritance from H-676"
+  },
+  {
+   "position": 3,
+   "combination": "COMBO-TREND-FENCECLOSE-WIDE",
+   "registration": "H-691",
+   "disposition": "CLOSED \u2014 dead-by-inheritance from H-676"
+  }
+ ],
+ "re_entry": "A registration that freezes a numeric STAGED/WIDE schedule AND names a mechanism by which that sizing alters the exit or entry (not merely the dollars per close) \u2014 then each gate runs under its own registration (H-690/H-691), identity check first. Absent that, positions 2-3 stand closed; inventing a schedule without facing H-676 does not re-open them.",
+ "pit_advances_to": {
+  "position": 4,
+  "combination": "COMBO-TREND-TRAIL-FLAT15",
+  "note": "fully specified today (H-664 order); its gate is Wave 31 item 6, a separate tranche's act \u2014 not run here"
+ },
+ "verdict": "LANDED (closure act): pit positions 2-3 CLOSED dead-by-inheritance from H-676 with the reasoning on the record; the pit advances to position 4",
+ "proof_closes_per_day_effect": 0,
+ "generated_ms": 1796571436001
+}

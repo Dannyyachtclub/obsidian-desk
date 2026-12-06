@@ -1,0 +1,112 @@
+{
+ "artefact": "mirror_param_bench",
+ "hypothesis": "H-699",
+ "one_number_context": "non-basis proven $/day = $0 (one_number.json trailing-30d $5.7043/day, all basis)",
+ "build": "scratch tree only (scratch_w31t1/bench_mirror.py): the live _basisx_core extracted verbatim from engine.py; the patched copy differs in exactly the lines counted in patch_diff_lines \u2014 a mirror=False parameter added to the signature and the entry-side derivation reading it. The live engine.py was never edited; no restart; no deployment.",
+ "bench": {
+  "tape": {
+   "files": "tape/basis/basis-2026-12-05.jsonl + basis-2026-12-06.jsonl",
+   "ticks": 1791,
+   "symbols": 54,
+   "span_hours": 34.1,
+   "first_ts_ms": 1796448542123,
+   "last_ts_ms": 1796571307388
+  },
+  "caller": "WIDEFENCE50's own call: entry_floor_bps=50.0, slot_auction=True, auction_label='WIDEFENCE50', accrue_dist=False, entries_ok=True",
+  "patch_diff_lines": 2,
+  "parent_path_bit_identical": true,
+  "state_sha256_verbatim": "400bdd6028b11b5a847db5595ac932691366bc41664bb027732460553f6994f7",
+  "state_sha256_patched_off": "400bdd6028b11b5a847db5595ac932691366bc41664bb027732460553f6994f7",
+  "parent_entries": 157,
+  "parent_closes": 153,
+  "patched_off_entries": 157,
+  "patched_off_closes": 153,
+  "mirror_entries": 157,
+  "mirror_closes": 153,
+  "mirror_state_sha256": "6d0e80b7fff08553ba74d86cfc2d265b78765b157c1ebed3792c1574b07149cc",
+  "mirror_pairs_checked": 157,
+  "mirror_side_reversed": 157,
+  "mirror_mismatches": [],
+  "mirror_verified": true,
+  "sample_parent_entries": [
+   {
+    "symbol": "ERAUSDT",
+    "opened_ms": 1796449354383,
+    "entry_bps": -80.2,
+    "trigger_bps": 69.9,
+    "perp_side": "long"
+   },
+   {
+    "symbol": "ICPUSDT",
+    "opened_ms": 1796449354383,
+    "entry_bps": -64.7,
+    "trigger_bps": 44.6,
+    "perp_side": "long"
+   },
+   {
+    "symbol": "ALGOUSDT",
+    "opened_ms": 1796449758846,
+    "entry_bps": -50.4,
+    "trigger_bps": 43.5,
+    "perp_side": "long"
+   },
+   {
+    "symbol": "CRVUSDT",
+    "opened_ms": 1796449894876,
+    "entry_bps": -52.8,
+    "trigger_bps": 46.6,
+    "perp_side": "long"
+   },
+   {
+    "symbol": "SANDUSDT",
+    "opened_ms": 1796450096901,
+    "entry_bps": -87.8,
+    "trigger_bps": 84.7,
+    "perp_side": "long"
+   }
+  ],
+  "sample_mirror_entries": [
+   {
+    "symbol": "ERAUSDT",
+    "opened_ms": 1796449354383,
+    "entry_bps": -80.2,
+    "trigger_bps": 69.9,
+    "perp_side": "short"
+   },
+   {
+    "symbol": "ICPUSDT",
+    "opened_ms": 1796449354383,
+    "entry_bps": -64.7,
+    "trigger_bps": 44.6,
+    "perp_side": "short"
+   },
+   {
+    "symbol": "ALGOUSDT",
+    "opened_ms": 1796449758846,
+    "entry_bps": -50.4,
+    "trigger_bps": 43.5,
+    "perp_side": "short"
+   },
+   {
+    "symbol": "CRVUSDT",
+    "opened_ms": 1796449894876,
+    "entry_bps": -52.8,
+    "trigger_bps": 46.6,
+    "perp_side": "short"
+   },
+   {
+    "symbol": "SANDUSDT",
+    "opened_ms": 1796450096901,
+    "entry_bps": -87.8,
+    "trigger_bps": 84.7,
+    "perp_side": "short"
+   }
+  ],
+  "bench_pass": true
+ },
+ "verdict": "LANDED \u2014 bench PASS: parent path bit-identical with the parameter off (state sha256 equal), and the mirror path enters the opposite side of the parent's trigger on every paired entry over the recorded basis tape",
+ "re_entry_if_failed": null,
+ "next_act_named": "Wave 31 item 9: land the mirror parameter through a benched + verified engine restart (backup + rehearsed rollback), then deploy ANTI-WIDEFENCE50 first in queue order, judged from zero \u2014 a separate tranche's act, not taken here",
+ "proof_closes_per_day_effect": 0,
+ "generated_ms": 1796571436001
+}
