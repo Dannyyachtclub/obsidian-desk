@@ -1,0 +1,57 @@
+{
+ "artefact": "predator_grading",
+ "hypothesis": "H-660",
+ "book": "PREDATOR",
+ "ledger": "state.json predator.ledger (the book's own record)",
+ "closes": 56,
+ "wins": 31,
+ "losses": 25,
+ "net": 0.7773,
+ "expectancy": 0.01388,
+ "ci_lo": -0.005069,
+ "ci_hi": 0.03283,
+ "per_close_sd": 0.072351,
+ "first_close_ms": 1796516605715,
+ "last_close_ms": 1796566213560,
+ "closes_remaining_to_90": 34,
+ "ci_trajectory_at_90": {
+  "assumption": "per-close standard deviation held at the observed sample sd; thresholds are arithmetic on the recorded nets, not a forecast",
+  "half_width_at_90": 0.014948,
+  "prove_if_expectancy_at_90_above": 0.014948,
+  "refute_if_expectancy_at_90_below": -0.014948,
+  "unproven_band_at_90": [
+   -0.014948,
+   0.014948
+  ],
+  "remaining_closes_avg_needed_to_prove": 0.016706,
+  "remaining_closes_avg_needed_to_refute": -0.06243,
+  "if_remaining_match_current_expectancy": {
+   "expectancy_at_90": 0.01388,
+   "ci_at_90": [
+    -0.001067,
+    0.028828
+   ],
+   "verdict_then": "UNPROVEN"
+  }
+ },
+ "balance_continuity": {
+  "state_balance": 100.71130761036589,
+  "implied_from_100_plus_net": 100.7773,
+  "verdicts_balance": 100.69384797192289,
+  "difference_implied_minus_state_balance": 0.066,
+  "explanation": "EXPLAINED, not a defect: the ledger nets (net_full) are per-close; the state balance also carries the entry fees of pairs still open (realised_pnl = gross - fees_paid, fees_paid $1.9140 = 58 x $0.0330 charges against 56 closes). The $0.0660 gap is exactly 2 x $0.0330 of open-pair entry fees. Verdicts-cache differences (55 closes vs ledger 56) are timing: one close landed after the last verdict run; its expectancy/CI agree to rounding."
+ },
+ "verdicts_cache": {
+  "closes": 55,
+  "wins": 30,
+  "losses": 25,
+  "expectancy": 0.0138,
+  "ci_lo": -0.0055,
+  "ci_hi": 0.0331,
+  "verdict": "UNPROVEN"
+ },
+ "reading": "PREDATOR stands at 56 closes, 34 remaining to the 90-close bar, expectancy +0.013880 with the interval spanning zero. At n=90 with today's dispersion, proof needs an expectancy above +0.014948 and refutation below -0.014948; the remaining 34 closes must average +0.016706 to prove and would refute only if they average below -0.062430. If the remaining closes merely repeat the current expectancy, the book lands UNPROVEN at 90 \u2014 grading readiness is published so that day holds no surprise.",
+ "proof_closes_per_day_effect": 0,
+ "generated_ms": 1796566484632,
+ "defects": []
+}

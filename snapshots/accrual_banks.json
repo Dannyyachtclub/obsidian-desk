@@ -1,0 +1,65 @@
+{
+ "artefact": "accrual_banks",
+ "hypothesis": "H-663",
+ "salary_bank": {
+  "source": "tape/funding_backfill/*.jsonl (H-628 counting method)",
+  "symbols": 54,
+  "max_banked_days": 66.3,
+  "deepest_symbol": {
+   "symbol": "AAVEUSDT",
+   "prints": 200,
+   "banked_days": 66.3
+  },
+  "bar_days": 180,
+  "days_remaining": 113.7,
+  "w28t2_read": "66.3 banked days (deepest symbol)",
+  "latest_funding_file_write_age_hours": 31.45,
+  "stall_verdict": "NAMED - NOT TIME-ACCRUING: the span is unchanged at 66.3 days since the W28T2 read and the backfill files were last written 31.45 hours ago; the 180-day leg cannot be met by waiting - days remaining stays 113.7 until a future backfill extension lands. This is a bank that is stalled as a time-accrual, named plainly; it is not a recorder failure, because no daily salary file exists or was ever promised by the H-628 artefact.",
+  "days_remaining_basis": "113.7 days of additional banked span, obtainable only by extending the funding backfill, not by calendar time"
+ },
+ "chain_bank": {
+  "source": "tape/chain-* (H-626 counting method)",
+  "banked_days": 5,
+  "chain_files": [
+   "chain-2026-12-02.jsonl.gz",
+   "chain-2026-12-03.jsonl.gz",
+   "chain-2026-12-04.jsonl.gz",
+   "chain-2026-12-05.jsonl.gz",
+   "chain-2026-12-06.jsonl"
+  ],
+  "days_with_constructible_calendar": 5,
+  "per_day": {
+   "chain-2026-12-02.jsonl.gz": {
+    "currencies_with_2plus_expiries": 2
+   },
+   "chain-2026-12-03.jsonl.gz": {
+    "currencies_with_2plus_expiries": 2
+   },
+   "chain-2026-12-04.jsonl.gz": {
+    "currencies_with_2plus_expiries": 2
+   },
+   "chain-2026-12-05.jsonl.gz": {
+    "currencies_with_2plus_expiries": 2
+   },
+   "chain-2026-12-06.jsonl": {
+    "currencies_with_2plus_expiries": 2
+   }
+  },
+  "distinct_front_expiries": [
+   "2026-12-03T08:00:00+00:00",
+   "2026-12-04T08:00:00+00:00",
+   "2026-12-05T08:00:00+00:00",
+   "2026-12-06T08:00:00+00:00"
+  ],
+  "distinct_front_count": 4,
+  "bar": ">=30 banked days AND >=8 distinct front expiries",
+  "days_remaining_to_30": 25,
+  "gap_days_in_span": [],
+  "w28t2_read": "5 banked days, 2026-12-02..06",
+  "stall_verdict": "NO STALL \u2014 today's chain file is present and the span has no gap days",
+  "projected_bar_date": "at one file per day, the 30-day leg completes ~2026-12-31; the front-expiry leg (4/8) accrues with each new day and is not the binding leg"
+ },
+ "reading": "Salary bank: deepest span 66.3 of 180 days (113.7 remaining) - NAMED as not time-accruing: unchanged since W28T2, and the gap closes only when the funding backfill is extended, not by waiting. Chain bank: 5 of 30 days (25 remaining, ~2026-12-31 at one file/day), 4 distinct front expiries of 8 needed, no gap days, today file present - accruing cleanly. Neither gate was read in this item.",
+ "proof_closes_per_day_effect": 0,
+ "generated_ms": 1796566484632
+}
