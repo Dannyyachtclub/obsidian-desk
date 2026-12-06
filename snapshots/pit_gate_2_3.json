@@ -1,0 +1,58 @@
+{
+ "artefact": "pit_gate_2_3",
+ "hypothesis": "H-690/H-691",
+ "one_number_context": "non-basis proven $/day = $0 (one_number.json trailing-30d $5.7043/day, all basis)",
+ "item": "Wave 30 item 16 \u2014 evolution-pit gates #2 and #3 (H-664 non-basis-first order, positions 2-3)",
+ "position_1_closed_by": "H-676 \u2014 COMBO-TREND-FENCECLOSE-FLAT15 REFUTED (25,342 closes, expectancy -$0.015123, CI wholly below zero)",
+ "gates": [
+  {
+   "artefact": "gate/COMBO-TREND-FENCECLOSE-STAGED",
+   "hypothesis": "H-690",
+   "combination": {
+    "entry": "SLOW-TREND-ENTRY",
+    "exit": "FENCE-CLOSE-EXIT",
+    "sizing": "STAGED",
+    "pit_position": 2,
+    "pit_source": "evolution_pit_priority.json (H-664)"
+   },
+   "verdict": "PARKED \u2014 GATE NOT RUN: the exact combination cannot be specified from frozen sources",
+   "blocking_fact": "The sizing part STAGED carries no numeric leg-size schedule in any frozen source. The H-610 catalogue contract for this sizing reads: \"staged leg sizes per registered ladder\" \u2014 it points at a registered ladder / registration that does not exist for this combination. Running the gate at FLAT-15 (or at any invented schedule) would gate a different book than the one registered and would falsify the registration; the Foundry protocol forbids inventing the missing definition.",
+   "evidence": [
+    "H-610 catalogue (composable_parts.json): STAGED contract outputs = 'staged leg sizes per registered ladder'; WIDE contract outputs = 'wide-variant leg size per registration'. Neither names a number, a ladder, or a leg size.",
+    "STAGED's only concrete registration, H-228 WIDE-STAGED, defines STAGED as a staged EXIT for basis pairs (engine _widestaged_update: at 12h held, if |basis| has not narrowed to <= 0.5 of |entry basis|, close 0.5 of the pair) \u2014 an exit mechanism on basis positions, not a sizing schedule, and it cannot attach to a trend position whose exit the combination already replaces entire with FENCE-CLOSE-EXIT.",
+    "WIDE's source registration, H-200 BASISX-WIDE, defines WIDE as an ENTRY FENCE (refuse entries whose |entry basis| < 30 bps) on the basis rule \u2014 not a leg size; a trend entry has no entry-basis print to fence.",
+    "Inherited mechanism evidence (H-676, pit position 1): this same entry/exit pair at the one fully specified sizing (FLAT-15) gated REFUTED \u2014 25,342 closes, expectancy -$0.015123, 95% CI wholly below zero, GATE-5/GATE-4/two-era all FAIL \u2014 because the fence-close exit truncates every slow-trend position within 24h. A sizing schedule rescales dollars per close; it does not change the exit clock that refuted the pair. This evidence is inherited context, NOT this gate's verdict: no part verdict transfers (H-610 clause), and this item claims no gate verdict of its own."
+   ],
+   "re_entry": "A registration that freezes a numeric sizing schedule for pit combinations (for STAGED: the tranche fractions and their trigger; for WIDE: the leg size in dollars) \u2014 then this gate runs under its own registration exactly as H-690/H-691 specify, identity check first. Until that registration exists, positions 2 and 3 stand parked, and the pit's next gateable non-basis positions are 4-6 (TRAIL-EXIT combinations at FLAT-15/STAGED/WIDE \u2014 position 4, COMBO-TREND-TRAIL-FLAT15, is fully specified today).",
+   "deployment": "none \u2014 no deployment is part of this item, parked or gated",
+   "proof_closes_per_day_effect": 0,
+   "generated_ms": 1796570733664
+  },
+  {
+   "artefact": "gate/COMBO-TREND-FENCECLOSE-WIDE",
+   "hypothesis": "H-691",
+   "combination": {
+    "entry": "SLOW-TREND-ENTRY",
+    "exit": "FENCE-CLOSE-EXIT",
+    "sizing": "WIDE",
+    "pit_position": 3,
+    "pit_source": "evolution_pit_priority.json (H-664)"
+   },
+   "verdict": "PARKED \u2014 GATE NOT RUN: the exact combination cannot be specified from frozen sources",
+   "blocking_fact": "The sizing part WIDE carries no numeric leg-size schedule in any frozen source. The H-610 catalogue contract for this sizing reads: \"wide-variant leg size per registration\" \u2014 it points at a registered ladder / registration that does not exist for this combination. Running the gate at FLAT-15 (or at any invented schedule) would gate a different book than the one registered and would falsify the registration; the Foundry protocol forbids inventing the missing definition.",
+   "evidence": [
+    "H-610 catalogue (composable_parts.json): STAGED contract outputs = 'staged leg sizes per registered ladder'; WIDE contract outputs = 'wide-variant leg size per registration'. Neither names a number, a ladder, or a leg size.",
+    "STAGED's only concrete registration, H-228 WIDE-STAGED, defines STAGED as a staged EXIT for basis pairs (engine _widestaged_update: at 12h held, if |basis| has not narrowed to <= 0.5 of |entry basis|, close 0.5 of the pair) \u2014 an exit mechanism on basis positions, not a sizing schedule, and it cannot attach to a trend position whose exit the combination already replaces entire with FENCE-CLOSE-EXIT.",
+    "WIDE's source registration, H-200 BASISX-WIDE, defines WIDE as an ENTRY FENCE (refuse entries whose |entry basis| < 30 bps) on the basis rule \u2014 not a leg size; a trend entry has no entry-basis print to fence.",
+    "Inherited mechanism evidence (H-676, pit position 1): this same entry/exit pair at the one fully specified sizing (FLAT-15) gated REFUTED \u2014 25,342 closes, expectancy -$0.015123, 95% CI wholly below zero, GATE-5/GATE-4/two-era all FAIL \u2014 because the fence-close exit truncates every slow-trend position within 24h. A sizing schedule rescales dollars per close; it does not change the exit clock that refuted the pair. This evidence is inherited context, NOT this gate's verdict: no part verdict transfers (H-610 clause), and this item claims no gate verdict of its own."
+   ],
+   "re_entry": "A registration that freezes a numeric sizing schedule for pit combinations (for STAGED: the tranche fractions and their trigger; for WIDE: the leg size in dollars) \u2014 then this gate runs under its own registration exactly as H-690/H-691 specify, identity check first. Until that registration exists, positions 2 and 3 stand parked, and the pit's next gateable non-basis positions are 4-6 (TRAIL-EXIT combinations at FLAT-15/STAGED/WIDE \u2014 position 4, COMBO-TREND-TRAIL-FLAT15, is fully specified today).",
+   "deployment": "none \u2014 no deployment is part of this item, parked or gated",
+   "proof_closes_per_day_effect": 0,
+   "generated_ms": 1796570733664
+  }
+ ],
+ "verdict": "PARKED (both gates, named reason): neither STAGED nor WIDE sizing has a numeric definition in any frozen source applicable to this combination \u2014 the catalogue contracts defer to a ladder/registration that was never written, STAGED's only concrete form (H-228) is a basis-pair staged exit, and WIDE's only concrete form (H-200) is a basis entry fence. The gates were NOT run on invented schedules. Re-entry: a registration freezing numeric STAGED/WIDE sizing schedules for pit combinations; the pit's next fully specified gate is position 4 (COMBO-TREND-TRAIL-FLAT15).",
+ "proof_closes_per_day_effect": 0,
+ "generated_ms": 1796570733664
+}
