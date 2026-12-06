@@ -1,0 +1,75 @@
+{
+ "artefact": "w31_forecast_staged",
+ "hypothesis": "H-716",
+ "one_number_context": "one_number.json at this run: +$5.9437/day trailing-30d, ALL basis; non-basis proven $0 exactly",
+ "item": "Wave 31 item 18 \u2014 forecast grading, staged: ANTI-WIDEFENCE50 (deployed under H-705) pre-registered next-90 forecast",
+ "live_state": {
+  "closes": 0,
+  "open_pairs": 3,
+  "balance": "99.95050"
+ },
+ "bench_rederivation": {
+  "ticks": 1791,
+  "parent_sha256": "400bdd6028b11b5a847db5595ac932691366bc41664bb027732460553f6994f7",
+  "mirror_sha256": "6d0e80b7fff08553ba74d86cfc2d265b78765b157c1ebed3792c1574b07149cc",
+  "expected_parent_sha256": "400bdd6028b11b5a847db5595ac932691366bc41664bb027732460553f6994f7",
+  "expected_mirror_sha256": "6d0e80b7fff08553ba74d86cfc2d265b78765b157c1ebed3792c1574b07149cc",
+  "shas_reproduce": true,
+  "mirror_ledger_stats": {
+   "closes": 153,
+   "net": -19.1146,
+   "expectancy": -0.124932,
+   "sd": 0.050115,
+   "ci_lo": -0.132873,
+   "ci_hi": -0.116991,
+   "wins": 0,
+   "losses": 153
+  },
+  "ledger_entry_keys_sample": [
+   "ts_ms",
+   "symbol",
+   "side",
+   "entry_price",
+   "exit_price",
+   "qty",
+   "opened_ms",
+   "gross",
+   "exit_fee",
+   "entry_fee",
+   "net",
+   "net_full",
+   "perp_side",
+   "ctx",
+   "price_pnl",
+   "exit_kind",
+   "signal_ms",
+   "signal_bps",
+   "trigger_bps"
+  ]
+ },
+ "forecast": {
+  "question": "ANTI-WIDEFENCE50's next 90 live closes have positive expectancy",
+  "method": "H-632 frozen: price = Phi( mu / (sigma/sqrt(90)) ), sigma from the recorded 95% interval, clipped [0.01, 0.99]",
+  "inputs_basis": "the mirror rule's recorded pre-deployment history \u2014 the H-699 bench mirror ledger on the recorded basis tape (re-derived at this run, shas above); the book's own live history is still empty",
+  "n": 153,
+  "expectancy": -0.124932,
+  "ci_lo": -0.132873,
+  "ci_hi": -0.116991,
+  "sigma_recovered": 0.050115,
+  "price_next90_positive": 0.01,
+  "status": "PRE-REGISTERED at this run, before the book's live closes accrue (live closes at publish printed in live_state); not revisable when live closes land; grading is a later act at/after the 90th live close (H-666)"
+ },
+ "live_ledger_price": "UNPRICED \u2014 0 live closes; the H-632 formula prices only books with a recorded close history (n>=30 with a usable interval)",
+ "champion_readiness_check": {
+  "book": "BASISX (champion readiness check)",
+  "closes": 181,
+  "expectancy": 0.0252,
+  "recomputed_price": 0.99,
+  "published_internal_market_price": 0.99,
+  "note": "the published internal_market.json predates later closes, so exact equality is not expected; agreement at the clip bound/within rounding verifies the machinery end-to-end"
+ },
+ "reading": "Forecast staged: ANTI-WIDEFENCE50's pre-registered next-90 forecast is PUBLISHED (H-632 price 0.01 on the H-699 bench mirror ledger: n=153, expectancy -0.124932, CI [-0.132873, -0.116991]) \u2014 published while its live ledger holds 0 closes, so H-666's grading has a frozen forecast to grade against. Live-ledger price: UNPRICED \u2014 0 live closes; the H-632 formula prices only books with a recorded close history (n>=30 with a usable interval). Champion readiness: BASISX recomputed 0.99 vs published 0.99.",
+ "verdict": "LANDED \u2014 pre-registered next-90 forecast published from the internal market's frozen method before live closes accrued; grading act re-opens at the book's 90th live close",
+ "proof_closes_per_day_effect": 0,
+ "generated_ms": 1796574123153
+}
