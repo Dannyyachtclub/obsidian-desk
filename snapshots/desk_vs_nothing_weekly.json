@@ -1,51 +1,70 @@
 {
  "artefact": "desk_vs_nothing_weekly",
- "hypothesis": "H-667",
- "edition": 1,
+ "hypothesis": "H-687",
+ "edition": 2,
  "cadence": "weekly",
+ "early_read_note": "edition 2 was due 2026-12-13 under H-667's weekly cadence; this early read is taken 2026-12-06 under Wave 30 item 14's order \u2014 the next weekly edition remains due 2026-12-13",
  "next_edition_due": "2026-12-13",
  "measure_definition": "H-403 frozen, literal: sum of balances minus sum of $100 starts over the verdict service's live population in verdicts.json (live flag set; busted and voided excluded and named)",
  "population_count": 340,
- "sum_balances": 33791.3785,
+ "sum_balances": 33769.5048,
  "sum_starts": 34000.0,
- "desk_vs_nothing": -208.6215,
- "per_wallet": -0.6136,
- "registration_reference": {
-  "at": "2026-12-05 (H-403 registration read)",
-  "population": 307,
-  "desk_vs_nothing": -651.5
+ "desk_vs_nothing": -230.4952,
+ "per_wallet": -0.6779,
+ "edition1_reference": {
+  "hypothesis": "H-667",
+  "desk_vs_nothing": -208.6215,
+  "population": 340,
+  "line1_distance": 117.1285,
+  "generated_ms": 1796567106100
  },
- "programme_reference": {
-  "at": "2026-12-06 ~7:35 AM Calgary (Wave 29 state review)",
-  "desk_vs_nothing": -224.62,
-  "note": "read over the live non-busted population at that hour; this edition's -$207.60 on the same shape of population is the same measure moved by the day's trading, not a disagreement"
+ "move_since_edition1": {
+  "method": "edition 1's population and balances recovered from the repo git history (snapshots/verdicts.json at the last commit at or before edition 1's generated_ms 1796567106100); the shared population's balance move is TRADING; books entering contribute (balance - $100) and books leaving remove their edition-1 (balance - $100) \u2014 POPULATION CHANGE; the two parts sum to the printed move",
+  "edition1_population_recovered": 340,
+  "edition1_measure_recomputed_from_history": -207.6017,
+  "shared_population": 340,
+  "entered": [],
+  "left": [],
+  "trading_move": -22.8935,
+  "population_change_move": 0,
+  "total_move": -21.8737,
+  "parts_sum_check": -22.8935,
+  "attribution_basis": "the two parts sum to the move against the RECOVERED edition-1 snapshot (-$207.6017), not against the published edition-1 figure (-$208.6215)",
+  "snapshot_timing_difference": {
+   "published_edition1": -208.6215,
+   "recovered_snapshot_measure": -207.6017,
+   "difference": 1.0198,
+   "explanation": "REPORTED, NOT AVERAGED: the nearest git commit at or before edition 1 generation carries a verdicts.json refreshed moments apart from the file edition 1 was computed on; the $1.0198 difference is that refresh timing, named here. Against the recovered snapshot the whole move is trading (-$22.8935) with zero population change (same 340 books, none entered, none left). Against the published figure the total move is -$21.8737; the $1.0198 gap between the two totals is the timing difference above, not trading and not population change."
+  },
+  "total_move_vs_published_edition1": -21.8737,
+  "total_move_vs_recovered_snapshot": -22.8935
  },
  "population_variants_reported_not_averaged": [
   {
    "variant": "H-403 literal (THE measure)",
    "population": 340,
-   "desk_vs_nothing": -208.6215
+   "desk_vs_nothing": -230.4952
   },
   {
    "variant": "H-455 fleet population (live, not retired/busted, verdict PROVEN/UNPROVEN/FORWARD only)",
-   "population": 264,
-   "desk_vs_nothing": 243.3346,
-   "note": "This narrower population excludes REFUTED and RETIRED-flagged live books and reads +$243.15. The $450.75 gap between the two readings is entirely the excluded books' balances. H-403's own text governs the headline; the variant is printed so the gap is visible, never averaged away. The H-667 registration's parenthetical equated the two populations \u2014 that equation is corrected here, in the open: they are not the same population."
+   "population": 259,
+   "desk_vs_nothing": 288.8316,
+   "note": "printed as a named variant, never averaged with the H-403 headline; the gap between the two readings is entirely the REFUTED/RETIRED-flagged live books the variant excludes"
   }
  ],
  "line1": {
   "date": "2027-03-02",
   "bar": -325.75,
-  "current": -208.6215,
-  "distance": 117.1285,
+  "current": -230.4952,
+  "distance": 95.2548,
   "status": "AHEAD of the Line 1 bar at this weekly read"
  },
  "line2": {
   "date": "2027-06-01",
   "prong_a_bar": 0.0,
-  "prong_a_current": -208.6215,
-  "prong_a_distance": -208.6215,
-  "prong_a_status": "NOT MET at this weekly read \u2014 short by $208.62",
+  "prong_a_current": -230.4952,
+  "prong_a_distance": -230.4952,
+  "prong_a_status": "NOT MET at this weekly read \u2014 short by $230.5",
   "prong_b": ">=2 independent PROVEN mechanisms",
   "independent_proven_mechanisms": 1,
   "proven_books": 21,
@@ -78,9 +97,9 @@
     "size": 0.284
    }
   ],
-  "result": "AGREEMENT: the nightly reconciliation reads 109/109 checks clean with no standing differences; its one known case (the seat ledger-vs-money drift, +$0.2840) is EXPLAINED as a permanent reconciling item and does not touch this measure's population arithmetic. No disagreement between the weekly computation and the reconciliation is found at this read \u2014 reported as agreement, not averaged into one."
+  "result": "AGREEMENT: the nightly reconciliation reads 109/109 checks clean with no standing differences; its one known case (the seat ledger-vs-money drift, +$0.2840) is EXPLAINED as a permanent reconciling item and does not touch this measure's population arithmetic. No disagreement is found at this read \u2014 reported as agreement, not averaged into one."
  },
- "verdict": "LANDED (first weekly edition): desk-vs-nothing = $-208.62 over 340 live wallets (sum balances $33791.38 vs $34000.0 of starts) on the H-403 literal population \u2014 ahead of Line 1's -$325.75 bar by $117.13, short of Line 2 prong (a) by $208.62, Line 2 prong (b) unmet (1 independent proven mechanism); the narrower H-455 population variant (+$243.33 over 264) is printed as a named variant, not averaged; reconciliation cross-check clean 109/109, no disagreement",
+ "verdict": "LANDED (weekly edition 2, early read): desk-vs-nothing = $-230.5 over 340 live wallets on the H-403 literal population \u2014 Line 1 distance $95.25, Line 2 prong (a) short by $230.5, prong (b) unmet (1 independent proven mechanism); move since edition 1 attributed in the move_since_edition1 block (trading -$22.8935, population change $0.00 on an unchanged 340-book population; a $1.0198 snapshot-timing difference vs the published edition-1 figure is reported there, not averaged); H-455 variant ($288.83 over 259) printed not averaged; reconciliation cross-check 109/109 clean",
  "proof_closes_per_day_effect": 0,
- "generated_ms": 1796567106100
+ "generated_ms": 1796570192306
 }
