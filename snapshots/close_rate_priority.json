@@ -1,0 +1,636 @@
+{
+ "artefact": "close_rate_priority",
+ "hypotheses": [
+  "H-797",
+  "H-798",
+  "H-799"
+ ],
+ "generated_ms": 1796589630183,
+ "act": "FAST-CYCLE ACT 3 \u2014 close-rate priority (owner-directed 2026-12-06): the evolution pit and the deployment queue re-scored by expected closes/day",
+ "unchanged_law_on_the_face": {
+  "proof_bar": "UNCHANGED \u2014 PROVEN remains the standing 90-close law on live closes (90+ live closes, whole 95% interval above zero). Frequency decides ORDER only, never the bar.",
+  "fleet_cap": "UNCHANGED \u2014 267 (H-455); at this act's read 246 active / 21 free. No slot consumed by this act.",
+  "wallet_law": "UNCHANGED \u2014 no wallet created, moved, resized or retired by this act.",
+  "scope": "Ordering/priority only: nothing deployed, nothing gated (in or out of order), no book's rule altered, engine not restarted."
+ },
+ "measurement_method": "Expected closes/day = live closes / live span, live span = first live close (start_dates.json, from the book's own ledger) to the start_dates publisher's generation time. Candidates that have never traded have NO own measurable rate: the artefact prints null and the reason instead of estimating silently. Pit combinations are ordered by their ENTRY mechanism's analogue median (measured, listed below); deployment-queue mirrors by their parent's measured rate.",
+ "analogue_sets": {
+  "BASIS-FENCE-ENTRY": [
+   {
+    "book": "BASISX",
+    "closes": 700,
+    "live_span_days": 4.201,
+    "closes_per_day": 166.627
+   },
+   {
+    "book": "BASISXSMALL",
+    "closes": 389,
+    "live_span_days": 2.626,
+    "closes_per_day": 148.141
+   },
+   {
+    "book": "BASISXWIDE",
+    "closes": 492,
+    "live_span_days": 3.206,
+    "closes_per_day": 153.444
+   },
+   {
+    "book": "WIDEFENCE50",
+    "closes": 220,
+    "live_span_days": 2.257,
+    "closes_per_day": 97.489
+   },
+   {
+    "book": "WIDE-FLOOR35",
+    "closes": 179,
+    "live_span_days": 1.534,
+    "closes_per_day": 116.718
+   },
+   {
+    "book": "WIDE-FLOOR45",
+    "closes": 151,
+    "live_span_days": 1.534,
+    "closes_per_day": 98.46
+   },
+   {
+    "book": "WIDESMALL",
+    "closes": 390,
+    "live_span_days": 2.626,
+    "closes_per_day": 148.522
+   },
+   {
+    "book": "WIDESTAGED",
+    "closes": 392,
+    "live_span_days": 2.626,
+    "closes_per_day": 149.284
+   }
+  ],
+  "SLOW-TREND-ENTRY": [
+   {
+    "book": "GEO",
+    "closes": 297,
+    "live_span_days": 5.565,
+    "closes_per_day": 53.366
+   },
+   {
+    "book": "GEOLOGIST",
+    "closes": 3,
+    "live_span_days": 3.611,
+    "closes_per_day": 0.831
+   },
+   {
+    "book": "SLOW",
+    "closes": 691,
+    "live_span_days": 4.942,
+    "closes_per_day": 139.82
+   }
+  ],
+  "MAKER-JOIN-ENTRY": [
+   {
+    "book": "PMK-JOIN",
+    "closes": 83,
+    "live_span_days": 2.19,
+    "closes_per_day": 37.905
+   }
+  ]
+ },
+ "entry_analogue_medians_closes_per_day": {
+  "BASIS-FENCE-ENTRY": 148.332,
+  "SLOW-TREND-ENTRY": 53.366,
+  "MAKER-JOIN-ENTRY": 37.905
+ },
+ "evolution_pit_rescore": {
+  "source": "snapshots/evolution_pit_priority.json (H-664) over snapshots/evolution_pit.json (H-631)",
+  "total_rescored": 24,
+  "ordered": [
+   {
+    "name": "COMBO-BASIS-FENCE-FENCECLOSE-FLAT15",
+    "entry": "BASIS-FENCE-ENTRY",
+    "exit": "FENCE-CLOSE-EXIT",
+    "sizing": "FLAT-15",
+    "mechanism_of_entry": "basis (spot/perp gap convergence)",
+    "prior_position": 17,
+    "own_expected_closes_per_day": null,
+    "own_rate_note": "NO OWN MEASURABLE CLOSE RATE - this combination has never traded (ungated, unregistered, undeployed); no rate is estimated for the combination itself.",
+    "entry_analogue_median_closes_per_day": 148.332,
+    "ordering_basis": "entry-mechanism analogue median (measured live closes / live span of the analogue books listed in analogue_sets); exit and sizing do not change entry-trigger frequency on any recorded artefact, so combinations sharing an entry tie and keep their prior relative order",
+    "new_position": 1
+   },
+   {
+    "name": "COMBO-BASIS-FENCE-FENCECLOSE-STAGED",
+    "entry": "BASIS-FENCE-ENTRY",
+    "exit": "FENCE-CLOSE-EXIT",
+    "sizing": "STAGED",
+    "mechanism_of_entry": "basis (spot/perp gap convergence)",
+    "prior_position": 18,
+    "own_expected_closes_per_day": null,
+    "own_rate_note": "NO OWN MEASURABLE CLOSE RATE - this combination has never traded (ungated, unregistered, undeployed); no rate is estimated for the combination itself.",
+    "entry_analogue_median_closes_per_day": 148.332,
+    "ordering_basis": "entry-mechanism analogue median (measured live closes / live span of the analogue books listed in analogue_sets); exit and sizing do not change entry-trigger frequency on any recorded artefact, so combinations sharing an entry tie and keep their prior relative order",
+    "new_position": 2
+   },
+   {
+    "name": "COMBO-BASIS-FENCE-FENCECLOSE-WIDE",
+    "entry": "BASIS-FENCE-ENTRY",
+    "exit": "FENCE-CLOSE-EXIT",
+    "sizing": "WIDE",
+    "mechanism_of_entry": "basis (spot/perp gap convergence)",
+    "prior_position": 19,
+    "own_expected_closes_per_day": null,
+    "own_rate_note": "NO OWN MEASURABLE CLOSE RATE - this combination has never traded (ungated, unregistered, undeployed); no rate is estimated for the combination itself.",
+    "entry_analogue_median_closes_per_day": 148.332,
+    "ordering_basis": "entry-mechanism analogue median (measured live closes / live span of the analogue books listed in analogue_sets); exit and sizing do not change entry-trigger frequency on any recorded artefact, so combinations sharing an entry tie and keep their prior relative order",
+    "new_position": 3
+   },
+   {
+    "name": "COMBO-BASIS-FENCE-TRAIL-STAGED",
+    "entry": "BASIS-FENCE-ENTRY",
+    "exit": "TRAIL-EXIT",
+    "sizing": "STAGED",
+    "mechanism_of_entry": "basis (spot/perp gap convergence)",
+    "prior_position": 20,
+    "own_expected_closes_per_day": null,
+    "own_rate_note": "NO OWN MEASURABLE CLOSE RATE - this combination has never traded (ungated, unregistered, undeployed); no rate is estimated for the combination itself.",
+    "entry_analogue_median_closes_per_day": 148.332,
+    "ordering_basis": "entry-mechanism analogue median (measured live closes / live span of the analogue books listed in analogue_sets); exit and sizing do not change entry-trigger frequency on any recorded artefact, so combinations sharing an entry tie and keep their prior relative order",
+    "new_position": 4
+   },
+   {
+    "name": "COMBO-BASIS-FENCE-TRAIL-WIDE",
+    "entry": "BASIS-FENCE-ENTRY",
+    "exit": "TRAIL-EXIT",
+    "sizing": "WIDE",
+    "mechanism_of_entry": "basis (spot/perp gap convergence)",
+    "prior_position": 21,
+    "own_expected_closes_per_day": null,
+    "own_rate_note": "NO OWN MEASURABLE CLOSE RATE - this combination has never traded (ungated, unregistered, undeployed); no rate is estimated for the combination itself.",
+    "entry_analogue_median_closes_per_day": 148.332,
+    "ordering_basis": "entry-mechanism analogue median (measured live closes / live span of the analogue books listed in analogue_sets); exit and sizing do not change entry-trigger frequency on any recorded artefact, so combinations sharing an entry tie and keep their prior relative order",
+    "new_position": 5
+   },
+   {
+    "name": "COMBO-BASIS-FENCE-TIMECAP-FLAT15",
+    "entry": "BASIS-FENCE-ENTRY",
+    "exit": "TIME-CAP-EXIT",
+    "sizing": "FLAT-15",
+    "mechanism_of_entry": "basis (spot/perp gap convergence)",
+    "prior_position": 22,
+    "own_expected_closes_per_day": null,
+    "own_rate_note": "NO OWN MEASURABLE CLOSE RATE - this combination has never traded (ungated, unregistered, undeployed); no rate is estimated for the combination itself.",
+    "entry_analogue_median_closes_per_day": 148.332,
+    "ordering_basis": "entry-mechanism analogue median (measured live closes / live span of the analogue books listed in analogue_sets); exit and sizing do not change entry-trigger frequency on any recorded artefact, so combinations sharing an entry tie and keep their prior relative order",
+    "new_position": 6
+   },
+   {
+    "name": "COMBO-BASIS-FENCE-TIMECAP-STAGED",
+    "entry": "BASIS-FENCE-ENTRY",
+    "exit": "TIME-CAP-EXIT",
+    "sizing": "STAGED",
+    "mechanism_of_entry": "basis (spot/perp gap convergence)",
+    "prior_position": 23,
+    "own_expected_closes_per_day": null,
+    "own_rate_note": "NO OWN MEASURABLE CLOSE RATE - this combination has never traded (ungated, unregistered, undeployed); no rate is estimated for the combination itself.",
+    "entry_analogue_median_closes_per_day": 148.332,
+    "ordering_basis": "entry-mechanism analogue median (measured live closes / live span of the analogue books listed in analogue_sets); exit and sizing do not change entry-trigger frequency on any recorded artefact, so combinations sharing an entry tie and keep their prior relative order",
+    "new_position": 7
+   },
+   {
+    "name": "COMBO-BASIS-FENCE-TIMECAP-WIDE",
+    "entry": "BASIS-FENCE-ENTRY",
+    "exit": "TIME-CAP-EXIT",
+    "sizing": "WIDE",
+    "mechanism_of_entry": "basis (spot/perp gap convergence)",
+    "prior_position": 24,
+    "own_expected_closes_per_day": null,
+    "own_rate_note": "NO OWN MEASURABLE CLOSE RATE - this combination has never traded (ungated, unregistered, undeployed); no rate is estimated for the combination itself.",
+    "entry_analogue_median_closes_per_day": 148.332,
+    "ordering_basis": "entry-mechanism analogue median (measured live closes / live span of the analogue books listed in analogue_sets); exit and sizing do not change entry-trigger frequency on any recorded artefact, so combinations sharing an entry tie and keep their prior relative order",
+    "new_position": 8
+   },
+   {
+    "name": "COMBO-TREND-FENCECLOSE-FLAT15",
+    "entry": "SLOW-TREND-ENTRY",
+    "exit": "FENCE-CLOSE-EXIT",
+    "sizing": "FLAT-15",
+    "mechanism_of_entry": "slow trend",
+    "prior_position": 1,
+    "own_expected_closes_per_day": null,
+    "own_rate_note": "NO OWN MEASURABLE CLOSE RATE - this combination has never traded (ungated, unregistered, undeployed); no rate is estimated for the combination itself.",
+    "entry_analogue_median_closes_per_day": 53.366,
+    "ordering_basis": "entry-mechanism analogue median (measured live closes / live span of the analogue books listed in analogue_sets); exit and sizing do not change entry-trigger frequency on any recorded artefact, so combinations sharing an entry tie and keep their prior relative order",
+    "new_position": 9
+   },
+   {
+    "name": "COMBO-TREND-FENCECLOSE-STAGED",
+    "entry": "SLOW-TREND-ENTRY",
+    "exit": "FENCE-CLOSE-EXIT",
+    "sizing": "STAGED",
+    "mechanism_of_entry": "slow trend",
+    "prior_position": 2,
+    "own_expected_closes_per_day": null,
+    "own_rate_note": "NO OWN MEASURABLE CLOSE RATE - this combination has never traded (ungated, unregistered, undeployed); no rate is estimated for the combination itself.",
+    "entry_analogue_median_closes_per_day": 53.366,
+    "ordering_basis": "entry-mechanism analogue median (measured live closes / live span of the analogue books listed in analogue_sets); exit and sizing do not change entry-trigger frequency on any recorded artefact, so combinations sharing an entry tie and keep their prior relative order",
+    "new_position": 10
+   },
+   {
+    "name": "COMBO-TREND-FENCECLOSE-WIDE",
+    "entry": "SLOW-TREND-ENTRY",
+    "exit": "FENCE-CLOSE-EXIT",
+    "sizing": "WIDE",
+    "mechanism_of_entry": "slow trend",
+    "prior_position": 3,
+    "own_expected_closes_per_day": null,
+    "own_rate_note": "NO OWN MEASURABLE CLOSE RATE - this combination has never traded (ungated, unregistered, undeployed); no rate is estimated for the combination itself.",
+    "entry_analogue_median_closes_per_day": 53.366,
+    "ordering_basis": "entry-mechanism analogue median (measured live closes / live span of the analogue books listed in analogue_sets); exit and sizing do not change entry-trigger frequency on any recorded artefact, so combinations sharing an entry tie and keep their prior relative order",
+    "new_position": 11
+   },
+   {
+    "name": "COMBO-TREND-TRAIL-FLAT15",
+    "entry": "SLOW-TREND-ENTRY",
+    "exit": "TRAIL-EXIT",
+    "sizing": "FLAT-15",
+    "mechanism_of_entry": "slow trend",
+    "prior_position": 4,
+    "own_expected_closes_per_day": null,
+    "own_rate_note": "NO OWN MEASURABLE CLOSE RATE - this combination has never traded (ungated, unregistered, undeployed); no rate is estimated for the combination itself.",
+    "entry_analogue_median_closes_per_day": 53.366,
+    "ordering_basis": "entry-mechanism analogue median (measured live closes / live span of the analogue books listed in analogue_sets); exit and sizing do not change entry-trigger frequency on any recorded artefact, so combinations sharing an entry tie and keep their prior relative order",
+    "new_position": 12
+   },
+   {
+    "name": "COMBO-TREND-TRAIL-STAGED",
+    "entry": "SLOW-TREND-ENTRY",
+    "exit": "TRAIL-EXIT",
+    "sizing": "STAGED",
+    "mechanism_of_entry": "slow trend",
+    "prior_position": 5,
+    "own_expected_closes_per_day": null,
+    "own_rate_note": "NO OWN MEASURABLE CLOSE RATE - this combination has never traded (ungated, unregistered, undeployed); no rate is estimated for the combination itself.",
+    "entry_analogue_median_closes_per_day": 53.366,
+    "ordering_basis": "entry-mechanism analogue median (measured live closes / live span of the analogue books listed in analogue_sets); exit and sizing do not change entry-trigger frequency on any recorded artefact, so combinations sharing an entry tie and keep their prior relative order",
+    "new_position": 13
+   },
+   {
+    "name": "COMBO-TREND-TRAIL-WIDE",
+    "entry": "SLOW-TREND-ENTRY",
+    "exit": "TRAIL-EXIT",
+    "sizing": "WIDE",
+    "mechanism_of_entry": "slow trend",
+    "prior_position": 6,
+    "own_expected_closes_per_day": null,
+    "own_rate_note": "NO OWN MEASURABLE CLOSE RATE - this combination has never traded (ungated, unregistered, undeployed); no rate is estimated for the combination itself.",
+    "entry_analogue_median_closes_per_day": 53.366,
+    "ordering_basis": "entry-mechanism analogue median (measured live closes / live span of the analogue books listed in analogue_sets); exit and sizing do not change entry-trigger frequency on any recorded artefact, so combinations sharing an entry tie and keep their prior relative order",
+    "new_position": 14
+   },
+   {
+    "name": "COMBO-TREND-TIMECAP-FLAT15",
+    "entry": "SLOW-TREND-ENTRY",
+    "exit": "TIME-CAP-EXIT",
+    "sizing": "FLAT-15",
+    "mechanism_of_entry": "slow trend",
+    "prior_position": 7,
+    "own_expected_closes_per_day": null,
+    "own_rate_note": "NO OWN MEASURABLE CLOSE RATE - this combination has never traded (ungated, unregistered, undeployed); no rate is estimated for the combination itself.",
+    "entry_analogue_median_closes_per_day": 53.366,
+    "ordering_basis": "entry-mechanism analogue median (measured live closes / live span of the analogue books listed in analogue_sets); exit and sizing do not change entry-trigger frequency on any recorded artefact, so combinations sharing an entry tie and keep their prior relative order",
+    "new_position": 15
+   },
+   {
+    "name": "COMBO-TREND-TIMECAP-WIDE",
+    "entry": "SLOW-TREND-ENTRY",
+    "exit": "TIME-CAP-EXIT",
+    "sizing": "WIDE",
+    "mechanism_of_entry": "slow trend",
+    "prior_position": 8,
+    "own_expected_closes_per_day": null,
+    "own_rate_note": "NO OWN MEASURABLE CLOSE RATE - this combination has never traded (ungated, unregistered, undeployed); no rate is estimated for the combination itself.",
+    "entry_analogue_median_closes_per_day": 53.366,
+    "ordering_basis": "entry-mechanism analogue median (measured live closes / live span of the analogue books listed in analogue_sets); exit and sizing do not change entry-trigger frequency on any recorded artefact, so combinations sharing an entry tie and keep their prior relative order",
+    "new_position": 16
+   },
+   {
+    "name": "COMBO-MAKER-FENCECLOSE-STAGED",
+    "entry": "MAKER-JOIN-ENTRY",
+    "exit": "FENCE-CLOSE-EXIT",
+    "sizing": "STAGED",
+    "mechanism_of_entry": "prediction market making",
+    "prior_position": 9,
+    "own_expected_closes_per_day": null,
+    "own_rate_note": "NO OWN MEASURABLE CLOSE RATE - this combination has never traded (ungated, unregistered, undeployed); no rate is estimated for the combination itself.",
+    "entry_analogue_median_closes_per_day": 37.905,
+    "ordering_basis": "entry-mechanism analogue median (measured live closes / live span of the analogue books listed in analogue_sets); exit and sizing do not change entry-trigger frequency on any recorded artefact, so combinations sharing an entry tie and keep their prior relative order",
+    "new_position": 17
+   },
+   {
+    "name": "COMBO-MAKER-FENCECLOSE-WIDE",
+    "entry": "MAKER-JOIN-ENTRY",
+    "exit": "FENCE-CLOSE-EXIT",
+    "sizing": "WIDE",
+    "mechanism_of_entry": "prediction market making",
+    "prior_position": 10,
+    "own_expected_closes_per_day": null,
+    "own_rate_note": "NO OWN MEASURABLE CLOSE RATE - this combination has never traded (ungated, unregistered, undeployed); no rate is estimated for the combination itself.",
+    "entry_analogue_median_closes_per_day": 37.905,
+    "ordering_basis": "entry-mechanism analogue median (measured live closes / live span of the analogue books listed in analogue_sets); exit and sizing do not change entry-trigger frequency on any recorded artefact, so combinations sharing an entry tie and keep their prior relative order",
+    "new_position": 18
+   },
+   {
+    "name": "COMBO-MAKER-TRAIL-FLAT15",
+    "entry": "MAKER-JOIN-ENTRY",
+    "exit": "TRAIL-EXIT",
+    "sizing": "FLAT-15",
+    "mechanism_of_entry": "prediction market making",
+    "prior_position": 11,
+    "own_expected_closes_per_day": null,
+    "own_rate_note": "NO OWN MEASURABLE CLOSE RATE - this combination has never traded (ungated, unregistered, undeployed); no rate is estimated for the combination itself.",
+    "entry_analogue_median_closes_per_day": 37.905,
+    "ordering_basis": "entry-mechanism analogue median (measured live closes / live span of the analogue books listed in analogue_sets); exit and sizing do not change entry-trigger frequency on any recorded artefact, so combinations sharing an entry tie and keep their prior relative order",
+    "new_position": 19
+   },
+   {
+    "name": "COMBO-MAKER-TRAIL-STAGED",
+    "entry": "MAKER-JOIN-ENTRY",
+    "exit": "TRAIL-EXIT",
+    "sizing": "STAGED",
+    "mechanism_of_entry": "prediction market making",
+    "prior_position": 12,
+    "own_expected_closes_per_day": null,
+    "own_rate_note": "NO OWN MEASURABLE CLOSE RATE - this combination has never traded (ungated, unregistered, undeployed); no rate is estimated for the combination itself.",
+    "entry_analogue_median_closes_per_day": 37.905,
+    "ordering_basis": "entry-mechanism analogue median (measured live closes / live span of the analogue books listed in analogue_sets); exit and sizing do not change entry-trigger frequency on any recorded artefact, so combinations sharing an entry tie and keep their prior relative order",
+    "new_position": 20
+   },
+   {
+    "name": "COMBO-MAKER-TRAIL-WIDE",
+    "entry": "MAKER-JOIN-ENTRY",
+    "exit": "TRAIL-EXIT",
+    "sizing": "WIDE",
+    "mechanism_of_entry": "prediction market making",
+    "prior_position": 13,
+    "own_expected_closes_per_day": null,
+    "own_rate_note": "NO OWN MEASURABLE CLOSE RATE - this combination has never traded (ungated, unregistered, undeployed); no rate is estimated for the combination itself.",
+    "entry_analogue_median_closes_per_day": 37.905,
+    "ordering_basis": "entry-mechanism analogue median (measured live closes / live span of the analogue books listed in analogue_sets); exit and sizing do not change entry-trigger frequency on any recorded artefact, so combinations sharing an entry tie and keep their prior relative order",
+    "new_position": 21
+   },
+   {
+    "name": "COMBO-MAKER-TIMECAP-FLAT15",
+    "entry": "MAKER-JOIN-ENTRY",
+    "exit": "TIME-CAP-EXIT",
+    "sizing": "FLAT-15",
+    "mechanism_of_entry": "prediction market making",
+    "prior_position": 14,
+    "own_expected_closes_per_day": null,
+    "own_rate_note": "NO OWN MEASURABLE CLOSE RATE - this combination has never traded (ungated, unregistered, undeployed); no rate is estimated for the combination itself.",
+    "entry_analogue_median_closes_per_day": 37.905,
+    "ordering_basis": "entry-mechanism analogue median (measured live closes / live span of the analogue books listed in analogue_sets); exit and sizing do not change entry-trigger frequency on any recorded artefact, so combinations sharing an entry tie and keep their prior relative order",
+    "new_position": 22
+   },
+   {
+    "name": "COMBO-MAKER-TIMECAP-STAGED",
+    "entry": "MAKER-JOIN-ENTRY",
+    "exit": "TIME-CAP-EXIT",
+    "sizing": "STAGED",
+    "mechanism_of_entry": "prediction market making",
+    "prior_position": 15,
+    "own_expected_closes_per_day": null,
+    "own_rate_note": "NO OWN MEASURABLE CLOSE RATE - this combination has never traded (ungated, unregistered, undeployed); no rate is estimated for the combination itself.",
+    "entry_analogue_median_closes_per_day": 37.905,
+    "ordering_basis": "entry-mechanism analogue median (measured live closes / live span of the analogue books listed in analogue_sets); exit and sizing do not change entry-trigger frequency on any recorded artefact, so combinations sharing an entry tie and keep their prior relative order",
+    "new_position": 23
+   },
+   {
+    "name": "COMBO-MAKER-TIMECAP-WIDE",
+    "entry": "MAKER-JOIN-ENTRY",
+    "exit": "TIME-CAP-EXIT",
+    "sizing": "WIDE",
+    "mechanism_of_entry": "prediction market making",
+    "prior_position": 16,
+    "own_expected_closes_per_day": null,
+    "own_rate_note": "NO OWN MEASURABLE CLOSE RATE - this combination has never traded (ungated, unregistered, undeployed); no rate is estimated for the combination itself.",
+    "entry_analogue_median_closes_per_day": 37.905,
+    "ordering_basis": "entry-mechanism analogue median (measured live closes / live span of the analogue books listed in analogue_sets); exit and sizing do not change entry-trigger frequency on any recorded artefact, so combinations sharing an entry tie and keep their prior relative order",
+    "new_position": 24
+   }
+  ]
+ },
+ "deployment_queue_rescore": {
+  "source": "snapshots/slot_queue.json (H-557 queue and successors)",
+  "total_entries": 16,
+  "deployed_not_reordered": [
+   "ANTI-WIDEFENCE50",
+   "ANTI-WIDE-FLOOR45",
+   "ANTI-BASISXWIDE"
+  ],
+  "pending_rescored": 13,
+  "ordered_pending": [
+   {
+    "book": "ANTI-BASISX",
+    "registration": "H-557",
+    "prior_position": 8,
+    "status": "IN LINE \u2014 slot available (fleet 260 active / 7 free after H-744); deploys in queue order by the ordinary H-557 act under its own landing registration",
+    "deployed": false,
+    "parent": "BASISX",
+    "parent_measured": {
+     "book": "BASISX",
+     "closes": 700,
+     "live_span_days": 4.201,
+     "closes_per_day": 166.627
+    },
+    "own_measured": null,
+    "expected_closes_per_day": 166.627,
+    "ordering_basis": "mirror of parent BASISX: every parent trigger is a mirror trigger; expected rate = parent's measured live closes/day",
+    "new_pending_position": 1
+   },
+   {
+    "book": "ANTI-WIDESTAGED",
+    "registration": "H-557",
+    "prior_position": 6,
+    "status": "IN LINE \u2014 slot available (fleet 260 active / 7 free after H-744); deploys in queue order by the ordinary H-557 act under its own landing registration",
+    "deployed": false,
+    "parent": "WIDESTAGED",
+    "parent_measured": {
+     "book": "WIDESTAGED",
+     "closes": 392,
+     "live_span_days": 2.626,
+     "closes_per_day": 149.284
+    },
+    "own_measured": null,
+    "expected_closes_per_day": 149.284,
+    "ordering_basis": "mirror of parent WIDESTAGED: every parent trigger is a mirror trigger; expected rate = parent's measured live closes/day",
+    "new_pending_position": 2
+   },
+   {
+    "book": "ANTI-WIDESMALL",
+    "registration": "H-557",
+    "prior_position": 5,
+    "status": "IN LINE \u2014 slot available (fleet 260 active / 7 free after H-744); deploys in queue order by the ordinary H-557 act under its own landing registration",
+    "deployed": false,
+    "parent": "WIDESMALL",
+    "parent_measured": {
+     "book": "WIDESMALL",
+     "closes": 390,
+     "live_span_days": 2.626,
+     "closes_per_day": 148.522
+    },
+    "own_measured": null,
+    "expected_closes_per_day": 148.522,
+    "ordering_basis": "mirror of parent WIDESMALL: every parent trigger is a mirror trigger; expected rate = parent's measured live closes/day",
+    "new_pending_position": 3
+   },
+   {
+    "book": "ANTI-BASISXSMALL",
+    "registration": "H-557",
+    "prior_position": 7,
+    "status": "IN LINE \u2014 slot available (fleet 260 active / 7 free after H-744); deploys in queue order by the ordinary H-557 act under its own landing registration",
+    "deployed": false,
+    "parent": "BASISXSMALL",
+    "parent_measured": {
+     "book": "BASISXSMALL",
+     "closes": 389,
+     "live_span_days": 2.626,
+     "closes_per_day": 148.141
+    },
+    "own_measured": null,
+    "expected_closes_per_day": 148.141,
+    "ordering_basis": "mirror of parent BASISXSMALL: every parent trigger is a mirror trigger; expected rate = parent's measured live closes/day",
+    "new_pending_position": 4
+   },
+   {
+    "book": "ANTI-WIDE-FLOOR35",
+    "registration": "H-557",
+    "prior_position": 4,
+    "status": "IN LINE \u2014 slot available (fleet 260 active / 7 free after H-744); deploys in queue order by the ordinary H-557 act under its own landing registration",
+    "deployed": false,
+    "parent": "WIDE-FLOOR35",
+    "parent_measured": {
+     "book": "WIDE-FLOOR35",
+     "closes": 179,
+     "live_span_days": 1.534,
+     "closes_per_day": 116.718
+    },
+    "own_measured": null,
+    "expected_closes_per_day": 116.718,
+    "ordering_basis": "mirror of parent WIDE-FLOOR35: every parent trigger is a mirror trigger; expected rate = parent's measured live closes/day",
+    "new_pending_position": 5
+   },
+   {
+    "book": "WORLD-FUNDZ",
+    "registration": "H-574",
+    "prior_position": 9,
+    "status": "GATE PASSED \u2014 IN LINE behind the H-557 twins (free slots 7 after H-744); deploys in queue order by its own act",
+    "deployed": false,
+    "parent": null,
+    "parent_measured": null,
+    "own_measured": null,
+    "expected_closes_per_day": null,
+    "ordering_basis": "NO MEASURABLE CLOSE RATE - not deployed, no live closes, and no measured parent rate on record; no rate is estimated",
+    "new_pending_position": 6
+   },
+   {
+    "book": "BASISX-GATE",
+    "registration": "H-579",
+    "prior_position": 10,
+    "status": "PARKED \u2014 NO STREAMING PAIR FEED (hourly prints only); re-entry: streaming Gate pair feed + 30d banked pair tape + H-306 gate pass",
+    "deployed": false,
+    "parent": null,
+    "parent_measured": null,
+    "own_measured": null,
+    "expected_closes_per_day": null,
+    "ordering_basis": "NO MEASURABLE CLOSE RATE - not deployed, no live closes, and no measured parent rate on record; no rate is estimated",
+    "new_pending_position": 7
+   },
+   {
+    "book": "BASISX-OKX",
+    "registration": "H-579",
+    "prior_position": 11,
+    "status": "PARKED \u2014 OKX tape stale (2026-12-03, 3 symbols), no live pair feed; re-entry: >=30d banked OKX pair tape + H-306 gate pass",
+    "deployed": false,
+    "parent": null,
+    "parent_measured": null,
+    "own_measured": null,
+    "expected_closes_per_day": null,
+    "ordering_basis": "NO MEASURABLE CLOSE RATE - not deployed, no live closes, and no measured parent rate on record; no rate is estimated",
+    "new_pending_position": 8
+   },
+   {
+    "book": "CASCADE-ECHO",
+    "registration": "H-580",
+    "prior_position": 12,
+    "status": "PARKED \u2014 corpus banks no forward prices (0/40 priced paths); re-entry: >=40 complete cascade paths with banked forward prices, frozen gate runs unchanged",
+    "deployed": false,
+    "parent": null,
+    "parent_measured": null,
+    "own_measured": null,
+    "expected_closes_per_day": null,
+    "ordering_basis": "NO MEASURABLE CLOSE RATE - not deployed, no live closes, and no measured parent rate on record; no rate is estimated",
+    "new_pending_position": 9
+   },
+   {
+    "book": "BETA-OVERLAY",
+    "registration": "H-581",
+    "prior_position": 13,
+    "status": "PARKED \u2014 lean history 2.86d < 30d bar; re-entry: >=30d lean history + >=20% fleet drawdown reduction at $150 cap",
+    "deployed": false,
+    "parent": null,
+    "parent_measured": null,
+    "own_measured": null,
+    "expected_closes_per_day": null,
+    "ordering_basis": "NO MEASURABLE CLOSE RATE - not deployed, no live closes, and no measured parent rate on record; no rate is estimated",
+    "new_pending_position": 10
+   },
+   {
+    "book": "NEWLIST-WIDE",
+    "registration": "H-585",
+    "prior_position": 14,
+    "status": "PARKED \u2014 0/40 complete wide-fence paths banked on new-listing candidates; re-entry: >=40 complete paths banked -> frozen H-306 gate, then a free slot in queue order",
+    "deployed": false,
+    "parent": null,
+    "parent_measured": null,
+    "own_measured": null,
+    "expected_closes_per_day": null,
+    "ordering_basis": "NO MEASURABLE CLOSE RATE - not deployed, no live closes, and no measured parent rate on record; no rate is estimated",
+    "new_pending_position": 11
+   },
+   {
+    "book": "EVENTVOL",
+    "registration": "H-588",
+    "prior_position": 15,
+    "status": "PARKED \u2014 2027 candidate, tape-first: chain bank 5 days of 90 required; re-entry: >=90d chain bank + >=4 events with pre-event snapshots -> gate design runs, then a free slot in queue order",
+    "deployed": false,
+    "parent": null,
+    "parent_measured": null,
+    "own_measured": null,
+    "expected_closes_per_day": null,
+    "ordering_basis": "NO MEASURABLE CLOSE RATE - not deployed, no live closes, and no measured parent rate on record; no rate is estimated",
+    "new_pending_position": 12
+   },
+   {
+    "book": "ADV-NEWEST",
+    "registration": "H-589",
+    "prior_position": 16,
+    "status": "PARKED \u2014 adversary wallet awaiting a free H-455 slot in queue order; re-entry: slot reaches it -> permanent shadow deployment under H-589",
+    "deployed": false,
+    "parent": null,
+    "parent_measured": null,
+    "own_measured": null,
+    "expected_closes_per_day": null,
+    "ordering_basis": "NO MEASURABLE CLOSE RATE - not deployed, no live closes, and no measured parent rate on record; no rate is estimated",
+    "new_pending_position": 13
+   }
+  ]
+ },
+ "failure_library_check": "Wave 34 item 19 library ABSENT at this act's read (W34T4 incomplete); manual shape check done: prior orderings (H-664 second-payer priority; H-740/H-767 queue audits) used different axes and are not contradicted; no refuted close-rate ordering shape exists.",
+ "fleet_at_act": {
+  "cap": 267,
+  "active": 246,
+  "free": 21,
+  "slots_consumed": 0
+ },
+ "deployed": [],
+ "gated": [],
+ "one_number_context": "+$6.9107/day trailing-30d, ALL basis; non-basis proven $0 (one_number.json at this act's read) \u2014 carried, not blended; this act's delta is nil (ordering only)."
+}
