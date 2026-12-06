@@ -1,0 +1,146 @@
+{
+ "artefact": "fundterm_livecore_deployment",
+ "hypothesis": "H-855",
+ "book": "FUNDTERM",
+ "gate_on_record": {
+  "hypothesis": "H-809",
+  "gate": "pass",
+  "book_n": 240,
+  "book_net": 14.5443,
+  "book_exp": 0.0606,
+  "book_wr": 0.7167,
+  "book_max_dd": -1.0261,
+  "coin_exp": -0.022,
+  "mc_p": 0.0
+ },
+ "bench_identity": {
+  "module": "fundterm_core.py (ONE module used by bench and live engine wiring)",
+  "corpus": {
+   "dated_slot": "tape/datedfut",
+   "perp_slot": "tape/deep",
+   "symbols": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "SOLUSDT",
+    "XRPUSDT",
+    "DOGEUSDT",
+    "HYPEUSDT",
+    "MNTUSDT"
+   ],
+   "hours": 17594,
+   "per_symbol_trades_ref": {
+    "BTCUSDT": 85,
+    "ETHUSDT": 107,
+    "SOLUSDT": 12,
+    "XRPUSDT": 12,
+    "DOGEUSDT": 12,
+    "HYPEUSDT": 12
+   }
+  },
+  "replay_reference": {
+   "n": 240,
+   "exp": 0.0606,
+   "net": 14.5443,
+   "wr": 0.7167,
+   "max_dd": -1.0261
+  },
+  "live_core": {
+   "n": 240,
+   "exp": 0.0606,
+   "net": 14.5443,
+   "wr": 0.7167,
+   "max_dd": -0.5606
+  },
+  "live_core_gate_order": {
+   "n": 240,
+   "exp": 0.0606,
+   "net": 14.5443,
+   "wr": 0.7167,
+   "max_dd": -1.0261
+  },
+  "closes_compared": 240,
+  "mismatches": [],
+  "identical": true,
+  "gate_file": "snapshots/gate/FUNDTERM.json",
+  "gate_file_match": true,
+  "max_dd_note": "chronological max_dd differs only by ledger ordering: the gate file's -$1.0261 is computed over its per-symbol-block ledger order; the core's closes in that same order reproduce -$1.0261 exactly (live_core_gate_order), and chronologically -$0.5606. Every close, n, net, expectancy and WR are identical in any order."
+ },
+ "live_feed": {
+  "source": "Bybit public read-only endpoints (instruments-info LinearFutures + kline interval=60) \u2014 the datedfut_fetch.py (H-438) endpoints; no account, no keys",
+  "sampling": "once per hour at the first tick at or after the hour boundary; each dated contract's last CLOSED hourly candle; perp leg from the tick loop's own prices",
+  "banking": "tape/fundterm_live/<CONTRACT>.jsonl ({ts, c}, datedfut format) + tape/fundterm_live/<SYM>.jsonl ({ts, perp, contracts}); 43 files banked at the first sample",
+  "note": "The last closed hourly candle is the live analogue of the recorded hourly close, named as such in H-855. Live-analogue exit note: the gate only enters when +24h exit prints exist on tape; the live core enters on the slope condition and closes at the first hour at/after +24h where both entry contracts print."
+ },
+ "deployment": {
+  "pattern": "H-705 (own registration, benched wiring, verified restart, live ledger published)",
+  "backup": "engine.py.bak-pre-fundterm-livecore-20261206 (+ book_tags / both export_display copies), py_compile-verified before the restart; rollback rehearsed (backups compile), not needed",
+  "restarts": 2,
+  "restart_note": "ONE planned restart landed the book; a SECOND corrective restart was required after verification caught a wiring defect (entry prices persisted as strings would have made the core exit division raise, silently blocking every close). The float conversion was fixed, the exit path was proven in simulation against the live state shape (6/6 simulated closes, arithmetic exact) before the corrective restart, and seat continuity was re-verified identical across it. Reported honestly rather than hidden.",
+  "seat_before": "109.5309096225111934003576897 (695W/430L)",
+  "seat_after": "109.5309096225111934003576897 (695W/430L)",
+  "seat_continuity": "IDENTICAL across both restarts \u2014 no seat trade landed in the window",
+  "engine_wiring": [
+   "tick-loop call beside _xperp_update",
+   "feed pair list (fundterm, FUNDTERM)",
+   "equity/DD-brake name + key lists",
+   "book_tags BASIS_PAIRS"
+  ],
+  "birth_state": {
+   "start": 100.0,
+   "balance": "99.90100",
+   "closes": 0,
+   "entry_fees_paid": "0.099 (6 positions x /bin/bash.0165 entry fee)",
+   "positions_open": 6
+  },
+  "first_sample": {
+   "candle_ms": 1796594400000,
+   "positions": [
+    [
+     "BTCUSDT",
+     774.4,
+     "BTCUSDT-18DEC26",
+     "BTCUSDT-25DEC26"
+    ],
+    [
+     "DOGEUSDT",
+     -174.4,
+     "DOGEUSDT-18DEC26",
+     "DOGEUSDT-25DEC26"
+    ],
+    [
+     "ETHUSDT",
+     372.3,
+     "ETHUSDT-18DEC26",
+     "ETHUSDT-25DEC26"
+    ],
+    [
+     "HYPEUSDT",
+     -3489.4,
+     "HYPEUSDT-18DEC26",
+     "HYPEUSDT-25DEC26"
+    ],
+    [
+     "MNTUSDT",
+     -1900.5,
+     "MNTUSDT-18DEC26",
+     "MNTUSDT-25DEC26"
+    ],
+    [
+     "SOLUSDT",
+     -402.2,
+     "SOLUSDT-18DEC26",
+     "SOLUSDT-25DEC26"
+    ]
+   ],
+   "note": "near tenor is 18DEC26: 11DEC26 sits 4.4d out at the sample hour and is excluded by the frozen >7d rule, exactly as the gate selects"
+  }
+ },
+ "fleet": {
+  "active": 248,
+  "cap": 267,
+  "free": 19
+ },
+ "h403": "NO SHRINK (Line 1 review 2027-03-02 / Line 2 review 2027-06-01 not reached; Line 1 cushion 19.8522, edition 5, carried)",
+ "proof_status": "UNPROVEN from birth \u2014 judged from zero under the standing 90-close law; the H-809 gate PASS is a replay verdict, never proof",
+ "cost_model": "/bin/bash spend; paper only; public read-only price feeds only; no keys, no venue account connections; no new service or recorder (sampling rides the existing tick loop); betbot / DI untouched"
+}
