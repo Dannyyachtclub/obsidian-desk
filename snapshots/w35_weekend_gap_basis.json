@@ -1,0 +1,46 @@
+{
+ "artefact": "w35_weekend_gap_basis",
+ "hypothesis": "H-813",
+ "item": "Wave 35 item 6 \u2014 weekend-gap basis gate (Idea 19; basis-adjacent 2 of 4 in Wave 35)",
+ "tape": {
+  "perp": "tape/deep/<SYM>.jsonl hourly closes",
+  "spot": "tape/spotdeep/<SYM>.jsonl hourly closes",
+  "construction": "entry only at the Friday 23:00 UTC close when |basis| >= 20 bps; exit at first |basis| < 5 bps or the Monday 23:00 UTC close; $15/leg, fee 0.055%/leg/side",
+  "per_symbol_trades": {
+   "BTCUSDT": 0,
+   "ETHUSDT": 1,
+   "SOLUSDT": 0,
+   "XRPUSDT": 2,
+   "DOGEUSDT": 2,
+   "HYPEUSDT": 0,
+   "BNBUSDT": 0,
+   "ADAUSDT": 1
+  }
+ },
+ "gate_file": "snapshots/gate/WKNDGAP.json",
+ "gate": {
+  "gate": "fail",
+  "pass": false,
+  "fragile": false,
+  "letter_pass": false,
+  "gate4_blocked": true,
+  "mc_p": null,
+  "mc_pass": false,
+  "book_exp": 0.0363,
+  "book_n": 6,
+  "book_net": 0.2178,
+  "book_wr": 1.0,
+  "book_max_dd": 0.0,
+  "coin_exp": -0.0391,
+  "coin_n": 6,
+  "coin_net": -0.2348,
+  "era_first_exp": 0.0302,
+  "era_first_n": 3,
+  "era_second_exp": 0.0424,
+  "era_second_n": 3,
+  "support_met": false,
+  "verdict_note": "INSUFFICIENT DATA under the frozen support bar (n<90): numbers printed, no PASS/FAIL claimed."
+ },
+ "verdict_line": "INSUFFICIENT DATA exactly as graded \u2014 the frozen rule fired only 6 times in the whole paired hourly tape (ETH 1, XRP 2, DOGE 2, ADA 1; BTC, SOL, HYPE, BNB 0): book expectancy +$0.0363/trade (n=6, net +$0.2178, WR 1.0, max DD $0.00) vs hashed coin -$0.0391 (n=6); era halves both positive (+$0.0302 n=3 / +$0.0424 n=3). Six closes cannot grade a claim under the frozen 90-close support bar, and GATE-4 could not run (mc_p null at n=6), so no PASS is claimed and the gate file carries the INSUFFICIENT stamp on its face. The measured fact is the scarcity itself: a Friday-close basis of 20+ bps is a rare print on the liquid majors. Nothing deployed. Re-entry: tape maturation only \u2014 the gate re-runs under a fresh registration when accruing weekends lift the pooled count toward the frozen bar. Basis-adjacent: even a future PASS would add no independent payer.",
+ "deployed": false
+}

@@ -1,0 +1,21 @@
+{
+ "artefact": "w35_onchain_inflow_spikes",
+ "hypothesis": "H-816",
+ "item": "Wave 35 item 9 \u2014 on-chain inflow spikes gate (Idea 22)",
+ "series_inventory": {
+  "series_file": "repo/snapshots/onchain.jsonl",
+  "recorder": "onchain.py (H-48)",
+  "source": "coinmetrics-community \u2014 as named in the recorder onchain.py (H-48); the series file itself is ABSENT on this engine (0 rows on record)",
+  "series_file_exists": false,
+  "status": null,
+  "rows_with_btc_in": 0,
+  "first_date": null,
+  "last_date": null,
+  "spike_days": 0,
+  "spike_days_with_d4_price": 0,
+  "spikes": []
+ },
+ "gate_run": "NONE \u2014 the frozen bar (>=30 spike days with a D+4 price day) cannot be met: the recorded series the rule names does not exist on this engine. A filesystem-wide search finds no onchain.jsonl anywhere on the box; the recorder (onchain.py, H-48, source CoinMetrics Community API, FlowInExNtv) exists as code, and engine.py reads the series fail-closed (empty), but no output file was ever banked \u2014 so there are 0 recorded days, 0 computable trailing-90 baselines, and 0 spikes. No fetched or backfilled inflow value was allowed into the artefact: backfilled flash values would be revised values the desk never saw on the day, and the frozen D+4 publication-lag rule exists precisely to forbid that.",
+ "verdict_line": "PARKED \u2014 named reason: the recorded CoinMetrics exchange-inflow series is absent on this engine (series file not found anywhere on the box; 0 recorded days, 0 spike days of the frozen 30). Re-entry: the onchain.py recorder (or a separately registered successor) actually running and banking its daily file until at least 30 spike days at the frozen 2-sigma trailing-90 line each carry a D+4 price day, after which this gate re-runs under a fresh registration.",
+ "deployed": false
+}

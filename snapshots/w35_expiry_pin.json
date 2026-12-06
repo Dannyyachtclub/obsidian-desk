@@ -1,0 +1,89 @@
+{
+ "artefact": "w35_expiry_pin",
+ "hypothesis": "H-817",
+ "item": "Wave 35 item 10 \u2014 expiry pin gate (Idea 23)",
+ "chain_bank_inventory": {
+  "chain_bank_files": [
+   "2026-12-02",
+   "2026-12-03",
+   "2026-12-04",
+   "2026-12-05",
+   "2026-12-06"
+  ],
+  "chain_bank_span_days": 5,
+  "distinct_btc_expiries": 16,
+  "expiries_with_final6h_rows": 4,
+  "expiry_detail": {
+   "2026-12-03T08:00:00+00:00": {
+    "rows": 828,
+    "in_final6h": 322
+   },
+   "2026-12-04T08:00:00+00:00": {
+    "rows": 3190,
+    "in_final6h": 506
+   },
+   "2026-12-05T08:00:00+00:00": {
+    "rows": 4450,
+    "in_final6h": 576
+   },
+   "2026-12-06T08:00:00+00:00": {
+    "rows": 7042,
+    "in_final6h": 636
+   },
+   "2026-12-07T08:00:00+00:00": {
+    "rows": 6400,
+    "in_final6h": 0
+   },
+   "2026-12-08T08:00:00+00:00": {
+    "rows": 4158,
+    "in_final6h": 0
+   },
+   "2026-12-09T08:00:00+00:00": {
+    "rows": 1462,
+    "in_final6h": 0
+   },
+   "2026-12-10T08:00:00+00:00": {
+    "rows": 470,
+    "in_final6h": 0
+   },
+   "2026-12-11T08:00:00+00:00": {
+    "rows": 6134,
+    "in_final6h": 0
+   },
+   "2026-12-18T08:00:00+00:00": {
+    "rows": 5676,
+    "in_final6h": 0
+   },
+   "2026-12-25T08:00:00+00:00": {
+    "rows": 14058,
+    "in_final6h": 0
+   },
+   "2027-01-29T08:00:00+00:00": {
+    "rows": 14370,
+    "in_final6h": 0
+   },
+   "2027-02-26T08:00:00+00:00": {
+    "rows": 8984,
+    "in_final6h": 0
+   },
+   "2027-03-26T08:00:00+00:00": {
+    "rows": 11642,
+    "in_final6h": 0
+   },
+   "2027-06-25T08:00:00+00:00": {
+    "rows": 12216,
+    "in_final6h": 0
+   },
+   "2027-09-24T08:00:00+00:00": {
+    "rows": 13052,
+    "in_final6h": 0
+   }
+  },
+  "frozen_bar_days": 90,
+  "frozen_bar_expiries": 12,
+  "verdict": "PARKED \u2014 the Deribit chain bank spans 5 days of the frozen 90 and banks 4 expiries with any final-6h rows of the frozen 12 fully-windowed expiries; the same thin bank that parked H-810. No max-pain figure computed from a partial window. Gate not run."
+ },
+ "gate_run": "NONE \u2014 the frozen bar (>=90 days of chain bank AND >=12 distinct expiries each carrying a chain snapshot inside their final 6 hours) is not met; no max-pain figure was computed from a partial window.",
+ "verdict_line": "PARKED \u2014 named reason: the Deribit chain bank spans 5 days (2026-12-02..2026-12-06) of the frozen 90 \u2014 the same thin bank that parked H-810 \u2014 and of 16 distinct BTC expiries on record only 4 (the 2026-12-03/04/05/06 daily expiries) carry any rows inside their final 6 hours, against the frozen 12 fully-windowed expiries. Re-entry (the H-810 re-entry family): the chain bank reaching >=90 days with >=12 distinct expiries each carrying a full final-6h window banked, after which this gate re-runs under a fresh registration.",
+ "deployed": false
+}

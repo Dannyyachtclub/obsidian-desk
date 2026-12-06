@@ -1,0 +1,19 @@
+{
+ "artefact": "w35_etf_flow_echo",
+ "hypothesis": "H-815",
+ "item": "Wave 35 item 8 \u2014 ETF flow echo gate (Idea 21)",
+ "flow_series_provenance": {
+  "series_file": "repo/snapshots/etf_flows.jsonl",
+  "recorder": "etf_flows.py (H-47)",
+  "source": "farside.co.uk (US spot ETF daily flows table) \u2014 as named in the recorder etf_flows.py (H-47); the series file itself is ABSENT on this engine (0 rows on record)",
+  "series_file_exists": false,
+  "rows_total": 0,
+  "rows_with_btc_net": 0,
+  "first_date": null,
+  "last_date": null,
+  "usable_signal_days": 0
+ },
+ "gate_run": "NONE \u2014 the frozen series bar (>=90 usable signal days) cannot be met: the recorded series the rule names does not exist on this engine. A filesystem-wide search finds no etf_flows.jsonl anywhere on the box; the recorder (etf_flows.py, H-47, source farside.co.uk US spot ETF daily flows table) exists as code, and engine.py reads the series fail-closed (empty), but no output file was ever banked. No fetched, backfilled, or remembered flow value was allowed into the artefact \u2014 a series fetched today would carry today's revisions, not the values the desk saw on the day.",
+ "verdict_line": "PARKED \u2014 named reason: the recorded BTC ETF flow series is absent on this engine (series file not found anywhere on the box; 0 rows, 0 usable signal days of the frozen 90). Re-entry: the etf_flows.py recorder (or a separately registered successor) actually running and banking its daily file until at least 90 usable signal days (flow day + next price day) are on record, after which this gate re-runs under a fresh registration with the series' provenance printed from the file itself.",
+ "deployed": false
+}
