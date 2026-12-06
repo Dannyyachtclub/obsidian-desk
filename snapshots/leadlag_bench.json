@@ -1,0 +1,47 @@
+{
+ "artefact": "leadlag_bench",
+ "hypothesis": "H-679",
+ "generated_ms": 1796568807345,
+ "code": "scratch_w30t2/leadlag.py (pure function over minute bars; no engine import, no live state)",
+ "rule_frozen": "H-494 family: leader trailing-60m return in top |decile| of the bench corpus -> enter follower in sign direction at first print after window, exit 60m, $15 notional, $0.0165 round-trip taker cost (H-490); one position at a time per pair",
+ "candidates": {
+  "H-494 ALGO->STRK": {
+   "status": "BENCHED",
+   "corpus": "tape/minute/bybit_linear 2026-11-06->12-06 (HF2 bank, H-545)",
+   "aligned_minutes": 43200,
+   "decile_threshold_abs_ret60": 0.016257,
+   "events_closes": 162,
+   "net": 2.3241,
+   "expectancy": 0.014346,
+   "ci95": [
+    -0.068304,
+    0.096997
+   ],
+   "coin_expectancy": -0.01796,
+   "coin_net": -2.9095,
+   "era_halves": [
+    0.003855,
+    0.024837
+   ],
+   "strk_integrity": {
+    "missing_minutes_total": 0,
+    "gap_runs": 0,
+    "max_gap_minutes": 0,
+    "note": "gap census on the recorded STRKUSDT minute series itself; the OKX witness check named in H-494 remains a precondition of any future GATE run \u2014 this bench makes no gate claim"
+   },
+   "predator_precedent_bar": "H-646: a positive recorded replay expectancy under the frozen rule before any engine-touch act is proposed",
+   "bar_met": false
+  },
+  "H-495 EQT->STRK": {
+   "status": "UNBENCHABLE ON THIS TAPE",
+   "fact": "EQTUSDT present=False, STRKUSDT present=True in tape/minute/bybit_linear (56 symbols); no recorded minute series for the missing symbol is invented"
+  },
+  "H-496 ORCL->STRK": {
+   "status": "UNBENCHABLE ON THIS TAPE",
+   "fact": "ORCLUSDT present=False, STRKUSDT present=True in tape/minute/bybit_linear (56 symbols); no recorded minute series for the missing symbol is invented"
+  }
+ },
+ "deployment": "NONE \u2014 bench only (H-679)",
+ "live_engine_change": "none",
+ "proof_closes_per_day_effect": 0
+}
