@@ -1,0 +1,56 @@
+{
+ "artefact": "ruin_probability_refresh",
+ "hypothesis": "H-668",
+ "one_number_context": "non-basis proven $/day = $0.00 (one_number.json trailing-30d $3.5826/day, all basis)",
+ "method": "Empirical bootstrap, frozen at H-639 and re-used exactly: 10,000 simulated 90-day futures (seed 28); each day drawn with replacement from the recorded Calgary-day totals of all ledger-covered closes; ruin = running cumulative sum <= -equity within the 90 days.",
+ "prior_read": {
+  "hypothesis": "H-639",
+  "ruin_probability_90d": 0.1466,
+  "recorded_days": 3,
+  "closes_counted": 1553,
+  "covered_books": 62,
+  "starting_equity_covered_books": 5936.6572
+ },
+ "recorded_days": 3,
+ "day_span": [
+  "2026-12-04",
+  "2026-12-06"
+ ],
+ "day_totals": {
+  "2026-12-04": -127.7901,
+  "2026-12-05": -52.8986,
+  "2026-12-06": 2.4027
+ },
+ "closes_counted": 1588,
+ "covered_books": 68,
+ "starting_equity_covered_books": 5938.4369,
+ "ruin_probability_90d": 0.1212,
+ "ruined_paths": 1212,
+ "paths": 10000,
+ "terminal_cum_pnl_median": -5348.582,
+ "terminal_cum_pnl_p5": -5988.2302,
+ "day_total_mean": -59.4287,
+ "day_total_min": -127.7901,
+ "day_total_max": 2.4027,
+ "base_change_vs_prior": "The base has NOT thickened in day count since H-639: the ledger-covered closes still span the same recorded Calgary days (the fleet ledgers' first days); closes counted and covered books are re-read at this run and printed above. A same-day refresh on the same day base can move only through new closes landing inside those same days and through equity moving \u2014 it is not a deeper base, and the artefact says so rather than dressing a re-read as new evidence.",
+ "excluded_by_desk_counting_law": [
+  "COIN",
+  "FXCOIN",
+  "FXCOIN-COUNCIL1",
+  "FXCOIN-COUNCIL4",
+  "FXCOIN-MOM",
+  "FXCOIN-RANGE",
+  "FXCOIN-REVERT",
+  "FXCOIN-SLOW",
+  "FXCOIN-TREND",
+  "FXCOIN-VOL",
+  "PREDCOIN",
+  "PREDMOM",
+  "RAW",
+  "XAU-COIN"
+ ],
+ "limits": "Only ledger-covered books are in scope (engine shadow books without ledger files are EXCLUDED); the desk_number counting law's exclusions (voided PREDMOM + control placebo books) are applied to both day totals and equity. BINDING LIMIT: the day base is very thin and era-bound (the count is printed on the artefact's face); iid resampling ignores regime change, correlation shifts and book births/deaths; ruin means the covered books' combined recorded equity, not the whole desk's paper capital.",
+ "verdict": "LANDED: P(ruin within 90 days) = 0.1212 on a base of 3 recorded Calgary days (1588 closes, 68 covered books, equity $5938.44) \u2014 prior H-639 read 0.1466 on 3 days; the refresh is published either way, with its base beside it",
+ "proof_closes_per_day_effect": 0,
+ "generated_ms": 1796567057610
+}

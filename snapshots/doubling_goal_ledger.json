@@ -1,0 +1,88 @@
+{
+ "artefact": "doubling_goal_ledger",
+ "hypothesis": "H-670",
+ "one_number_context": "non-basis proven $/day = $0.00 (one_number.json trailing-30d $3.5826/day, all basis)",
+ "goal": {
+  "current_proven_per_day": 3.5826,
+  "all_from": "basis (one mechanism)",
+  "non_basis_proven_per_day": 0.0,
+  "doubling_goal_per_day": 6.33,
+  "gap_second_payer_must_close": 2.7474,
+  "gap_note": "the goal is reached when proven dollars total $6.33/day; on top of the current $3.5826/day basis line, a second payer must add $2.7474/day of PROVEN non-basis dollars"
+ },
+ "candidates": [
+  {
+   "candidate": "PMK-JOIN",
+   "kind": "live book (prediction market making)",
+   "dollars_per_day_if_proven": 26.2923,
+   "rate_basis": "pmk_proof_race.json (H-658): net +$49.1660 over a 1.8698-day live span at 83 closes \u2014 a very large rate on a very thin base, printed with that base; W29T1's span convention read +$25.6250/day on the same ledger",
+   "closes": 83,
+   "expectancy": 0.592361,
+   "blocking_fact": "7 closes short of the 90-close proof bar (83/90 at the last verdict read); nothing else blocks it \u2014 the closes must simply land with the interval holding"
+  },
+  {
+   "candidate": "PMK-PARALLEL",
+   "kind": "live book (prediction market making)",
+   "dollars_per_day_if_proven": null,
+   "rate_basis": "not estimable as a payer: pmk_proof_race.json (H-658) \u2014 full ledger 69 closes, expectancy -$0.236211, CI spans zero from below; a negative-expectancy book has no honest $/day-if-proven",
+   "closes": 69,
+   "expectancy": -0.236211,
+   "blocking_fact": "Expectancy is negative after its perfect 38/38 start broke (closes 39-69 brought 4 losses); it must first return to a positive expectancy, then accrue to 90 closes \u2014 it is not in a proof race"
+  },
+  {
+   "candidate": "PREDATOR",
+   "kind": "live book (seat-leak mirror)",
+   "dollars_per_day_if_proven": 1.3538,
+   "rate_basis": "predator_grading.json (H-660): net 0.7773 over its ledger span (0.574 days) \u2014 its own live rate; at its current expectancy it lands UNPROVEN at 90 on the centre case",
+   "closes": 56,
+   "expectancy": 0.01388,
+   "blocking_fact": "34 closes short of 90; the remaining closes must average +$0.016706 (above its current +$0.013880 expectancy) for its interval to clear zero"
+  },
+  {
+   "candidate": "LEAD-LAG ALGO->STRK (H-494)",
+   "kind": "gate-passed, not deployed",
+   "dollars_per_day_if_proven": null,
+   "rate_basis": "gate figure only, no live $/day: frozen-gate replay expectancy +$0.1975/trade over 331 events on the screened minute tape (in-corpus replay, not fresh evidence) \u2014 no live close rate exists, so no daily rate is invented",
+   "blocking_fact": "Deployment PARKED (W29T1, H-649): 9 deployment-ready books stand ahead in slot_queue order, the candidates hold no queue position, and no benched lead-lag engine build exists"
+  },
+  {
+   "candidate": "LEAD-LAG EQT->STRK (H-495)",
+   "kind": "gate-passed, not deployed",
+   "dollars_per_day_if_proven": null,
+   "rate_basis": "gate figure only, no live $/day: frozen-gate replay expectancy +$0.1630/trade over 395 events (in-corpus replay) \u2014 no live close rate exists",
+   "blocking_fact": "Same as H-494: queue order (9 books ahead, no queue position) and no benched lead-lag engine build"
+  },
+  {
+   "candidate": "LEAD-LAG ORCL->STRK (H-496)",
+   "kind": "gate-passed, not deployed",
+   "dollars_per_day_if_proven": null,
+   "rate_basis": "gate figure only, no live $/day: frozen-gate replay expectancy +$0.2186/trade over 373 events (in-corpus replay) \u2014 no live close rate exists",
+   "blocking_fact": "Same as H-494: queue order (9 books ahead, no queue position) and no benched lead-lag engine build"
+  },
+  {
+   "candidate": "HF6 SUB-HOURLY",
+   "kind": "gate-run, refuted",
+   "dollars_per_day_if_proven": null,
+   "rate_basis": "refuted: hf6_subhourly_gate.json (H-651) \u2014 2,546 closes, expectancy -$0.020656, CI wholly below zero; the hourly grain was likewise refuted (H-548). A refuted book has no $/day-if-proven",
+   "blocking_fact": "REFUTED at both grains \u2014 closed, not blocked; re-entry would require a new registration on a new specification, not a wait"
+  },
+  {
+   "candidate": "WHALE (H-489 gate)",
+   "kind": "recorder accruing, gate not yet runnable",
+   "dollars_per_day_if_proven": null,
+   "rate_basis": "not estimable: no gate has run and no expectancy exists \u2014 whale_midcheck.json (H-662) carries recorder accrual only (days 0.667/14, events 309/30)",
+   "blocking_fact": "The 14-day tape bar: ~13.3 days remain at the W29T3 read, projected gate date ~2026-12-19; the events leg (309/30) is already 10x over \u2014 only the calendar binds"
+  },
+  {
+   "candidate": "BORING SALARY (H-628)",
+   "kind": "banked backfill, gate not yet runnable",
+   "dollars_per_day_if_proven": 0.0176,
+   "rate_basis": "cash_carry.json (H-628): best symbol SPXUSDT net annualised 6.41% on a $100 wallet = $0.0176/day IF the gate passes and the rate holds \u2014 a banked-backfill figure, not a live rate",
+   "blocking_fact": "The 180-day bank leg: 66.3/180 days banked, 113.7 remaining \u2014 and the bank is NOT time-accruing (W29T3, H-663): the remaining days require a backfill-extension act, not a wait"
+  }
+ ],
+ "who_closes_the_gap_alone": "PMK-JOIN alone \u2014 at its honest live rate (+$26.2923/day on a 1.8698-day base) it would close the $2.7474/day gap many times over IF it proves; that rate rests on under two days of trading and is printed with its base wherever quoted. No other candidate closes the gap alone at any honest rate: PREDATOR's live rate is ~$1.3538/day, the salary's banked figure is ~$0.0176/day, the lead-lag three carry no live rate, and PMK-PARALLEL, HF6, and the whale carry no positive rate at all.",
+ "verdict": "LANDED: the wave's scoreboard \u2014 9 candidate rows (lead-lag counted as three); one candidate (PMK-JOIN, 7 closes out) would close the doubling gap alone at its thin-base live rate; proven non-basis dollars remain $0.00 and the goal stands unreached at this tranche landing",
+ "proof_closes_per_day_effect": 0,
+ "generated_ms": 1796567057610
+}

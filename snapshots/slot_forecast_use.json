@@ -1,0 +1,297 @@
+{
+ "artefact": "slot_forecast_use",
+ "hypothesis": "H-666",
+ "one_number_context": "non-basis proven $/day = $0.00 (one_number.json trailing-30d $3.5826/day, all basis)",
+ "forecast_source": {
+  "artefact": "internal_market.json",
+  "hypothesis": "H-632",
+  "books_total": 345,
+  "priced": 68,
+  "unpriced": 277,
+  "frozen_formula": "price = Phi( mu / (sigma/sqrt(90)) ), sigma recovered from the recorded 95% interval (ci_hi-ci_lo)/(2*1.96/sqrt(n)), clipped [0.01,0.99]; question: the book's next 90 closes have positive expectancy"
+ },
+ "queue_source": {
+  "artefact": "slot_queue.json",
+  "entries": 16,
+  "fleet_cap_block_as_published": {
+   "law": "H-455",
+   "cap": 267,
+   "active": 267,
+   "free_slots": 0
+  },
+  "fleet_cap_note": "slot_queue's published block still reads 267 active / 0 free; the reconciled H-455 count (W29T1, H-648) is 264 active / 3 free \u2014 the stale block is named here, not silently used."
+ },
+ "queue_vs_forecast": [
+  {
+   "queue_position": 1,
+   "book": "ANTI-WIDEFENCE50",
+   "registration": "H-557",
+   "queue_status": "IN LINE \u2014 SLOT-BLOCKED",
+   "forecast_priced": false,
+   "forecast_price_next90_positive": null,
+   "forecast_closes": null,
+   "unpriced_reason": null
+  },
+  {
+   "queue_position": 2,
+   "book": "ANTI-WIDE-FLOOR45",
+   "registration": "H-557",
+   "queue_status": "IN LINE \u2014 SLOT-BLOCKED",
+   "forecast_priced": false,
+   "forecast_price_next90_positive": null,
+   "forecast_closes": null,
+   "unpriced_reason": null
+  },
+  {
+   "queue_position": 3,
+   "book": "ANTI-BASISXWIDE",
+   "registration": "H-557",
+   "queue_status": "IN LINE \u2014 SLOT-BLOCKED",
+   "forecast_priced": false,
+   "forecast_price_next90_positive": null,
+   "forecast_closes": null,
+   "unpriced_reason": null
+  },
+  {
+   "queue_position": 4,
+   "book": "ANTI-WIDE-FLOOR35",
+   "registration": "H-557",
+   "queue_status": "IN LINE \u2014 SLOT-BLOCKED",
+   "forecast_priced": false,
+   "forecast_price_next90_positive": null,
+   "forecast_closes": null,
+   "unpriced_reason": null
+  },
+  {
+   "queue_position": 5,
+   "book": "ANTI-WIDESMALL",
+   "registration": "H-557",
+   "queue_status": "IN LINE \u2014 SLOT-BLOCKED",
+   "forecast_priced": false,
+   "forecast_price_next90_positive": null,
+   "forecast_closes": null,
+   "unpriced_reason": null
+  },
+  {
+   "queue_position": 6,
+   "book": "ANTI-WIDESTAGED",
+   "registration": "H-557",
+   "queue_status": "IN LINE \u2014 SLOT-BLOCKED",
+   "forecast_priced": false,
+   "forecast_price_next90_positive": null,
+   "forecast_closes": null,
+   "unpriced_reason": null
+  },
+  {
+   "queue_position": 7,
+   "book": "ANTI-BASISXSMALL",
+   "registration": "H-557",
+   "queue_status": "IN LINE \u2014 SLOT-BLOCKED",
+   "forecast_priced": false,
+   "forecast_price_next90_positive": null,
+   "forecast_closes": null,
+   "unpriced_reason": null
+  },
+  {
+   "queue_position": 8,
+   "book": "ANTI-BASISX",
+   "registration": "H-557",
+   "queue_status": "IN LINE \u2014 SLOT-BLOCKED",
+   "forecast_priced": false,
+   "forecast_price_next90_positive": null,
+   "forecast_closes": null,
+   "unpriced_reason": null
+  },
+  {
+   "queue_position": 9,
+   "book": "WORLD-FUNDZ",
+   "registration": "H-574",
+   "queue_status": "GATE PASSED \u2014 PARKED AT SLOT QUEUE (free slots 0)",
+   "forecast_priced": false,
+   "forecast_price_next90_positive": null,
+   "forecast_closes": null,
+   "unpriced_reason": null
+  },
+  {
+   "queue_position": 10,
+   "book": "BASISX-GATE",
+   "registration": "H-579",
+   "queue_status": "PARKED \u2014 NO STREAMING PAIR FEED (hourly prints only); re-entry: streaming Gate pair feed + 30d banked pair tape + H-306 gate pass",
+   "forecast_priced": false,
+   "forecast_price_next90_positive": null,
+   "forecast_closes": null,
+   "unpriced_reason": null
+  },
+  {
+   "queue_position": 11,
+   "book": "BASISX-OKX",
+   "registration": "H-579",
+   "queue_status": "PARKED \u2014 OKX tape stale (2026-12-03, 3 symbols), no live pair feed; re-entry: >=30d banked OKX pair tape + H-306 gate pass",
+   "forecast_priced": false,
+   "forecast_price_next90_positive": null,
+   "forecast_closes": null,
+   "unpriced_reason": null
+  },
+  {
+   "queue_position": 12,
+   "book": "CASCADE-ECHO",
+   "registration": "H-580",
+   "queue_status": "PARKED \u2014 corpus banks no forward prices (0/40 priced paths); re-entry: >=40 complete cascade paths with banked forward prices, frozen gate runs unchanged",
+   "forecast_priced": false,
+   "forecast_price_next90_positive": null,
+   "forecast_closes": null,
+   "unpriced_reason": null
+  },
+  {
+   "queue_position": 13,
+   "book": "BETA-OVERLAY",
+   "registration": "H-581",
+   "queue_status": "PARKED \u2014 lean history 2.86d < 30d bar; re-entry: >=30d lean history + >=20% fleet drawdown reduction at $150 cap",
+   "forecast_priced": false,
+   "forecast_price_next90_positive": null,
+   "forecast_closes": null,
+   "unpriced_reason": null
+  },
+  {
+   "queue_position": 14,
+   "book": "NEWLIST-WIDE",
+   "registration": "H-585",
+   "queue_status": "PARKED \u2014 0/40 complete wide-fence paths banked on new-listing candidates; re-entry: >=40 complete paths banked -> frozen H-306 gate, then a free slot in queue order",
+   "forecast_priced": false,
+   "forecast_price_next90_positive": null,
+   "forecast_closes": null,
+   "unpriced_reason": null
+  },
+  {
+   "queue_position": 15,
+   "book": "EVENTVOL",
+   "registration": "H-588",
+   "queue_status": "PARKED \u2014 2027 candidate, tape-first: chain bank 5 days of 90 required; re-entry: >=90d chain bank + >=4 events with pre-event snapshots -> gate design runs, then a free slot in queue order",
+   "forecast_priced": false,
+   "forecast_price_next90_positive": null,
+   "forecast_closes": null,
+   "unpriced_reason": null
+  },
+  {
+   "queue_position": 16,
+   "book": "ADV-NEWEST",
+   "registration": "H-589",
+   "queue_status": "PARKED \u2014 adversary wallet awaiting a free H-455 slot in queue order; re-entry: slot reaches it -> permanent shadow deployment under H-589",
+   "forecast_priced": false,
+   "forecast_price_next90_positive": null,
+   "forecast_closes": null,
+   "unpriced_reason": null
+  }
+ ],
+ "disagreements": [
+  {
+   "class": "queued_but_unpriced",
+   "count": 16,
+   "detail": "Every queued deployment candidate is unpriced by the forecast: the H-632 formula prices only books with a recorded close history (68 of 345), and every queued candidate is a pre-trade book with no closes of its own. The forecast therefore cannot rank, order, or veto any deployment the queue actually holds."
+  },
+  {
+   "class": "priced_but_not_queued",
+   "count": 68,
+   "detail": "All 68 priced books are already-live books (the forecast's top prices are the already-PROVEN basis lines at the clipped 0.99 ceiling). None holds a queue position, so the forecast's ranking displaces nobody: the two sources rank disjoint populations."
+  },
+  {
+   "class": "direct_order_conflict",
+   "count": 0,
+   "detail": "The intersection of the priced set and the queue is empty (no shared books), so there is no book on which the two sources give conflicting orders."
+  }
+ ],
+ "forecast_top10": [
+  {
+   "book": "BASISX",
+   "closes": 149,
+   "expectancy": 0.0246,
+   "price_next90_positive": 0.99,
+   "verdict_now": "PROVEN",
+   "family": "basis pairs"
+  },
+  {
+   "book": "BASISXSMALL",
+   "closes": 133,
+   "expectancy": 0.0333,
+   "price_next90_positive": 0.99,
+   "verdict_now": "PROVEN",
+   "family": "other"
+  },
+  {
+   "book": "BASISXWIDE",
+   "closes": 142,
+   "expectancy": 0.0418,
+   "price_next90_positive": 0.99,
+   "verdict_now": "PROVEN",
+   "family": "basis pairs"
+  },
+  {
+   "book": "BXEXITB",
+   "closes": 67,
+   "expectancy": 0.0667,
+   "price_next90_positive": 0.99,
+   "verdict_now": "UNPROVEN",
+   "family": "basis pairs"
+  },
+  {
+   "book": "WGRID-F30-H36",
+   "closes": 68,
+   "expectancy": 0.0401,
+   "price_next90_positive": 0.99,
+   "verdict_now": "PROVEN",
+   "family": "other"
+  },
+  {
+   "book": "WGRID-F30-H48",
+   "closes": 68,
+   "expectancy": 0.0401,
+   "price_next90_positive": 0.99,
+   "verdict_now": "PROVEN",
+   "family": "other"
+  },
+  {
+   "book": "WGRID-F35-H12",
+   "closes": 63,
+   "expectancy": 0.0476,
+   "price_next90_positive": 0.99,
+   "verdict_now": "PROVEN",
+   "family": "other"
+  },
+  {
+   "book": "WGRID-F35-H36",
+   "closes": 63,
+   "expectancy": 0.0499,
+   "price_next90_positive": 0.99,
+   "verdict_now": "PROVEN",
+   "family": "other"
+  },
+  {
+   "book": "WGRID-F35-H48",
+   "closes": 63,
+   "expectancy": 0.0499,
+   "price_next90_positive": 0.99,
+   "verdict_now": "PROVEN",
+   "family": "other"
+  },
+  {
+   "book": "WGRID-F40-H12",
+   "closes": 60,
+   "expectancy": 0.0491,
+   "price_next90_positive": 0.99,
+   "verdict_now": "PROVEN",
+   "family": "other"
+  }
+ ],
+ "decision_next_three": {
+  "follow": "THE SLOT QUEUE (in queue order)",
+  "next_three_deployments": [
+   "ANTI-WIDEFENCE50",
+   "ANTI-WIDE-FLOOR45",
+   "ANTI-BASISXWIDE"
+  ],
+  "reason": "The forecast cannot price a single queued candidate \u2014 it is structurally blind to pre-trade books, which is every book a deployment act ever faces. Queue order is the desk's deployment law (H-455 slot discipline, entries carrying their own registrations), and the reconciled count (264 active / 3 free, H-648) says slots exist. The forecast's first real use is therefore not selection but grading: each deployed book's own next-90 forecast becomes computable only after it trades, and this artefact stands as the record that the forecast was consulted first and found to have no jurisdiction over pre-trade candidates. Deployments themselves remain separate overseer acts, in queue order, one per free slot."
+ },
+ "verdict": "LANDED: forecast compared against the full queue \u2014 16 of 16 queued books unpriced, 68 of 68 priced books unqueued, zero direct order conflicts; the desk will follow the QUEUE for the next three deployments (ANTI-WIDEFENCE50, ANTI-WIDE-FLOOR45, ANTI-BASISXWIDE), for the reason printed",
+ "proof_closes_per_day_effect": 0,
+ "generated_ms": 1796567057610
+}
