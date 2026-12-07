@@ -1,36 +1,36 @@
 {
  "artefact": "regime_stamps",
  "hypothesis": "H-488",
- "generated_ms": 1796538302468,
+ "generated_ms": 1796624700297,
  "rule": "BTCUSDT hourly closes (feature store v1 + tape tail). VIOLENT: trailing-24h annualised realised vol >= 100% or |24h move| >= 6%. TRENDING: |30d move| >= 15%. Else CALM. <720h prior history = unclassified.",
  "series": {
-  "points": 17606,
+  "points": 17630,
   "from_ms": 1733162400000,
-  "to_ms": 1796540400000
+  "to_ms": 1796626800000
  },
- "proven_books": 9,
- "single_weather_count": 7,
+ "proven_books": 32,
+ "single_weather_count": 17,
  "classified_closes_by_regime": {
   "calm": 0,
-  "trending": 114,
-  "violent": 2675
+  "trending": 161,
+  "violent": 6305
  },
  "books": [
   {
    "book": "BASISX",
    "source": "state.basisx",
-   "closes_total": 611,
+   "closes_total": 774,
    "unclassified": 0,
    "regimes": {
     "trending": {
-     "closes": 98,
-     "expectancy": 0.0169,
-     "net": 1.6521
+     "closes": 101,
+     "expectancy": 0.0164,
+     "net": 1.655
     },
     "violent": {
-     "closes": 513,
-     "expectancy": 0.0259,
-     "net": 13.2755
+     "closes": 673,
+     "expectancy": 0.0276,
+     "net": 18.5919
     }
    },
    "regimes_spanned": [
@@ -43,13 +43,61 @@
   {
    "book": "BASISXSMALL",
    "source": "state.basisxsmall",
-   "closes_total": 305,
+   "closes_total": 458,
+   "unclassified": 0,
+   "regimes": {
+    "trending": {
+     "closes": 2,
+     "expectancy": "thin",
+     "net": -0.0037
+    },
+    "violent": {
+     "closes": 456,
+     "expectancy": 0.0337,
+     "net": 15.3572
+    }
+   },
+   "regimes_spanned": [
+    "trending",
+    "violent"
+   ],
+   "single_weather": false,
+   "label": null
+  },
+  {
+   "book": "BASISXWIDE",
+   "source": "state.basisxwide",
+   "closes_total": 554,
+   "unclassified": 0,
+   "regimes": {
+    "trending": {
+     "closes": 4,
+     "expectancy": "thin",
+     "net": 0.0783
+    },
+    "violent": {
+     "closes": 550,
+     "expectancy": 0.0415,
+     "net": 22.8265
+    }
+   },
+   "regimes_spanned": [
+    "trending",
+    "violent"
+   ],
+   "single_weather": false,
+   "label": null
+  },
+  {
+   "book": "BXEXITB",
+   "source": "state.bxexitb",
+   "closes_total": 97,
    "unclassified": 0,
    "regimes": {
     "violent": {
-     "closes": 305,
-     "expectancy": 0.0336,
-     "net": 10.2329
+     "closes": 97,
+     "expectancy": 0.0693,
+     "net": 6.7201
     }
    },
    "regimes_spanned": [
@@ -59,15 +107,369 @@
    "label": "SINGLE-WEATHER"
   },
   {
-   "book": "BASISXWIDE",
-   "source": "state.basisxwide",
-   "closes_total": 400,
+   "book": "WGRID-F30-H36",
+   "source": "state.wgridf30h36",
+   "closes_total": 182,
+   "unclassified": 0,
+   "regimes": {
+    "trending": {
+     "closes": 4,
+     "expectancy": "thin",
+     "net": 0.0783
+    },
+    "violent": {
+     "closes": 178,
+     "expectancy": 0.0401,
+     "net": 7.1379
+    }
+   },
+   "regimes_spanned": [
+    "trending",
+    "violent"
+   ],
+   "single_weather": false,
+   "label": null
+  },
+  {
+   "book": "WGRID-F30-H48",
+   "source": "state.wgridf30h48",
+   "closes_total": 110,
    "unclassified": 0,
    "regimes": {
     "violent": {
-     "closes": 400,
-     "expectancy": 0.0423,
-     "net": 16.9161
+     "closes": 110,
+     "expectancy": 0.0393,
+     "net": 4.3242
+    }
+   },
+   "regimes_spanned": [
+    "violent"
+   ],
+   "single_weather": true,
+   "label": "SINGLE-WEATHER"
+  },
+  {
+   "book": "WGRID-F35-H12",
+   "source": "state.wgridf35h12",
+   "closes_total": 153,
+   "unclassified": 0,
+   "regimes": {
+    "trending": {
+     "closes": 4,
+     "expectancy": "thin",
+     "net": 0.0883
+    },
+    "violent": {
+     "closes": 149,
+     "expectancy": 0.0509,
+     "net": 7.5838
+    }
+   },
+   "regimes_spanned": [
+    "trending",
+    "violent"
+   ],
+   "single_weather": false,
+   "label": null
+  },
+  {
+   "book": "WGRID-F35-H36",
+   "source": "state.wgridf35h36",
+   "closes_total": 153,
+   "unclassified": 0,
+   "regimes": {
+    "trending": {
+     "closes": 4,
+     "expectancy": "thin",
+     "net": 0.0883
+    },
+    "violent": {
+     "closes": 149,
+     "expectancy": 0.0519,
+     "net": 7.7298
+    }
+   },
+   "regimes_spanned": [
+    "trending",
+    "violent"
+   ],
+   "single_weather": false,
+   "label": null
+  },
+  {
+   "book": "WGRID-F35-H48",
+   "source": "state.wgridf35h48",
+   "closes_total": 97,
+   "unclassified": 0,
+   "regimes": {
+    "violent": {
+     "closes": 97,
+     "expectancy": 0.0493,
+     "net": 4.7848
+    }
+   },
+   "regimes_spanned": [
+    "violent"
+   ],
+   "single_weather": true,
+   "label": "SINGLE-WEATHER"
+  },
+  {
+   "book": "WGRID-F40-H12",
+   "source": "state.wgridf40h12",
+   "closes_total": 140,
+   "unclassified": 0,
+   "regimes": {
+    "trending": {
+     "closes": 3,
+     "expectancy": "thin",
+     "net": 0.0976
+    },
+    "violent": {
+     "closes": 137,
+     "expectancy": 0.0569,
+     "net": 7.7942
+    }
+   },
+   "regimes_spanned": [
+    "trending",
+    "violent"
+   ],
+   "single_weather": false,
+   "label": null
+  },
+  {
+   "book": "WGRID-F40-H24",
+   "source": "state.wgridf40h24",
+   "closes_total": 140,
+   "unclassified": 0,
+   "regimes": {
+    "trending": {
+     "closes": 3,
+     "expectancy": "thin",
+     "net": 0.0976
+    },
+    "violent": {
+     "closes": 137,
+     "expectancy": 0.058,
+     "net": 7.9401
+    }
+   },
+   "regimes_spanned": [
+    "trending",
+    "violent"
+   ],
+   "single_weather": false,
+   "label": null
+  },
+  {
+   "book": "WGRID-F40-H36",
+   "source": "state.wgridf40h36",
+   "closes_total": 90,
+   "unclassified": 0,
+   "regimes": {
+    "violent": {
+     "closes": 90,
+     "expectancy": 0.0518,
+     "net": 4.6643
+    }
+   },
+   "regimes_spanned": [
+    "violent"
+   ],
+   "single_weather": true,
+   "label": "SINGLE-WEATHER"
+  },
+  {
+   "book": "WGRID-F40-H48",
+   "source": "state.wgridf40h48",
+   "closes_total": 90,
+   "unclassified": 0,
+   "regimes": {
+    "violent": {
+     "closes": 90,
+     "expectancy": 0.0518,
+     "net": 4.6643
+    }
+   },
+   "regimes_spanned": [
+    "violent"
+   ],
+   "single_weather": true,
+   "label": "SINGLE-WEATHER"
+  },
+  {
+   "book": "WGRID-F45-H12",
+   "source": "state.wgridf45h12",
+   "closes_total": 118,
+   "unclassified": 0,
+   "regimes": {
+    "violent": {
+     "closes": 118,
+     "expectancy": 0.0649,
+     "net": 7.6619
+    }
+   },
+   "regimes_spanned": [
+    "violent"
+   ],
+   "single_weather": true,
+   "label": "SINGLE-WEATHER"
+  },
+  {
+   "book": "WGRID-F45-H36",
+   "source": "state.wgridf45h36",
+   "closes_total": 118,
+   "unclassified": 0,
+   "regimes": {
+    "violent": {
+     "closes": 118,
+     "expectancy": 0.0662,
+     "net": 7.8078
+    }
+   },
+   "regimes_spanned": [
+    "violent"
+   ],
+   "single_weather": true,
+   "label": "SINGLE-WEATHER"
+  },
+  {
+   "book": "WGRID-F45-H48",
+   "source": "state.wgridf45h48",
+   "closes_total": 80,
+   "unclassified": 0,
+   "regimes": {
+    "violent": {
+     "closes": 80,
+     "expectancy": 0.0595,
+     "net": 4.7574
+    }
+   },
+   "regimes_spanned": [
+    "violent"
+   ],
+   "single_weather": true,
+   "label": "SINGLE-WEATHER"
+  },
+  {
+   "book": "WGRID-F50-H12",
+   "source": "state.wgridf50h12",
+   "closes_total": 99,
+   "unclassified": 0,
+   "regimes": {
+    "violent": {
+     "closes": 99,
+     "expectancy": 0.0756,
+     "net": 7.4892
+    }
+   },
+   "regimes_spanned": [
+    "violent"
+   ],
+   "single_weather": true,
+   "label": "SINGLE-WEATHER"
+  },
+  {
+   "book": "WGRID-F50-H36",
+   "source": "state.wgridf50h36",
+   "closes_total": 99,
+   "unclassified": 0,
+   "regimes": {
+    "violent": {
+     "closes": 99,
+     "expectancy": 0.0771,
+     "net": 7.6351
+    }
+   },
+   "regimes_spanned": [
+    "violent"
+   ],
+   "single_weather": true,
+   "label": "SINGLE-WEATHER"
+  },
+  {
+   "book": "WGRID-F50-H48",
+   "source": "state.wgridf50h48",
+   "closes_total": 66,
+   "unclassified": 0,
+   "regimes": {
+    "violent": {
+     "closes": 66,
+     "expectancy": 0.072,
+     "net": 4.7514
+    }
+   },
+   "regimes_spanned": [
+    "violent"
+   ],
+   "single_weather": true,
+   "label": "SINGLE-WEATHER"
+  },
+  {
+   "book": "WGRID-F55-H12",
+   "source": "state.wgridf55h12",
+   "closes_total": 77,
+   "unclassified": 0,
+   "regimes": {
+    "violent": {
+     "closes": 77,
+     "expectancy": 0.0882,
+     "net": 6.7921
+    }
+   },
+   "regimes_spanned": [
+    "violent"
+   ],
+   "single_weather": true,
+   "label": "SINGLE-WEATHER"
+  },
+  {
+   "book": "WGRID-F55-H24",
+   "source": "state.wgridf55h24",
+   "closes_total": 77,
+   "unclassified": 0,
+   "regimes": {
+    "violent": {
+     "closes": 77,
+     "expectancy": 0.0901,
+     "net": 6.9381
+    }
+   },
+   "regimes_spanned": [
+    "violent"
+   ],
+   "single_weather": true,
+   "label": "SINGLE-WEATHER"
+  },
+  {
+   "book": "WGRID-F60-H12",
+   "source": "state.wgridf60h12",
+   "closes_total": 64,
+   "unclassified": 0,
+   "regimes": {
+    "violent": {
+     "closes": 64,
+     "expectancy": 0.0992,
+     "net": 6.3465
+    }
+   },
+   "regimes_spanned": [
+    "violent"
+   ],
+   "single_weather": true,
+   "label": "SINGLE-WEATHER"
+  },
+  {
+   "book": "WGRID-F60-H24",
+   "source": "state.wgridf60h24",
+   "closes_total": 67,
+   "unclassified": 0,
+   "regimes": {
+    "violent": {
+     "closes": 67,
+     "expectancy": 0.1022,
+     "net": 6.8504
     }
    },
    "regimes_spanned": [
@@ -79,31 +481,37 @@
   {
    "book": "WIDE-FLOOR35",
    "source": "state.widefloor35",
-   "closes_total": 105,
+   "closes_total": 226,
    "unclassified": 0,
    "regimes": {
+    "trending": {
+     "closes": 4,
+     "expectancy": "thin",
+     "net": 0.0883
+    },
     "violent": {
-     "closes": 105,
-     "expectancy": 0.0508,
-     "net": 5.3385
+     "closes": 222,
+     "expectancy": 0.0514,
+     "net": 11.4058
     }
    },
    "regimes_spanned": [
+    "trending",
     "violent"
    ],
-   "single_weather": true,
-   "label": "SINGLE-WEATHER"
+   "single_weather": false,
+   "label": null
   },
   {
    "book": "WIDE-FLOOR45",
    "source": "state.widefloor45",
-   "closes_total": 98,
+   "closes_total": 188,
    "unclassified": 0,
    "regimes": {
     "violent": {
-     "closes": 98,
-     "expectancy": 0.0558,
-     "net": 5.4703
+     "closes": 188,
+     "expectancy": 0.0615,
+     "net": 11.5611
     }
    },
    "regimes_spanned": [
@@ -111,17 +519,65 @@
    ],
    "single_weather": true,
    "label": "SINGLE-WEATHER"
+  },
+  {
+   "book": "WIDE-RACE-A",
+   "source": "state.wideracea",
+   "closes_total": 121,
+   "unclassified": 0,
+   "regimes": {
+    "trending": {
+     "closes": 1,
+     "expectancy": "thin",
+     "net": 0.0261
+    },
+    "violent": {
+     "closes": 120,
+     "expectancy": 0.0421,
+     "net": 5.0537
+    }
+   },
+   "regimes_spanned": [
+    "trending",
+    "violent"
+   ],
+   "single_weather": false,
+   "label": null
+  },
+  {
+   "book": "WIDE-RACE-B",
+   "source": "state.wideraceb",
+   "closes_total": 153,
+   "unclassified": 0,
+   "regimes": {
+    "trending": {
+     "closes": 2,
+     "expectancy": "thin",
+     "net": 0.0615
+    },
+    "violent": {
+     "closes": 151,
+     "expectancy": 0.0364,
+     "net": 5.4899
+    }
+   },
+   "regimes_spanned": [
+    "trending",
+    "violent"
+   ],
+   "single_weather": false,
+   "label": null
   },
   {
    "book": "WIDEFENCE50",
    "source": "state.widefence50",
-   "closes_total": 179,
+   "closes_total": 252,
    "unclassified": 0,
    "regimes": {
     "violent": {
-     "closes": 179,
-     "expectancy": 0.0713,
-     "net": 12.7547
+     "closes": 252,
+     "expectancy": 0.0729,
+     "net": 18.3616
     }
    },
    "regimes_spanned": [
@@ -129,58 +585,94 @@
    ],
    "single_weather": true,
    "label": "SINGLE-WEATHER"
+  },
+  {
+   "book": "WIDEFENCE50-OVX",
+   "source": "state.widefence50ovx",
+   "closes_total": 71,
+   "unclassified": 0,
+   "regimes": {
+    "trending": {
+     "closes": 1,
+     "expectancy": "thin",
+     "net": 0.0748
+    },
+    "violent": {
+     "closes": 70,
+     "expectancy": 0.088,
+     "net": 6.1613
+    }
+   },
+   "regimes_spanned": [
+    "trending",
+    "violent"
+   ],
+   "single_weather": false,
+   "label": null
   },
   {
    "book": "WIDESMALL",
    "source": "state.widesmall",
-   "closes_total": 299,
+   "closes_total": 452,
    "unclassified": 0,
    "regimes": {
+    "trending": {
+     "closes": 4,
+     "expectancy": "thin",
+     "net": 0.0783
+    },
     "violent": {
-     "closes": 299,
-     "expectancy": 0.0436,
-     "net": 13.044
+     "closes": 448,
+     "expectancy": 0.0424,
+     "net": 18.9849
     }
    },
    "regimes_spanned": [
+    "trending",
     "violent"
    ],
-   "single_weather": true,
-   "label": "SINGLE-WEATHER"
+   "single_weather": false,
+   "label": null
   },
   {
    "book": "WIDESTAGED",
    "source": "state.widestaged",
-   "closes_total": 299,
+   "closes_total": 454,
    "unclassified": 0,
    "regimes": {
+    "trending": {
+     "closes": 4,
+     "expectancy": "thin",
+     "net": 0.0783
+    },
     "violent": {
-     "closes": 299,
-     "expectancy": 0.0436,
-     "net": 13.044
+     "closes": 450,
+     "expectancy": 0.042,
+     "net": 18.8812
     }
    },
    "regimes_spanned": [
+    "trending",
     "violent"
    ],
-   "single_weather": true,
-   "label": "SINGLE-WEATHER"
+   "single_weather": false,
+   "label": null
   },
   {
    "book": "SEAT (basis segment)",
    "source": "state.seat_basisx",
-   "closes_total": 493,
+   "closes_total": 646,
    "unclassified": 0,
    "regimes": {
     "trending": {
-     "closes": 16,
-     "expectancy": 0.0075,
-     "net": 0.1202
+     "closes": 20,
+     "expectancy": 0.0115,
+     "net": 0.2309
     },
     "violent": {
-     "closes": 477,
-     "expectancy": 0.0337,
-     "net": 16.0797
+     "closes": 626,
+     "expectancy": 0.0343,
+     "net": 21.4819
     }
    },
    "regimes_spanned": [
