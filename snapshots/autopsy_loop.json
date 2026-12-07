@@ -1,13 +1,14 @@
 {
  "job": "autopsy_loop (H-225, Round 47 #1)",
- "generated_ms": 1796361402115,
- "generated_utc": "2026-12-04T05:16:42Z",
+ "generated_ms": 1796631601393,
+ "generated_utc": "2026-12-07T08:20:01Z",
  "method": "H-225 frozen method; registry sha256 at registration 26aa4dc8d3e8a718375172fd85e99739f379c8af7e5c414259bc467d4a022db5",
  "arithmetic": "closes = ledger rows; loss_pool = sum of -net_full over rows with net_full < 0; slice share = slice's negative-close -net_full sum / loss_pool; FEE_BLEED share = sum over all rows of (gross - net_full) / loss_pool, capped at 1.0; PRIMARY = largest share among fired classes, ties in registry order",
  "feed_source": "/opt/obsidian-engine/out/terminal_feed.json",
  "census": {
   "refuted": [
    "ANTIFLEET",
+   "ANTIWIDE",
    "APPRENTICE",
    "BIGPRINTFADE",
    "BIGPRINTFOLLOW",
@@ -20,12 +21,16 @@
    "CURDLE",
    "ENSEMBLE",
    "FADE",
+   "FADE1H",
    "FLIPX",
+   "FUNDX",
    "GEO",
    "GHOSTDEAD",
+   "LAG",
    "MAKER",
    "MARKETMAKER",
    "MICROXVENUE",
+   "MONKFUND",
    "POSITIONING",
    "RAW",
    "REALGATE",
@@ -38,40 +43,31 @@
    "SPOTCTRL",
    "SPOTMOM",
    "SQUEEZE",
-   "T04-1",
-   "T04-11",
-   "T04-12",
-   "T04-13",
-   "T04-2",
-   "T04-5",
-   "T04-6",
-   "T04-7",
-   "T05-5",
-   "T05-6",
    "TEMPSIZE",
    "TGM4H",
    "TGMD",
    "THIN",
    "TRAIL",
    "WHALEFADE",
+   "WHALEFOLLOW",
    "XVENUE"
   ],
-  "refuted_n": 48,
+  "refuted_n": 44,
   "unproven_losing_90plus": [
    "ADV",
    "CARRYSTACK",
-   "FADE1H",
+   "CHOIR",
    "GRAVEYARD",
+   "LIQ",
    "MAKER2",
    "MOGATE",
-   "T05-1",
-   "T05-4",
-   "WHALEFOLLOW"
+   "TRENDDIP"
   ],
-  "unproven_losing_90plus_n": 9,
-  "scope_n": 57,
+  "unproven_losing_90plus_n": 8,
+  "scope_n": 52,
   "role_excluded_in_scope": [
    "ANTIFLEET",
+   "ANTIWIDE",
    "COIN",
    "RAW",
    "SPOTCTRL"
@@ -133,16 +129,16 @@
   }
  },
  "counts_by_primary": {
-  "FEE_BLEED": 11,
-  "NO_CLEAR_CAUSE": 12,
-  "DEAD_HOURS": 32,
-  "ONE_COIN": 2
+  "FEE_BLEED": 13,
+  "NO_CLEAR_CAUSE": 13,
+  "DEAD_HOURS": 23,
+  "ONE_COIN": 3
  },
  "counts_by_class_fired": {
   "FEE_BLEED": 17,
-  "DEAD_HOURS": 32,
-  "DATA_INCIDENT": 10,
-  "ONE_COIN": 4,
+  "DEAD_HOURS": 26,
+  "DATA_INCIDENT": 3,
+  "ONE_COIN": 5,
   "EXIT_LEAKAGE": 1
  },
  "twins_spawned": [
@@ -202,8 +198,8 @@
    "parent": "CARRYSTACK",
    "primary_cause": "FEE_BLEED",
    "twin_kind": "maker-execution",
-   "parent_closes": 130,
-   "parent_exp": -0.0003
+   "parent_closes": 225,
+   "parent_exp": -0.0054
   },
   {
    "twin_name": "CBLEAD-NX",
@@ -213,6 +209,20 @@
    "parent_closes": 228,
    "parent_exp": -0.0131,
    "excluded_symbol": "BTCUSDT"
+  },
+  {
+   "twin_name": "CHOIR-HF",
+   "parent": "CHOIR",
+   "primary_cause": "DEAD_HOURS",
+   "twin_kind": "dead-hours-fence",
+   "parent_closes": 328,
+   "parent_exp": -0.0098,
+   "fenced_hours_utc": [
+    16,
+    17,
+    22,
+    23
+   ]
   },
   {
    "twin_name": "CURDLE-HF",
@@ -256,6 +266,14 @@
    ]
   },
   {
+   "twin_name": "FUNDX-MK",
+   "parent": "FUNDX",
+   "primary_cause": "FEE_BLEED",
+   "twin_kind": "maker-execution",
+   "parent_closes": 94,
+   "parent_exp": -0.0301
+  },
+  {
    "twin_name": "GHOSTDEAD-HF",
    "parent": "GHOSTDEAD",
    "primary_cause": "DEAD_HOURS",
@@ -276,6 +294,15 @@
    "twin_kind": "maker-execution",
    "parent_closes": 275,
    "parent_exp": -0.0098
+  },
+  {
+   "twin_name": "LIQ-NX",
+   "parent": "LIQ",
+   "primary_cause": "ONE_COIN",
+   "twin_kind": "worst-coin-exclusion",
+   "parent_closes": 126,
+   "parent_exp": -0.0173,
+   "excluded_symbol": "BTCUSDT"
   },
   {
    "twin_name": "MAKER-HF",
@@ -310,6 +337,14 @@
    "twin_kind": "maker-execution",
    "parent_closes": 601,
    "parent_exp": -0.0069
+  },
+  {
+   "twin_name": "MONKFUND-MK",
+   "parent": "MONKFUND",
+   "primary_cause": "FEE_BLEED",
+   "twin_kind": "maker-execution",
+   "parent_closes": 414,
+   "parent_exp": -0.0102
   },
   {
    "twin_name": "POSITIONING-HF",
@@ -427,158 +462,6 @@
    ]
   },
   {
-   "twin_name": "T04-1-HF",
-   "parent": "T04-1",
-   "primary_cause": "DEAD_HOURS",
-   "twin_kind": "dead-hours-fence",
-   "parent_closes": 124,
-   "parent_exp": -0.0133,
-   "fenced_hours_utc": [
-    5,
-    6,
-    7,
-    8
-   ]
-  },
-  {
-   "twin_name": "T04-11-HF",
-   "parent": "T04-11",
-   "primary_cause": "DEAD_HOURS",
-   "twin_kind": "dead-hours-fence",
-   "parent_closes": 137,
-   "parent_exp": -0.0149,
-   "fenced_hours_utc": [
-    6,
-    9,
-    10,
-    11
-   ]
-  },
-  {
-   "twin_name": "T04-12-HF",
-   "parent": "T04-12",
-   "primary_cause": "DEAD_HOURS",
-   "twin_kind": "dead-hours-fence",
-   "parent_closes": 290,
-   "parent_exp": -0.0116,
-   "fenced_hours_utc": [
-    6,
-    7,
-    9,
-    10
-   ]
-  },
-  {
-   "twin_name": "T04-13-HF",
-   "parent": "T04-13",
-   "primary_cause": "DEAD_HOURS",
-   "twin_kind": "dead-hours-fence",
-   "parent_closes": 96,
-   "parent_exp": -0.0231,
-   "fenced_hours_utc": [
-    5,
-    6,
-    7,
-    8
-   ]
-  },
-  {
-   "twin_name": "T04-2-MK",
-   "parent": "T04-2",
-   "primary_cause": "FEE_BLEED",
-   "twin_kind": "maker-execution",
-   "parent_closes": 428,
-   "parent_exp": -0.0128
-  },
-  {
-   "twin_name": "T04-5-HF",
-   "parent": "T04-5",
-   "primary_cause": "DEAD_HOURS",
-   "twin_kind": "dead-hours-fence",
-   "parent_closes": 96,
-   "parent_exp": -0.021,
-   "fenced_hours_utc": [
-    5,
-    6,
-    7
-   ]
-  },
-  {
-   "twin_name": "T04-6-HF",
-   "parent": "T04-6",
-   "primary_cause": "DEAD_HOURS",
-   "twin_kind": "dead-hours-fence",
-   "parent_closes": 94,
-   "parent_exp": -0.0251,
-   "fenced_hours_utc": [
-    5,
-    6,
-    7
-   ]
-  },
-  {
-   "twin_name": "T04-7-HF",
-   "parent": "T04-7",
-   "primary_cause": "DEAD_HOURS",
-   "twin_kind": "dead-hours-fence",
-   "parent_closes": 96,
-   "parent_exp": -0.0188,
-   "fenced_hours_utc": [
-    5,
-    6,
-    7,
-    8
-   ]
-  },
-  {
-   "twin_name": "T05-1-MK",
-   "parent": "T05-1",
-   "primary_cause": "FEE_BLEED",
-   "twin_kind": "maker-execution",
-   "parent_closes": 484,
-   "parent_exp": -0.0069
-  },
-  {
-   "twin_name": "T05-4-HF",
-   "parent": "T05-4",
-   "primary_cause": "DEAD_HOURS",
-   "twin_kind": "dead-hours-fence",
-   "parent_closes": 99,
-   "parent_exp": -0.0228,
-   "fenced_hours_utc": [
-    6,
-    7,
-    8,
-    9
-   ]
-  },
-  {
-   "twin_name": "T05-5-HF",
-   "parent": "T05-5",
-   "primary_cause": "DEAD_HOURS",
-   "twin_kind": "dead-hours-fence",
-   "parent_closes": 112,
-   "parent_exp": -0.0187,
-   "fenced_hours_utc": [
-    6,
-    7,
-    8
-   ]
-  },
-  {
-   "twin_name": "T05-6-HF",
-   "parent": "T05-6",
-   "primary_cause": "DEAD_HOURS",
-   "twin_kind": "dead-hours-fence",
-   "parent_closes": 96,
-   "parent_exp": -0.0184,
-   "fenced_hours_utc": [
-    6,
-    7,
-    8
-   ]
-  },
-  {
    "twin_name": "TEMPSIZE-HF",
    "parent": "TEMPSIZE",
    "primary_cause": "DEAD_HOURS",
@@ -643,6 +526,14 @@
    "parent_exp": -0.0152
   },
   {
+   "twin_name": "TRENDDIP-MK",
+   "parent": "TRENDDIP",
+   "primary_cause": "FEE_BLEED",
+   "twin_kind": "maker-execution",
+   "parent_closes": 151,
+   "parent_exp": -0.0101
+  },
+  {
    "twin_name": "WHALEFADE-HF",
    "parent": "WHALEFADE",
    "primary_cause": "DEAD_HOURS",
@@ -661,8 +552,8 @@
    "parent": "WHALEFOLLOW",
    "primary_cause": "ONE_COIN",
    "twin_kind": "worst-coin-exclusion",
-   "parent_closes": 271,
-   "parent_exp": -0.0075,
+   "parent_closes": 379,
+   "parent_exp": -0.0098,
    "excluded_symbol": "BTCUSDT"
   },
   {
@@ -793,6 +684,63 @@
    "feed_closes": 94,
    "feed_exp": -0.0219,
    "ledger": "shadow_books",
+   "excluded_role": true,
+   "twin": null,
+   "twin_none_reason": "ROLE_EXCLUDED (control/placebo/mirror/baseline \u2014 autopsy for the record, no twin)"
+  },
+  {
+   "book": "ANTIWIDE",
+   "family": "pair",
+   "closes": 92,
+   "ledger_rows_usable": 92,
+   "net_sum": -0.8798,
+   "exp": -0.0096,
+   "loss_pool": 1.1104,
+   "classes": {
+    "FEE_BLEED": {
+     "status": "FIRED",
+     "share": 1.0,
+     "mean_gross": 0.0234,
+     "mean_net_full": -0.0096,
+     "fee_drag_total": 3.036
+    },
+    "ONE_COIN": {
+     "status": "NOT_FIRED",
+     "share": 0.1305,
+     "worst_symbol": "HYPEUSDT"
+    },
+    "DEAD_HOURS": {
+     "status": "FIRED",
+     "share": 0.6366,
+     "worst_hours_utc": [
+      2,
+      18,
+      20,
+      21
+     ]
+    },
+    "ADVERSE_SELECTION": {
+     "status": "NOT_FIRED",
+     "share": 0.2295,
+     "q1_hold_ms": 135489
+    },
+    "EXIT_LEAKAGE": {
+     "status": "NOT_FIRED",
+     "share": 0.0,
+     "basis": "pair rule: closes held >= 23h"
+    },
+    "DATA_INCIDENT": {
+     "status": "NOT_APPLICABLE",
+     "share": null,
+     "why": "no closes opened inside any frozen incident window"
+    }
+   },
+   "primary": "FEE_BLEED",
+   "primary_share": 1.0,
+   "verdict": "REFUTED",
+   "feed_closes": 92,
+   "feed_exp": -0.0096,
+   "ledger": "state_section:antiwide",
    "excluded_role": true,
    "twin": null,
    "twin_none_reason": "ROLE_EXCLUDED (control/placebo/mirror/baseline \u2014 autopsy for the record, no twin)"
@@ -1165,38 +1113,38 @@
   {
    "book": "CARRYSTACK",
    "family": "pair",
-   "closes": 130,
-   "ledger_rows_usable": 130,
-   "net_sum": -0.0403,
-   "exp": -0.0003,
-   "loss_pool": 1.8284,
+   "closes": 225,
+   "ledger_rows_usable": 225,
+   "net_sum": -1.2255,
+   "exp": -0.0054,
+   "loss_pool": 4.3381,
    "classes": {
     "FEE_BLEED": {
      "status": "FIRED",
      "share": 1.0,
-     "mean_gross": 0.0327,
-     "mean_net_full": -0.0003,
-     "fee_drag_total": 4.29
+     "mean_gross": 0.0276,
+     "mean_net_full": -0.0054,
+     "fee_drag_total": 7.425
     },
     "ONE_COIN": {
      "status": "NOT_FIRED",
-     "share": 0.075,
-     "worst_symbol": "UNITREEUSDT"
+     "share": 0.1875,
+     "worst_symbol": "AAVEUSDT"
     },
     "DEAD_HOURS": {
      "status": "NOT_FIRED",
-     "share": 0.5568,
+     "share": 0.5371,
      "worst_hours_utc": [
       0,
-      1,
+      8,
       16,
-      19
+      23
      ]
     },
     "ADVERSE_SELECTION": {
      "status": "NOT_FIRED",
-     "share": 0.2805,
-     "q1_hold_ms": 328212
+     "share": 0.1963,
+     "q1_hold_ms": 341660
     },
     "EXIT_LEAKAGE": {
      "status": "NOT_FIRED",
@@ -1205,15 +1153,15 @@
     },
     "DATA_INCIDENT": {
      "status": "NOT_FIRED",
-     "share": 0.0967,
+     "share": 0.0408,
      "closes_opened_in_windows": 21
     }
    },
    "primary": "FEE_BLEED",
    "primary_share": 1.0,
    "verdict": "UNPROVEN",
-   "feed_closes": 130,
-   "feed_exp": -0.0003,
+   "feed_closes": 225,
+   "feed_exp": -0.0054,
    "ledger": "state_section:carrystack",
    "excluded_role": false,
    "twin": "CARRYSTACK-MK",
@@ -1339,6 +1287,67 @@
    "ledger": "shadow_books",
    "excluded_role": false,
    "twin": "CBLEAD-NX",
+   "twin_none_reason": null
+  },
+  {
+   "book": "CHOIR",
+   "family": "shadow",
+   "closes": 328,
+   "ledger_rows_usable": 328,
+   "net_sum": -3.2042,
+   "exp": -0.0098,
+   "loss_pool": 20.7731,
+   "classes": {
+    "FEE_BLEED": {
+     "status": "FIRED",
+     "share": 0.2585,
+     "mean_gross": 0.0066,
+     "mean_net_full": -0.0098,
+     "fee_drag_total": 5.3708
+    },
+    "ONE_COIN": {
+     "status": "NOT_FIRED",
+     "share": 0.1312,
+     "worst_symbol": "ZECUSDT"
+    },
+    "DEAD_HOURS": {
+     "status": "FIRED",
+     "share": 0.8178,
+     "worst_hours_utc": [
+      16,
+      17,
+      22,
+      23
+     ]
+    },
+    "ADVERSE_SELECTION": {
+     "status": "NOT_FIRED",
+     "share": 0.2507,
+     "q1_hold_ms": 29135
+    },
+    "EXIT_LEAKAGE": {
+     "status": "UNMEASURED",
+     "share": null,
+     "why": "shadow exit_kind 'exit' is generic: a price audit of those rows against their own tp_price/stop_price splits them between at-stop, at-neither and missing-price, so the kind does not determine TP/stop/neither",
+     "exit_kinds_seen": [
+      "exit",
+      "tp_hit"
+     ]
+    },
+    "DATA_INCIDENT": {
+     "status": "NOT_APPLICABLE",
+     "share": null,
+     "why": "no closes opened inside any frozen incident window"
+    }
+   },
+   "primary": "DEAD_HOURS",
+   "primary_share": 0.8178,
+   "verdict": "UNPROVEN",
+   "feed_closes": 328,
+   "feed_exp": -0.0098,
+   "ledger": "shadow_books",
+   "excluded_role": false,
+   "twin": "CHOIR-HF",
    "twin_none_reason": null
   },
   {
@@ -1588,27 +1597,27 @@
   {
    "book": "FADE1H",
    "family": "position",
-   "closes": 152,
-   "ledger_rows_usable": 152,
-   "net_sum": -4.4194,
-   "exp": -0.0291,
-   "loss_pool": 16.9708,
+   "closes": 226,
+   "ledger_rows_usable": 226,
+   "net_sum": -7.3373,
+   "exp": -0.0325,
+   "loss_pool": 25.1017,
    "classes": {
     "FEE_BLEED": {
      "status": "NOT_FIRED",
-     "share": 0.1478,
-     "mean_gross": -0.0126,
-     "mean_net_full": -0.0291,
-     "fee_drag_total": 2.508
+     "share": 0.1486,
+     "mean_gross": -0.016,
+     "mean_net_full": -0.0325,
+     "fee_drag_total": 3.729
     },
     "ONE_COIN": {
      "status": "NOT_FIRED",
-     "share": 0.251,
+     "share": 0.2365,
      "worst_symbol": "BTCUSDT"
     },
     "DEAD_HOURS": {
      "status": "NOT_FIRED",
-     "share": 0.4454,
+     "share": 0.3819,
      "worst_hours_utc": [
       5,
       14,
@@ -1618,7 +1627,7 @@
     },
     "ADVERSE_SELECTION": {
      "status": "NOT_FIRED",
-     "share": 0.2394,
+     "share": 0.2706,
      "q1_hold_ms": 3597482
     },
     "EXIT_LEAKAGE": {
@@ -1631,15 +1640,15 @@
     },
     "DATA_INCIDENT": {
      "status": "NOT_FIRED",
-     "share": 0.2098,
+     "share": 0.1419,
      "closes_opened_in_windows": 22
     }
    },
    "primary": "NO_CLEAR_CAUSE",
    "primary_share": null,
-   "verdict": "UNPROVEN",
-   "feed_closes": 152,
-   "feed_exp": -0.0291,
+   "verdict": "REFUTED",
+   "feed_closes": 226,
+   "feed_exp": -0.0325,
    "ledger": "state_section:fade1h",
    "excluded_role": false,
    "twin": null,
@@ -1704,6 +1713,63 @@
    "ledger": "shadow_books",
    "excluded_role": false,
    "twin": "FLIPX-HF",
+   "twin_none_reason": null
+  },
+  {
+   "book": "FUNDX",
+   "family": "pair",
+   "closes": 94,
+   "ledger_rows_usable": 94,
+   "net_sum": -2.8287,
+   "exp": -0.0301,
+   "loss_pool": 2.8913,
+   "classes": {
+    "FEE_BLEED": {
+     "status": "FIRED",
+     "share": 1.0,
+     "mean_gross": 0.0029,
+     "mean_net_full": -0.0301,
+     "fee_drag_total": 3.102
+    },
+    "ONE_COIN": {
+     "status": "NOT_FIRED",
+     "share": 0.0929,
+     "worst_symbol": "WLFIUSDT"
+    },
+    "DEAD_HOURS": {
+     "status": "FIRED",
+     "share": 0.7137,
+     "worst_hours_utc": [
+      0,
+      8,
+      16,
+      18
+     ]
+    },
+    "ADVERSE_SELECTION": {
+     "status": "NOT_FIRED",
+     "share": 0.2837,
+     "q1_hold_ms": 171041
+    },
+    "EXIT_LEAKAGE": {
+     "status": "NOT_FIRED",
+     "share": 0.0,
+     "basis": "pair rule: closes held >= 23h"
+    },
+    "DATA_INCIDENT": {
+     "status": "NOT_FIRED",
+     "share": 0.0792,
+     "closes_opened_in_windows": 11
+    }
+   },
+   "primary": "FEE_BLEED",
+   "primary_share": 1.0,
+   "verdict": "REFUTED",
+   "feed_closes": 94,
+   "feed_exp": -0.0301,
+   "ledger": "state_section:fundx",
+   "excluded_role": false,
+   "twin": "FUNDX-MK",
    "twin_none_reason": null
   },
   {
@@ -1887,6 +1953,128 @@
    "ledger": "shadow_books",
    "excluded_role": false,
    "twin": "GRAVEYARD-MK",
+   "twin_none_reason": null
+  },
+  {
+   "book": "LAG",
+   "family": "shadow",
+   "closes": 95,
+   "ledger_rows_usable": 95,
+   "net_sum": -2.6326,
+   "exp": -0.0277,
+   "loss_pool": 7.0688,
+   "classes": {
+    "FEE_BLEED": {
+     "status": "NOT_FIRED",
+     "share": 0.2206,
+     "mean_gross": -0.0113,
+     "mean_net_full": -0.0277,
+     "fee_drag_total": 1.5593
+    },
+    "ONE_COIN": {
+     "status": "NOT_FIRED",
+     "share": 0.1815,
+     "worst_symbol": "XAUUSDT"
+    },
+    "DEAD_HOURS": {
+     "status": "NOT_FIRED",
+     "share": 0.5468,
+     "worst_hours_utc": [
+      9,
+      12,
+      13,
+      14
+     ]
+    },
+    "ADVERSE_SELECTION": {
+     "status": "NOT_FIRED",
+     "share": 0.2908,
+     "q1_hold_ms": 869787
+    },
+    "EXIT_LEAKAGE": {
+     "status": "UNMEASURED",
+     "share": null,
+     "why": "shadow exit_kind 'exit' is generic: a price audit of those rows against their own tp_price/stop_price splits them between at-stop, at-neither and missing-price, so the kind does not determine TP/stop/neither",
+     "exit_kinds_seen": [
+      "exit",
+      "tp_hit"
+     ]
+    },
+    "DATA_INCIDENT": {
+     "status": "NOT_FIRED",
+     "share": 0.0487,
+     "closes_opened_in_windows": 7
+    }
+   },
+   "primary": "NO_CLEAR_CAUSE",
+   "primary_share": null,
+   "verdict": "REFUTED",
+   "feed_closes": 95,
+   "feed_exp": -0.0277,
+   "ledger": "shadow_books",
+   "excluded_role": false,
+   "twin": null,
+   "twin_none_reason": "NO_CLEAR_CAUSE"
+  },
+  {
+   "book": "LIQ",
+   "family": "shadow",
+   "closes": 126,
+   "ledger_rows_usable": 126,
+   "net_sum": -2.1782,
+   "exp": -0.0173,
+   "loss_pool": 9.4504,
+   "classes": {
+    "FEE_BLEED": {
+     "status": "NOT_FIRED",
+     "share": 0.1362,
+     "mean_gross": -0.0071,
+     "mean_net_full": -0.0173,
+     "fee_drag_total": 1.287
+    },
+    "ONE_COIN": {
+     "status": "FIRED",
+     "share": 0.6718,
+     "worst_symbol": "BTCUSDT"
+    },
+    "DEAD_HOURS": {
+     "status": "FIRED",
+     "share": 0.6493,
+     "worst_hours_utc": [
+      9,
+      10,
+      20,
+      23
+     ]
+    },
+    "ADVERSE_SELECTION": {
+     "status": "NOT_FIRED",
+     "share": 0.3541,
+     "q1_hold_ms": 73400
+    },
+    "EXIT_LEAKAGE": {
+     "status": "UNMEASURED",
+     "share": null,
+     "why": "shadow exit_kind 'exit' is generic: a price audit of those rows against their own tp_price/stop_price splits them between at-stop, at-neither and missing-price, so the kind does not determine TP/stop/neither",
+     "exit_kinds_seen": [
+      "exit",
+      "tp_hit"
+     ]
+    },
+    "DATA_INCIDENT": {
+     "status": "NOT_FIRED",
+     "share": 0.0115,
+     "closes_opened_in_windows": 1
+    }
+   },
+   "primary": "ONE_COIN",
+   "primary_share": 0.6718,
+   "verdict": "UNPROVEN",
+   "feed_closes": 126,
+   "feed_exp": -0.0173,
+   "ledger": "shadow_books",
+   "excluded_role": false,
+   "twin": "LIQ-NX",
    "twin_none_reason": null
   },
   {
@@ -2188,6 +2376,67 @@
    "ledger": "shadow_books",
    "excluded_role": false,
    "twin": "MOGATE-MK",
+   "twin_none_reason": null
+  },
+  {
+   "book": "MONKFUND",
+   "family": "shadow",
+   "closes": 414,
+   "ledger_rows_usable": 414,
+   "net_sum": -4.239,
+   "exp": -0.0102,
+   "loss_pool": 20.1837,
+   "classes": {
+    "FEE_BLEED": {
+     "status": "FIRED",
+     "share": 0.318,
+     "mean_gross": 0.0053,
+     "mean_net_full": -0.0102,
+     "fee_drag_total": 6.4185
+    },
+    "ONE_COIN": {
+     "status": "NOT_FIRED",
+     "share": 0.3906,
+     "worst_symbol": "ZECUSDT"
+    },
+    "DEAD_HOURS": {
+     "status": "NOT_FIRED",
+     "share": 0.4939,
+     "worst_hours_utc": [
+      6,
+      8,
+      9,
+      10
+     ]
+    },
+    "ADVERSE_SELECTION": {
+     "status": "NOT_FIRED",
+     "share": 0.3659,
+     "q1_hold_ms": 132195
+    },
+    "EXIT_LEAKAGE": {
+     "status": "UNMEASURED",
+     "share": null,
+     "why": "shadow exit_kind 'exit' is generic: a price audit of those rows against their own tp_price/stop_price splits them between at-stop, at-neither and missing-price, so the kind does not determine TP/stop/neither",
+     "exit_kinds_seen": [
+      "exit",
+      "tp_hit"
+     ]
+    },
+    "DATA_INCIDENT": {
+     "status": "NOT_APPLICABLE",
+     "share": null,
+     "why": "no closes opened inside any frozen incident window"
+    }
+   },
+   "primary": "FEE_BLEED",
+   "primary_share": 0.318,
+   "verdict": "REFUTED",
+   "feed_closes": 414,
+   "feed_exp": -0.0102,
+   "ledger": "shadow_books",
+   "excluded_role": false,
+   "twin": "MONKFUND-MK",
    "twin_none_reason": null
   },
   {
@@ -2919,737 +3168,6 @@
    "twin_none_reason": null
   },
   {
-   "book": "T04-1",
-   "family": "shadow",
-   "closes": 124,
-   "ledger_rows_usable": 124,
-   "net_sum": -1.6433,
-   "exp": -0.0133,
-   "loss_pool": 5.0767,
-   "classes": {
-    "FEE_BLEED": {
-     "status": "FIRED",
-     "share": 0.338,
-     "mean_gross": 0.0006,
-     "mean_net_full": -0.0133,
-     "fee_drag_total": 1.716
-    },
-    "ONE_COIN": {
-     "status": "NOT_FIRED",
-     "share": 0.1725,
-     "worst_symbol": "SOLUSDT"
-    },
-    "DEAD_HOURS": {
-     "status": "FIRED",
-     "share": 1.0,
-     "worst_hours_utc": [
-      5,
-      6,
-      7,
-      8
-     ]
-    },
-    "ADVERSE_SELECTION": {
-     "status": "NOT_FIRED",
-     "share": 0.2648,
-     "q1_hold_ms": 129734
-    },
-    "EXIT_LEAKAGE": {
-     "status": "UNMEASURED",
-     "share": null,
-     "why": "shadow exit_kind 'exit' is generic: a price audit of those rows against their own tp_price/stop_price splits them between at-stop, at-neither and missing-price, so the kind does not determine TP/stop/neither",
-     "exit_kinds_seen": [
-      "exit",
-      "tp_hit",
-      "trail_scratch"
-     ]
-    },
-    "DATA_INCIDENT": {
-     "status": "FIRED",
-     "share": 0.6528,
-     "closes_opened_in_windows": 70
-    }
-   },
-   "primary": "DEAD_HOURS",
-   "primary_share": 1.0,
-   "verdict": "REFUTED",
-   "feed_closes": 124,
-   "feed_exp": -0.0133,
-   "ledger": "shadow_books",
-   "excluded_role": false,
-   "twin": "T04-1-HF",
-   "twin_none_reason": null
-  },
-  {
-   "book": "T04-11",
-   "family": "shadow",
-   "closes": 137,
-   "ledger_rows_usable": 137,
-   "net_sum": -2.0479,
-   "exp": -0.0149,
-   "loss_pool": 6.9303,
-   "classes": {
-    "FEE_BLEED": {
-     "status": "FIRED",
-     "share": 0.3214,
-     "mean_gross": 0.0013,
-     "mean_net_full": -0.0149,
-     "fee_drag_total": 2.2275
-    },
-    "ONE_COIN": {
-     "status": "NOT_FIRED",
-     "share": 0.1051,
-     "worst_symbol": "ETHUSDT"
-    },
-    "DEAD_HOURS": {
-     "status": "FIRED",
-     "share": 0.7657,
-     "worst_hours_utc": [
-      6,
-      9,
-      10,
-      11
-     ]
-    },
-    "ADVERSE_SELECTION": {
-     "status": "NOT_FIRED",
-     "share": 0.2664,
-     "q1_hold_ms": 118522
-    },
-    "EXIT_LEAKAGE": {
-     "status": "UNMEASURED",
-     "share": null,
-     "why": "shadow exit_kind 'exit' is generic: a price audit of those rows against their own tp_price/stop_price splits them between at-stop, at-neither and missing-price, so the kind does not determine TP/stop/neither",
-     "exit_kinds_seen": [
-      "exit",
-      "tp_hit"
-     ]
-    },
-    "DATA_INCIDENT": {
-     "status": "NOT_FIRED",
-     "share": 0.2214,
-     "closes_opened_in_windows": 32
-    }
-   },
-   "primary": "DEAD_HOURS",
-   "primary_share": 0.7657,
-   "verdict": "REFUTED",
-   "feed_closes": 137,
-   "feed_exp": -0.0149,
-   "ledger": "shadow_books",
-   "excluded_role": false,
-   "twin": "T04-11-HF",
-   "twin_none_reason": null
-  },
-  {
-   "book": "T04-12",
-   "family": "shadow",
-   "closes": 290,
-   "ledger_rows_usable": 290,
-   "net_sum": -3.3704,
-   "exp": -0.0116,
-   "loss_pool": 14.807,
-   "classes": {
-    "FEE_BLEED": {
-     "status": "FIRED",
-     "share": 0.2998,
-     "mean_gross": 0.0037,
-     "mean_net_full": -0.0116,
-     "fee_drag_total": 4.4385
-    },
-    "ONE_COIN": {
-     "status": "NOT_FIRED",
-     "share": 0.2915,
-     "worst_symbol": "ZECUSDT"
-    },
-    "DEAD_HOURS": {
-     "status": "FIRED",
-     "share": 0.7848,
-     "worst_hours_utc": [
-      6,
-      7,
-      9,
-      10
-     ]
-    },
-    "ADVERSE_SELECTION": {
-     "status": "NOT_FIRED",
-     "share": 0.3093,
-     "q1_hold_ms": 88621
-    },
-    "EXIT_LEAKAGE": {
-     "status": "UNMEASURED",
-     "share": null,
-     "why": "shadow exit_kind 'exit' is generic: a price audit of those rows against their own tp_price/stop_price splits them between at-stop, at-neither and missing-price, so the kind does not determine TP/stop/neither",
-     "exit_kinds_seen": [
-      "exit",
-      "tp_hit"
-     ]
-    },
-    "DATA_INCIDENT": {
-     "status": "NOT_FIRED",
-     "share": 0.2429,
-     "closes_opened_in_windows": 66
-    }
-   },
-   "primary": "DEAD_HOURS",
-   "primary_share": 0.7848,
-   "verdict": "REFUTED",
-   "feed_closes": 290,
-   "feed_exp": -0.0116,
-   "ledger": "shadow_books",
-   "excluded_role": false,
-   "twin": "T04-12-HF",
-   "twin_none_reason": null
-  },
-  {
-   "book": "T04-13",
-   "family": "shadow",
-   "closes": 96,
-   "ledger_rows_usable": 96,
-   "net_sum": -2.2191,
-   "exp": -0.0231,
-   "loss_pool": 5.2141,
-   "classes": {
-    "FEE_BLEED": {
-     "status": "NOT_FIRED",
-     "share": 0.2247,
-     "mean_gross": -0.0109,
-     "mean_net_full": -0.0231,
-     "fee_drag_total": 1.1715
-    },
-    "ONE_COIN": {
-     "status": "NOT_FIRED",
-     "share": 0.3121,
-     "worst_symbol": "ZECUSDT"
-    },
-    "DEAD_HOURS": {
-     "status": "FIRED",
-     "share": 1.0,
-     "worst_hours_utc": [
-      5,
-      6,
-      7,
-      8
-     ]
-    },
-    "ADVERSE_SELECTION": {
-     "status": "NOT_FIRED",
-     "share": 0.3567,
-     "q1_hold_ms": 137184
-    },
-    "EXIT_LEAKAGE": {
-     "status": "UNMEASURED",
-     "share": null,
-     "why": "shadow exit_kind 'exit' is generic: a price audit of those rows against their own tp_price/stop_price splits them between at-stop, at-neither and missing-price, so the kind does not determine TP/stop/neither",
-     "exit_kinds_seen": [
-      "exit",
-      "tp_hit"
-     ]
-    },
-    "DATA_INCIDENT": {
-     "status": "FIRED",
-     "share": 0.4864,
-     "closes_opened_in_windows": 48
-    }
-   },
-   "primary": "DEAD_HOURS",
-   "primary_share": 1.0,
-   "verdict": "REFUTED",
-   "feed_closes": 96,
-   "feed_exp": -0.0231,
-   "ledger": "shadow_books",
-   "excluded_role": false,
-   "twin": "T04-13-HF",
-   "twin_none_reason": null
-  },
-  {
-   "book": "T04-2",
-   "family": "shadow",
-   "closes": 428,
-   "ledger_rows_usable": 428,
-   "net_sum": -5.4728,
-   "exp": -0.0128,
-   "loss_pool": 30.5065,
-   "classes": {
-    "FEE_BLEED": {
-     "status": "FIRED",
-     "share": 0.2153,
-     "mean_gross": 0.0026,
-     "mean_net_full": -0.0128,
-     "fee_drag_total": 6.567
-    },
-    "ONE_COIN": {
-     "status": "NOT_FIRED",
-     "share": 0.3714,
-     "worst_symbol": "ZECUSDT"
-    },
-    "DEAD_HOURS": {
-     "status": "NOT_FIRED",
-     "share": 0.5384,
-     "worst_hours_utc": [
-      9,
-      12,
-      14,
-      18
-     ]
-    },
-    "ADVERSE_SELECTION": {
-     "status": "NOT_FIRED",
-     "share": 0.2473,
-     "q1_hold_ms": 97636
-    },
-    "EXIT_LEAKAGE": {
-     "status": "UNMEASURED",
-     "share": null,
-     "why": "shadow exit_kind 'exit' is generic: a price audit of those rows against their own tp_price/stop_price splits them between at-stop, at-neither and missing-price, so the kind does not determine TP/stop/neither",
-     "exit_kinds_seen": [
-      "exit",
-      "tp_hit"
-     ]
-    },
-    "DATA_INCIDENT": {
-     "status": "NOT_FIRED",
-     "share": 0.0782,
-     "closes_opened_in_windows": 34
-    }
-   },
-   "primary": "FEE_BLEED",
-   "primary_share": 0.2153,
-   "verdict": "REFUTED",
-   "feed_closes": 428,
-   "feed_exp": -0.0128,
-   "ledger": "shadow_books",
-   "excluded_role": false,
-   "twin": "T04-2-MK",
-   "twin_none_reason": null
-  },
-  {
-   "book": "T04-5",
-   "family": "shadow",
-   "closes": 96,
-   "ledger_rows_usable": 96,
-   "net_sum": -2.0133,
-   "exp": -0.021,
-   "loss_pool": 3.9991,
-   "classes": {
-    "FEE_BLEED": {
-     "status": "NOT_FIRED",
-     "share": 0.2971,
-     "mean_gross": -0.0086,
-     "mean_net_full": -0.021,
-     "fee_drag_total": 1.188
-    },
-    "ONE_COIN": {
-     "status": "NOT_FIRED",
-     "share": 0.1817,
-     "worst_symbol": "BTCUSDT"
-    },
-    "DEAD_HOURS": {
-     "status": "FIRED",
-     "share": 1.0,
-     "worst_hours_utc": [
-      5,
-      6,
-      7
-     ]
-    },
-    "ADVERSE_SELECTION": {
-     "status": "NOT_FIRED",
-     "share": 0.3186,
-     "q1_hold_ms": 90000
-    },
-    "EXIT_LEAKAGE": {
-     "status": "UNMEASURED",
-     "share": null,
-     "why": "shadow exit_kind 'exit' is generic: a price audit of those rows against their own tp_price/stop_price splits them between at-stop, at-neither and missing-price, so the kind does not determine TP/stop/neither",
-     "exit_kinds_seen": [
-      "exit",
-      "tp_hit"
-     ]
-    },
-    "DATA_INCIDENT": {
-     "status": "NOT_FIRED",
-     "share": 0.2814,
-     "closes_opened_in_windows": 25
-    }
-   },
-   "primary": "DEAD_HOURS",
-   "primary_share": 1.0,
-   "verdict": "REFUTED",
-   "feed_closes": 96,
-   "feed_exp": -0.021,
-   "ledger": "shadow_books",
-   "excluded_role": false,
-   "twin": "T04-5-HF",
-   "twin_none_reason": null
-  },
-  {
-   "book": "T04-6",
-   "family": "shadow",
-   "closes": 94,
-   "ledger_rows_usable": 94,
-   "net_sum": -2.3628,
-   "exp": -0.0251,
-   "loss_pool": 3.9577,
-   "classes": {
-    "FEE_BLEED": {
-     "status": "NOT_FIRED",
-     "share": 0.3752,
-     "mean_gross": -0.0093,
-     "mean_net_full": -0.0251,
-     "fee_drag_total": 1.485
-    },
-    "ONE_COIN": {
-     "status": "NOT_FIRED",
-     "share": 0.0544,
-     "worst_symbol": "USUALUSDT"
-    },
-    "DEAD_HOURS": {
-     "status": "FIRED",
-     "share": 1.0,
-     "worst_hours_utc": [
-      5,
-      6,
-      7
-     ]
-    },
-    "ADVERSE_SELECTION": {
-     "status": "NOT_FIRED",
-     "share": 0.2802,
-     "q1_hold_ms": 130917
-    },
-    "EXIT_LEAKAGE": {
-     "status": "UNMEASURED",
-     "share": null,
-     "why": "shadow exit_kind 'exit' is generic: a price audit of those rows against their own tp_price/stop_price splits them between at-stop, at-neither and missing-price, so the kind does not determine TP/stop/neither",
-     "exit_kinds_seen": [
-      "exit",
-      "tp_hit",
-      "trail_scratch"
-     ]
-    },
-    "DATA_INCIDENT": {
-     "status": "FIRED",
-     "share": 0.4688,
-     "closes_opened_in_windows": 40
-    }
-   },
-   "primary": "DEAD_HOURS",
-   "primary_share": 1.0,
-   "verdict": "REFUTED",
-   "feed_closes": 94,
-   "feed_exp": -0.0251,
-   "ledger": "shadow_books",
-   "excluded_role": false,
-   "twin": "T04-6-HF",
-   "twin_none_reason": null
-  },
-  {
-   "book": "T04-7",
-   "family": "shadow",
-   "closes": 96,
-   "ledger_rows_usable": 96,
-   "net_sum": -1.8013,
-   "exp": -0.0188,
-   "loss_pool": 4.5732,
-   "classes": {
-    "FEE_BLEED": {
-     "status": "NOT_FIRED",
-     "share": 0.2814,
-     "mean_gross": -0.0054,
-     "mean_net_full": -0.0188,
-     "fee_drag_total": 1.287
-    },
-    "ONE_COIN": {
-     "status": "NOT_FIRED",
-     "share": 0.1818,
-     "worst_symbol": "BTCUSDT"
-    },
-    "DEAD_HOURS": {
-     "status": "FIRED",
-     "share": 1.0,
-     "worst_hours_utc": [
-      5,
-      6,
-      7,
-      8
-     ]
-    },
-    "ADVERSE_SELECTION": {
-     "status": "NOT_FIRED",
-     "share": 0.2985,
-     "q1_hold_ms": 158767
-    },
-    "EXIT_LEAKAGE": {
-     "status": "UNMEASURED",
-     "share": null,
-     "why": "shadow exit_kind 'exit' is generic: a price audit of those rows against their own tp_price/stop_price splits them between at-stop, at-neither and missing-price, so the kind does not determine TP/stop/neither",
-     "exit_kinds_seen": [
-      "exit",
-      "tp_hit"
-     ]
-    },
-    "DATA_INCIDENT": {
-     "status": "FIRED",
-     "share": 0.5696,
-     "closes_opened_in_windows": 54
-    }
-   },
-   "primary": "DEAD_HOURS",
-   "primary_share": 1.0,
-   "verdict": "REFUTED",
-   "feed_closes": 96,
-   "feed_exp": -0.0188,
-   "ledger": "shadow_books",
-   "excluded_role": false,
-   "twin": "T04-7-HF",
-   "twin_none_reason": null
-  },
-  {
-   "book": "T05-1",
-   "family": "shadow",
-   "closes": 484,
-   "ledger_rows_usable": 484,
-   "net_sum": -3.3265,
-   "exp": -0.0069,
-   "loss_pool": 20.5936,
-   "classes": {
-    "FEE_BLEED": {
-     "status": "FIRED",
-     "share": 0.3734,
-     "mean_gross": 0.009,
-     "mean_net_full": -0.0069,
-     "fee_drag_total": 7.689
-    },
-    "ONE_COIN": {
-     "status": "NOT_FIRED",
-     "share": 0.1859,
-     "worst_symbol": "BTCUSDT"
-    },
-    "DEAD_HOURS": {
-     "status": "NOT_FIRED",
-     "share": 0.4811,
-     "worst_hours_utc": [
-      13,
-      14,
-      15,
-      16
-     ]
-    },
-    "ADVERSE_SELECTION": {
-     "status": "NOT_FIRED",
-     "share": 0.3688,
-     "q1_hold_ms": 99279
-    },
-    "EXIT_LEAKAGE": {
-     "status": "UNMEASURED",
-     "share": null,
-     "why": "shadow exit_kind 'exit' is generic: a price audit of those rows against their own tp_price/stop_price splits them between at-stop, at-neither and missing-price, so the kind does not determine TP/stop/neither",
-     "exit_kinds_seen": [
-      "exit",
-      "tp_hit",
-      "trail_scratch"
-     ]
-    },
-    "DATA_INCIDENT": {
-     "status": "NOT_FIRED",
-     "share": 0.1157,
-     "closes_opened_in_windows": 57
-    }
-   },
-   "primary": "FEE_BLEED",
-   "primary_share": 0.3734,
-   "verdict": "UNPROVEN",
-   "feed_closes": 484,
-   "feed_exp": -0.0069,
-   "ledger": "shadow_books",
-   "excluded_role": false,
-   "twin": "T05-1-MK",
-   "twin_none_reason": null
-  },
-  {
-   "book": "T05-4",
-   "family": "shadow",
-   "closes": 99,
-   "ledger_rows_usable": 99,
-   "net_sum": -2.2561,
-   "exp": -0.0228,
-   "loss_pool": 7.0112,
-   "classes": {
-    "FEE_BLEED": {
-     "status": "NOT_FIRED",
-     "share": 0.173,
-     "mean_gross": -0.0105,
-     "mean_net_full": -0.0228,
-     "fee_drag_total": 1.2127
-    },
-    "ONE_COIN": {
-     "status": "NOT_FIRED",
-     "share": 0.2692,
-     "worst_symbol": "ZECUSDT"
-    },
-    "DEAD_HOURS": {
-     "status": "FIRED",
-     "share": 1.0,
-     "worst_hours_utc": [
-      6,
-      7,
-      8,
-      9
-     ]
-    },
-    "ADVERSE_SELECTION": {
-     "status": "NOT_FIRED",
-     "share": 0.3581,
-     "q1_hold_ms": 126306
-    },
-    "EXIT_LEAKAGE": {
-     "status": "UNMEASURED",
-     "share": null,
-     "why": "shadow exit_kind 'exit' is generic: a price audit of those rows against their own tp_price/stop_price splits them between at-stop, at-neither and missing-price, so the kind does not determine TP/stop/neither",
-     "exit_kinds_seen": [
-      "exit",
-      "tp_hit"
-     ]
-    },
-    "DATA_INCIDENT": {
-     "status": "FIRED",
-     "share": 0.3409,
-     "closes_opened_in_windows": 32
-    }
-   },
-   "primary": "DEAD_HOURS",
-   "primary_share": 1.0,
-   "verdict": "UNPROVEN",
-   "feed_closes": 99,
-   "feed_exp": -0.0228,
-   "ledger": "shadow_books",
-   "excluded_role": false,
-   "twin": "T05-4-HF",
-   "twin_none_reason": null
-  },
-  {
-   "book": "T05-5",
-   "family": "shadow",
-   "closes": 112,
-   "ledger_rows_usable": 112,
-   "net_sum": -2.0958,
-   "exp": -0.0187,
-   "loss_pool": 5.8494,
-   "classes": {
-    "FEE_BLEED": {
-     "status": "NOT_FIRED",
-     "share": 0.2849,
-     "mean_gross": -0.0038,
-     "mean_net_full": -0.0187,
-     "fee_drag_total": 1.6665
-    },
-    "ONE_COIN": {
-     "status": "NOT_FIRED",
-     "share": 0.3035,
-     "worst_symbol": "ZECUSDT"
-    },
-    "DEAD_HOURS": {
-     "status": "FIRED",
-     "share": 1.0,
-     "worst_hours_utc": [
-      6,
-      7,
-      8
-     ]
-    },
-    "ADVERSE_SELECTION": {
-     "status": "NOT_FIRED",
-     "share": 0.2614,
-     "q1_hold_ms": 137506
-    },
-    "EXIT_LEAKAGE": {
-     "status": "UNMEASURED",
-     "share": null,
-     "why": "shadow exit_kind 'exit' is generic: a price audit of those rows against their own tp_price/stop_price splits them between at-stop, at-neither and missing-price, so the kind does not determine TP/stop/neither",
-     "exit_kinds_seen": [
-      "exit",
-      "tp_hit"
-     ]
-    },
-    "DATA_INCIDENT": {
-     "status": "FIRED",
-     "share": 0.5455,
-     "closes_opened_in_windows": 55
-    }
-   },
-   "primary": "DEAD_HOURS",
-   "primary_share": 1.0,
-   "verdict": "REFUTED",
-   "feed_closes": 112,
-   "feed_exp": -0.0187,
-   "ledger": "shadow_books",
-   "excluded_role": false,
-   "twin": "T05-5-HF",
-   "twin_none_reason": null
-  },
-  {
-   "book": "T05-6",
-   "family": "shadow",
-   "closes": 96,
-   "ledger_rows_usable": 96,
-   "net_sum": -1.7619,
-   "exp": -0.0184,
-   "loss_pool": 4.9947,
-   "classes": {
-    "FEE_BLEED": {
-     "status": "NOT_FIRED",
-     "share": 0.2428,
-     "mean_gross": -0.0057,
-     "mean_net_full": -0.0184,
-     "fee_drag_total": 1.2127
-    },
-    "ONE_COIN": {
-     "status": "NOT_FIRED",
-     "share": 0.3623,
-     "worst_symbol": "ZECUSDT"
-    },
-    "DEAD_HOURS": {
-     "status": "FIRED",
-     "share": 1.0,
-     "worst_hours_utc": [
-      6,
-      7,
-      8
-     ]
-    },
-    "ADVERSE_SELECTION": {
-     "status": "NOT_FIRED",
-     "share": 0.3188,
-     "q1_hold_ms": 115802
-    },
-    "EXIT_LEAKAGE": {
-     "status": "UNMEASURED",
-     "share": null,
-     "why": "shadow exit_kind 'exit' is generic: a price audit of those rows against their own tp_price/stop_price splits them between at-stop, at-neither and missing-price, so the kind does not determine TP/stop/neither",
-     "exit_kinds_seen": [
-      "exit",
-      "tp_hit"
-     ]
-    },
-    "DATA_INCIDENT": {
-     "status": "FIRED",
-     "share": 0.3304,
-     "closes_opened_in_windows": 35
-    }
-   },
-   "primary": "DEAD_HOURS",
-   "primary_share": 1.0,
-   "verdict": "REFUTED",
-   "feed_closes": 96,
-   "feed_exp": -0.0184,
-   "ledger": "shadow_books",
-   "excluded_role": false,
-   "twin": "T05-6-HF",
-   "twin_none_reason": null
-  },
-  {
    "book": "TEMPSIZE",
    "family": "shadow",
    "closes": 102,
@@ -3956,6 +3474,66 @@
    "twin_none_reason": null
   },
   {
+   "book": "TRENDDIP",
+   "family": "position",
+   "closes": 151,
+   "ledger_rows_usable": 151,
+   "net_sum": -1.5184,
+   "exp": -0.0101,
+   "loss_pool": 18.9832,
+   "classes": {
+    "FEE_BLEED": {
+     "status": "FIRED",
+     "share": 0.1312,
+     "mean_gross": 0.0064,
+     "mean_net_full": -0.0101,
+     "fee_drag_total": 2.4915
+    },
+    "ONE_COIN": {
+     "status": "NOT_FIRED",
+     "share": 0.2175,
+     "worst_symbol": "ANTUSDT"
+    },
+    "DEAD_HOURS": {
+     "status": "NOT_FIRED",
+     "share": 0.3417,
+     "worst_hours_utc": [
+      0,
+      6,
+      10,
+      12
+     ]
+    },
+    "ADVERSE_SELECTION": {
+     "status": "NOT_FIRED",
+     "share": 0.3308,
+     "q1_hold_ms": 3601571
+    },
+    "EXIT_LEAKAGE": {
+     "status": "NOT_FIRED",
+     "share": 0.0,
+     "exit_kinds_seen": [
+      "stop_hit",
+      "tp_hit"
+     ]
+    },
+    "DATA_INCIDENT": {
+     "status": "NOT_FIRED",
+     "share": 0.0135,
+     "closes_opened_in_windows": 11
+    }
+   },
+   "primary": "FEE_BLEED",
+   "primary_share": 0.1312,
+   "verdict": "UNPROVEN",
+   "feed_closes": 151,
+   "feed_exp": -0.0101,
+   "ledger": "state_section:trenddip",
+   "excluded_role": false,
+   "twin": "TRENDDIP-MK",
+   "twin_none_reason": null
+  },
+  {
    "book": "WHALEFADE",
    "family": "shadow",
    "closes": 91,
@@ -4019,27 +3597,27 @@
   {
    "book": "WHALEFOLLOW",
    "family": "shadow",
-   "closes": 271,
-   "ledger_rows_usable": 271,
-   "net_sum": -2.0226,
-   "exp": -0.0075,
-   "loss_pool": 12.8542,
+   "closes": 379,
+   "ledger_rows_usable": 379,
+   "net_sum": -3.7277,
+   "exp": -0.0098,
+   "loss_pool": 18.44,
    "classes": {
     "FEE_BLEED": {
      "status": "FIRED",
-     "share": 0.2914,
-     "mean_gross": 0.0064,
-     "mean_net_full": -0.0075,
-     "fee_drag_total": 3.7455
+     "share": 0.2926,
+     "mean_gross": 0.0044,
+     "mean_net_full": -0.0098,
+     "fee_drag_total": 5.3955
     },
     "ONE_COIN": {
      "status": "FIRED",
-     "share": 0.7606,
+     "share": 0.7585,
      "worst_symbol": "BTCUSDT"
     },
     "DEAD_HOURS": {
      "status": "NOT_FIRED",
-     "share": 0.3387,
+     "share": 0.3789,
      "worst_hours_utc": [
       9,
       10,
@@ -4049,8 +3627,8 @@
     },
     "ADVERSE_SELECTION": {
      "status": "NOT_FIRED",
-     "share": 0.2335,
-     "q1_hold_ms": 115776
+     "share": 0.2466,
+     "q1_hold_ms": 119018
     },
     "EXIT_LEAKAGE": {
      "status": "UNMEASURED",
@@ -4063,15 +3641,15 @@
     },
     "DATA_INCIDENT": {
      "status": "NOT_FIRED",
-     "share": 0.087,
+     "share": 0.0606,
      "closes_opened_in_windows": 26
     }
    },
    "primary": "ONE_COIN",
-   "primary_share": 0.7606,
-   "verdict": "UNPROVEN",
-   "feed_closes": 271,
-   "feed_exp": -0.0075,
+   "primary_share": 0.7585,
+   "verdict": "REFUTED",
+   "feed_closes": 379,
+   "feed_exp": -0.0098,
    "ledger": "shadow_books",
    "excluded_role": false,
    "twin": "WHALEFOLLOW-NX",
