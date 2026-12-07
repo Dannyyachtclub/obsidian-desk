@@ -3,40 +3,25 @@
  "cases_this_cycle": [
   {
    "case_key": "1796623801949|era.artefact.champ-PERPS.closes: stats_era vs era ledger slice as-of its generation",
-   "cased_ms": 1796643705271,
+   "cased_ms": 1796643795513,
    "check": "era.artefact.champ-PERPS.closes: stats_era vs era ledger slice as-of its generation",
    "detail": "published 595 vs recomputed 596",
-   "evidence": "count delta +1 with no close in +/-1 h of the artefact stamp (1796623754387) whose net matches the sibling net diff (None); the explaining row is not in the surviving ledger",
+   "evidence": "count delta +1 and sibling net diff +0.0037 are both explained by the close(s) at the artefact generation boundary (stamp 1796623754387): the artefact was generated before this close was appended to its ledger",
    "hypothesis": "H-885",
    "recon_generated_ms": 1796623801949,
-   "verdict": "UNISOLABLE",
+   "trades": [
+    {
+     "closed_ms": 1796623691050,
+     "net": -0.0037,
+     "symbol": "HYPEUSDT"
+    }
+   ],
+   "verdict": "TIMING-EXPLAINED",
    "wallet": "champ-PERPS"
-  },
-  {
-   "case_key": "sweep|1796623801949|VOLSELL",
-   "cased_ms": 1796643705326,
-   "check": "sweep.ledger-vs-history",
-   "detail": "history delta 15.3332 vs ledger sum None (residual None)",
-   "evidence": "trailing-24h ledger-vs-history walk with normalised book names (H-885)",
-   "hypothesis": "H-885",
-   "trades": [],
-   "verdict": "LEDGER-MISSING",
-   "wallet": "VOLSELL"
-  },
-  {
-   "case_key": "sweep|1796623801949|LIQ2",
-   "cased_ms": 1796643705326,
-   "check": "sweep.ledger-vs-history",
-   "detail": "history delta 0.1994 vs ledger sum 0.8832 (residual -0.6838)",
-   "evidence": "trailing-24h ledger-vs-history walk with normalised book names (H-885)",
-   "hypothesis": "H-885",
-   "trades": [],
-   "verdict": "UNISOLABLE",
-   "wallet": "LIQ2"
   }
  ],
- "cases_total": 4,
- "generated_ms": 1796643705326,
+ "cases_total": 2,
+ "generated_ms": 1796643795564,
  "hypothesis": "H-885",
  "known_cases": [
   {
@@ -49,23 +34,8 @@
  "recon_generated_ms": 1796623801949,
  "rule": "every reconciliation difference is isolated to the exact trade (or named timing / missing record) the same night it appears; a clean night publishes CLEAN with zero isolations",
  "sweep": {
-  "books_walked": 289,
-  "flagged": [
-   {
-    "book": "VOLSELL",
-    "history_delta": 15.3332,
-    "ledger": null,
-    "verdict": "LEDGER-MISSING"
-   },
-   {
-    "book": "LIQ2",
-    "history_delta": 0.1994,
-    "ledger_sum": 0.8832,
-    "residual": -0.6838,
-    "trades": [],
-    "verdict": "UNISOLABLE"
-   }
-  ],
+  "books_walked": 318,
+  "flagged": [],
   "largest_residuals": [
    {
     "book": "LIQ2",
@@ -88,10 +58,17 @@
     "residual": -0.2947
    }
   ],
+  "mtm_excluded": [
+   {
+    "book": "VOLSELL",
+    "history_delta": 15.3332,
+    "note": "mark-to-market book (open positions marked, ledger settles at expiry) \u2014 closes-based sweep does not apply"
+   }
+  ],
   "status": "ok",
   "window": [
-   1796557304977,
-   1796643704977
+   1796557395237,
+   1796643795237
   ]
  },
  "verdict": "DIFFERENCES-CASED"
