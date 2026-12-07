@@ -1,8 +1,31 @@
 {
  "artefact": "recon_isolation",
- "cases_this_cycle": [],
- "cases_total": 26,
- "generated_ms": 1796673601698,
+ "cases_this_cycle": [
+  {
+   "case_key": "sweep|1796623801949|WIDEFENCE50-OVX",
+   "cased_ms": 1796674501988,
+   "check": "sweep.ledger-vs-history",
+   "detail": "history delta 3.4697 vs ledger sum 4.7531 (residual -1.2834)",
+   "evidence": "trailing-24h ledger-vs-history walk with normalised book names (H-885)",
+   "hypothesis": "H-885",
+   "trades": [],
+   "verdict": "UNISOLABLE",
+   "wallet": "WIDEFENCE50-OVX"
+  },
+  {
+   "case_key": "sweep|1796623801949|JOIN-POLITICS",
+   "cased_ms": 1796674501988,
+   "check": "sweep.ledger-vs-history",
+   "detail": "history delta 42.6754 vs ledger sum 43.6754 (residual -1.0)",
+   "evidence": "trailing-24h ledger-vs-history walk with normalised book names (H-885)",
+   "hypothesis": "H-885",
+   "trades": [],
+   "verdict": "UNISOLABLE",
+   "wallet": "JOIN-POLITICS"
+  }
+ ],
+ "cases_total": 28,
+ "generated_ms": 1796674501989,
  "hypothesis": "H-885",
  "known_cases": [
   {
@@ -15,7 +38,7 @@
  "recon_generated_ms": 1796623801949,
  "rule": "every reconciliation difference is isolated to the exact trade (or named timing / missing record) the same night it appears; a clean night publishes CLEAN with zero isolations",
  "sweep": {
-  "books_walked": 332,
+  "books_walked": 333,
   "flagged": [
    {
     "book": "SLOWREFLEX",
@@ -24,154 +47,42 @@
     "verdict": "LEDGER-MISSING"
    },
    {
-    "book": "WIDEFENCE50",
-    "history_delta": 4.5561,
-    "ledger_sum": 5.8899,
-    "residual": -1.3338,
+    "book": "WIDEFENCE50-OVX",
+    "history_delta": 3.4697,
+    "ledger_sum": 4.7531,
+    "residual": -1.2834,
     "trades": [],
     "verdict": "UNISOLABLE"
    },
    {
-    "book": "WIDE-FLOOR35",
-    "history_delta": 5.1597,
-    "ledger_sum": 6.5692,
-    "residual": -1.4095,
-    "trades": [],
-    "verdict": "UNISOLABLE"
-   },
-   {
-    "book": "WIDE-FLOOR45",
-    "history_delta": 4.8101,
-    "ledger_sum": 6.177,
-    "residual": -1.3669,
-    "trades": [],
-    "verdict": "UNISOLABLE"
-   },
-   {
-    "book": "WGRID-F60-H24",
-    "history_delta": 3.6631,
-    "ledger_sum": 5.0126,
-    "residual": -1.3495,
-    "trades": [],
-    "verdict": "UNISOLABLE"
-   },
-   {
-    "book": "WIDE-RACE-B",
-    "history_delta": 3.564,
-    "ledger_sum": 5.0651,
-    "residual": -1.5011,
-    "trades": [],
-    "verdict": "UNISOLABLE"
-   },
-   {
-    "book": "WGRID-F35-H12",
-    "history_delta": 5.1597,
-    "ledger_sum": 6.5692,
-    "residual": -1.4095,
-    "trades": [],
-    "verdict": "UNISOLABLE"
-   },
-   {
-    "book": "WGRID-F35-H36",
-    "history_delta": 5.1597,
-    "ledger_sum": 6.5692,
-    "residual": -1.4095,
-    "trades": [],
-    "verdict": "UNISOLABLE"
-   },
-   {
-    "book": "WGRID-F40-H12",
-    "history_delta": 5.3159,
-    "ledger_sum": 6.7255,
-    "residual": -1.4096,
-    "trades": [],
-    "verdict": "UNISOLABLE"
-   },
-   {
-    "book": "WGRID-F40-H24",
-    "history_delta": 5.316,
-    "ledger_sum": 6.7255,
-    "residual": -1.4095,
-    "trades": [],
-    "verdict": "UNISOLABLE"
-   },
-   {
-    "book": "WGRID-F45-H12",
-    "history_delta": 4.81,
-    "ledger_sum": 6.177,
-    "residual": -1.367,
-    "trades": [],
-    "verdict": "UNISOLABLE"
-   },
-   {
-    "book": "WGRID-F45-H36",
-    "history_delta": 4.8101,
-    "ledger_sum": 6.177,
-    "residual": -1.3669,
-    "trades": [],
-    "verdict": "UNISOLABLE"
-   },
-   {
-    "book": "WGRID-F50-H12",
-    "history_delta": 4.5561,
-    "ledger_sum": 5.8899,
-    "residual": -1.3338,
-    "trades": [],
-    "verdict": "UNISOLABLE"
-   },
-   {
-    "book": "WGRID-F50-H36",
-    "history_delta": 4.556,
-    "ledger_sum": 5.8899,
-    "residual": -1.3339,
-    "trades": [],
-    "verdict": "UNISOLABLE"
-   },
-   {
-    "book": "WGRID-F55-H12",
-    "history_delta": 4.1837,
-    "ledger_sum": 5.5167,
-    "residual": -1.333,
-    "trades": [],
-    "verdict": "UNISOLABLE"
-   },
-   {
-    "book": "WGRID-F55-H24",
-    "history_delta": 4.1837,
-    "ledger_sum": 5.5167,
-    "residual": -1.333,
-    "trades": [],
-    "verdict": "UNISOLABLE"
-   },
-   {
-    "book": "WGRID-F60-H12",
-    "history_delta": 3.6631,
-    "ledger_sum": 5.0126,
-    "residual": -1.3495,
+    "book": "JOIN-POLITICS",
+    "history_delta": 42.6754,
+    "ledger_sum": 43.6754,
+    "residual": -1.0,
     "trades": [],
     "verdict": "UNISOLABLE"
    }
   ],
   "largest_residuals": [
    {
-    "book": "WIDE-RACE-B",
-    "residual": -1.5011
+    "book": "WIDEFENCE50-OVX",
+    "residual": -1.2834
    },
    {
-    "book": "WGRID-F40-H12",
-    "residual": -1.4096
+    "book": "JOIN-POLITICS",
+    "residual": -1.0
    },
    {
-    "book": "WIDE-FLOOR35",
-    "residual": -1.4095
+    "book": "PMK-JOIN",
+    "residual": -1.0
    },
    {
-    "book": "WGRID-F35-H36",
-    "residual": -1.4095
+    "book": "SESSION",
+    "residual": 0.5377
    },
    {
-    "book": "WGRID-F35-H12",
-    "residual": -1.4095
+    "book": "SQUEEZE1H",
+    "residual": 0.1828
    }
   ],
   "mtm_excluded": [
@@ -183,8 +94,8 @@
   ],
   "status": "ok",
   "window": [
-   1796587200235,
-   1796673600235
+   1796588100560,
+   1796674500560
   ]
  },
  "verdict": "DIFFERENCES-CASED"
