@@ -2,22 +2,22 @@
  "artefact": "testnet_rehearsal",
  "hypothesis": "H-881",
  "item": "Existence List #23 step 3 \u2014 testnet rehearsal, execution path end-to-end without an account",
- "generated_ms": 1796641431454,
+ "generated_ms": 1796641461104,
  "legs": {
   "1_public_surface_probe": {
    "result": "PASS",
    "surfaces": {
     "hyperliquid_testnet": {
      "state": "REACHABLE",
-     "round_trip_ms": 803,
+     "round_trip_ms": 543,
      "mids_returned": 3538,
-     "btc_mid": "48517.5"
+     "btc_mid": "48521.5"
     },
     "hyperliquid_mainnet_public": {
      "state": "REACHABLE",
-     "round_trip_ms": 276,
+     "round_trip_ms": 273,
      "mids_returned": 1436,
-     "btc_mid": "47526.5"
+     "btc_mid": "47537.5"
     }
    },
    "note": "Public unauthenticated reads only; nothing signed, nothing sent."
@@ -25,12 +25,12 @@
   "2_twin_cycle": {
    "result": "PASS",
    "returncode": 0,
-   "stdout_tail": "{\"mode\": \"follow\", \"tick\": 955, \"pricing\": \"TESTNET\", \"adopted\": [], \"mirror_closed\": [], \"watermark_opened_ms\": 1796640897402}\n",
+   "stdout_tail": "{\"mode\": \"follow\", \"tick\": 956, \"pricing\": \"TESTNET\", \"adopted\": [], \"mirror_closed\": [], \"watermark_opened_ms\": 1796640897402}\n",
    "stderr_tail": "",
    "twin_ledger_lines_before": 3401,
    "twin_ledger_lines_after": 3401,
-   "twin_tick_before": 954,
-   "twin_tick_after": 955
+   "twin_tick_before": 955,
+   "twin_tick_after": 956
   },
   "3_staged_order_cycle": {
    "result": "PASS",
@@ -38,64 +38,62 @@
    "cancelled": 1,
    "events": [
     {
-     "ts_ms": 1796641431446,
+     "ts_ms": 1796641461094,
      "event": "staged",
-     "staged_id": "LB-1796641431446",
+     "staged_id": "LB-1796641461094-3456465-1",
      "symbol": "ADAUSDT",
      "side": "buy",
      "usd": 15.0
     },
     {
-     "ts_ms": 1796641431446,
+     "ts_ms": 1796641461094,
      "event": "staged",
-     "staged_id": "LB-1796641431446",
+     "staged_id": "LB-1796641461094-3456465-2",
      "symbol": "ATOMUSDT",
      "side": "buy",
      "usd": 15.0
     },
     {
-     "ts_ms": 1796641431446,
+     "ts_ms": 1796641461094,
      "event": "staged",
-     "staged_id": "LB-1796641431446",
+     "staged_id": "LB-1796641461094-3456465-3",
      "symbol": "LINKUSDT",
      "side": "buy",
      "usd": 15.0
     },
     {
-     "ts_ms": 1796641431446,
+     "ts_ms": 1796641461094,
      "event": "cancelled",
-     "staged_id": "LB-1796641431446"
+     "staged_id": "LB-1796641461094-3456465-1"
     },
     {
-     "ts_ms": 1796641431446,
+     "ts_ms": 1796641461094,
      "event": "fill_check",
-     "staged_id": "LB-1796641431446",
+     "staged_id": "LB-1796641461094-3456465-2",
      "fill_state": "UNFILLED \u2014 no venue or twin fill record exists for a staged dark-bridge order; never invented"
     },
     {
-     "ts_ms": 1796641431446,
+     "ts_ms": 1796641461094,
      "event": "fill_check",
-     "staged_id": "LB-1796641431446",
+     "staged_id": "LB-1796641461094-3456465-3",
      "fill_state": "UNFILLED \u2014 no venue or twin fill record exists for a staged dark-bridge order; never invented"
     }
    ],
    "send_attempt": "REFUSED (BridgeDark): BRIDGE DARK \u2014 send refused; unmet: a_vault_trading_only_keys, b_pilot_kill_criteria_on_file, c_owner_start_word, transport_present"
   },
   "4_reconciliation": {
-   "result": "DIFFERENCE",
+   "result": "PASS",
    "tolerance_usd": 0.005,
    "staged_bridge_vs_rehearsal": [
     3,
     3
    ],
    "cancelled_bridge_vs_rehearsal": [
-    0,
+    1,
     1
    ],
    "twin_pair_closed_rows_seen": 315,
-   "differences": [
-    "cancelled count: bridge 0 vs rehearsal 1"
-   ]
+   "differences": []
   }
  },
  "parked_leg": {
