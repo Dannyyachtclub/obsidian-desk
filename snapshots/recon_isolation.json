@@ -1,8 +1,20 @@
 {
  "artefact": "recon_isolation",
- "cases_this_cycle": [],
- "cases_total": 4,
- "generated_ms": 1796647501937,
+ "cases_this_cycle": [
+  {
+   "case_key": "sweep|1796623801949|PCN-FADE",
+   "cased_ms": 1796648401079,
+   "check": "sweep.ledger-vs-history",
+   "detail": "history delta -27.7601 vs ledger sum -29.0415 (residual 1.2814)",
+   "evidence": "trailing-24h ledger-vs-history walk with normalised book names (H-885)",
+   "hypothesis": "H-885",
+   "trades": [],
+   "verdict": "UNISOLABLE",
+   "wallet": "PCN-FADE"
+  }
+ ],
+ "cases_total": 5,
+ "generated_ms": 1796648401079,
  "hypothesis": "H-885",
  "known_cases": [
   {
@@ -22,28 +34,36 @@
     "history_delta": -7.9564,
     "ledger": null,
     "verdict": "LEDGER-MISSING"
+   },
+   {
+    "book": "PCN-FADE",
+    "history_delta": -27.7601,
+    "ledger_sum": -29.0415,
+    "residual": 1.2814,
+    "trades": [],
+    "verdict": "UNISOLABLE"
    }
   ],
   "largest_residuals": [
    {
-    "book": "WIDEFENCE50-OVX",
-    "residual": 0.5709
+    "book": "PCN-FADE",
+    "residual": 1.2814
    },
    {
-    "book": "WGRID-F35-H48",
-    "residual": 0.4871
+    "book": "SLOW",
+    "residual": -0.2006
    },
    {
-    "book": "WGRID-F35-H12",
-    "residual": 0.4559
+    "book": "FLOWETF",
+    "residual": -0.1726
    },
    {
-    "book": "WIDE-FLOOR35",
-    "residual": 0.4559
+    "book": "LIQ2",
+    "residual": 0.1692
    },
    {
-    "book": "WGRID-F35-H36",
-    "residual": 0.4559
+    "book": "FEARGAUGE",
+    "residual": 0.1111
    }
   ],
   "mtm_excluded": [
@@ -55,8 +75,8 @@
   ],
   "status": "ok",
   "window": [
-   1796561101007,
-   1796647501007
+   1796562000144,
+   1796648400144
   ]
  },
  "verdict": "DIFFERENCES-CASED"
