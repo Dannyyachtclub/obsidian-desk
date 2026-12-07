@@ -1,0 +1,62 @@
+{
+ "artefact": "w38_join_politics_dec9_checklist",
+ "hypothesis": "H-912",
+ "generated_ms": 1796651840461,
+ "book": "JOIN-POLITICS",
+ "reconciliation_at_issue": {
+  "ledger_exact": {
+   "closes": 91,
+   "wins": 90,
+   "losses": 1,
+   "net": 66.356,
+   "expectancy": 0.729187,
+   "ci": [
+    0.670981,
+    0.787392
+   ]
+  },
+  "verdicts_json": "AGREES EXACTLY (91 closes, 90W/1L, expectancy 0.729187, ci_lo 0.670981, ci_hi 0.787392, verdict PROVEN, source fleet_wallets.books; generated 2026-12-07T13:55:01Z)",
+  "fleet_books_state": "AGREES (91 closes, 90W/1L, balance 166.355988)",
+  "differing_line": "NONE at this read. The historical disagreement is explained by read timing on a live book: W37T2/H-898 read 88 closes (close #88 banked 2026-12-07T12:54:06Z); the H-901 sceptic read verdicts at 90 closes (close #90 banked 2026-12-07T14:05Z); close #91 banked 2026-12-07T14:15Z. The book resumed accruing after H-870 un-froze it on 2026-12-07 ~02:06 UTC. The Dec-6 seed diagnosis (83 vs 90) is dispositioned by this act."
+ },
+ "held_market": {
+  "market_id": "3215007",
+  "question": "Will there be no change in Fed interest rates after the December 2026 meeting?",
+  "recorded_market_end": "2026-12-09 23:59 UTC (H-721)",
+  "note": "The original held NO position (opened 2026-12-05 18:15 UTC) has already closed under H-870's fix; at issue the book holds 4 open positions including a fresh YES @ 0.016 on this same market (opened 2026-12-07) which closes at the same market end."
+ },
+ "halt_lift": {
+  "event": "JOIN-POLITICS owner halt self-lift",
+  "at": "2026-12-09T23:59:00Z",
+  "source": "blockers_seed.json dated_events (H-721 / H-870 outcomes)",
+  "note": "The opening freeze itself was already removed by H-870 (landed 2026-12-07); this date clears the remaining halt entry."
+ },
+ "checklist": [
+  {
+   "at": "2026-12-09 23:59 UTC",
+   "step": "Market 3215007 reaches its recorded end; the daemon's exit path closes the book's open position(s) on it (resolution/touch exit).",
+   "verify": "fleet_books_ledgers/JOIN-POLITICS.jsonl gains close row(s) with symbol 3215007 and closed_ms at/after the market end; fleet_books_state open list no longer carries market 3215007."
+  },
+  {
+   "at": "2026-12-09 23:59 UTC",
+   "step": "Owner halt entry self-lifts (dated event fires).",
+   "verify": "Next blocker_board run after the date no longer carries the JOIN-POLITICS halt dated event as pending; waiting_ledger/deadline_radar drop the 2026-12-09T23:59:00Z entry."
+  },
+  {
+   "at": "first fleetbooks cycle after 2026-12-09 23:59 UTC",
+   "step": "Book trades unhalted on fresh markets.",
+   "verify": "last_trade_ms in fleet_books_state advances past the lift and/or a new ledger close banks with opened_ms after the lift; the book is not in halted_books."
+  },
+  {
+   "at": "first verdicts run after the lift",
+   "step": "PROVEN stamp re-read on the enlarged record.",
+   "verify": "verdicts.json JOIN-POLITICS row: closes >= 92, verdict PROVEN (or the new row printed and any change named, never smoothed)."
+  },
+  {
+   "at": "if any step fails",
+   "step": "Failure path.",
+   "verify": "Name the failure as a defect with its evidence (position still open past market end / halt entry still listed / no post-lift trade within 24h) and file it as a diagnosis on the Blocker Board with a one-wave clock; do not hand-close the position."
+  }
+ ],
+ "owner_action_needed": "None. Every step is a system read; the lift is dated and automatic."
+}
