@@ -1,20 +1,8 @@
 {
  "artefact": "recon_isolation",
- "cases_this_cycle": [
-  {
-   "case_key": "sweep|1796623801949|SLOW",
-   "cased_ms": 1796651100970,
-   "check": "sweep.ledger-vs-history",
-   "detail": "history delta -2.3814 vs ledger sum -0.8771 (residual -1.5043)",
-   "evidence": "trailing-24h ledger-vs-history walk with normalised book names (H-885)",
-   "hypothesis": "H-885",
-   "trades": [],
-   "verdict": "UNISOLABLE",
-   "wallet": "SLOW"
-  }
- ],
+ "cases_this_cycle": [],
  "cases_total": 8,
- "generated_ms": 1796651100974,
+ "generated_ms": 1796652001946,
  "hypothesis": "H-885",
  "known_cases": [
   {
@@ -28,52 +16,27 @@
  "rule": "every reconciliation difference is isolated to the exact trade (or named timing / missing record) the same night it appears; a clean night publishes CLEAN with zero isolations",
  "sweep": {
   "books_walked": 318,
-  "flagged": [
-   {
-    "book": "SLOW",
-    "history_delta": -2.3814,
-    "ledger_sum": -0.8771,
-    "residual": -1.5043,
-    "trades": [],
-    "verdict": "UNISOLABLE"
-   },
-   {
-    "book": "GEO4HTRAIL",
-    "history_delta": -2.6504,
-    "ledger_sum": -1.3891,
-    "residual": -1.2613,
-    "trades": [],
-    "verdict": "UNISOLABLE"
-   },
-   {
-    "book": "ORACLEPEPEFND",
-    "history_delta": -1.1735,
-    "ledger_sum": -0.1252,
-    "residual": -1.0483,
-    "trades": [],
-    "verdict": "UNISOLABLE"
-   }
-  ],
+  "flagged": [],
   "largest_residuals": [
    {
     "book": "SLOW",
-    "residual": -1.5043
+    "residual": -0.7214
    },
    {
-    "book": "GEO4HTRAIL",
-    "residual": -1.2613
+    "book": "CYCLE",
+    "residual": 0.4606
    },
    {
-    "book": "ORACLEPEPEFND",
-    "residual": -1.0483
+    "book": "ORACLEANTREV",
+    "residual": 0.2893
    },
    {
-    "book": "GEOLOGIST",
-    "residual": -0.8665
+    "book": "ORACLEXRPFND",
+    "residual": -0.2212
    },
    {
     "book": "ORACLEBTCFND",
-    "residual": -0.7472
+    "residual": -0.2031
    }
   ],
   "mtm_excluded": [
@@ -85,8 +48,8 @@
   ],
   "status": "ok",
   "window": [
-   1796564700190,
-   1796651100190
+   1796565600294,
+   1796652000294
   ]
  },
  "verdict": "DIFFERENCES-CASED"
