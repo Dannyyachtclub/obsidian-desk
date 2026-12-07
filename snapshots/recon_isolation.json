@@ -1,20 +1,8 @@
 {
  "artefact": "recon_isolation",
- "cases_this_cycle": [
-  {
-   "case_key": "sweep|1796623801949|LIQ2",
-   "cased_ms": 1796652900790,
-   "check": "sweep.ledger-vs-history",
-   "detail": "history delta 1.2224 vs ledger sum 2.2725 (residual -1.0501)",
-   "evidence": "trailing-24h ledger-vs-history walk with normalised book names (H-885)",
-   "hypothesis": "H-885",
-   "trades": [],
-   "verdict": "UNISOLABLE",
-   "wallet": "LIQ2"
-  }
- ],
+ "cases_this_cycle": [],
  "cases_total": 9,
- "generated_ms": 1796652900790,
+ "generated_ms": 1796653801283,
  "hypothesis": "H-885",
  "known_cases": [
   {
@@ -28,36 +16,27 @@
  "rule": "every reconciliation difference is isolated to the exact trade (or named timing / missing record) the same night it appears; a clean night publishes CLEAN with zero isolations",
  "sweep": {
   "books_walked": 319,
-  "flagged": [
-   {
-    "book": "LIQ2",
-    "history_delta": 1.2224,
-    "ledger_sum": 2.2725,
-    "residual": -1.0501,
-    "trades": [],
-    "verdict": "UNISOLABLE"
-   }
-  ],
+  "flagged": [],
   "largest_residuals": [
    {
     "book": "LIQ2",
-    "residual": -1.0501
+    "residual": -0.7063
    },
    {
     "book": "WGRID-F35-H48",
-    "residual": 0.4175
+    "residual": 0.4579
    },
    {
     "book": "WGRID-F40-H48",
-    "residual": 0.3988
+    "residual": 0.4392
    },
    {
     "book": "WGRID-F40-H36",
-    "residual": 0.3988
+    "residual": 0.4392
    },
    {
-    "book": "ORACLEANTREV",
-    "residual": 0.3106
+    "book": "SLOW",
+    "residual": -0.3635
    }
   ],
   "mtm_excluded": [
@@ -69,8 +48,8 @@
   ],
   "status": "ok",
   "window": [
-   1796566500186,
-   1796652900186
+   1796567400413,
+   1796653800413
   ]
  },
  "verdict": "DIFFERENCES-CASED"
