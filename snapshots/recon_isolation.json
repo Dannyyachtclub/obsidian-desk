@@ -1,0 +1,98 @@
+{
+ "artefact": "recon_isolation",
+ "cases_this_cycle": [
+  {
+   "case_key": "1796623801949|era.artefact.champ-PERPS.closes: stats_era vs era ledger slice as-of its generation",
+   "cased_ms": 1796643705271,
+   "check": "era.artefact.champ-PERPS.closes: stats_era vs era ledger slice as-of its generation",
+   "detail": "published 595 vs recomputed 596",
+   "evidence": "count delta +1 with no close in +/-1 h of the artefact stamp (1796623754387) whose net matches the sibling net diff (None); the explaining row is not in the surviving ledger",
+   "hypothesis": "H-885",
+   "recon_generated_ms": 1796623801949,
+   "verdict": "UNISOLABLE",
+   "wallet": "champ-PERPS"
+  },
+  {
+   "case_key": "sweep|1796623801949|VOLSELL",
+   "cased_ms": 1796643705326,
+   "check": "sweep.ledger-vs-history",
+   "detail": "history delta 15.3332 vs ledger sum None (residual None)",
+   "evidence": "trailing-24h ledger-vs-history walk with normalised book names (H-885)",
+   "hypothesis": "H-885",
+   "trades": [],
+   "verdict": "LEDGER-MISSING",
+   "wallet": "VOLSELL"
+  },
+  {
+   "case_key": "sweep|1796623801949|LIQ2",
+   "cased_ms": 1796643705326,
+   "check": "sweep.ledger-vs-history",
+   "detail": "history delta 0.1994 vs ledger sum 0.8832 (residual -0.6838)",
+   "evidence": "trailing-24h ledger-vs-history walk with normalised book names (H-885)",
+   "hypothesis": "H-885",
+   "trades": [],
+   "verdict": "UNISOLABLE",
+   "wallet": "LIQ2"
+  }
+ ],
+ "cases_total": 4,
+ "generated_ms": 1796643705326,
+ "hypothesis": "H-885",
+ "known_cases": [
+  {
+   "case": "SEAT LEDGER-VS-MONEY DRIFT (case #1) \u2014 EXPLAINED 2026-12-05 (H-397 forensic): permanent reconciling item",
+   "size": 0.284,
+   "status": "EXPLAINED"
+  }
+ ],
+ "open_differences": 1,
+ "recon_generated_ms": 1796623801949,
+ "rule": "every reconciliation difference is isolated to the exact trade (or named timing / missing record) the same night it appears; a clean night publishes CLEAN with zero isolations",
+ "sweep": {
+  "books_walked": 289,
+  "flagged": [
+   {
+    "book": "VOLSELL",
+    "history_delta": 15.3332,
+    "ledger": null,
+    "verdict": "LEDGER-MISSING"
+   },
+   {
+    "book": "LIQ2",
+    "history_delta": 0.1994,
+    "ledger_sum": 0.8832,
+    "residual": -0.6838,
+    "trades": [],
+    "verdict": "UNISOLABLE"
+   }
+  ],
+  "largest_residuals": [
+   {
+    "book": "LIQ2",
+    "residual": -0.6838
+   },
+   {
+    "book": "ORACLEBTCFND",
+    "residual": -0.3751
+   },
+   {
+    "book": "SLOW",
+    "residual": 0.3294
+   },
+   {
+    "book": "WGRID-F30-H48",
+    "residual": 0.3021
+   },
+   {
+    "book": "T11-2",
+    "residual": -0.2947
+   }
+  ],
+  "status": "ok",
+  "window": [
+   1796557304977,
+   1796643704977
+  ]
+ },
+ "verdict": "DIFFERENCES-CASED"
+}
