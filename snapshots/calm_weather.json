@@ -1,0 +1,634 @@
+{
+ "artefact": "calm_weather",
+ "hypothesis": "H-883",
+ "label": "STRESS READ \u2014 replay evidence only; no verdict, stamp, or seat changes on this evidence",
+ "generated_ms": 1796642316281,
+ "weather_rule": "H-488 frozen v1: BTCUSDT hourly closes. VIOLENT: trailing-24h annualised realised vol >= 100% or |24h move| >= 6%. TRENDING: |30d move| >= 15%. Else CALM. <720h prior history = unclassified. Series: Binance archives spot 1h BTCUSDT (H-874). v2 CHOPPY read not used.",
+ "series": {
+  "points": 51106,
+  "from_ms": 1609459200,
+  "to_ms": 1793487600000,
+  "regime_hours": {
+   "unclassified": 720,
+   "trending": 14182,
+   "calm": 32084,
+   "violent": 4120
+  },
+  "calm_hours": 32084,
+  "calm_days_equivalent": 1336.83,
+  "calm_stretches_count": 19977,
+  "longest_calm_stretches": [
+   {
+    "from_ms": 1753297200000,
+    "to_ms": 1760126400000,
+    "hours": 1898,
+    "days": 79.08
+   },
+   {
+    "from_ms": 1772690400000,
+    "to_ms": 1777190400000,
+    "hours": 1251,
+    "days": 52.12
+   },
+   {
+    "from_ms": 1765425600000,
+    "to_ms": 1769702400000,
+    "hours": 1189,
+    "days": 49.54
+   },
+   {
+    "from_ms": 1782954000000,
+    "to_ms": 1787166000000,
+    "hours": 1171,
+    "days": 48.79
+   },
+   {
+    "from_ms": 1748440800000,
+    "to_ms": 1752206400000,
+    "hours": 1047,
+    "days": 43.62
+   },
+   {
+    "from_ms": 1790035200000,
+    "to_ms": 1793487600000,
+    "hours": 960,
+    "days": 40.0
+   },
+   {
+    "from_ms": 1778187600000,
+    "to_ms": 1780434000000,
+    "hours": 625,
+    "days": 26.04
+   },
+   {
+    "from_ms": 1738645200000,
+    "to_ms": 1740463200000,
+    "hours": 506,
+    "days": 21.08
+   },
+   {
+    "from_ms": 1760698800000,
+    "to_ms": 1762228800000,
+    "hours": 426,
+    "days": 17.75
+   },
+   {
+    "from_ms": 1742335200000,
+    "to_ms": 1743692400000,
+    "hours": 378,
+    "days": 15.75
+   }
+  ]
+ },
+ "replay_method": "H-158 (basisx_split.replay_basisx): basis = Binance perp 1h close / spot 1h close; trigger p98 of trailing 2,016 1h |basis| samples (min 100, fixed 30 bps before); entry |basis| >= max(trigger, book floor) ONLY at calm-classified hours; exit |basis| < 5 bps or hold cap (PREDATOR: cap-exit-only per its frozen row); max 4 open, 1h cooldown, $15 legs, taker fee 0.055% x4 legs. Sampling difference vs live (1h replay vs 5-min live sampling) printed per H-158. Historic candles carry prices, not the live bid/ask spread the basis edge lives in.",
+ "symbols_replayed": [
+  "ADAUSDT",
+  "APTUSDT",
+  "ARBUSDT",
+  "ATOMUSDT",
+  "AVAXUSDT",
+  "BNBUSDT",
+  "BTCUSDT",
+  "DOGEUSDT",
+  "DOTUSDT",
+  "ETHUSDT",
+  "INJUSDT",
+  "LINKUSDT",
+  "LTCUSDT",
+  "NEARUSDT",
+  "OPUSDT",
+  "SOLUSDT",
+  "SUIUSDT",
+  "TRXUSDT",
+  "UNIUSDT",
+  "XRPUSDT"
+ ],
+ "population": {
+  "proven_books": 34,
+  "names": [
+   "BASISX",
+   "BASISXSMALL",
+   "BASISXWIDE",
+   "BXEXITB",
+   "PREDATOR",
+   "WGRID-F30-H36",
+   "WGRID-F30-H48",
+   "WGRID-F35-H12",
+   "WGRID-F35-H36",
+   "WGRID-F35-H48",
+   "WGRID-F40-H12",
+   "WGRID-F40-H24",
+   "WGRID-F40-H36",
+   "WGRID-F40-H48",
+   "WGRID-F45-H12",
+   "WGRID-F45-H36",
+   "WGRID-F45-H48",
+   "WGRID-F50-H12",
+   "WGRID-F50-H36",
+   "WGRID-F50-H48",
+   "WGRID-F55-H12",
+   "WGRID-F55-H24",
+   "WGRID-F60-H12",
+   "WGRID-F60-H24",
+   "WIDE-FLOOR35",
+   "WIDE-FLOOR45",
+   "WIDE-RACE-A",
+   "WIDE-RACE-B",
+   "WIDEFENCE50",
+   "WIDEFENCE50-OVX",
+   "WIDESMALL",
+   "WIDESTAGED",
+   "SEAT",
+   "PMK-JOIN"
+  ],
+  "verdicts_generated_at": "2026-12-07T11:15:01Z"
+ },
+ "books": [
+  {
+   "book": "BASISX",
+   "replayable": true,
+   "params": {
+    "floor_bps": 30.0,
+    "hold_cap_h": 24,
+    "cap_exit_only": false,
+    "parity": null
+   },
+   "calm_closes": 80,
+   "calm_net": 3.5382,
+   "calm_expectancy": 0.0442,
+   "verdict": "calm-surviving"
+  },
+  {
+   "book": "BASISXSMALL",
+   "replayable": true,
+   "params": {
+    "floor_bps": 30.0,
+    "hold_cap_h": 24,
+    "cap_exit_only": false,
+    "parity": null
+   },
+   "calm_closes": 80,
+   "calm_net": 3.5382,
+   "calm_expectancy": 0.0442,
+   "verdict": "calm-surviving"
+  },
+  {
+   "book": "BASISXWIDE",
+   "replayable": true,
+   "params": {
+    "floor_bps": 30.0,
+    "hold_cap_h": 24,
+    "cap_exit_only": false,
+    "parity": null
+   },
+   "calm_closes": 80,
+   "calm_net": 3.5382,
+   "calm_expectancy": 0.0442,
+   "verdict": "calm-surviving"
+  },
+  {
+   "book": "BXEXITB",
+   "replayable": true,
+   "params": {
+    "floor_bps": 30.0,
+    "hold_cap_h": 24,
+    "cap_exit_only": false,
+    "parity": null
+   },
+   "calm_closes": 80,
+   "calm_net": 3.5382,
+   "calm_expectancy": 0.0442,
+   "verdict": "calm-surviving"
+  },
+  {
+   "book": "PREDATOR",
+   "replayable": true,
+   "params": {
+    "floor_bps": 30.0,
+    "hold_cap_h": 1,
+    "cap_exit_only": true,
+    "parity": null
+   },
+   "calm_closes": 48,
+   "calm_net": 2.2178,
+   "calm_expectancy": 0.0462,
+   "verdict": "calm-surviving"
+  },
+  {
+   "book": "WGRID-F30-H36",
+   "replayable": true,
+   "params": {
+    "floor_bps": 30,
+    "hold_cap_h": 36,
+    "cap_exit_only": false,
+    "parity": null
+   },
+   "calm_closes": 80,
+   "calm_net": 3.5382,
+   "calm_expectancy": 0.0442,
+   "verdict": "calm-surviving"
+  },
+  {
+   "book": "WGRID-F30-H48",
+   "replayable": true,
+   "params": {
+    "floor_bps": 30,
+    "hold_cap_h": 48,
+    "cap_exit_only": false,
+    "parity": null
+   },
+   "calm_closes": 80,
+   "calm_net": 3.5382,
+   "calm_expectancy": 0.0442,
+   "verdict": "calm-surviving"
+  },
+  {
+   "book": "WGRID-F35-H12",
+   "replayable": true,
+   "params": {
+    "floor_bps": 35,
+    "hold_cap_h": 12,
+    "cap_exit_only": false,
+    "parity": null
+   },
+   "calm_closes": 63,
+   "calm_net": 3.5084,
+   "calm_expectancy": 0.0557,
+   "verdict": "calm-surviving"
+  },
+  {
+   "book": "WGRID-F35-H36",
+   "replayable": true,
+   "params": {
+    "floor_bps": 35,
+    "hold_cap_h": 36,
+    "cap_exit_only": false,
+    "parity": null
+   },
+   "calm_closes": 63,
+   "calm_net": 3.5084,
+   "calm_expectancy": 0.0557,
+   "verdict": "calm-surviving"
+  },
+  {
+   "book": "WGRID-F35-H48",
+   "replayable": true,
+   "params": {
+    "floor_bps": 35,
+    "hold_cap_h": 48,
+    "cap_exit_only": false,
+    "parity": null
+   },
+   "calm_closes": 63,
+   "calm_net": 3.5084,
+   "calm_expectancy": 0.0557,
+   "verdict": "calm-surviving"
+  },
+  {
+   "book": "WGRID-F40-H12",
+   "replayable": true,
+   "params": {
+    "floor_bps": 40,
+    "hold_cap_h": 12,
+    "cap_exit_only": false,
+    "parity": null
+   },
+   "calm_closes": 54,
+   "calm_net": 3.5095,
+   "calm_expectancy": 0.065,
+   "verdict": "calm-surviving"
+  },
+  {
+   "book": "WGRID-F40-H24",
+   "replayable": true,
+   "params": {
+    "floor_bps": 40,
+    "hold_cap_h": 24,
+    "cap_exit_only": false,
+    "parity": null
+   },
+   "calm_closes": 54,
+   "calm_net": 3.5095,
+   "calm_expectancy": 0.065,
+   "verdict": "calm-surviving"
+  },
+  {
+   "book": "WGRID-F40-H36",
+   "replayable": true,
+   "params": {
+    "floor_bps": 40,
+    "hold_cap_h": 36,
+    "cap_exit_only": false,
+    "parity": null
+   },
+   "calm_closes": 54,
+   "calm_net": 3.5095,
+   "calm_expectancy": 0.065,
+   "verdict": "calm-surviving"
+  },
+  {
+   "book": "WGRID-F40-H48",
+   "replayable": true,
+   "params": {
+    "floor_bps": 40,
+    "hold_cap_h": 48,
+    "cap_exit_only": false,
+    "parity": null
+   },
+   "calm_closes": 54,
+   "calm_net": 3.5095,
+   "calm_expectancy": 0.065,
+   "verdict": "calm-surviving"
+  },
+  {
+   "book": "WGRID-F45-H12",
+   "replayable": true,
+   "params": {
+    "floor_bps": 45,
+    "hold_cap_h": 12,
+    "cap_exit_only": false,
+    "parity": null
+   },
+   "calm_closes": 48,
+   "calm_net": 3.4576,
+   "calm_expectancy": 0.072,
+   "verdict": "calm-surviving"
+  },
+  {
+   "book": "WGRID-F45-H36",
+   "replayable": true,
+   "params": {
+    "floor_bps": 45,
+    "hold_cap_h": 36,
+    "cap_exit_only": false,
+    "parity": null
+   },
+   "calm_closes": 48,
+   "calm_net": 3.4576,
+   "calm_expectancy": 0.072,
+   "verdict": "calm-surviving"
+  },
+  {
+   "book": "WGRID-F45-H48",
+   "replayable": true,
+   "params": {
+    "floor_bps": 45,
+    "hold_cap_h": 48,
+    "cap_exit_only": false,
+    "parity": null
+   },
+   "calm_closes": 48,
+   "calm_net": 3.4576,
+   "calm_expectancy": 0.072,
+   "verdict": "calm-surviving"
+  },
+  {
+   "book": "WGRID-F50-H12",
+   "replayable": true,
+   "params": {
+    "floor_bps": 50,
+    "hold_cap_h": 12,
+    "cap_exit_only": false,
+    "parity": null
+   },
+   "calm_closes": 41,
+   "calm_net": 3.2712,
+   "calm_expectancy": 0.0798,
+   "verdict": "calm-surviving"
+  },
+  {
+   "book": "WGRID-F50-H36",
+   "replayable": true,
+   "params": {
+    "floor_bps": 50,
+    "hold_cap_h": 36,
+    "cap_exit_only": false,
+    "parity": null
+   },
+   "calm_closes": 41,
+   "calm_net": 3.2712,
+   "calm_expectancy": 0.0798,
+   "verdict": "calm-surviving"
+  },
+  {
+   "book": "WGRID-F50-H48",
+   "replayable": true,
+   "params": {
+    "floor_bps": 50,
+    "hold_cap_h": 48,
+    "cap_exit_only": false,
+    "parity": null
+   },
+   "calm_closes": 41,
+   "calm_net": 3.2712,
+   "calm_expectancy": 0.0798,
+   "verdict": "calm-surviving"
+  },
+  {
+   "book": "WGRID-F55-H12",
+   "replayable": true,
+   "params": {
+    "floor_bps": 55,
+    "hold_cap_h": 12,
+    "cap_exit_only": false,
+    "parity": null
+   },
+   "calm_closes": 35,
+   "calm_net": 3.1326,
+   "calm_expectancy": 0.0895,
+   "verdict": "calm-surviving"
+  },
+  {
+   "book": "WGRID-F55-H24",
+   "replayable": true,
+   "params": {
+    "floor_bps": 55,
+    "hold_cap_h": 24,
+    "cap_exit_only": false,
+    "parity": null
+   },
+   "calm_closes": 35,
+   "calm_net": 3.1326,
+   "calm_expectancy": 0.0895,
+   "verdict": "calm-surviving"
+  },
+  {
+   "book": "WGRID-F60-H12",
+   "replayable": true,
+   "params": {
+    "floor_bps": 60,
+    "hold_cap_h": 12,
+    "cap_exit_only": false,
+    "parity": null
+   },
+   "calm_closes": 33,
+   "calm_net": 3.1882,
+   "calm_expectancy": 0.0966,
+   "verdict": "calm-surviving"
+  },
+  {
+   "book": "WGRID-F60-H24",
+   "replayable": true,
+   "params": {
+    "floor_bps": 60,
+    "hold_cap_h": 24,
+    "cap_exit_only": false,
+    "parity": null
+   },
+   "calm_closes": 33,
+   "calm_net": 3.1882,
+   "calm_expectancy": 0.0966,
+   "verdict": "calm-surviving"
+  },
+  {
+   "book": "WIDE-FLOOR35",
+   "replayable": true,
+   "params": {
+    "floor_bps": 35.0,
+    "hold_cap_h": 24,
+    "cap_exit_only": false,
+    "parity": null
+   },
+   "calm_closes": 63,
+   "calm_net": 3.5084,
+   "calm_expectancy": 0.0557,
+   "verdict": "calm-surviving"
+  },
+  {
+   "book": "WIDE-FLOOR45",
+   "replayable": true,
+   "params": {
+    "floor_bps": 45.0,
+    "hold_cap_h": 24,
+    "cap_exit_only": false,
+    "parity": null
+   },
+   "calm_closes": 48,
+   "calm_net": 3.4576,
+   "calm_expectancy": 0.072,
+   "verdict": "calm-surviving"
+  },
+  {
+   "book": "WIDE-RACE-A",
+   "replayable": true,
+   "params": {
+    "floor_bps": 30.0,
+    "hold_cap_h": 24,
+    "cap_exit_only": false,
+    "parity": 0
+   },
+   "calm_closes": 52,
+   "calm_net": 1.6248,
+   "calm_expectancy": 0.0312,
+   "verdict": "calm-surviving"
+  },
+  {
+   "book": "WIDE-RACE-B",
+   "replayable": true,
+   "params": {
+    "floor_bps": 30.0,
+    "hold_cap_h": 24,
+    "cap_exit_only": false,
+    "parity": 1
+   },
+   "calm_closes": 36,
+   "calm_net": 1.9885,
+   "calm_expectancy": 0.0552,
+   "verdict": "calm-surviving"
+  },
+  {
+   "book": "WIDEFENCE50",
+   "replayable": true,
+   "params": {
+    "floor_bps": 50.0,
+    "hold_cap_h": 24,
+    "cap_exit_only": false,
+    "parity": null
+   },
+   "calm_closes": 41,
+   "calm_net": 3.2712,
+   "calm_expectancy": 0.0798,
+   "verdict": "calm-surviving"
+  },
+  {
+   "book": "WIDEFENCE50-OVX",
+   "replayable": true,
+   "params": {
+    "floor_bps": 50.0,
+    "hold_cap_h": 24,
+    "cap_exit_only": false,
+    "parity": null
+   },
+   "calm_closes": 41,
+   "calm_net": 3.2712,
+   "calm_expectancy": 0.0798,
+   "verdict": "calm-surviving"
+  },
+  {
+   "book": "WIDESMALL",
+   "replayable": true,
+   "params": {
+    "floor_bps": 30.0,
+    "hold_cap_h": 24,
+    "cap_exit_only": false,
+    "parity": null
+   },
+   "calm_closes": 80,
+   "calm_net": 3.5382,
+   "calm_expectancy": 0.0442,
+   "verdict": "calm-surviving"
+  },
+  {
+   "book": "WIDESTAGED",
+   "replayable": true,
+   "params": {
+    "floor_bps": 30.0,
+    "hold_cap_h": 24,
+    "cap_exit_only": false,
+    "parity": null
+   },
+   "calm_closes": 80,
+   "calm_net": 3.5382,
+   "calm_expectancy": 0.0442,
+   "verdict": "calm-surviving"
+  },
+  {
+   "book": "SEAT",
+   "replayable": true,
+   "params": {
+    "floor_bps": 30.0,
+    "hold_cap_h": 24,
+    "cap_exit_only": false,
+    "parity": null
+   },
+   "calm_closes": 80,
+   "calm_net": 3.5382,
+   "calm_expectancy": 0.0442,
+   "verdict": "calm-surviving"
+  },
+  {
+   "book": "PMK-JOIN",
+   "replayable": false,
+   "reason": "frozen rule is not the candle-replayable basis core (prediction-market maker; no candle rule exists to replay)",
+   "calm_closes": 0,
+   "calm_net": null,
+   "calm_expectancy": null,
+   "verdict": "insufficient calm sample"
+  }
+ ],
+ "verdict_counts": {
+  "calm-surviving": 33,
+  "insufficient calm sample": 1
+ },
+ "headline_one_number_dollars_per_day_30d": 10.9348,
+ "calm_number": {
+  "calm_pace_dollars_per_calm_day": 0.0812,
+  "method": "one_number (H-487) method mirrored: sum of every replayable PROVEN book's calm-replay net divided by calm days in the classified archive span. Books sharing one frozen rule share one replay (identical rule, identical universe) \u2014 the same summing the headline number performs over its books.",
+  "calm_pace_deduped_by_distinct_rule": 0.0629,
+  "deduped_method": "secondary line: one net per distinct frozen parameter set, summed, divided by calm days",
+  "non_basis_mechanisms": "PMK-JOIN (prediction) contributes $0 \u2014 insufficient calm sample, no candle replay exists; printed, never estimated",
+  "caveat": "STRESS READ. The calm pace is earned over historic calm stretches in candle replay without the live bid/ask spread; it is not proof and changes no verdict."
+ },
+ "pilot_sizing_note": "Pilot sizing is set by the calm pace, not the storm pace, until live calm closes exist: the proven fleet has 0 live calm closes (H-688), so the only calm evidence is this stress read. Size any live-money pilot so its expected daily return is budgeted at the calm pace printed here; the headline (storm-earned) pace must not be used for pilot sizing.",
+ "proof_closes_per_day_effect": 0
+}
