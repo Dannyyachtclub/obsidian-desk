@@ -1,0 +1,120 @@
+{
+ "artefact": "deadline_radar",
+ "hypothesis": "H-872",
+ "generated_at": "2026-12-07T02:18:26Z",
+ "rule": "Deadline radar (item 8): one calendar of dated future events; the overseer reads it daily. Nothing arrives unannounced.",
+ "events": [
+  {
+   "name": "FOMC statement",
+   "date": "2026-12-09T19:00:00Z",
+   "kind": "macro",
+   "unblock": "Federal Reserve FOMC statement, 2:00 PM Eastern. The desk's macro freeze rules read this calendar.",
+   "source": "macro_calendar.json \u2014 FOMC statement 2026-12-09 (Federal Reserve FOMC meeting calendar)"
+  },
+  {
+   "name": "H-140 exposure cap starts enforcing",
+   "date": "2026-12-09T22:59:00Z",
+   "kind": "desk",
+   "unblock": "The $45 per symbol+direction exposure cap is observe-only until this stamp, then it enforces.",
+   "source": "snapshots/programme_review.json \u2014 H-140 registration line"
+  },
+  {
+   "name": "JOIN-POLITICS owner halt self-lift",
+   "date": "2026-12-09T23:59:00Z",
+   "kind": "desk",
+   "unblock": "Dated self-lift. NOTE: the opening freeze itself was already removed by H-870 (landed 2026-12-07); this date clears the remaining halt entry.",
+   "source": "H-721 / H-870 outcomes"
+  },
+  {
+   "name": "First deployment grades due",
+   "date": "2026-12-10",
+   "kind": "desk",
+   "unblock": "The first deployment grades land for the current deployment set.",
+   "source": "snapshots/deployment_grades.json \u2014 deployment grading programme"
+  },
+  {
+   "name": "CPI release",
+   "date": "2026-12-10T13:30:00Z",
+   "kind": "macro",
+   "unblock": "US Consumer Price Index release, 8:30 AM Eastern, per the BLS schedule.",
+   "source": "macro_calendar.json \u2014 CPI release 2026-12-10 (BLS schedule of releases)"
+  },
+  {
+   "name": "VOLSELL sold BTC puts expire",
+   "date": "2026-12-11",
+   "kind": "desk",
+   "unblock": "The VOLSELL book's sold BTC puts (11 Dec 26 expiries, strikes 55,000 and 50,000) expire.",
+   "source": "volsell_state.json \u2014 open sold puts, expiry 2026-12-11T08:00:00Z"
+  },
+  {
+   "name": "Monthly report card \u2014 first grades",
+   "date": "2026-12-16",
+   "kind": "desk",
+   "unblock": "Dated read; the daily overseer publishes the first grades.",
+   "source": "Round 17 record (GOAL.md)"
+  },
+  {
+   "name": "Whale gate re-entry",
+   "date": "2026-12-19",
+   "kind": "tape",
+   "unblock": "Recorder reaches 14 days (~2026-12-19 at the Wave 28/29 reads).",
+   "source": "Waves 28-29 programme files / H-662"
+  },
+  {
+   "name": "Short-cycle tape 14-day bound (PMK-HOUR/DAY + 15-min family)",
+   "date": "2026-12-20",
+   "kind": "tape",
+   "unblock": "14 days of hourly tape banked (or 200 resolved markets sooner).",
+   "source": "H-858 / pull-forward PREDICTION FREQUENCY block"
+  },
+  {
+   "name": "Deribit chain bank 30-day bound",
+   "date": "2026-12-31",
+   "kind": "tape",
+   "unblock": "Chain bank reaches 30 days (~2026-12-31 at the Wave 29 read); VOLSELL-family gates re-open.",
+   "source": "Wave 29 programme file / H-663"
+  },
+  {
+   "name": "PMK-JOIN \u2014 7 closes owed by open markets (83/90)",
+   "date": "2027-01-01",
+   "kind": "market_resolution",
+   "unblock": "The open markets resolve at their stated end (2027-01-01 per the Existence List); closes then bank and the 90-close law reads.",
+   "source": "EXISTENCE_LIST_2026-12-06.md item 4 / H-672"
+  },
+  {
+   "name": "Slot-auction 30-day read",
+   "date": "2027-01-02",
+   "kind": "desk",
+   "unblock": "The H-203 slot auction inside the taker pair books gets its 30-day read, roughly here.",
+   "source": "snapshots/slot_auction.json \u2014 H-203 registration"
+  },
+  {
+   "name": "Gate streaming pair feed 30-day bound (fallback path)",
+   "date": "2027-01-05",
+   "kind": "tape",
+   "unblock": "30 days of live streaming tape \u2014 the ORIGINAL H-856 condition; the backfill amendment (H-871) is the faster path and is tracked as its own blocker.",
+   "source": "H-856"
+  },
+  {
+   "name": "Desk kill-criteria line 1 \u2014 day 90",
+   "date": "2027-03-02",
+   "kind": "desk",
+   "unblock": "Kill-criteria line 1 falls due: the day-90 read of the desk's survival lines.",
+   "source": "DESK_KILL_CRITERIA.md \u2014 Line 1, Day 90: 2027-03-02"
+  },
+  {
+   "name": "Tape-maturation / replay-gate horizon",
+   "date": "2027-03-04",
+   "kind": "desk",
+   "unblock": "The banked tape matures to the replay-gate horizon, roughly here \u2014 gates that needed a longer tape can run in full.",
+   "source": "overseer programme records \u2014 tape-maturation / replay-gate horizon ~2027-03-04"
+  },
+  {
+   "name": "Desk kill-criteria line 2 \u2014 day 180",
+   "date": "2027-06-01",
+   "kind": "desk",
+   "unblock": "Kill-criteria line 2 falls due: the day-180 read of the desk's survival lines.",
+   "source": "DESK_KILL_CRITERIA.md \u2014 Line 2, Day 180: 2027-06-01"
+  }
+ ]
+}
