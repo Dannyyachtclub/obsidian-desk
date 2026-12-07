@@ -1,15 +1,15 @@
 {
  "study": "H-374 queue simulator validation vs PMK-JOIN (H-366)",
- "ran_ms": 1796652331582,
+ "ran_ms": 1796665815848,
  "status": "UNCALIBRATED",
- "verdict": "UNCALIBRATED \u2014 insufficient fills yet: PMK-JOIN has 102 live fills total (3 in predbook coverage, 3 scored); the frozen bar needs its first 30 fills",
- "pmk_join_fills_total": 102,
- "fills_in_predbook_coverage": 3,
- "fills_scored": 3,
- "fills_called_within_60s": 0,
+ "verdict": "UNCALIBRATED \u2014 only 4/80 fills called within +/-60 s (5% < 70% bar)",
+ "pmk_join_fills_total": 114,
+ "fills_in_predbook_coverage": 106,
+ "fills_scored": 80,
+ "fills_called_within_60s": 4,
  "predbook_coverage_ms": [
   1796396962115,
-  1796652053316
+  1796660272098
  ],
  "method": "queue_ahead = level size at placement (placement proxy printed per fill); decremented only by prints at that price; a print through the price clears the level. Bar frozen in H-374: >=70% of first 30 fills within +/-60 s.",
  "fills": [
@@ -21,9 +21,10 @@
    "entry": 0.984,
    "opened_ms": 1796396221302,
    "open": false,
-   "token": null,
+   "token": "8077351031134730167836761678618167504307708651130165095377248922919635337796",
+   "token_source_meta": "universe-2026-12-04.json",
    "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "reason": "fill predates predbook coverage"
   },
   {
    "market_id": "3215007",
@@ -33,9 +34,16 @@
    "entry": 0.018,
    "opened_ms": 1796400516517,
    "open": false,
-   "token": null,
+   "token": "42865728742506860386768556888821101266630139112044622335353850919229585308601",
+   "token_source_meta": "universe-2026-12-04.json",
+   "placement_proxy_ms": 1796400216517,
+   "sim": {
+    "queue_ahead_at_placement": 1495.0,
+    "filled_ms": null,
+    "note": "queue never cleared within horizon"
+   },
    "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "reason": "simulator never called the fill"
   },
   {
    "market_id": "3215007",
@@ -45,9 +53,16 @@
    "entry": 0.018,
    "opened_ms": 1796400776294,
    "open": false,
-   "token": null,
+   "token": "42865728742506860386768556888821101266630139112044622335353850919229585308601",
+   "token_source_meta": "universe-2026-12-04.json",
+   "placement_proxy_ms": 1796400476294,
+   "sim": {
+    "queue_ahead_at_placement": 1495.0,
+    "filled_ms": null,
+    "note": "queue never cleared within horizon"
+   },
    "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "reason": "simulator never called the fill"
   },
   {
    "market_id": "3215007",
@@ -57,9 +72,16 @@
    "entry": 0.016,
    "opened_ms": 1796401949584,
    "open": false,
-   "token": null,
-   "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "token": "42865728742506860386768556888821101266630139112044622335353850919229585308601",
+   "token_source_meta": "universe-2026-12-04.json",
+   "placement_proxy_ms": 1796401649584,
+   "sim": {
+    "queue_ahead_at_placement": 0.0,
+    "filled_ms": 1796401649584,
+    "note": "no queue ahead at placement (level empty) \u2014 immediate"
+   },
+   "scored": true,
+   "error_s": -300.0
   },
   {
    "market_id": "3215007",
@@ -69,9 +91,16 @@
    "entry": 0.017,
    "opened_ms": 1796401980954,
    "open": false,
-   "token": null,
+   "token": "42865728742506860386768556888821101266630139112044622335353850919229585308601",
+   "token_source_meta": "universe-2026-12-04.json",
+   "placement_proxy_ms": 1796401680954,
+   "sim": {
+    "queue_ahead_at_placement": 332.7,
+    "filled_ms": null,
+    "note": "queue never cleared within horizon"
+   },
    "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "reason": "simulator never called the fill"
   },
   {
    "market_id": "3215007",
@@ -81,9 +110,16 @@
    "entry": 0.984,
    "opened_ms": 1796402977402,
    "open": false,
-   "token": null,
-   "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "token": "8077351031134730167836761678618167504307708651130165095377248922919635337796",
+   "token_source_meta": "universe-2026-12-04.json",
+   "placement_proxy_ms": 1796402677402,
+   "sim": {
+    "queue_ahead_at_placement": 0.0,
+    "filled_ms": 1796402677402,
+    "note": "no queue ahead at placement (level empty) \u2014 immediate"
+   },
+   "scored": true,
+   "error_s": -300.0
   },
   {
    "market_id": "3215007",
@@ -93,9 +129,16 @@
    "entry": 0.983,
    "opened_ms": 1796403149755,
    "open": false,
-   "token": null,
-   "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "token": "8077351031134730167836761678618167504307708651130165095377248922919635337796",
+   "token_source_meta": "universe-2026-12-04.json",
+   "placement_proxy_ms": 1796402849755,
+   "sim": {
+    "queue_ahead_at_placement": 0.0,
+    "filled_ms": 1796402849755,
+    "note": "no queue ahead at placement (level empty) \u2014 immediate"
+   },
+   "scored": true,
+   "error_s": -300.0
   },
   {
    "market_id": "3215007",
@@ -105,9 +148,16 @@
    "entry": 0.017,
    "opened_ms": 1796403742145,
    "open": false,
-   "token": null,
+   "token": "42865728742506860386768556888821101266630139112044622335353850919229585308601",
+   "token_source_meta": "universe-2026-12-04.json",
+   "placement_proxy_ms": 1796403442145,
+   "sim": {
+    "queue_ahead_at_placement": 377.7,
+    "filled_ms": null,
+    "note": "queue never cleared within horizon"
+   },
    "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "reason": "simulator never called the fill"
   },
   {
    "market_id": "3215007",
@@ -117,9 +167,16 @@
    "entry": 0.017,
    "opened_ms": 1796404103348,
    "open": false,
-   "token": null,
+   "token": "42865728742506860386768556888821101266630139112044622335353850919229585308601",
+   "token_source_meta": "universe-2026-12-04.json",
+   "placement_proxy_ms": 1796403803348,
+   "sim": {
+    "queue_ahead_at_placement": 377.7,
+    "filled_ms": null,
+    "note": "queue never cleared within horizon"
+   },
    "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "reason": "simulator never called the fill"
   },
   {
    "market_id": "3215007",
@@ -129,9 +186,16 @@
    "entry": 0.017,
    "opened_ms": 1796405825593,
    "open": false,
-   "token": null,
+   "token": "42865728742506860386768556888821101266630139112044622335353850919229585308601",
+   "token_source_meta": "universe-2026-12-04.json",
+   "placement_proxy_ms": 1796405525593,
+   "sim": {
+    "queue_ahead_at_placement": 127.0,
+    "filled_ms": null,
+    "note": "queue never cleared within horizon"
+   },
    "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "reason": "simulator never called the fill"
   },
   {
    "market_id": "3215007",
@@ -141,9 +205,16 @@
    "entry": 0.017,
    "opened_ms": 1796406339906,
    "open": false,
-   "token": null,
+   "token": "42865728742506860386768556888821101266630139112044622335353850919229585308601",
+   "token_source_meta": "universe-2026-12-04.json",
+   "placement_proxy_ms": 1796406039906,
+   "sim": {
+    "queue_ahead_at_placement": 45.0,
+    "filled_ms": null,
+    "note": "queue never cleared within horizon"
+   },
    "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "reason": "simulator never called the fill"
   },
   {
    "market_id": "3215007",
@@ -153,9 +224,16 @@
    "entry": 0.017,
    "opened_ms": 1796407290322,
    "open": false,
-   "token": null,
+   "token": "42865728742506860386768556888821101266630139112044622335353850919229585308601",
+   "token_source_meta": "universe-2026-12-04.json",
+   "placement_proxy_ms": 1796406990322,
+   "sim": {
+    "queue_ahead_at_placement": 377.7,
+    "filled_ms": null,
+    "note": "queue never cleared within horizon"
+   },
    "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "reason": "simulator never called the fill"
   },
   {
    "market_id": "3215007",
@@ -165,9 +243,16 @@
    "entry": 0.016,
    "opened_ms": 1796409938346,
    "open": false,
-   "token": null,
-   "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "token": "42865728742506860386768556888821101266630139112044622335353850919229585308601",
+   "token_source_meta": "universe-2026-12-04.json",
+   "placement_proxy_ms": 1796409638346,
+   "sim": {
+    "queue_ahead_at_placement": 0.0,
+    "filled_ms": 1796409638346,
+    "note": "no queue ahead at placement (level empty) \u2014 immediate"
+   },
+   "scored": true,
+   "error_s": -300.0
   },
   {
    "market_id": "3215007",
@@ -177,9 +262,16 @@
    "entry": 0.017,
    "opened_ms": 1796410506400,
    "open": false,
-   "token": null,
-   "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "token": "42865728742506860386768556888821101266630139112044622335353850919229585308601",
+   "token_source_meta": "universe-2026-12-04.json",
+   "placement_proxy_ms": 1796410206400,
+   "sim": {
+    "queue_ahead_at_placement": 488.1,
+    "filled_ms": 1796495307638,
+    "print_size_at_price": 488.1
+   },
+   "scored": true,
+   "error_s": 84801.2
   },
   {
    "market_id": "3215007",
@@ -189,9 +281,16 @@
    "entry": 0.017,
    "opened_ms": 1796411683959,
    "open": false,
-   "token": null,
-   "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "token": "42865728742506860386768556888821101266630139112044622335353850919229585308601",
+   "token_source_meta": "universe-2026-12-04.json",
+   "placement_proxy_ms": 1796411383959,
+   "sim": {
+    "queue_ahead_at_placement": 0.0,
+    "filled_ms": 1796411383959,
+    "note": "no queue ahead at placement (level empty) \u2014 immediate"
+   },
+   "scored": true,
+   "error_s": -300.0
   },
   {
    "market_id": "3215007",
@@ -201,9 +300,16 @@
    "entry": 0.016,
    "opened_ms": 1796411921276,
    "open": false,
-   "token": null,
-   "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "token": "42865728742506860386768556888821101266630139112044622335353850919229585308601",
+   "token_source_meta": "universe-2026-12-04.json",
+   "placement_proxy_ms": 1796411621276,
+   "sim": {
+    "queue_ahead_at_placement": 405.0,
+    "filled_ms": 1796495307638,
+    "print_size_at_price": 405.0
+   },
+   "scored": true,
+   "error_s": 83386.4
   },
   {
    "market_id": "3215007",
@@ -213,9 +319,16 @@
    "entry": 0.986,
    "opened_ms": 1796415948165,
    "open": false,
-   "token": null,
-   "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "token": "8077351031134730167836761678618167504307708651130165095377248922919635337796",
+   "token_source_meta": "universe-2026-12-04.json",
+   "placement_proxy_ms": 1796415648165,
+   "sim": {
+    "queue_ahead_at_placement": 0.0,
+    "filled_ms": 1796415648165,
+    "note": "no queue ahead at placement (level empty) \u2014 immediate"
+   },
+   "scored": true,
+   "error_s": -300.0
   },
   {
    "market_id": "3215009",
@@ -225,9 +338,16 @@
    "entry": 0.02,
    "opened_ms": 1796416753847,
    "open": false,
-   "token": null,
-   "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "token": "35090254409399344650860070211816464534198960801264823587796928404808383727584",
+   "token_source_meta": "universe-2026-12-04.json",
+   "placement_proxy_ms": 1796416453847,
+   "sim": {
+    "queue_ahead_at_placement": 0.0,
+    "filled_ms": 1796416453847,
+    "note": "no queue ahead at placement (level empty) \u2014 immediate"
+   },
+   "scored": true,
+   "error_s": -300.0
   },
   {
    "market_id": "3215007",
@@ -237,9 +357,16 @@
    "entry": 0.018,
    "opened_ms": 1796418056105,
    "open": false,
-   "token": null,
-   "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "token": "42865728742506860386768556888821101266630139112044622335353850919229585308601",
+   "token_source_meta": "universe-2026-12-04.json",
+   "placement_proxy_ms": 1796417756105,
+   "sim": {
+    "queue_ahead_at_placement": 1495.0,
+    "filled_ms": 1796495307638,
+    "print_size_at_price": 5964.042728
+   },
+   "scored": true,
+   "error_s": 77251.5
   },
   {
    "market_id": "3215007",
@@ -249,9 +376,16 @@
    "entry": 0.018,
    "opened_ms": 1796420257446,
    "open": false,
-   "token": null,
-   "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "token": "42865728742506860386768556888821101266630139112044622335353850919229585308601",
+   "token_source_meta": "universe-2026-12-04.json",
+   "placement_proxy_ms": 1796419957446,
+   "sim": {
+    "queue_ahead_at_placement": 1495.0,
+    "filled_ms": 1796495307638,
+    "print_size_at_price": 5964.042728
+   },
+   "scored": true,
+   "error_s": 75050.2
   },
   {
    "market_id": "3215007",
@@ -261,9 +395,16 @@
    "entry": 0.018,
    "opened_ms": 1796420496246,
    "open": false,
-   "token": null,
-   "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "token": "42865728742506860386768556888821101266630139112044622335353850919229585308601",
+   "token_source_meta": "universe-2026-12-04.json",
+   "placement_proxy_ms": 1796420196246,
+   "sim": {
+    "queue_ahead_at_placement": 1495.0,
+    "filled_ms": 1796495307638,
+    "print_size_at_price": 5964.042728
+   },
+   "scored": true,
+   "error_s": 74811.4
   },
   {
    "market_id": "3215007",
@@ -273,9 +414,16 @@
    "entry": 0.017,
    "opened_ms": 1796421330035,
    "open": false,
-   "token": null,
-   "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "token": "42865728742506860386768556888821101266630139112044622335353850919229585308601",
+   "token_source_meta": "universe-2026-12-04.json",
+   "placement_proxy_ms": 1796421030035,
+   "sim": {
+    "queue_ahead_at_placement": 0.0,
+    "filled_ms": 1796421030035,
+    "note": "no queue ahead at placement (level empty) \u2014 immediate"
+   },
+   "scored": true,
+   "error_s": -300.0
   },
   {
    "market_id": "3215007",
@@ -285,9 +433,16 @@
    "entry": 0.018,
    "opened_ms": 1796425906856,
    "open": false,
-   "token": null,
-   "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "token": "42865728742506860386768556888821101266630139112044622335353850919229585308601",
+   "token_source_meta": "universe-2026-12-04.json",
+   "placement_proxy_ms": 1796425606856,
+   "sim": {
+    "queue_ahead_at_placement": 1639.15,
+    "filled_ms": 1796495307638,
+    "print_size_at_price": 5964.042728
+   },
+   "scored": true,
+   "error_s": 69400.8
   },
   {
    "market_id": "3215007",
@@ -297,9 +452,16 @@
    "entry": 0.017,
    "opened_ms": 1796426034191,
    "open": false,
-   "token": null,
-   "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "token": "42865728742506860386768556888821101266630139112044622335353850919229585308601",
+   "token_source_meta": "universe-2026-12-04.json",
+   "placement_proxy_ms": 1796425734191,
+   "sim": {
+    "queue_ahead_at_placement": 0.0,
+    "filled_ms": 1796425734191,
+    "note": "no queue ahead at placement (level empty) \u2014 immediate"
+   },
+   "scored": true,
+   "error_s": -300.0
   },
   {
    "market_id": "3215007",
@@ -309,9 +471,16 @@
    "entry": 0.983,
    "opened_ms": 1796426177580,
    "open": false,
-   "token": null,
-   "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "token": "8077351031134730167836761678618167504307708651130165095377248922919635337796",
+   "token_source_meta": "universe-2026-12-04.json",
+   "placement_proxy_ms": 1796425877580,
+   "sim": {
+    "queue_ahead_at_placement": 0.0,
+    "filled_ms": 1796425877580,
+    "note": "no queue ahead at placement (level empty) \u2014 immediate"
+   },
+   "scored": true,
+   "error_s": -300.0
   },
   {
    "market_id": "3215007",
@@ -321,9 +490,16 @@
    "entry": 0.018,
    "opened_ms": 1796427803275,
    "open": false,
-   "token": null,
-   "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "token": "42865728742506860386768556888821101266630139112044622335353850919229585308601",
+   "token_source_meta": "universe-2026-12-04.json",
+   "placement_proxy_ms": 1796427503275,
+   "sim": {
+    "queue_ahead_at_placement": 1495.0,
+    "filled_ms": 1796495307638,
+    "print_size_at_price": 5964.042728
+   },
+   "scored": true,
+   "error_s": 67504.4
   },
   {
    "market_id": "3215007",
@@ -333,9 +509,16 @@
    "entry": 0.018,
    "opened_ms": 1796428336431,
    "open": false,
-   "token": null,
-   "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "token": "42865728742506860386768556888821101266630139112044622335353850919229585308601",
+   "token_source_meta": "universe-2026-12-04.json",
+   "placement_proxy_ms": 1796428036431,
+   "sim": {
+    "queue_ahead_at_placement": 1495.0,
+    "filled_ms": 1796495307638,
+    "print_size_at_price": 5964.042728
+   },
+   "scored": true,
+   "error_s": 66971.2
   },
   {
    "market_id": "3215007",
@@ -345,9 +528,16 @@
    "entry": 0.982,
    "opened_ms": 1796428618766,
    "open": false,
-   "token": null,
+   "token": "8077351031134730167836761678618167504307708651130165095377248922919635337796",
+   "token_source_meta": "universe-2026-12-04.json",
+   "placement_proxy_ms": 1796428318766,
+   "sim": {
+    "queue_ahead_at_placement": 1495.0,
+    "filled_ms": null,
+    "note": "queue never cleared within horizon"
+   },
    "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "reason": "simulator never called the fill"
   },
   {
    "market_id": "3215007",
@@ -357,9 +547,16 @@
    "entry": 0.018,
    "opened_ms": 1796439599099,
    "open": false,
-   "token": null,
-   "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "token": "42865728742506860386768556888821101266630139112044622335353850919229585308601",
+   "token_source_meta": "universe-2026-12-04.json",
+   "placement_proxy_ms": 1796439299099,
+   "sim": {
+    "queue_ahead_at_placement": 4429.61,
+    "filled_ms": 1796495307638,
+    "print_size_at_price": 5964.042728
+   },
+   "scored": true,
+   "error_s": 55708.5
   },
   {
    "market_id": "3215007",
@@ -369,9 +566,16 @@
    "entry": 0.983,
    "opened_ms": 1796441512022,
    "open": false,
-   "token": null,
-   "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "token": "8077351031134730167836761678618167504307708651130165095377248922919635337796",
+   "token_source_meta": "universe-2026-12-04.json",
+   "placement_proxy_ms": 1796441212022,
+   "sim": {
+    "queue_ahead_at_placement": 0.0,
+    "filled_ms": 1796441212022,
+    "note": "no queue ahead at placement (level empty) \u2014 immediate"
+   },
+   "scored": true,
+   "error_s": -300.0
   },
   {
    "market_id": "3215007",
@@ -381,9 +585,16 @@
    "entry": 0.983,
    "opened_ms": 1796452631845,
    "open": false,
-   "token": null,
-   "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "token": "8077351031134730167836761678618167504307708651130165095377248922919635337796",
+   "token_source_meta": "universe-2026-12-04.json",
+   "placement_proxy_ms": 1796452331845,
+   "sim": {
+    "queue_ahead_at_placement": 0.0,
+    "filled_ms": 1796452331845,
+    "note": "no queue ahead at placement (level empty) \u2014 immediate"
+   },
+   "scored": true,
+   "error_s": -300.0
   },
   {
    "market_id": "3215007",
@@ -393,9 +604,16 @@
    "entry": 0.982,
    "opened_ms": 1796453271053,
    "open": false,
-   "token": null,
+   "token": "8077351031134730167836761678618167504307708651130165095377248922919635337796",
+   "token_source_meta": "universe-2026-12-04.json",
+   "placement_proxy_ms": 1796452971053,
+   "sim": {
+    "queue_ahead_at_placement": 1495.0,
+    "filled_ms": null,
+    "note": "queue never cleared within horizon"
+   },
    "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "reason": "simulator never called the fill"
   },
   {
    "market_id": "3215007",
@@ -405,9 +623,16 @@
    "entry": 0.983,
    "opened_ms": 1796453517432,
    "open": false,
-   "token": null,
-   "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "token": "8077351031134730167836761678618167504307708651130165095377248922919635337796",
+   "token_source_meta": "universe-2026-12-04.json",
+   "placement_proxy_ms": 1796453217432,
+   "sim": {
+    "queue_ahead_at_placement": 0.0,
+    "filled_ms": 1796453217432,
+    "note": "no queue ahead at placement (level empty) \u2014 immediate"
+   },
+   "scored": true,
+   "error_s": -300.0
   },
   {
    "market_id": "3215007",
@@ -417,9 +642,16 @@
    "entry": 0.017,
    "opened_ms": 1796453555935,
    "open": false,
-   "token": null,
-   "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "token": "42865728742506860386768556888821101266630139112044622335353850919229585308601",
+   "token_source_meta": "universe-2026-12-04.json",
+   "placement_proxy_ms": 1796453255935,
+   "sim": {
+    "queue_ahead_at_placement": 0.0,
+    "filled_ms": 1796453255935,
+    "note": "no queue ahead at placement (level empty) \u2014 immediate"
+   },
+   "scored": true,
+   "error_s": -300.0
   },
   {
    "market_id": "3215007",
@@ -429,9 +661,16 @@
    "entry": 0.018,
    "opened_ms": 1796453784168,
    "open": false,
-   "token": null,
-   "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "token": "42865728742506860386768556888821101266630139112044622335353850919229585308601",
+   "token_source_meta": "universe-2026-12-04.json",
+   "placement_proxy_ms": 1796453484168,
+   "sim": {
+    "queue_ahead_at_placement": 1495.0,
+    "filled_ms": 1796495307638,
+    "print_size_at_price": 5964.042728
+   },
+   "scored": true,
+   "error_s": 41523.5
   },
   {
    "market_id": "3215007",
@@ -441,9 +680,16 @@
    "entry": 0.019,
    "opened_ms": 1796461673845,
    "open": false,
-   "token": null,
+   "token": "42865728742506860386768556888821101266630139112044622335353850919229585308601",
+   "token_source_meta": "universe-2026-12-04.json",
+   "placement_proxy_ms": 1796461373845,
+   "sim": {
+    "queue_ahead_at_placement": 550.0,
+    "filled_ms": null,
+    "note": "queue never cleared within horizon"
+   },
    "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "reason": "simulator never called the fill"
   },
   {
    "market_id": "3215007",
@@ -453,9 +699,16 @@
    "entry": 0.019,
    "opened_ms": 1796461754216,
    "open": false,
-   "token": null,
+   "token": "42865728742506860386768556888821101266630139112044622335353850919229585308601",
+   "token_source_meta": "universe-2026-12-04.json",
+   "placement_proxy_ms": 1796461454216,
+   "sim": {
+    "queue_ahead_at_placement": 550.0,
+    "filled_ms": null,
+    "note": "queue never cleared within horizon"
+   },
    "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "reason": "simulator never called the fill"
   },
   {
    "market_id": "3215007",
@@ -465,9 +718,16 @@
    "entry": 0.018,
    "opened_ms": 1796463430558,
    "open": false,
-   "token": null,
-   "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "token": "42865728742506860386768556888821101266630139112044622335353850919229585308601",
+   "token_source_meta": "universe-2026-12-04.json",
+   "placement_proxy_ms": 1796463130558,
+   "sim": {
+    "queue_ahead_at_placement": 1495.0,
+    "filled_ms": 1796495307638,
+    "print_size_at_price": 5964.042728
+   },
+   "scored": true,
+   "error_s": 31877.1
   },
   {
    "market_id": "3215007",
@@ -477,9 +737,16 @@
    "entry": 0.018,
    "opened_ms": 1796464835666,
    "open": false,
-   "token": null,
-   "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "token": "42865728742506860386768556888821101266630139112044622335353850919229585308601",
+   "token_source_meta": "universe-2026-12-04.json",
+   "placement_proxy_ms": 1796464535666,
+   "sim": {
+    "queue_ahead_at_placement": 2161.2,
+    "filled_ms": 1796495307638,
+    "print_size_at_price": 5964.042728
+   },
+   "scored": true,
+   "error_s": 30472.0
   },
   {
    "market_id": "3215007",
@@ -489,9 +756,16 @@
    "entry": 0.018,
    "opened_ms": 1796470102014,
    "open": false,
-   "token": null,
-   "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "token": "42865728742506860386768556888821101266630139112044622335353850919229585308601",
+   "token_source_meta": "universe-2026-12-04.json",
+   "placement_proxy_ms": 1796469802014,
+   "sim": {
+    "queue_ahead_at_placement": 2205.5,
+    "filled_ms": 1796495307638,
+    "print_size_at_price": 5964.042728
+   },
+   "scored": true,
+   "error_s": 25205.6
   },
   {
    "market_id": "3215007",
@@ -501,9 +775,16 @@
    "entry": 0.018,
    "opened_ms": 1796472781973,
    "open": false,
-   "token": null,
-   "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "token": "42865728742506860386768556888821101266630139112044622335353850919229585308601",
+   "token_source_meta": "universe-2026-12-04.json",
+   "placement_proxy_ms": 1796472481973,
+   "sim": {
+    "queue_ahead_at_placement": 1495.0,
+    "filled_ms": 1796495307638,
+    "print_size_at_price": 5964.042728
+   },
+   "scored": true,
+   "error_s": 22525.7
   },
   {
    "market_id": "3215007",
@@ -513,9 +794,16 @@
    "entry": 0.019,
    "opened_ms": 1796477297172,
    "open": false,
-   "token": null,
+   "token": "42865728742506860386768556888821101266630139112044622335353850919229585308601",
+   "token_source_meta": "universe-2026-12-04.json",
+   "placement_proxy_ms": 1796476997172,
+   "sim": {
+    "queue_ahead_at_placement": 550.0,
+    "filled_ms": null,
+    "note": "queue never cleared within horizon"
+   },
    "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "reason": "simulator never called the fill"
   },
   {
    "market_id": "3215007",
@@ -525,9 +813,16 @@
    "entry": 0.017,
    "opened_ms": 1796477361836,
    "open": false,
-   "token": null,
-   "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "token": "42865728742506860386768556888821101266630139112044622335353850919229585308601",
+   "token_source_meta": "universe-2026-12-04.json",
+   "placement_proxy_ms": 1796477061836,
+   "sim": {
+    "queue_ahead_at_placement": 0.0,
+    "filled_ms": 1796477061836,
+    "note": "no queue ahead at placement (level empty) \u2014 immediate"
+   },
+   "scored": true,
+   "error_s": -300.0
   },
   {
    "market_id": "3215007",
@@ -537,9 +832,16 @@
    "entry": 0.019,
    "opened_ms": 1796477879764,
    "open": false,
-   "token": null,
+   "token": "42865728742506860386768556888821101266630139112044622335353850919229585308601",
+   "token_source_meta": "universe-2026-12-04.json",
+   "placement_proxy_ms": 1796477579764,
+   "sim": {
+    "queue_ahead_at_placement": 550.0,
+    "filled_ms": null,
+    "note": "queue never cleared within horizon"
+   },
    "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "reason": "simulator never called the fill"
   },
   {
    "market_id": "3215007",
@@ -549,9 +851,16 @@
    "entry": 0.017,
    "opened_ms": 1796479307298,
    "open": false,
-   "token": null,
-   "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "token": "42865728742506860386768556888821101266630139112044622335353850919229585308601",
+   "token_source_meta": "universe-2026-12-04.json",
+   "placement_proxy_ms": 1796479007298,
+   "sim": {
+    "queue_ahead_at_placement": 0.0,
+    "filled_ms": 1796479007298,
+    "note": "no queue ahead at placement (level empty) \u2014 immediate"
+   },
+   "scored": true,
+   "error_s": -300.0
   },
   {
    "market_id": "1144471",
@@ -561,9 +870,16 @@
    "entry": 0.778,
    "opened_ms": 1796479601152,
    "open": false,
-   "token": null,
-   "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "token": "69471008782374192790909758203453762302247599306255707151301915677252063291760",
+   "token_source_meta": "universe-2026-12-04.json",
+   "placement_proxy_ms": 1796479301152,
+   "sim": {
+    "queue_ahead_at_placement": 0.0,
+    "filled_ms": 1796479301152,
+    "note": "no queue ahead at placement (level empty) \u2014 immediate"
+   },
+   "scored": true,
+   "error_s": -300.0
   },
   {
    "market_id": "3215007",
@@ -573,9 +889,16 @@
    "entry": 0.017,
    "opened_ms": 1796479952297,
    "open": false,
-   "token": null,
-   "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "token": "42865728742506860386768556888821101266630139112044622335353850919229585308601",
+   "token_source_meta": "universe-2026-12-04.json",
+   "placement_proxy_ms": 1796479652297,
+   "sim": {
+    "queue_ahead_at_placement": 0.0,
+    "filled_ms": 1796479652297,
+    "note": "no queue ahead at placement (level empty) \u2014 immediate"
+   },
+   "scored": true,
+   "error_s": -300.0
   },
   {
    "market_id": "3215007",
@@ -585,9 +908,16 @@
    "entry": 0.019,
    "opened_ms": 1796480319820,
    "open": false,
-   "token": null,
+   "token": "42865728742506860386768556888821101266630139112044622335353850919229585308601",
+   "token_source_meta": "universe-2026-12-04.json",
+   "placement_proxy_ms": 1796480019820,
+   "sim": {
+    "queue_ahead_at_placement": 1260.1,
+    "filled_ms": null,
+    "note": "queue never cleared within horizon"
+   },
    "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "reason": "simulator never called the fill"
   },
   {
    "market_id": "1144471",
@@ -597,9 +927,16 @@
    "entry": 0.219,
    "opened_ms": 1796481682580,
    "open": false,
-   "token": null,
-   "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "token": "112007327373263623178671509828927834172092799802464528122988153704237637965568",
+   "token_source_meta": "universe-2026-12-04.json",
+   "placement_proxy_ms": 1796481382580,
+   "sim": {
+    "queue_ahead_at_placement": 0.0,
+    "filled_ms": 1796481382580,
+    "note": "no queue ahead at placement (level empty) \u2014 immediate"
+   },
+   "scored": true,
+   "error_s": -300.0
   },
   {
    "market_id": "3215007",
@@ -609,9 +946,16 @@
    "entry": 0.019,
    "opened_ms": 1796482763504,
    "open": false,
-   "token": null,
+   "token": "42865728742506860386768556888821101266630139112044622335353850919229585308601",
+   "token_source_meta": "universe-2026-12-04.json",
+   "placement_proxy_ms": 1796482463504,
+   "sim": {
+    "queue_ahead_at_placement": 550.0,
+    "filled_ms": null,
+    "note": "queue never cleared within horizon"
+   },
    "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "reason": "simulator never called the fill"
   },
   {
    "market_id": "3215007",
@@ -621,9 +965,16 @@
    "entry": 0.019,
    "opened_ms": 1796486172196,
    "open": false,
-   "token": null,
+   "token": "42865728742506860386768556888821101266630139112044622335353850919229585308601",
+   "token_source_meta": "universe-2026-12-04.json",
+   "placement_proxy_ms": 1796485872196,
+   "sim": {
+    "queue_ahead_at_placement": 550.0,
+    "filled_ms": null,
+    "note": "queue never cleared within horizon"
+   },
    "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "reason": "simulator never called the fill"
   },
   {
    "market_id": "3215007",
@@ -633,9 +984,16 @@
    "entry": 0.018,
    "opened_ms": 1796486368270,
    "open": false,
-   "token": null,
-   "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "token": "42865728742506860386768556888821101266630139112044622335353850919229585308601",
+   "token_source_meta": "universe-2026-12-04.json",
+   "placement_proxy_ms": 1796486068270,
+   "sim": {
+    "queue_ahead_at_placement": 0.0,
+    "filled_ms": 1796486068270,
+    "note": "no queue ahead at placement (level empty) \u2014 immediate"
+   },
+   "scored": true,
+   "error_s": -300.0
   },
   {
    "market_id": "3215007",
@@ -645,9 +1003,16 @@
    "entry": 0.019,
    "opened_ms": 1796486598413,
    "open": false,
-   "token": null,
+   "token": "42865728742506860386768556888821101266630139112044622335353850919229585308601",
+   "token_source_meta": "universe-2026-12-04.json",
+   "placement_proxy_ms": 1796486298413,
+   "sim": {
+    "queue_ahead_at_placement": 550.0,
+    "filled_ms": null,
+    "note": "queue never cleared within horizon"
+   },
    "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "reason": "simulator never called the fill"
   },
   {
    "market_id": "1144471",
@@ -657,9 +1022,16 @@
    "entry": 0.72,
    "opened_ms": 1796487614014,
    "open": false,
-   "token": null,
-   "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "token": "69471008782374192790909758203453762302247599306255707151301915677252063291760",
+   "token_source_meta": "universe-2026-12-04.json",
+   "placement_proxy_ms": 1796487314014,
+   "sim": {
+    "queue_ahead_at_placement": 0.0,
+    "filled_ms": 1796487314014,
+    "note": "no queue ahead at placement (level empty) \u2014 immediate"
+   },
+   "scored": true,
+   "error_s": -300.0
   },
   {
    "market_id": "3215007",
@@ -669,9 +1041,16 @@
    "entry": 0.019,
    "opened_ms": 1796487695909,
    "open": false,
-   "token": null,
+   "token": "42865728742506860386768556888821101266630139112044622335353850919229585308601",
+   "token_source_meta": "universe-2026-12-04.json",
+   "placement_proxy_ms": 1796487395909,
+   "sim": {
+    "queue_ahead_at_placement": 550.0,
+    "filled_ms": null,
+    "note": "queue never cleared within horizon"
+   },
    "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "reason": "simulator never called the fill"
   },
   {
    "market_id": "3215007",
@@ -681,9 +1060,16 @@
    "entry": 0.019,
    "opened_ms": 1796488369179,
    "open": false,
-   "token": null,
+   "token": "42865728742506860386768556888821101266630139112044622335353850919229585308601",
+   "token_source_meta": "universe-2026-12-04.json",
+   "placement_proxy_ms": 1796488069179,
+   "sim": {
+    "queue_ahead_at_placement": 550.0,
+    "filled_ms": null,
+    "note": "queue never cleared within horizon"
+   },
    "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "reason": "simulator never called the fill"
   },
   {
    "market_id": "3215007",
@@ -693,9 +1079,16 @@
    "entry": 0.018,
    "opened_ms": 1796489449171,
    "open": false,
-   "token": null,
-   "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "token": "42865728742506860386768556888821101266630139112044622335353850919229585308601",
+   "token_source_meta": "universe-2026-12-04.json",
+   "placement_proxy_ms": 1796489149171,
+   "sim": {
+    "queue_ahead_at_placement": 0.0,
+    "filled_ms": 1796489149171,
+    "note": "no queue ahead at placement (level empty) \u2014 immediate"
+   },
+   "scored": true,
+   "error_s": -300.0
   },
   {
    "market_id": "3215007",
@@ -705,9 +1098,16 @@
    "entry": 0.018,
    "opened_ms": 1796489901259,
    "open": false,
-   "token": null,
-   "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "token": "42865728742506860386768556888821101266630139112044622335353850919229585308601",
+   "token_source_meta": "universe-2026-12-04.json",
+   "placement_proxy_ms": 1796489601259,
+   "sim": {
+    "queue_ahead_at_placement": 0.0,
+    "filled_ms": 1796489601259,
+    "note": "no queue ahead at placement (level empty) \u2014 immediate"
+   },
+   "scored": true,
+   "error_s": -300.0
   },
   {
    "market_id": "3215007",
@@ -717,9 +1117,16 @@
    "entry": 0.018,
    "opened_ms": 1796490179227,
    "open": false,
-   "token": null,
-   "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "token": "42865728742506860386768556888821101266630139112044622335353850919229585308601",
+   "token_source_meta": "universe-2026-12-04.json",
+   "placement_proxy_ms": 1796489879227,
+   "sim": {
+    "queue_ahead_at_placement": 0.0,
+    "filled_ms": 1796489879227,
+    "note": "no queue ahead at placement (level empty) \u2014 immediate"
+   },
+   "scored": true,
+   "error_s": -300.0
   },
   {
    "market_id": "3215007",
@@ -729,9 +1136,16 @@
    "entry": 0.019,
    "opened_ms": 1796490260729,
    "open": false,
-   "token": null,
+   "token": "42865728742506860386768556888821101266630139112044622335353850919229585308601",
+   "token_source_meta": "universe-2026-12-04.json",
+   "placement_proxy_ms": 1796489960729,
+   "sim": {
+    "queue_ahead_at_placement": 550.0,
+    "filled_ms": null,
+    "note": "queue never cleared within horizon"
+   },
    "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "reason": "simulator never called the fill"
   },
   {
    "market_id": "7395803",
@@ -742,8 +1156,9 @@
    "opened_ms": 1796490597418,
    "open": false,
    "token": null,
+   "token_source_meta": null,
    "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "reason": "market 7395803 not in any banked predbook universe meta - token unresolvable"
   },
   {
    "market_id": "7395803",
@@ -754,8 +1169,9 @@
    "opened_ms": 1796490662425,
    "open": false,
    "token": null,
+   "token_source_meta": null,
    "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "reason": "market 7395803 not in any banked predbook universe meta - token unresolvable"
   },
   {
    "market_id": "7395803",
@@ -766,8 +1182,9 @@
    "opened_ms": 1796490781455,
    "open": false,
    "token": null,
+   "token_source_meta": null,
    "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "reason": "market 7395803 not in any banked predbook universe meta - token unresolvable"
   },
   {
    "market_id": "7395803",
@@ -778,8 +1195,9 @@
    "opened_ms": 1796490840901,
    "open": false,
    "token": null,
+   "token_source_meta": null,
    "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "reason": "market 7395803 not in any banked predbook universe meta - token unresolvable"
   },
   {
    "market_id": "3215007",
@@ -789,9 +1207,16 @@
    "entry": 0.019,
    "opened_ms": 1796493055582,
    "open": false,
-   "token": null,
+   "token": "42865728742506860386768556888821101266630139112044622335353850919229585308601",
+   "token_source_meta": "universe-2026-12-04.json",
+   "placement_proxy_ms": 1796492755582,
+   "sim": {
+    "queue_ahead_at_placement": 5957.75,
+    "filled_ms": null,
+    "note": "queue never cleared within horizon"
+   },
    "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "reason": "simulator never called the fill"
   },
   {
    "market_id": "7395802",
@@ -802,8 +1227,9 @@
    "opened_ms": 1796493304891,
    "open": false,
    "token": null,
+   "token_source_meta": null,
    "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "reason": "market 7395802 not in any banked predbook universe meta - token unresolvable"
   },
   {
    "market_id": "7395803",
@@ -814,8 +1240,9 @@
    "opened_ms": 1796493342811,
    "open": false,
    "token": null,
+   "token_source_meta": null,
    "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "reason": "market 7395803 not in any banked predbook universe meta - token unresolvable"
   },
   {
    "market_id": "7395803",
@@ -826,8 +1253,9 @@
    "opened_ms": 1796493396940,
    "open": false,
    "token": null,
+   "token_source_meta": null,
    "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "reason": "market 7395803 not in any banked predbook universe meta - token unresolvable"
   },
   {
    "market_id": "1144471",
@@ -837,9 +1265,16 @@
    "entry": 0.372,
    "opened_ms": 1796493461854,
    "open": false,
-   "token": null,
-   "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "token": "112007327373263623178671509828927834172092799802464528122988153704237637965568",
+   "token_source_meta": "universe-2026-12-04.json",
+   "placement_proxy_ms": 1796493161854,
+   "sim": {
+    "queue_ahead_at_placement": 0.0,
+    "filled_ms": 1796493161854,
+    "note": "no queue ahead at placement (level empty) \u2014 immediate"
+   },
+   "scored": true,
+   "error_s": -300.0
   },
   {
    "market_id": "1144471",
@@ -849,9 +1284,16 @@
    "entry": 0.373,
    "opened_ms": 1796493488925,
    "open": false,
-   "token": null,
-   "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "token": "112007327373263623178671509828927834172092799802464528122988153704237637965568",
+   "token_source_meta": "universe-2026-12-04.json",
+   "placement_proxy_ms": 1796493188925,
+   "sim": {
+    "queue_ahead_at_placement": 0.0,
+    "filled_ms": 1796493188925,
+    "note": "no queue ahead at placement (level empty) \u2014 immediate"
+   },
+   "scored": true,
+   "error_s": -300.0
   },
   {
    "market_id": "3215007",
@@ -861,9 +1303,16 @@
    "entry": 0.016,
    "opened_ms": 1796521164742,
    "open": false,
-   "token": null,
-   "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "token": "42865728742506860386768556888821101266630139112044622335353850919229585308601",
+   "token_source_meta": "universe-2026-12-05.json",
+   "placement_proxy_ms": 1796520864742,
+   "sim": {
+    "queue_ahead_at_placement": 0.0,
+    "filled_ms": 1796520864742,
+    "note": "no queue ahead at placement (level empty) \u2014 immediate"
+   },
+   "scored": true,
+   "error_s": -300.0
   },
   {
    "market_id": "3215007",
@@ -873,9 +1322,16 @@
    "entry": 0.985,
    "opened_ms": 1796521415597,
    "open": false,
-   "token": null,
-   "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "token": "8077351031134730167836761678618167504307708651130165095377248922919635337796",
+   "token_source_meta": "universe-2026-12-05.json",
+   "placement_proxy_ms": 1796521115597,
+   "sim": {
+    "queue_ahead_at_placement": 0.0,
+    "filled_ms": 1796521115597,
+    "note": "no queue ahead at placement (level empty) \u2014 immediate"
+   },
+   "scored": true,
+   "error_s": -300.0
   },
   {
    "market_id": "1144471",
@@ -885,9 +1341,16 @@
    "entry": 0.062,
    "opened_ms": 1796542715524,
    "open": false,
-   "token": null,
-   "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "token": "112007327373263623178671509828927834172092799802464528122988153704237637965568",
+   "token_source_meta": "universe-2026-12-05.json",
+   "placement_proxy_ms": 1796542415524,
+   "sim": {
+    "queue_ahead_at_placement": 23.87,
+    "filled_ms": 1796542887484,
+    "print_size_at_price": 23.87
+   },
+   "scored": true,
+   "error_s": 172.0
   },
   {
    "market_id": "1339768",
@@ -897,9 +1360,16 @@
    "entry": 0.63,
    "opened_ms": 1796542968766,
    "open": false,
-   "token": null,
-   "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "token": "4255890554350661695724949176183233033027635903850796430457642328613772591960",
+   "token_source_meta": "universe-2026-12-05.json",
+   "placement_proxy_ms": 1796542668766,
+   "sim": {
+    "queue_ahead_at_placement": 344.89,
+    "filled_ms": 1796543861894,
+    "print_size_at_price": 344.89
+   },
+   "scored": true,
+   "error_s": 893.1
   },
   {
    "market_id": "1144471",
@@ -909,9 +1379,16 @@
    "entry": 0.06,
    "opened_ms": 1796543178169,
    "open": false,
-   "token": null,
-   "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "token": "112007327373263623178671509828927834172092799802464528122988153704237637965568",
+   "token_source_meta": "universe-2026-12-05.json",
+   "placement_proxy_ms": 1796542878169,
+   "sim": {
+    "queue_ahead_at_placement": 2531.0,
+    "filled_ms": 1796542900724,
+    "print_size_at_price": 2531.0
+   },
+   "scored": true,
+   "error_s": -277.4
   },
   {
    "market_id": "3215007",
@@ -921,9 +1398,16 @@
    "entry": 0.017,
    "opened_ms": 1796545226555,
    "open": false,
-   "token": null,
-   "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "token": "42865728742506860386768556888821101266630139112044622335353850919229585308601",
+   "token_source_meta": "universe-2026-12-05.json",
+   "placement_proxy_ms": 1796544926555,
+   "sim": {
+    "queue_ahead_at_placement": 0.0,
+    "filled_ms": 1796544926555,
+    "note": "no queue ahead at placement (level empty) \u2014 immediate"
+   },
+   "scored": true,
+   "error_s": -300.0
   },
   {
    "market_id": "3215007",
@@ -933,9 +1417,16 @@
    "entry": 0.018,
    "opened_ms": 1796545957811,
    "open": false,
-   "token": null,
-   "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "token": "42865728742506860386768556888821101266630139112044622335353850919229585308601",
+   "token_source_meta": "universe-2026-12-05.json",
+   "placement_proxy_ms": 1796545657811,
+   "sim": {
+    "queue_ahead_at_placement": 1494.99,
+    "filled_ms": 1796562434496,
+    "print_size_at_price": 8071.011112
+   },
+   "scored": true,
+   "error_s": 16476.7
   },
   {
    "market_id": "3215008",
@@ -945,9 +1436,16 @@
    "entry": 0.97,
    "opened_ms": 1796546458070,
    "open": false,
-   "token": null,
-   "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "token": "111662129652828266889360374468657435151479595863413519836161861837506140152890",
+   "token_source_meta": "universe-2026-12-05.json",
+   "placement_proxy_ms": 1796546158070,
+   "sim": {
+    "queue_ahead_at_placement": 0.0,
+    "filled_ms": 1796546158070,
+    "note": "no queue ahead at placement (level empty) \u2014 immediate"
+   },
+   "scored": true,
+   "error_s": -300.0
   },
   {
    "market_id": "3215008",
@@ -957,9 +1455,16 @@
    "entry": 0.969,
    "opened_ms": 1796548014390,
    "open": false,
-   "token": null,
-   "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "token": "111662129652828266889360374468657435151479595863413519836161861837506140152890",
+   "token_source_meta": "universe-2026-12-05.json",
+   "placement_proxy_ms": 1796547714390,
+   "sim": {
+    "queue_ahead_at_placement": 0.0,
+    "filled_ms": 1796547714390,
+    "note": "no queue ahead at placement (level empty) \u2014 immediate"
+   },
+   "scored": true,
+   "error_s": -300.0
   },
   {
    "market_id": "1144471",
@@ -969,9 +1474,16 @@
    "entry": 0.947,
    "opened_ms": 1796548464823,
    "open": false,
-   "token": null,
-   "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "token": "69471008782374192790909758203453762302247599306255707151301915677252063291760",
+   "token_source_meta": "universe-2026-12-05.json",
+   "placement_proxy_ms": 1796548164823,
+   "sim": {
+    "queue_ahead_at_placement": 0.0,
+    "filled_ms": 1796548164823,
+    "note": "no queue ahead at placement (level empty) \u2014 immediate"
+   },
+   "scored": true,
+   "error_s": -300.0
   },
   {
    "market_id": "703257",
@@ -981,9 +1493,16 @@
    "entry": 0.989,
    "opened_ms": 1796555442613,
    "open": false,
-   "token": null,
-   "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "token": "7305630249804085635496399869905769372294302716159034447326228509068694952392",
+   "token_source_meta": "universe-2026-12-05.json",
+   "placement_proxy_ms": 1796555142613,
+   "sim": {
+    "queue_ahead_at_placement": 0.0,
+    "filled_ms": 1796555142613,
+    "note": "no queue ahead at placement (level empty) \u2014 immediate"
+   },
+   "scored": true,
+   "error_s": -300.0
   },
   {
    "market_id": "1144471",
@@ -993,9 +1512,16 @@
    "entry": 0.05,
    "opened_ms": 1796560378069,
    "open": false,
-   "token": null,
-   "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "token": "112007327373263623178671509828927834172092799802464528122988153704237637965568",
+   "token_source_meta": "universe-2026-12-05.json",
+   "placement_proxy_ms": 1796560078069,
+   "sim": {
+    "queue_ahead_at_placement": 256.2,
+    "filled_ms": 1796562033565,
+    "print_size_at_price": 256.2
+   },
+   "scored": true,
+   "error_s": 1655.5
   },
   {
    "market_id": "3215007",
@@ -1005,9 +1531,16 @@
    "entry": 0.018,
    "opened_ms": 1796561529762,
    "open": false,
-   "token": null,
-   "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "token": "42865728742506860386768556888821101266630139112044622335353850919229585308601",
+   "token_source_meta": "universe-2026-12-05.json",
+   "placement_proxy_ms": 1796561229762,
+   "sim": {
+    "queue_ahead_at_placement": 1494.99,
+    "filled_ms": 1796562434496,
+    "print_size_at_price": 8071.011112
+   },
+   "scored": true,
+   "error_s": 904.7
   },
   {
    "market_id": "1144471",
@@ -1017,9 +1550,16 @@
    "entry": 0.057,
    "opened_ms": 1796562035268,
    "open": false,
-   "token": null,
-   "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "token": "112007327373263623178671509828927834172092799802464528122988153704237637965568",
+   "token_source_meta": "universe-2026-12-05.json",
+   "placement_proxy_ms": 1796561735268,
+   "sim": {
+    "queue_ahead_at_placement": 0.0,
+    "filled_ms": 1796561735268,
+    "note": "no queue ahead at placement (level empty) \u2014 immediate"
+   },
+   "scored": true,
+   "error_s": -300.0
   },
   {
    "market_id": "3215007",
@@ -1029,9 +1569,16 @@
    "entry": 0.985,
    "opened_ms": 1796609181187,
    "open": false,
-   "token": null,
-   "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "token": "8077351031134730167836761678618167504307708651130165095377248922919635337796",
+   "token_source_meta": "universe-2026-12-06.json",
+   "placement_proxy_ms": 1796608881187,
+   "sim": {
+    "queue_ahead_at_placement": 2816.26,
+    "filled_ms": 1796611337161,
+    "print_size_at_price": 2816.26
+   },
+   "scored": true,
+   "error_s": 2156.0
   },
   {
    "market_id": "3215008",
@@ -1041,9 +1588,16 @@
    "entry": 0.971,
    "opened_ms": 1796609197981,
    "open": false,
-   "token": null,
-   "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "token": "111662129652828266889360374468657435151479595863413519836161861837506140152890",
+   "token_source_meta": "universe-2026-12-06.json",
+   "placement_proxy_ms": 1796608897981,
+   "sim": {
+    "queue_ahead_at_placement": 303.13,
+    "filled_ms": 1796611337143,
+    "print_size_at_price": 303.13
+   },
+   "scored": true,
+   "error_s": 2139.2
   },
   {
    "market_id": "703257",
@@ -1071,9 +1625,16 @@
    "entry": 0.114,
    "opened_ms": 1796631027859,
    "open": false,
-   "token": null,
-   "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "token": "89545122959011212920997741675079804936499221450180070282016623810377956112511",
+   "token_source_meta": "universe-2026-12-06.json",
+   "placement_proxy_ms": 1796630727859,
+   "sim": {
+    "queue_ahead_at_placement": 2111.47,
+    "filled_ms": 1796631631961,
+    "print_size_at_price": 2111.47
+   },
+   "scored": true,
+   "error_s": 604.1
   },
   {
    "market_id": "682705",
@@ -1083,9 +1644,16 @@
    "entry": 0.057,
    "opened_ms": 1796631119611,
    "open": false,
-   "token": null,
+   "token": "20006732765674855733524007935991362439352594042415161039767275461950712817548",
+   "token_source_meta": "universe-2026-12-06.json",
+   "placement_proxy_ms": 1796630819611,
+   "sim": {
+    "queue_ahead_at_placement": 642.51,
+    "filled_ms": null,
+    "note": "queue never cleared within horizon"
+   },
    "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "reason": "simulator never called the fill"
   },
   {
    "market_id": "682705",
@@ -1095,9 +1663,16 @@
    "entry": 0.059,
    "opened_ms": 1796631524907,
    "open": false,
-   "token": null,
-   "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "token": "20006732765674855733524007935991362439352594042415161039767275461950712817548",
+   "token_source_meta": "universe-2026-12-06.json",
+   "placement_proxy_ms": 1796631224907,
+   "sim": {
+    "queue_ahead_at_placement": 1658.09,
+    "filled_ms": 1796631312957,
+    "print_size_at_price": 5537.5285
+   },
+   "scored": true,
+   "error_s": -211.9
   },
   {
    "market_id": "682705",
@@ -1107,9 +1682,16 @@
    "entry": 0.06,
    "opened_ms": 1796632020862,
    "open": false,
-   "token": null,
-   "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "token": "20006732765674855733524007935991362439352594042415161039767275461950712817548",
+   "token_source_meta": "universe-2026-12-06.json",
+   "placement_proxy_ms": 1796631720862,
+   "sim": {
+    "queue_ahead_at_placement": 430.45,
+    "filled_ms": 1796632017395,
+    "print_size_at_price": 430.45
+   },
+   "scored": true,
+   "error_s": -3.5
   },
   {
    "market_id": "3215008",
@@ -1119,9 +1701,16 @@
    "entry": 0.97,
    "opened_ms": 1796632197612,
    "open": false,
-   "token": null,
-   "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "token": "111662129652828266889360374468657435151479595863413519836161861837506140152890",
+   "token_source_meta": "universe-2026-12-06.json",
+   "placement_proxy_ms": 1796631897612,
+   "sim": {
+    "queue_ahead_at_placement": 5900.0,
+    "filled_ms": 1796635993070,
+    "print_size_at_price": 5900.0
+   },
+   "scored": true,
+   "error_s": 3795.5
   },
   {
    "market_id": "3215008",
@@ -1131,9 +1720,16 @@
    "entry": 0.972,
    "opened_ms": 1796632300479,
    "open": false,
-   "token": null,
-   "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "token": "111662129652828266889360374468657435151479595863413519836161861837506140152890",
+   "token_source_meta": "universe-2026-12-06.json",
+   "placement_proxy_ms": 1796632000479,
+   "sim": {
+    "queue_ahead_at_placement": 105.06,
+    "filled_ms": 1796632418837,
+    "print_size_at_price": 384.424535
+   },
+   "scored": true,
+   "error_s": 118.4
   },
   {
    "market_id": "682705",
@@ -1143,9 +1739,16 @@
    "entry": 0.938,
    "opened_ms": 1796632636445,
    "open": false,
-   "token": null,
-   "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "token": "54533569528927082430133047556849600511985191158927477533124630301934489498530",
+   "token_source_meta": "universe-2026-12-06.json",
+   "placement_proxy_ms": 1796632336445,
+   "sim": {
+    "queue_ahead_at_placement": 49.0,
+    "filled_ms": 1796632402426,
+    "print_size_at_price": 52.484
+   },
+   "scored": true,
+   "error_s": -234.0
   },
   {
    "market_id": "3215008",
@@ -1155,9 +1758,16 @@
    "entry": 0.03,
    "opened_ms": 1796632950128,
    "open": false,
-   "token": null,
-   "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "token": "94483965432909797688470702512207472940215538148754820061518518664128018848687",
+   "token_source_meta": "universe-2026-12-06.json",
+   "placement_proxy_ms": 1796632650128,
+   "sim": {
+    "queue_ahead_at_placement": 5677.0,
+    "filled_ms": 1796632735034,
+    "print_size_at_price": 5677.0
+   },
+   "scored": true,
+   "error_s": -215.1
   },
   {
    "market_id": "3215008",
@@ -1167,9 +1777,16 @@
    "entry": 0.971,
    "opened_ms": 1796633051855,
    "open": false,
-   "token": null,
-   "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "token": "111662129652828266889360374468657435151479595863413519836161861837506140152890",
+   "token_source_meta": "universe-2026-12-06.json",
+   "placement_proxy_ms": 1796632751855,
+   "sim": {
+    "queue_ahead_at_placement": 0.0,
+    "filled_ms": 1796632751855,
+    "note": "no queue ahead at placement (level empty) \u2014 immediate"
+   },
+   "scored": true,
+   "error_s": -300.0
   },
   {
    "market_id": "3215008",
@@ -1178,8 +1795,9 @@
    "short": true,
    "entry": 0.029,
    "opened_ms": 1796633331409,
-   "open": true,
+   "open": false,
    "token": "94483965432909797688470702512207472940215538148754820061518518664128018848687",
+   "token_source_meta": "universe-2026-12-06.json",
    "placement_proxy_ms": 1796633031409,
    "sim": {
     "queue_ahead_at_placement": 1594.99,
@@ -1197,9 +1815,16 @@
    "entry": 0.017,
    "opened_ms": 1796637558197,
    "open": false,
-   "token": null,
+   "token": "42865728742506860386768556888821101266630139112044622335353850919229585308601",
+   "token_source_meta": "universe-2026-12-06.json",
+   "placement_proxy_ms": 1796637258197,
+   "sim": {
+    "queue_ahead_at_placement": 106162.92,
+    "filled_ms": null,
+    "note": "queue never cleared within horizon"
+   },
    "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "reason": "simulator never called the fill"
   },
   {
    "market_id": "3215007",
@@ -1208,8 +1833,9 @@
    "short": false,
    "entry": 0.016,
    "opened_ms": 1796639650626,
-   "open": true,
+   "open": false,
    "token": "42865728742506860386768556888821101266630139112044622335353850919229585308601",
+   "token_source_meta": "universe-2026-12-06.json",
    "placement_proxy_ms": 1796639350626,
    "sim": {
     "queue_ahead_at_placement": 8998.51,
@@ -1227,9 +1853,16 @@
    "entry": 0.96,
    "opened_ms": 1796648832682,
    "open": false,
-   "token": null,
-   "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "token": "69471008782374192790909758203453762302247599306255707151301915677252063291760",
+   "token_source_meta": "universe-2026-12-06.json",
+   "placement_proxy_ms": 1796648532682,
+   "sim": {
+    "queue_ahead_at_placement": 120.34,
+    "filled_ms": 1796648832289,
+    "print_size_at_price": 120.34
+   },
+   "scored": true,
+   "error_s": -0.4
   },
   {
    "market_id": "682705",
@@ -1239,9 +1872,16 @@
    "entry": 0.07,
    "opened_ms": 1796650198763,
    "open": false,
-   "token": null,
-   "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "token": "20006732765674855733524007935991362439352594042415161039767275461950712817548",
+   "token_source_meta": "universe-2026-12-06.json",
+   "placement_proxy_ms": 1796649898763,
+   "sim": {
+    "queue_ahead_at_placement": 0.0,
+    "filled_ms": 1796649898763,
+    "note": "no queue ahead at placement (level empty) \u2014 immediate"
+   },
+   "scored": true,
+   "error_s": -300.0
   },
   {
    "market_id": "701503",
@@ -1251,9 +1891,242 @@
    "entry": 0.226,
    "opened_ms": 1796650693923,
    "open": false,
-   "token": null,
+   "token": "19830138103155427354579425893303398904208550475895360582465715721785944321950",
+   "token_source_meta": "universe-2026-12-06.json",
+   "placement_proxy_ms": 1796650393923,
+   "sim": {
+    "queue_ahead_at_placement": 116.0,
+    "filled_ms": 1796650825591,
+    "print_size_at_price": 116.0
+   },
+   "scored": true,
+   "error_s": 131.7
+  },
+  {
+   "market_id": "1144471",
+   "question": "Will Satoshi move any Bitcoin in 2026?",
+   "token_side": "YES",
+   "short": true,
+   "entry": 0.044,
+   "opened_ms": 1796652220810,
+   "open": false,
+   "token": "112007327373263623178671509828927834172092799802464528122988153704237637965568",
+   "token_source_meta": "universe-2026-12-06.json",
+   "placement_proxy_ms": 1796651920810,
+   "sim": {
+    "queue_ahead_at_placement": 30.0,
+    "filled_ms": 1796652219695,
+    "print_size_at_price": 100.37
+   },
+   "scored": true,
+   "error_s": -1.1
+  },
+  {
+   "market_id": "3215007",
+   "question": "Will there be no change in Fed interest rates after the December 2026 meeting?",
+   "token_side": "YES",
+   "short": true,
+   "entry": 0.017,
+   "opened_ms": 1796657017999,
+   "open": false,
+   "token": "42865728742506860386768556888821101266630139112044622335353850919229585308601",
+   "token_source_meta": "universe-2026-12-07.json",
+   "placement_proxy_ms": 1796656717999,
+   "sim": {
+    "queue_ahead_at_placement": 103648.72,
+    "filled_ms": null,
+    "note": "queue never cleared within horizon"
+   },
    "scored": false,
-   "reason": "fill predates predbook coverage (or token not in recorded top-20 scope)"
+   "reason": "simulator never called the fill"
+  },
+  {
+   "market_id": "3215007",
+   "question": "Will there be no change in Fed interest rates after the December 2026 meeting?",
+   "token_side": "YES",
+   "short": true,
+   "entry": 0.017,
+   "opened_ms": 1796657118591,
+   "open": false,
+   "token": "42865728742506860386768556888821101266630139112044622335353850919229585308601",
+   "token_source_meta": "universe-2026-12-07.json",
+   "placement_proxy_ms": 1796656818591,
+   "sim": {
+    "queue_ahead_at_placement": 103648.72,
+    "filled_ms": null,
+    "note": "queue never cleared within horizon"
+   },
+   "scored": false,
+   "reason": "simulator never called the fill"
+  },
+  {
+   "market_id": "3215007",
+   "question": "Will there be no change in Fed interest rates after the December 2026 meeting?",
+   "token_side": "YES",
+   "short": false,
+   "entry": 0.016,
+   "opened_ms": 1796657768861,
+   "open": false,
+   "token": "42865728742506860386768556888821101266630139112044622335353850919229585308601",
+   "token_source_meta": "universe-2026-12-07.json",
+   "placement_proxy_ms": 1796657468861,
+   "sim": {
+    "queue_ahead_at_placement": 3756.18,
+    "filled_ms": 1796658018447,
+    "print_size_at_price": 4975.17
+   },
+   "scored": true,
+   "error_s": 249.6
+  },
+  {
+   "market_id": "3215008",
+   "question": "Will the Fed increase interest rates by 25 bps after the December 2026 meeting?",
+   "token_side": "YES",
+   "short": false,
+   "entry": 0.972,
+   "opened_ms": 1796657794962,
+   "open": false,
+   "token": "111662129652828266889360374468657435151479595863413519836161861837506140152890",
+   "token_source_meta": "universe-2026-12-07.json",
+   "placement_proxy_ms": 1796657494962,
+   "sim": {
+    "queue_ahead_at_placement": 0.0,
+    "filled_ms": 1796657494962,
+    "note": "no queue ahead at placement (level empty) \u2014 immediate"
+   },
+   "scored": true,
+   "error_s": -300.0
+  },
+  {
+   "market_id": "3215008",
+   "question": "Will the Fed increase interest rates by 25 bps after the December 2026 meeting?",
+   "token_side": "YES",
+   "short": false,
+   "entry": 0.972,
+   "opened_ms": 1796657818645,
+   "open": false,
+   "token": "111662129652828266889360374468657435151479595863413519836161861837506140152890",
+   "token_source_meta": "universe-2026-12-07.json",
+   "placement_proxy_ms": 1796657518645,
+   "sim": {
+    "queue_ahead_at_placement": 0.0,
+    "filled_ms": 1796657518645,
+    "note": "no queue ahead at placement (level empty) \u2014 immediate"
+   },
+   "scored": true,
+   "error_s": -300.0
+  },
+  {
+   "market_id": "3215007",
+   "question": "Will there be no change in Fed interest rates after the December 2026 meeting?",
+   "token_side": "YES",
+   "short": false,
+   "entry": 0.016,
+   "opened_ms": 1796657843630,
+   "open": false,
+   "token": "42865728742506860386768556888821101266630139112044622335353850919229585308601",
+   "token_source_meta": "universe-2026-12-07.json",
+   "placement_proxy_ms": 1796657543630,
+   "sim": {
+    "queue_ahead_at_placement": 3756.18,
+    "filled_ms": 1796658018447,
+    "print_size_at_price": 4975.17
+   },
+   "scored": true,
+   "error_s": 174.8
+  },
+  {
+   "market_id": "3215007",
+   "question": "Will there be no change in Fed interest rates after the December 2026 meeting?",
+   "token_side": "YES",
+   "short": false,
+   "entry": 0.016,
+   "opened_ms": 1796657872469,
+   "open": false,
+   "token": "42865728742506860386768556888821101266630139112044622335353850919229585308601",
+   "token_source_meta": "universe-2026-12-07.json",
+   "placement_proxy_ms": 1796657572469,
+   "sim": {
+    "queue_ahead_at_placement": 3776.17,
+    "filled_ms": 1796658018447,
+    "print_size_at_price": 4975.17
+   },
+   "scored": true,
+   "error_s": 146.0
+  },
+  {
+   "market_id": "682705",
+   "question": "Will Benjamin Netanyahu be the next Prime Minister of Israel?",
+   "token_side": "YES",
+   "short": true,
+   "entry": 0.071,
+   "opened_ms": 1796658623157,
+   "open": true,
+   "token": "20006732765674855733524007935991362439352594042415161039767275461950712817548",
+   "placement_proxy_ms": 1796658323157,
+   "sim": {
+    "queue_ahead_at_placement": 779.06,
+    "filled_ms": 1796661202593,
+    "print_size_at_price": 915.6291550000001
+   },
+   "scored": true,
+   "error_s": 2579.4
+  },
+  {
+   "market_id": "3215007",
+   "question": "Will there be no change in Fed interest rates after the December 2026 meeting?",
+   "token_side": "YES",
+   "short": true,
+   "entry": 0.016,
+   "opened_ms": 1796659888793,
+   "open": false,
+   "token": "42865728742506860386768556888821101266630139112044622335353850919229585308601",
+   "token_source_meta": "universe-2026-12-07.json",
+   "placement_proxy_ms": 1796659588793,
+   "sim": {
+    "queue_ahead_at_placement": 4125.29,
+    "filled_ms": 1796660339571,
+    "print_size_at_price": 4125.29
+   },
+   "scored": true,
+   "error_s": 450.8
+  },
+  {
+   "market_id": "3215007",
+   "question": "Will there be no change in Fed interest rates after the December 2026 meeting?",
+   "token_side": "YES",
+   "short": false,
+   "entry": 0.015,
+   "opened_ms": 1796660242137,
+   "open": false,
+   "token": "42865728742506860386768556888821101266630139112044622335353850919229585308601",
+   "token_source_meta": "universe-2026-12-07.json",
+   "placement_proxy_ms": 1796659942137,
+   "sim": {
+    "queue_ahead_at_placement": 3114.7,
+    "filled_ms": 1796660292404,
+    "print_size_at_price": 3114.7
+   },
+   "scored": true,
+   "error_s": 50.3
+  },
+  {
+   "market_id": "3215007",
+   "question": "Will there be no change in Fed interest rates after the December 2026 meeting?",
+   "token_side": "NO",
+   "short": true,
+   "entry": 0.985,
+   "opened_ms": 1796660260428,
+   "open": true,
+   "token": "8077351031134730167836761678618167504307708651130165095377248922919635337796",
+   "placement_proxy_ms": 1796659960428,
+   "sim": {
+    "queue_ahead_at_placement": 3114.7,
+    "filled_ms": 1796660363081,
+    "print_size_at_price": 3114.7
+   },
+   "scored": true,
+   "error_s": 102.7
   }
  ]
 }
