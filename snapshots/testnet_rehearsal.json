@@ -1,0 +1,108 @@
+{
+ "artefact": "testnet_rehearsal",
+ "hypothesis": "H-881",
+ "item": "Existence List #23 step 3 \u2014 testnet rehearsal, execution path end-to-end without an account",
+ "generated_ms": 1796641431454,
+ "legs": {
+  "1_public_surface_probe": {
+   "result": "PASS",
+   "surfaces": {
+    "hyperliquid_testnet": {
+     "state": "REACHABLE",
+     "round_trip_ms": 803,
+     "mids_returned": 3538,
+     "btc_mid": "48517.5"
+    },
+    "hyperliquid_mainnet_public": {
+     "state": "REACHABLE",
+     "round_trip_ms": 276,
+     "mids_returned": 1436,
+     "btc_mid": "47526.5"
+    }
+   },
+   "note": "Public unauthenticated reads only; nothing signed, nothing sent."
+  },
+  "2_twin_cycle": {
+   "result": "PASS",
+   "returncode": 0,
+   "stdout_tail": "{\"mode\": \"follow\", \"tick\": 955, \"pricing\": \"TESTNET\", \"adopted\": [], \"mirror_closed\": [], \"watermark_opened_ms\": 1796640897402}\n",
+   "stderr_tail": "",
+   "twin_ledger_lines_before": 3401,
+   "twin_ledger_lines_after": 3401,
+   "twin_tick_before": 954,
+   "twin_tick_after": 955
+  },
+  "3_staged_order_cycle": {
+   "result": "PASS",
+   "staged": 3,
+   "cancelled": 1,
+   "events": [
+    {
+     "ts_ms": 1796641431446,
+     "event": "staged",
+     "staged_id": "LB-1796641431446",
+     "symbol": "ADAUSDT",
+     "side": "buy",
+     "usd": 15.0
+    },
+    {
+     "ts_ms": 1796641431446,
+     "event": "staged",
+     "staged_id": "LB-1796641431446",
+     "symbol": "ATOMUSDT",
+     "side": "buy",
+     "usd": 15.0
+    },
+    {
+     "ts_ms": 1796641431446,
+     "event": "staged",
+     "staged_id": "LB-1796641431446",
+     "symbol": "LINKUSDT",
+     "side": "buy",
+     "usd": 15.0
+    },
+    {
+     "ts_ms": 1796641431446,
+     "event": "cancelled",
+     "staged_id": "LB-1796641431446"
+    },
+    {
+     "ts_ms": 1796641431446,
+     "event": "fill_check",
+     "staged_id": "LB-1796641431446",
+     "fill_state": "UNFILLED \u2014 no venue or twin fill record exists for a staged dark-bridge order; never invented"
+    },
+    {
+     "ts_ms": 1796641431446,
+     "event": "fill_check",
+     "staged_id": "LB-1796641431446",
+     "fill_state": "UNFILLED \u2014 no venue or twin fill record exists for a staged dark-bridge order; never invented"
+    }
+   ],
+   "send_attempt": "REFUSED (BridgeDark): BRIDGE DARK \u2014 send refused; unmet: a_vault_trading_only_keys, b_pilot_kill_criteria_on_file, c_owner_start_word, transport_present"
+  },
+  "4_reconciliation": {
+   "result": "DIFFERENCE",
+   "tolerance_usd": 0.005,
+   "staged_bridge_vs_rehearsal": [
+    3,
+    3
+   ],
+   "cancelled_bridge_vs_rehearsal": [
+    0,
+    1
+   ],
+   "twin_pair_closed_rows_seen": 315,
+   "differences": [
+    "cancelled count: bridge 0 vs rehearsal 1"
+   ]
+  }
+ },
+ "parked_leg": {
+  "leg": "on-venue testnet ORDER PLACEMENT (a real order transmitted to Hyperliquid testnet)",
+  "state": "PARKED",
+  "reason": "Requires a Hyperliquid testnet wallet with keys and faucet funds. No such wallet exists on this box, the bridge holds no keys by construction (H-882), and the owner opens venue accounts himself.",
+  "re_entry": "An owner-created Hyperliquid testnet wallet whose trading-only key reaches the vault; a follow-up act then transmits the first testnet order and completes this leg."
+ },
+ "note": "No order was transmitted to any venue in this rehearsal. Every fill state printed is the state the records actually carry."
+}
