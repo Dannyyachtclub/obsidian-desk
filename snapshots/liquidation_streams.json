@@ -1,0 +1,60 @@
+{
+ "recorder": "liq_streams_recorder.py (H-889)",
+ "updated_ms": 1796660009940,
+ "started_ms": 1796646177843,
+ "venues": {
+  "okx": {
+   "status": "BANKING (existing, H-869 datalib_recorder, untouched)",
+   "file": "tape/datalib/okx_liq.jsonl",
+   "rows": 10939,
+   "symbols": [
+    "BTC-USDT",
+    "ETH-USDT",
+    "SOL-USDT"
+   ],
+   "source": "OKX public liquidation-orders REST, 60s poll"
+  },
+  "bybit_normalised": {
+   "status": "BANKING",
+   "file": "tape/datalib/bybit_liq.jsonl",
+   "rows": 1706,
+   "symbols": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "SOLUSDT"
+   ],
+   "source": "Bybit v5 public websocket allLiquidation",
+   "connected": true,
+   "subscribe_ack": true,
+   "events_this_process": 1706,
+   "last_event_ms": 1796659953646,
+   "last_ping_ms": 1796659999606,
+   "reconnects": 0
+  },
+  "bybit_existing_all_symbols": {
+   "status": "BANKING (existing, obsidian-recorder, untouched)",
+   "file": "tape/liq-YYYY-MM-DD.jsonl",
+   "rows_today": 7896,
+   "note": "all symbols in symbols.json; overlaps the normalised majors tape by design (named, not hidden)"
+  },
+  "gate": {
+   "status": "PARKED",
+   "file": null,
+   "rows": 0,
+   "symbols": [
+    "BTC_USDT",
+    "ETH_USDT",
+    "SOL_USDT"
+   ],
+   "source": "Gate futures liquidated_orders REST + futures.liquidates websocket \u2014 BOTH require authentication (probed 2026-12-07)",
+   "probe": {
+    "ts_ms": 1796646178916,
+    "rest_status": 400,
+    "body": "{\"label\":\"MISSING_REQUIRED_HEADER\",\"message\":\"Missing required header: Timestamp\"}\n",
+    "verdict": "PARKED \u2014 signed auth required (MISSING_REQUIRED_HEADER); websocket futures.liquidates also returned error code 4 authentication required at registration probe"
+   },
+   "re_entry": "Gate serves liquidations on a genuinely public unauthenticated stream/REST, or the owner opens a Gate account himself (venue accounts are the owner's, never the loop's)"
+  }
+ },
+ "reopens": "LIQ2 family cross-venue cascades (H-176 parked-accruing)"
+}
