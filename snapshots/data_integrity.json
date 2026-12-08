@@ -1,5 +1,5 @@
 {
- "updated_ms": 1796714412037,
+ "updated_ms": 1796714712117,
  "hypothesis": "H-194",
  "sources": {
   "bybit": {
@@ -21,28 +21,38 @@
  "consecutive_needed": 2,
  "worst": [
   {
-   "symbol": "ERAUSDT",
-   "disagreement_pct": 0.3899,
+   "symbol": "SAHARAUSDT",
+   "disagreement_pct": 0.3454,
    "prices": {
-    "bybit": 0.04882,
+    "bybit": 0.003757,
+    "gate": 0.00377,
+    "okx": 0.003757
+   }
+  },
+  {
+   "symbol": "ERAUSDT",
+   "disagreement_pct": 0.308,
+   "prices": {
+    "bybit": 0.04878,
     "gate": 0.04863
    }
   },
   {
-   "symbol": "BCHUSDT",
-   "disagreement_pct": 0.3711,
+   "symbol": "COSTUSDT",
+   "disagreement_pct": 0.3066,
    "prices": {
-    "bybit": 186.07,
-    "gate": 186.29,
-    "okx": 185.6
+    "bybit": 1091.79,
+    "gate": 1094.27,
+    "okx": 1090.92
    }
   },
   {
-   "symbol": "CFGUSDT",
-   "disagreement_pct": 0.3476,
+   "symbol": "JUPUSDT",
+   "disagreement_pct": 0.3011,
    "prices": {
-    "bybit": 0.04595,
-    "gate": 0.04611
+    "bybit": 0.1996,
+    "gate": 0.199,
+    "okx": 0.1995
    }
   },
   {
@@ -51,20 +61,21 @@
    "prices": {
     "bybit": 20.68,
     "gate": 20.62,
-    "okx": 20.65
-   }
-  },
-  {
-   "symbol": "COSTUSDT",
-   "disagreement_pct": 0.2791,
-   "prices": {
-    "bybit": 1091.44,
-    "gate": 1094.27,
-    "okx": 1091.22
+    "okx": 20.66
    }
   }
  ],
- "flagged": [],
- "flag_on": false,
+ "flagged": [
+  {
+   "symbol": "ERAUSDT",
+   "disagreement_pct": 0.308,
+   "prices": {
+    "bybit": 0.04878,
+    "gate": 0.04863
+   },
+   "consecutive_checks": 2
+  }
+ ],
+ "flag_on": true,
  "note": "Every 5 minutes the same three public ticker pulls the engine's fallback chain makes (Bybit, OKX, Gate), parsed the engine's way, compared symbol by symbol: disagreement = (highest - lowest) / midpoint. A symbol flags after 2 consecutive checks above 0.30% apart. The pulls are near-simultaneous, not tick-matched, so small gaps are ordinary noise. A source that fails to answer is named as missing in sources; a check with fewer than 2 sources cannot raise the flag."
 }
