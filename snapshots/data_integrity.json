@@ -1,5 +1,5 @@
 {
- "updated_ms": 1796741734891,
+ "updated_ms": 1796742034914,
  "hypothesis": "H-194",
  "sources": {
   "bybit": {
@@ -21,68 +21,50 @@
  "consecutive_needed": 2,
  "worst": [
   {
-   "symbol": "HYPERUSDT",
-   "disagreement_pct": 1.1888,
-   "prices": {
-    "bybit": 0.03261,
-    "gate": 0.033
-   }
-  },
-  {
-   "symbol": "ERAUSDT",
-   "disagreement_pct": 0.3082,
-   "prices": {
-    "bybit": 0.04874,
-    "gate": 0.04859
-   }
-  },
-  {
    "symbol": "SAHARAUSDT",
-   "disagreement_pct": 0.2921,
+   "disagreement_pct": 0.4799,
    "prices": {
-    "bybit": 0.003771,
+    "bybit": 0.003746,
     "gate": 0.00376,
-    "okx": 0.00377
-   }
-  },
-  {
-   "symbol": "BCHUSDT",
-   "disagreement_pct": 0.2802,
-   "prices": {
-    "bybit": 185.68,
-    "gate": 185.82,
-    "okx": 185.3
+    "okx": 0.003742
    }
   },
   {
    "symbol": "WAXPUSDT",
-   "disagreement_pct": 0.2753,
+   "disagreement_pct": 0.449,
    "prices": {
-    "bybit": 0.00291,
+    "bybit": 0.002889,
     "gate": 0.002902
+   }
+  },
+  {
+   "symbol": "UNIUSDT",
+   "disagreement_pct": 0.3343,
+   "prices": {
+    "bybit": 3.893,
+    "gate": 3.895,
+    "okx": 3.882
+   }
+  },
+  {
+   "symbol": "ADAUSDT",
+   "disagreement_pct": 0.3115,
+   "prices": {
+    "bybit": 0.1285,
+    "gate": 0.1286,
+    "okx": 0.1282
+   }
+  },
+  {
+   "symbol": "EQTUSDT",
+   "disagreement_pct": 0.2972,
+   "prices": {
+    "bybit": 50.4,
+    "gate": 50.55
    }
   }
  ],
- "flagged": [
-  {
-   "symbol": "HYPERUSDT",
-   "disagreement_pct": 1.1888,
-   "prices": {
-    "bybit": 0.03261,
-    "gate": 0.033
-   },
-   "consecutive_checks": 4
-  },
-  {
-   "symbol": "ERAUSDT",
-   "disagreement_pct": 0.3082,
-   "prices": {
-    "bybit": 0.04874,
-    "gate": 0.04859
-   },
-   "consecutive_checks": 2
-  }
- ],
- "flag_on": true,
+ "flagged": [],
+ "flag_on": false,
  "note": "Every 5 minutes the same three public ticker pulls the engine's fallback chain makes (Bybit, OKX, Gate), parsed the engine's way, compared symbol by symbol: disagreement = (highest - lowest) / midpoint. A symbol flags after 2 consecutive checks above 0.30% apart. The pulls are near-simultaneous, not tick-matched, so small gaps are ordinary noise. A source that fails to answer is named as missing in sources; a check with fewer than 2 sources cannot raise the flag."
 }
