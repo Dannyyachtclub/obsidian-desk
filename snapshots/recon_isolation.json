@@ -1,8 +1,31 @@
 {
  "artefact": "recon_isolation",
- "cases_this_cycle": [],
- "cases_total": 33,
- "generated_ms": 1796695202400,
+ "cases_this_cycle": [
+  {
+   "case_key": "sweep|1796623801949|PRL-ALL",
+   "cased_ms": 1796696101501,
+   "check": "sweep.ledger-vs-history",
+   "detail": "history delta -7.3738 vs ledger sum -4.3234 (residual -3.0504)",
+   "evidence": "trailing-24h ledger-vs-history walk with normalised book names (H-885)",
+   "hypothesis": "H-885",
+   "trades": [],
+   "verdict": "UNISOLABLE",
+   "wallet": "PRL-ALL"
+  },
+  {
+   "case_key": "sweep|1796623801949|PRL-SPORTS",
+   "cased_ms": 1796696101505,
+   "check": "sweep.ledger-vs-history",
+   "detail": "history delta -8.7659 vs ledger sum -5.7156 (residual -3.0503)",
+   "evidence": "trailing-24h ledger-vs-history walk with normalised book names (H-885)",
+   "hypothesis": "H-885",
+   "trades": [],
+   "verdict": "UNISOLABLE",
+   "wallet": "PRL-SPORTS"
+  }
+ ],
+ "cases_total": 35,
+ "generated_ms": 1796696101505,
  "hypothesis": "H-885",
  "known_cases": [
   {
@@ -25,31 +48,47 @@
    },
    {
     "book": "SLOWREFLEX",
-    "history_delta": 26.3764,
+    "history_delta": 22.9495,
     "ledger": null,
     "verdict": "LEDGER-MISSING"
+   },
+   {
+    "book": "PRL-ALL",
+    "history_delta": -7.3738,
+    "ledger_sum": -4.3234,
+    "residual": -3.0504,
+    "trades": [],
+    "verdict": "UNISOLABLE"
+   },
+   {
+    "book": "PRL-SPORTS",
+    "history_delta": -8.7659,
+    "ledger_sum": -5.7156,
+    "residual": -3.0503,
+    "trades": [],
+    "verdict": "UNISOLABLE"
    }
   ],
   "largest_residuals": [
    {
-    "book": "FUNDTERM",
-    "residual": 0.2047
+    "book": "PRL-ALL",
+    "residual": -3.0504
    },
    {
-    "book": "SQUEEZE1H",
-    "residual": 0.1938
+    "book": "PRL-SPORTS",
+    "residual": -3.0503
    },
    {
-    "book": "LIQ2",
-    "residual": -0.1862
-   },
-   {
-    "book": "ORACLEANTREV",
-    "residual": -0.1718
+    "book": "SLOW",
+    "residual": -0.3124
    },
    {
     "book": "ORACLEBTCFND",
-    "residual": -0.1268
+    "residual": -0.1728
+   },
+   {
+    "book": "BASISX-XPERP",
+    "residual": -0.1524
    }
   ],
   "mtm_excluded": [
@@ -61,8 +100,8 @@
   ],
   "status": "ok",
   "window": [
-   1796608800785,
-   1796695200785
+   1796609700470,
+   1796696100470
   ]
  },
  "verdict": "DIFFERENCES-CASED"
