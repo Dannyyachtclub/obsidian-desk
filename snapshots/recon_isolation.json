@@ -1,8 +1,20 @@
 {
  "artefact": "recon_isolation",
- "cases_this_cycle": [],
- "cases_total": 31,
- "generated_ms": 1796687101454,
+ "cases_this_cycle": [
+  {
+   "case_key": "sweep|1796623801949|PMK-POLITICS",
+   "cased_ms": 1796688001515,
+   "check": "sweep.ledger-vs-history",
+   "detail": "history delta 0.0 vs ledger sum -3.1448 (residual 3.1448)",
+   "evidence": "trailing-24h ledger-vs-history walk with normalised book names (H-885)",
+   "hypothesis": "H-885",
+   "trades": [],
+   "verdict": "UNISOLABLE",
+   "wallet": "PMK-POLITICS"
+  }
+ ],
+ "cases_total": 32,
+ "generated_ms": 1796688001515,
  "hypothesis": "H-885",
  "known_cases": [
   {
@@ -15,35 +27,43 @@
  "recon_generated_ms": 1796623801949,
  "rule": "every reconciliation difference is isolated to the exact trade (or named timing / missing record) the same night it appears; a clean night publishes CLEAN with zero isolations",
  "sweep": {
-  "books_walked": 336,
+  "books_walked": 337,
   "flagged": [
    {
     "book": "SLOWREFLEX",
     "history_delta": -26.4368,
     "ledger": null,
     "verdict": "LEDGER-MISSING"
+   },
+   {
+    "book": "PMK-POLITICS",
+    "history_delta": 0.0,
+    "ledger_sum": -3.1448,
+    "residual": 3.1448,
+    "trades": [],
+    "verdict": "UNISOLABLE"
    }
   ],
   "largest_residuals": [
    {
-    "book": "ANTI-BASISXWIDE",
-    "residual": -0.5881
+    "book": "PMK-POLITICS",
+    "residual": 3.1448
    },
    {
-    "book": "ANTI-WIDE-FLOOR45",
-    "residual": -0.5238
+    "book": "SLOW",
+    "residual": 0.4548
    },
    {
-    "book": "ANTI-WIDEFENCE50",
-    "residual": -0.4032
+    "book": "FUNDTERM",
+    "residual": -0.3238
    },
    {
-    "book": "WIDESMALL",
-    "residual": 0.2809
+    "book": "WGRID-F40-H24",
+    "residual": -0.1795
    },
    {
-    "book": "WIDESTAGED",
-    "residual": 0.2808
+    "book": "WGRID-F40-H12",
+    "residual": -0.1795
    }
   ],
   "mtm_excluded": [
@@ -55,8 +75,8 @@
   ],
   "status": "ok",
   "window": [
-   1796600700342,
-   1796687100342
+   1796601600312,
+   1796688000312
   ]
  },
  "verdict": "DIFFERENCES-CASED"
