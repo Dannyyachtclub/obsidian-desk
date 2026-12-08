@@ -1,5 +1,5 @@
 {
- "updated_ms": 1796716813817,
+ "updated_ms": 1796717114048,
  "hypothesis": "H-194",
  "sources": {
   "bybit": {
@@ -22,10 +22,19 @@
  "worst": [
   {
    "symbol": "ERAUSDT",
-   "disagreement_pct": 0.3485,
+   "disagreement_pct": 0.35,
    "prices": {
-    "bybit": 0.04887,
-    "gate": 0.0487
+    "bybit": 0.04866,
+    "gate": 0.04849
+   }
+  },
+  {
+   "symbol": "SAHARAUSDT",
+   "disagreement_pct": 0.3461,
+   "prices": {
+    "bybit": 0.003763,
+    "gate": 0.00375,
+    "okx": 0.003761
    }
   },
   {
@@ -37,34 +46,43 @@
    }
   },
   {
-   "symbol": "UVXYUSDT",
-   "disagreement_pct": 0.2892,
+   "symbol": "HYPERUSDT",
+   "disagreement_pct": 0.3072,
    "prices": {
-    "bybit": 20.78,
-    "gate": 20.72,
-    "okx": 20.75
+    "bybit": 0.0326,
+    "gate": 0.0325
    }
   },
   {
-   "symbol": "WIFUSDT",
-   "disagreement_pct": 0.2438,
+   "symbol": "CCUSDT",
+   "disagreement_pct": 0.2907,
    "prices": {
-    "bybit": 0.123,
-    "gate": 0.1232,
-    "okx": 0.1229
-   }
-  },
-  {
-   "symbol": "CRVUSDT",
-   "disagreement_pct": 0.2296,
-   "prices": {
-    "bybit": 0.1305,
-    "gate": 0.1308,
-    "okx": 0.1307
+    "bybit": 0.06886,
+    "gate": 0.0687,
+    "okx": 0.0689
    }
   }
  ],
- "flagged": [],
- "flag_on": false,
+ "flagged": [
+  {
+   "symbol": "ERAUSDT",
+   "disagreement_pct": 0.35,
+   "prices": {
+    "bybit": 0.04866,
+    "gate": 0.04849
+   },
+   "consecutive_checks": 2
+  },
+  {
+   "symbol": "EQTUSDT",
+   "disagreement_pct": 0.3372,
+   "prices": {
+    "bybit": 50.33,
+    "gate": 50.5
+   },
+   "consecutive_checks": 2
+  }
+ ],
+ "flag_on": true,
  "note": "Every 5 minutes the same three public ticker pulls the engine's fallback chain makes (Bybit, OKX, Gate), parsed the engine's way, compared symbol by symbol: disagreement = (highest - lowest) / midpoint. A symbol flags after 2 consecutive checks above 0.30% apart. The pulls are near-simultaneous, not tick-matched, so small gaps are ordinary noise. A source that fails to answer is named as missing in sources; a check with fewer than 2 sources cannot raise the flag."
 }
