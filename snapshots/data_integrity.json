@@ -1,5 +1,5 @@
 {
- "updated_ms": 1796750739108,
+ "updated_ms": 1796751041262,
  "hypothesis": "H-194",
  "sources": {
   "bybit": {
@@ -21,68 +21,51 @@
  "consecutive_needed": 2,
  "worst": [
   {
-   "symbol": "EQTUSDT",
-   "disagreement_pct": 0.456,
+   "symbol": "SPXUSDT",
+   "disagreement_pct": 0.3533,
    "prices": {
-    "bybit": 50.32,
-    "gate": 50.55
+    "bybit": 0.2543,
+    "gate": 0.2552,
+    "okx": 0.2543
    }
   },
   {
-   "symbol": "HYPERUSDT",
-   "disagreement_pct": 0.338,
+   "symbol": "XLFUSDT",
+   "disagreement_pct": 0.3041,
    "prices": {
-    "bybit": 0.03249,
-    "gate": 0.0326
+    "bybit": 55.81,
+    "gate": 55.98,
+    "okx": 55.944
    }
   },
   {
-   "symbol": "ERAUSDT",
-   "disagreement_pct": 0.3158,
+   "symbol": "CCUSDT",
+   "disagreement_pct": 0.2855,
    "prices": {
-    "bybit": 0.04757,
-    "gate": 0.04742
+    "bybit": 0.06665,
+    "gate": 0.06646,
+    "okx": 0.06664
    }
   },
   {
-   "symbol": "ADAUSDT",
-   "disagreement_pct": 0.3115,
+   "symbol": "VIRTUALUSDT",
+   "disagreement_pct": 0.2678,
    "prices": {
-    "bybit": 0.1286,
-    "gate": 0.1285,
-    "okx": 0.1282
+    "bybit": 0.261,
+    "gate": 0.2617,
+    "okx": 0.261
    }
   },
   {
-   "symbol": "UVXYUSDT",
-   "disagreement_pct": 0.2917,
+   "symbol": "CFGUSDT",
+   "disagreement_pct": 0.2541,
    "prices": {
-    "bybit": 20.6,
-    "gate": 20.54,
-    "okx": 20.58
+    "bybit": 0.04717,
+    "gate": 0.04729
    }
   }
  ],
- "flagged": [
-  {
-   "symbol": "EQTUSDT",
-   "disagreement_pct": 0.456,
-   "prices": {
-    "bybit": 50.32,
-    "gate": 50.55
-   },
-   "consecutive_checks": 3
-  },
-  {
-   "symbol": "HYPERUSDT",
-   "disagreement_pct": 0.338,
-   "prices": {
-    "bybit": 0.03249,
-    "gate": 0.0326
-   },
-   "consecutive_checks": 18
-  }
- ],
- "flag_on": true,
+ "flagged": [],
+ "flag_on": false,
  "note": "Every 5 minutes the same three public ticker pulls the engine's fallback chain makes (Bybit, OKX, Gate), parsed the engine's way, compared symbol by symbol: disagreement = (highest - lowest) / midpoint. A symbol flags after 2 consecutive checks above 0.30% apart. The pulls are near-simultaneous, not tick-matched, so small gaps are ordinary noise. A source that fails to answer is named as missing in sources; a check with fewer than 2 sources cannot raise the flag."
 }
