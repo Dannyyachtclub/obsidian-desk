@@ -1,5 +1,5 @@
 {
- "updated_ms": 1796736630396,
+ "updated_ms": 1796736932034,
  "hypothesis": "H-194",
  "sources": {
   "bybit": {
@@ -21,63 +21,50 @@
  "consecutive_needed": 2,
  "worst": [
   {
-   "symbol": "UVXYUSDT",
-   "disagreement_pct": 0.336,
+   "symbol": "SAHARAUSDT",
+   "disagreement_pct": 0.4253,
    "prices": {
-    "bybit": 20.87,
-    "gate": 20.8,
-    "okx": 20.83
+    "bybit": 0.003754,
+    "gate": 0.00377,
+    "okx": 0.003757
+   }
+  },
+  {
+   "symbol": "WAXPUSDT",
+   "disagreement_pct": 0.4105,
+   "prices": {
+    "bybit": 0.002917,
+    "gate": 0.002929
    }
   },
   {
    "symbol": "ATOMUSDT",
-   "disagreement_pct": 0.2928,
+   "disagreement_pct": 0.3906,
    "prices": {
-    "bybit": 1.023,
+    "bybit": 1.022,
     "gate": 1.026,
-    "okx": 1.023
+    "okx": 1.022
+   }
+  },
+  {
+   "symbol": "HYPERUSDT",
+   "disagreement_pct": 0.2757,
+   "prices": {
+    "bybit": 0.03269,
+    "gate": 0.0326
    }
   },
   {
    "symbol": "AEROUSDT",
-   "disagreement_pct": 0.2647,
+   "disagreement_pct": 0.266,
    "prices": {
-    "bybit": 0.3018,
-    "gate": 0.3026,
-    "okx": 0.302
-   }
-  },
-  {
-   "symbol": "JUPUSDT",
-   "disagreement_pct": 0.2504,
-   "prices": {
-    "bybit": 0.1998,
-    "gate": 0.1994,
-    "okx": 0.1999
-   }
-  },
-  {
-   "symbol": "WIFUSDT",
-   "disagreement_pct": 0.2434,
-   "prices": {
-    "bybit": 0.1232,
-    "gate": 0.1234,
-    "okx": 0.1231
+    "bybit": 0.3004,
+    "gate": 0.3012,
+    "okx": 0.3007
    }
   }
  ],
- "flagged": [
-  {
-   "symbol": "UVXYUSDT",
-   "disagreement_pct": 0.336,
-   "prices": {
-    "bybit": 20.87,
-    "gate": 20.8,
-    "okx": 20.83
-   },
-   "consecutive_checks": 2
-  }
- ],
- "flag_on": true,
+ "flagged": [],
+ "flag_on": false,
  "note": "Every 5 minutes the same three public ticker pulls the engine's fallback chain makes (Bybit, OKX, Gate), parsed the engine's way, compared symbol by symbol: disagreement = (highest - lowest) / midpoint. A symbol flags after 2 consecutive checks above 0.30% apart. The pulls are near-simultaneous, not tick-matched, so small gaps are ordinary noise. A source that fails to answer is named as missing in sources; a check with fewer than 2 sources cannot raise the flag."
 }
