@@ -1,19 +1,30 @@
 {
- "updated_ms": 1796695860432,
+ "updated_ms": 1796695985969,
  "hypothesis": "H-202",
  "registry_hash": "0fb7aa472527730e7ac09bc32cdbfff84ee1bf2202ee6de967d0c7d7c8dab1fb",
- "rule": "BASISX's identical rule, entries only below 30 bps \u2014 the gaps BASISX-WIDE refuses",
+ "rule": "BASISX's identical rule (same trigger, same exits, $15 a leg), entries only when the gap is under 30 bps \u2014 exactly the entries BASISX-WIDE turns away",
  "control": true,
- "prediction": "expected to bleed at roughly fee cost \u2014 it is the fence's placebo",
+ "prediction": "It is expected to bleed at roughly fee cost. It trades live as the CONTROL \u2014 the fence's placebo \u2014 so the fence itself can be measured, not just described.",
  "gate": {
-  "verdict": "void",
-  "reason": "VOID: an identity check failed (house n=5330 exp=1.5035; copy n=5330 exp=1.5035); nothing was read."
+  "verdict": "fail",
+  "pass": false,
+  "book_exp": -0.0094,
+  "book_n": 5124,
+  "book_net": -48.4184,
+  "book_wr": 0.2002,
+  "coin_exp": -0.0328,
+  "coin_n": 5124,
+  "mc_p": 1.0,
+  "letter_pass": true,
+  "gate4_blocked": false,
+  "fence_refusals": 6938,
+  "prediction_check": "PREDICTION HOLDS \u2014 the refused population bleeds as registered"
  },
- "deployed": false,
- "note": "The gate run voided on its identity check; no control was deployed \u2014 a control measured with a broken ruler is worse than no control (H-202).",
+ "deployed": true,
+ "deployed_as": "live shadow CONTROL (labelled; the RAW/COIN precedent \u2014 controls are exempt from the gate-pass deployment rule, H-202)",
  "live": {
-  "closes": 92,
-  "balance": "99.12022951484639050002192817",
-  "open_pairs": 0
- }
+  "closes": 0,
+  "balance": null
+ },
+ "note": "ANTI-WIDE (H-202): every great rule deserves its own placebo. WIDE's fence claims the money is in the fat gaps; this book trades only the refused thin ones, under the identical rule. If it bleeds, the fence is the edge. If it does not, the fence claim falls. Judged by the ordinary 90-close proof law, labelled a control everywhere it appears."
 }
