@@ -1,5 +1,5 @@
 {
- "updated_ms": 1796700603244,
+ "updated_ms": 1796700903633,
  "hypothesis": "H-194",
  "sources": {
   "bybit": {
@@ -21,70 +21,51 @@
  "consecutive_needed": 2,
  "worst": [
   {
-   "symbol": "AEROUSDT",
-   "disagreement_pct": 0.5835,
+   "symbol": "UVXYUSDT",
+   "disagreement_pct": 0.332,
    "prices": {
-    "bybit": 0.3093,
-    "gate": 0.3076,
-    "okx": 0.3094
+    "bybit": 21.12,
+    "gate": 21.05,
+    "okx": 21.11
+   }
+  },
+  {
+   "symbol": "SPXUSDT",
+   "disagreement_pct": 0.317,
+   "prices": {
+    "bybit": 0.252,
+    "gate": 0.2528,
+    "okx": 0.2521
    }
   },
   {
    "symbol": "SAHARAUSDT",
-   "disagreement_pct": 0.5405,
+   "disagreement_pct": 0.2699,
    "prices": {
     "bybit": 0.00371,
-    "gate": 0.00369,
-    "okx": 0.003707
+    "gate": 0.0037,
+    "okx": 0.003708
    }
   },
   {
-   "symbol": "ERAUSDT",
-   "disagreement_pct": 0.3961,
+   "symbol": "HYPERUSDT",
+   "disagreement_pct": 0.2528,
    "prices": {
-    "bybit": 0.05059,
-    "gate": 0.05039
+    "bybit": 0.03168,
+    "gate": 0.0316
    }
   },
   {
-   "symbol": "WAXPUSDT",
-   "disagreement_pct": 0.3492,
+   "symbol": "PENGUUSDT",
+   "disagreement_pct": 0.2361,
    "prices": {
-    "bybit": 0.002859,
-    "gate": 0.002869
-   }
-  },
-  {
-   "symbol": "ADAUSDT",
-   "disagreement_pct": 0.312,
-   "prices": {
-    "bybit": 0.1284,
-    "gate": 0.1283,
-    "okx": 0.128
+    "bybit": 0.003384,
+    "gate": 0.003392,
+    "okx": 0.003385
    }
   }
  ],
- "flagged": [
-  {
-   "symbol": "SAHARAUSDT",
-   "disagreement_pct": 0.5405,
-   "prices": {
-    "bybit": 0.00371,
-    "gate": 0.00369,
-    "okx": 0.003707
-   },
-   "consecutive_checks": 5
-  },
-  {
-   "symbol": "WAXPUSDT",
-   "disagreement_pct": 0.3492,
-   "prices": {
-    "bybit": 0.002859,
-    "gate": 0.002869
-   },
-   "consecutive_checks": 2
-  }
- ],
- "flag_on": true,
+ "flagged": [],
+ "flag_on": false,
  "note": "Every 5 minutes the same three public ticker pulls the engine's fallback chain makes (Bybit, OKX, Gate), parsed the engine's way, compared symbol by symbol: disagreement = (highest - lowest) / midpoint. A symbol flags after 2 consecutive checks above 0.30% apart. The pulls are near-simultaneous, not tick-matched, so small gaps are ordinary noise. A source that fails to answer is named as missing in sources; a check with fewer than 2 sources cannot raise the flag."
 }
