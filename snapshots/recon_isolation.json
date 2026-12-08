@@ -1,8 +1,20 @@
 {
  "artefact": "recon_isolation",
- "cases_this_cycle": [],
- "cases_total": 32,
- "generated_ms": 1796690701524,
+ "cases_this_cycle": [
+  {
+   "case_key": "sweep|1796623801949|POLYSHORT",
+   "cased_ms": 1796691602195,
+   "check": "sweep.ledger-vs-history",
+   "detail": "history delta 2.9464 vs ledger sum None (residual None)",
+   "evidence": "trailing-24h ledger-vs-history walk with normalised book names (H-885)",
+   "hypothesis": "H-885",
+   "trades": [],
+   "verdict": "LEDGER-MISSING",
+   "wallet": "POLYSHORT"
+  }
+ ],
+ "cases_total": 33,
+ "generated_ms": 1796691602197,
  "hypothesis": "H-885",
  "known_cases": [
   {
@@ -18,32 +30,38 @@
   "books_walked": 339,
   "flagged": [
    {
+    "book": "POLYSHORT",
+    "history_delta": 2.9464,
+    "ledger": null,
+    "verdict": "LEDGER-MISSING"
+   },
+   {
     "book": "SLOWREFLEX",
-    "history_delta": -4.7858,
+    "history_delta": 8.4551,
     "ledger": null,
     "verdict": "LEDGER-MISSING"
    }
   ],
   "largest_residuals": [
    {
-    "book": "PMK-T2",
-    "residual": -0.3994
-   },
-   {
     "book": "ORACLEANTREV",
-    "residual": 0.3389
+    "residual": 0.2663
    },
    {
-    "book": "ANTI-WIDE-FLOOR45",
-    "residual": -0.285
+    "book": "FLOWETF",
+    "residual": -0.1667
    },
    {
-    "book": "ORACLEBTCFND",
-    "residual": -0.2789
+    "book": "WGRID-F40-H24",
+    "residual": -0.1524
    },
    {
-    "book": "WGRID-F55-H24",
-    "residual": 0.2307
+    "book": "WGRID-F40-H12",
+    "residual": -0.1524
+   },
+   {
+    "book": "WIDE-FLOOR45",
+    "residual": -0.1512
    }
   ],
   "mtm_excluded": [
@@ -55,8 +73,8 @@
   ],
   "status": "ok",
   "window": [
-   1796604300419,
-   1796690700419
+   1796605200547,
+   1796691600547
   ]
  },
  "verdict": "DIFFERENCES-CASED"
