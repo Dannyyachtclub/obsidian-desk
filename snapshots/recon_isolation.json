@@ -1,61 +1,8 @@
 {
  "artefact": "recon_isolation",
- "cases_this_cycle": [
-  {
-   "case_key": "1796710202593|era.artefact.champ-PERPS.closes: stats_era vs era ledger slice as-of its generation",
-   "cased_ms": 1796710501448,
-   "check": "era.artefact.champ-PERPS.closes: stats_era vs era ledger slice as-of its generation",
-   "detail": "published 870 vs recomputed 872",
-   "evidence": "count delta +2 and sibling net diff -0.1157 are both explained by the close(s) at the artefact generation boundary (stamp 1796710168033): the artefact was generated before this close was appended to its ledger",
-   "hypothesis": "H-885",
-   "recon_generated_ms": 1796710202593,
-   "trades": [
-    {
-     "closed_ms": 1796710118155,
-     "net": 0.0579,
-     "symbol": "APTUSDT"
-    },
-    {
-     "closed_ms": 1796710118155,
-     "net": 0.0579,
-     "symbol": "APTUSDT"
-    }
-   ],
-   "verdict": "TIMING-EXPLAINED",
-   "wallet": "champ-PERPS"
-  },
-  {
-   "case_key": "1796710202593|era.artefact.champ-PERPS.net: stats_era vs era ledger slice as-of its generation",
-   "cased_ms": 1796710501448,
-   "check": "era.artefact.champ-PERPS.net: stats_era vs era ledger slice as-of its generation",
-   "detail": "published 43.1762 vs recomputed 43.2919 (diff -0.1157)",
-   "evidence": "close net(s) sum to the published-minus-recomputed residual -0.1157 to the cent",
-   "hypothesis": "H-885",
-   "recon_generated_ms": 1796710202593,
-   "trades": [
-    {
-     "closed_ms": 1796627439102,
-     "net": 0.1198,
-     "symbol": "ALGOUSDT"
-    }
-   ],
-   "verdict": "ISOLATED",
-   "wallet": "champ-PERPS"
-  },
-  {
-   "case_key": "sweep|1796710202593|SLOWREFLEX",
-   "cased_ms": 1796710501577,
-   "check": "sweep.ledger-vs-history",
-   "detail": "history delta -2.0684 vs ledger sum None (residual None)",
-   "evidence": "trailing-24h ledger-vs-history walk with normalised book names (H-885)",
-   "hypothesis": "H-885",
-   "trades": [],
-   "verdict": "LEDGER-MISSING",
-   "wallet": "SLOWREFLEX"
-  }
- ],
+ "cases_this_cycle": [],
  "cases_total": 38,
- "generated_ms": 1796710501577,
+ "generated_ms": 1796711401927,
  "hypothesis": "H-885",
  "known_cases": [
   {
@@ -79,24 +26,24 @@
   ],
   "largest_residuals": [
    {
-    "book": "SNIPER1H",
-    "residual": 0.243
+    "book": "PMK-JOIN",
+    "residual": -0.7143
    },
    {
-    "book": "WIDEFENCE50-OVX",
-    "residual": 0.2081
+    "book": "JOIN-POLITICS",
+    "residual": -0.7142
    },
    {
-    "book": "SLOW",
-    "residual": 0.1748
+    "book": "WGRID-F60-H24",
+    "residual": 0.3852
    },
    {
-    "book": "FLOWETF",
-    "residual": -0.1366
+    "book": "WGRID-F60-H12",
+    "residual": 0.3852
    },
    {
-    "book": "TRENDDIP",
-    "residual": 0.1361
+    "book": "WIDESTAGED",
+    "residual": 0.3409
    }
   ],
   "mtm_excluded": [
@@ -108,8 +55,8 @@
   ],
   "status": "ok",
   "window": [
-   1796624100562,
-   1796710500562
+   1796625000170,
+   1796711400170
   ]
  },
  "verdict": "DIFFERENCES-CASED"
