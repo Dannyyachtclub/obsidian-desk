@@ -1,5 +1,5 @@
 {
- "updated_ms": 1796736932034,
+ "updated_ms": 1796737233804,
  "hypothesis": "H-194",
  "sources": {
   "bybit": {
@@ -21,15 +21,6 @@
  "consecutive_needed": 2,
  "worst": [
   {
-   "symbol": "SAHARAUSDT",
-   "disagreement_pct": 0.4253,
-   "prices": {
-    "bybit": 0.003754,
-    "gate": 0.00377,
-    "okx": 0.003757
-   }
-  },
-  {
    "symbol": "WAXPUSDT",
    "disagreement_pct": 0.4105,
    "prices": {
@@ -38,33 +29,51 @@
    }
   },
   {
-   "symbol": "ATOMUSDT",
-   "disagreement_pct": 0.3906,
+   "symbol": "UVXYUSDT",
+   "disagreement_pct": 0.336,
    "prices": {
-    "bybit": 1.022,
-    "gate": 1.026,
-    "okx": 1.022
+    "bybit": 20.87,
+    "gate": 20.8,
+    "okx": 20.83
    }
   },
   {
    "symbol": "HYPERUSDT",
-   "disagreement_pct": 0.2757,
+   "disagreement_pct": 0.2749,
    "prices": {
-    "bybit": 0.03269,
-    "gate": 0.0326
+    "bybit": 0.03279,
+    "gate": 0.0327
    }
   },
   {
-   "symbol": "AEROUSDT",
-   "disagreement_pct": 0.266,
+   "symbol": "HYPEUSDT",
+   "disagreement_pct": 0.2519,
    "prices": {
-    "bybit": 0.3004,
-    "gate": 0.3012,
-    "okx": 0.3007
+    "bybit": 59.2,
+    "gate": 59.219,
+    "okx": 59.07
+   }
+  },
+  {
+   "symbol": "ERAUSDT",
+   "disagreement_pct": 0.2492,
+   "prices": {
+    "bybit": 0.04821,
+    "gate": 0.04809
    }
   }
  ],
- "flagged": [],
- "flag_on": false,
+ "flagged": [
+  {
+   "symbol": "WAXPUSDT",
+   "disagreement_pct": 0.4105,
+   "prices": {
+    "bybit": 0.002917,
+    "gate": 0.002929
+   },
+   "consecutive_checks": 2
+  }
+ ],
+ "flag_on": true,
  "note": "Every 5 minutes the same three public ticker pulls the engine's fallback chain makes (Bybit, OKX, Gate), parsed the engine's way, compared symbol by symbol: disagreement = (highest - lowest) / midpoint. A symbol flags after 2 consecutive checks above 0.30% apart. The pulls are near-simultaneous, not tick-matched, so small gaps are ordinary noise. A source that fails to answer is named as missing in sources; a check with fewer than 2 sources cannot raise the flag."
 }
