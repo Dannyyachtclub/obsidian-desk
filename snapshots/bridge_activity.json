@@ -1,20 +1,20 @@
 {
  "artefact": "bridge_activity",
- "generated_ms": 1796859333049,
- "generated_at": "2026-12-09T23:35:33Z",
- "last_updated_calgary": "Dec 9, 2026 \u00b7 4:35 PM Calgary",
+ "generated_ms": 1796859363081,
+ "generated_at": "2026-12-09T23:36:03Z",
+ "last_updated_calgary": "Dec 9, 2026 \u00b7 4:36 PM Calgary",
  "cadence": "This feed updates every push cycle \u2014 about once a minute. The page refreshes itself; nothing here is faster than the last update stamp above.",
  "law": "Real and paper never share a figure. Paper activity is labelled paper; real-money entries are live venue activity through the bridge and the executor, and the bridge's one-off proof trade is labelled as a proof and never counted as a book trade. This artefact is read-only display: it places no trade and sends no order.",
- "any_connected": true,
- "total_real_usd": 330.119557400726,
+ "any_connected": false,
+ "total_real_usd": 0.0,
  "stage": "START WORD GIVEN \u2014 PILOT WAITING ON CONNECTED ACCOUNTS AND KEYS. Nothing trades before they exist.",
  "balances_per_venue": [
   {
    "venue": "kraken",
    "name": "Kraken Canada",
-   "state_label": "TRADING",
-   "connected": true,
-   "balance_usd": 166.267223400726
+   "state_label": "NOT CONNECTED",
+   "connected": false,
+   "balance_usd": 0.0
   },
   {
    "venue": "coinbase",
@@ -47,12 +47,19 @@
   {
    "venue": "hyperliquid",
    "name": "Hyperliquid",
-   "state_label": "TRADING",
-   "connected": true,
-   "balance_usd": 163.852334
+   "state_label": "NOT CONNECTED",
+   "connected": false,
+   "balance_usd": 0.0
   }
  ],
  "entries": [
+  {
+   "ts_ms": 1796859357770,
+   "calgary": "Dec 9, 2026 \u00b7 4:35 PM Calgary",
+   "kind": "executor_halt",
+   "source": "pilot executor (live)",
+   "text": "Executor halted (hard): cross-check read failed: ClientError(429, None, 'null', None, {'Content-Type': 'application/json', 'Content-Length': '4', 'Connection': 'keep-alive', 'Server': 'nginx/1.30.6', 'Date': 'Wed, 09 Dec 2026 23:35:57 GMT', 'access-control-expose-headers': '*', 'access-control-allow-origin': '*', 'vary': 'origin, access-control-request-method, access-control-request-headers', 'X-Cache': 'Error from cloudfront', 'Via': '1.1 409a6aca5eb8397c315d100bd48a91ce.cloudfront.net (CloudFront)', 'X-Amz-Cf-Pop': 'HEL51-P8', 'X-Amz-Cf-Id': 'JPa8IQmA3eTw8mHdhyycJfVHnad6X-ShAcLUH-gEaNyyZwSrdlDinQ=='})."
+  },
   {
    "ts_ms": 1796859287904,
    "calgary": "Dec 9, 2026 \u00b7 4:34 PM Calgary",
@@ -630,23 +637,13 @@
    "symbol": "GALAUSDT",
    "reason": "cheap_side_no_short_spot",
    "text": "Fenced \u2014 WGRID-F30-H36 held off GALAUSDT: the cheap side needs a short spot leg \u2014 Kraken Canada has no margin, so this half sits out."
-  },
-  {
-   "ts_ms": 1796857172810,
-   "calgary": "Dec 9, 2026 \u00b7 3:59 PM Calgary",
-   "kind": "executor_fenced",
-   "source": "pilot executor (live)",
-   "coin": "GALA",
-   "symbol": "GALAUSDT",
-   "reason": "cheap_side_no_short_spot",
-   "text": "Fenced \u2014 BASISXSMALL held off GALAUSDT: the cheap side needs a short spot leg \u2014 Kraken Canada has no margin, so this half sits out."
   }
  ],
  "executor": {
-  "last_run_ms": 1796859325736,
-  "last_run_acts": 39,
-  "halted": false,
-  "halt_level": null,
+  "last_run_ms": 1796859357770,
+  "last_run_acts": 44,
+  "halted": true,
+  "halt_level": "hard",
   "carried": 38,
   "queued": 0,
   "committed_usd": 330.10815042,
@@ -1437,7 +1434,7 @@
     "open": null
    }
   ],
-  "working_capital_usd": 330.10815042,
+  "working_capital_usd": 166.25581642,
   "cum_realised_usd": -1.03163901
  },
  "day_flow": {
@@ -1807,7 +1804,7 @@
     "cheap": 871
    },
    {
-    "ms": 1796859333049,
+    "ms": 1796859363081,
     "rich": 44,
     "cheap": 871
    }
@@ -1834,12 +1831,6 @@
   "bucket_ms": 120000,
   "window_min": 120,
   "points": [
-   {
-    "ms": 1796852160000,
-    "acts": 28,
-    "fences": 18,
-    "events": 33
-   },
    {
     "ms": 1796852280000,
     "acts": 0,
@@ -2190,9 +2181,15 @@
    },
    {
     "ms": 1796859240000,
-    "acts": 8,
+    "acts": 13,
     "fences": 0,
-    "events": 2
+    "events": 3
+   },
+   {
+    "ms": 1796859360000,
+    "acts": 0,
+    "fences": 0,
+    "events": 0
    }
   ]
  },
@@ -2265,7 +2262,7 @@
   "slots_used": 0,
   "slots_max": 14,
   "in_trades_usd": 0.0,
-  "idle_usd": 330.10815042,
+  "idle_usd": 166.25581642,
   "reserve_usd": 25.0,
   "reserve_intact": true
  },
