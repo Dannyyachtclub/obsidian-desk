@@ -1,0 +1,201 @@
+# OBITUARIES
+
+One computed sentence per dead book, written the day it died
+(or backfilled on 2026-12-02 for the books that died before
+the obituary hook existed). Best/worst buckets need n>=8.
+Rendered 2026-12-09 from the engine's obituary record.
+
+- ENSEMBLE — retired by proof-or-die (REFUTED): 90 closes, final expectancy -0.0178/trade. Best bucket: storm_bucket=calm at -0.0153/trade (n=9); worst bucket: side=short at -0.0191/trade (n=44).
+- SCRATCH60 — retired by proof-or-die (REFUTED): 90 closes, final expectancy -0.0195/trade. Best bucket: side=long at -0.0188/trade (n=50); worst bucket: storm_bucket=calm at -0.0206/trade (n=89).
+- CALM — retired by proof-or-die (REFUTED) [backfilled 2026-12-02 — died before the obituary hook existed]: 207 closes, final expectancy -0.0183/trade. Best bucket: side=short at -0.0101/trade (n=109); worst bucket: side=long at -0.0275/trade (n=98).
+- CAP — retired by proof-or-die (REFUTED) [backfilled 2026-12-02 — died before the obituary hook existed]: 306 closes, final expectancy -0.0124/trade. Best bucket: side=short at -0.0107/trade (n=141); worst bucket: side=long at -0.0138/trade (n=165).
+- CARRY — retired by proof-or-die (REFUTED) [backfilled 2026-12-02 — died before the obituary hook existed]: 242 closes, final expectancy -0.0246/trade. Best bucket: side=long at -0.0228/trade (n=188); worst bucket: side=short at -0.0307/trade (n=54).
+- CASCADE — retired by proof-or-die (REFUTED) [backfilled 2026-12-02 — died before the obituary hook existed]: 443 closes, final expectancy -0.0189/trade. Best bucket: side=short at -0.0172/trade (n=394); worst bucket: side=long at -0.0322/trade (n=49).
+- FADE — retired by proof-or-die (REFUTED) [backfilled 2026-12-02 — died before the obituary hook existed]: 415 closes, final expectancy -0.0177/trade. Best bucket: side=short at -0.0094/trade (n=192); worst bucket: side=long at -0.0248/trade (n=223).
+- GEO — retired by proof-or-die (REFUTED) [backfilled 2026-12-02 — died before the obituary hook existed]: 297 closes, final expectancy -0.0267/trade. Best bucket: side=short at -0.0151/trade (n=160); worst bucket: side=long at -0.0402/trade (n=137).
+- MAKER — retired by proof-or-die (REFUTED) [backfilled 2026-12-02 — died before the obituary hook existed]: 99 closes, final expectancy -0.0183/trade. Best bucket: side=short at -0.0147/trade (n=51); worst bucket: side=long at -0.0221/trade (n=48).
+- T01-1 — culled by the tournament [backfilled 2026-12-02 — died before the obituary hook existed]: 303 closes, final expectancy -0.0220/trade. Best bucket: side=short at -0.0144/trade (n=160); worst bucket: side=long at -0.0305/trade (n=143).
+- T01-2 — culled by the tournament [backfilled 2026-12-02 — died before the obituary hook existed]: 288 closes, final expectancy -0.0143/trade. Best bucket: side=short at -0.0026/trade (n=136); worst bucket: side=long at -0.0247/trade (n=152).
+- T01-3 — culled by the tournament [backfilled 2026-12-02 — died before the obituary hook existed]: 172 closes, final expectancy -0.0311/trade. Best bucket: side=short at -0.0192/trade (n=86); worst bucket: side=long at -0.0429/trade (n=86).
+- T01-4 — culled by the tournament [backfilled 2026-12-02 — died before the obituary hook existed]: 160 closes, final expectancy -0.0143/trade. Best bucket: side=short at +0.0002/trade (n=67); worst bucket: side=long at -0.0247/trade (n=93).
+- T01-5 — culled by the tournament [backfilled 2026-12-02 — died before the obituary hook existed]: 620 closes, final expectancy -0.0205/trade. Best bucket: side=short at -0.0189/trade (n=308); worst bucket: side=long at -0.0222/trade (n=312).
+- T01-6 — culled by the tournament [backfilled 2026-12-02 — died before the obituary hook existed]: 579 closes, final expectancy -0.0169/trade. Best bucket: side=short at -0.0103/trade (n=256); worst bucket: side=long at -0.0222/trade (n=323).
+- T02-1 — culled by the tournament [backfilled 2026-12-02 — died before the obituary hook existed]: 39 closes, final expectancy -0.0066/trade. Best bucket: side=long at +0.0017/trade (n=23); worst bucket: side=short at -0.0187/trade (n=16).
+- T02-2 — culled by the tournament [backfilled 2026-12-02 — died before the obituary hook existed]: 42 closes, final expectancy -0.0317/trade. Best bucket: side=long at -0.0216/trade (n=19); worst bucket: side=short at -0.0400/trade (n=23).
+- T02-3 — culled by the tournament [backfilled 2026-12-02 — died before the obituary hook existed]: 31 closes, final expectancy -0.0143/trade. Best bucket: side=long at +0.0017/trade (n=18); worst bucket: side=short at -0.0364/trade (n=13).
+- T02-4 — culled by the tournament [backfilled 2026-12-02 — died before the obituary hook existed]: 46 closes, final expectancy -0.0226/trade. Best bucket: side=long at -0.0072/trade (n=17); worst bucket: side=short at -0.0316/trade (n=29).
+- T02-5 — culled by the tournament [backfilled 2026-12-02 — died before the obituary hook existed]: 114 closes, final expectancy -0.0142/trade. Best bucket: side=long at -0.0106/trade (n=58); worst bucket: side=short at -0.0180/trade (n=56).
+- T02-6 — culled by the tournament [backfilled 2026-12-02 — died before the obituary hook existed]: 109 closes, final expectancy -0.0265/trade. Best bucket: side=long at -0.0233/trade (n=55); worst bucket: side=short at -0.0297/trade (n=54).
+- T03-11 — retired by proof-or-die (REFUTED) [backfilled 2026-12-02 — died before the obituary hook existed]: 95 closes, final expectancy -0.0136/trade. Best bucket: storm_bucket=calm at -0.0002/trade (n=10); worst bucket: side=long at -0.0161/trade (n=45).
+- T03-12 — retired by proof-or-die (REFUTED) [backfilled 2026-12-02 — died before the obituary hook existed]: 101 closes, final expectancy -0.0129/trade. Best bucket: side=short at -0.0115/trade (n=51); worst bucket: storm_bucket=calm at -0.0225/trade (n=8).
+- T03-6 — retired by proof-or-die (REFUTED) [backfilled 2026-12-02 — died before the obituary hook existed]: 99 closes, final expectancy -0.0101/trade. Best bucket: side=short at -0.0009/trade (n=38); worst bucket: side=long at -0.0159/trade (n=61).
+- TRAIL — retired by proof-or-die (REFUTED) [backfilled 2026-12-02 — died before the obituary hook existed]: 538 closes, final expectancy -0.0152/trade. Best bucket: side=short at -0.0110/trade (n=274); worst bucket: side=long at -0.0196/trade (n=264).
+- SCRATCH120 — retired by proof-or-die (REFUTED): 90 closes, final expectancy -0.0156/trade. Best: side=long at -0.0115/trade (n=52); worst: side=short at -0.0211/trade (n=38).
+- CURDLE — retired by proof-or-die (REFUTED): 90 closes, final expectancy -0.0191/trade. Best: side=short at -0.0140/trade (n=43); worst: side=long at -0.0238/trade (n=47).
+- T03-1 — retired by proof-or-die (REFUTED): 90 closes, final expectancy -0.0235/trade. Best: storm_bucket=calm at -0.0168/trade (n=35); worst: side=long at -0.0280/trade (n=44).
+- SCRATCH300 — retired by proof-or-die (REFUTED): 93 closes, final expectancy -0.0139/trade. Best: side=long at -0.0121/trade (n=53); worst: side=short at -0.0164/trade (n=40).
+- T03-5 — retired by proof-or-die (REFUTED): 170 closes, final expectancy -0.0091/trade. Best: side=short at -0.0086/trade (n=91); worst: storm_bucket=calm at -0.0164/trade (n=76).
+- T03-2 — retired by proof-or-die (REFUTED): 90 closes, final expectancy -0.0196/trade. Best: side=short at -0.0104/trade (n=43); worst: side=long at -0.0280/trade (n=47).
+- THIN — retired by proof-or-die (REFUTED): 90 closes, final expectancy -0.0318/trade. Best: side=long at -0.0239/trade (n=47); worst: side=short at -0.0404/trade (n=43).
+- TEMPSIZE — retired by proof-or-die (REFUTED): 96 closes, final expectancy -0.0166/trade. Best: side=short at -0.0074/trade (n=53); worst: side=long at -0.0280/trade (n=43).
+- T03-7 — retired by proof-or-die (REFUTED): 92 closes, final expectancy -0.0222/trade. Best: storm_bucket=calm at -0.0101/trade (n=51); worst: side=long at -0.0319/trade (n=46).
+- ADV — retired by proof-or-die (REFUTED): 130 closes, final expectancy -0.0145/trade. Best: side=short at -0.0044/trade (n=65); worst: side=long at -0.0246/trade (n=65).
+- REALOKX — retired by proof-or-die (REFUTED): 98 closes, final expectancy -0.0170/trade. Best: side=short at -0.0021/trade (n=60); worst: side=long at -0.0405/trade (n=38).
+- REALGATE — retired by proof-or-die (REFUTED): 90 closes, final expectancy -0.0268/trade. Best: side=short at -0.0148/trade (n=57); worst: side=long at -0.0476/trade (n=33).
+- SPOTMOM — retired by proof-or-die (REFUTED): no closes on record.
+- MARKETMAKER — retired by proof-or-die (REFUTED): no closes on record.
+- SQUEEZE — retired by proof-or-die (REFUTED): 90 closes, final expectancy -0.0247/trade. Best: storm_bucket=watch at -0.0167/trade (n=39); worst: storm_bucket=calm at -0.0308/trade (n=51).
+- TGM4H — retired by proof-or-die (REFUTED): 90 closes, final expectancy -0.0215/trade. Best: storm_bucket=calm at -0.0194/trade (n=71); worst: storm_bucket=watch at -0.0295/trade (n=19).
+- T03-8 — retired by proof-or-die (REFUTED): 162 closes, final expectancy -0.0146/trade. Best: side=short at -0.0128/trade (n=74); worst: storm_bucket=calm at -0.0219/trade (n=110).
+- MAKER2 — retired by proof-or-die (REFUTED): 112 closes, final expectancy -0.0149/trade. Best: side=long at -0.0075/trade (n=46); worst: side=short at -0.0201/trade (n=66).
+- SPOTCTRL — retired by proof-or-die (REFUTED): no closes on record.
+- TGMD — retired by proof-or-die (REFUTED): 90 closes, final expectancy -0.0230/trade. Best: storm_bucket=watch at -0.0196/trade (n=11); worst: side=long at -0.0264/trade (n=25).
+- REVERT — retired by proof-or-die (REFUTED): 174 closes, final expectancy -0.0188/trade. Best: storm_bucket=watch at +0.0298/trade (n=14); worst: storm_bucket=calm at -0.0511/trade (n=45).
+- T03-3 — culled by the tournament (expectancy judge): 255 closes, final expectancy -0.0054/trade. Best: side=short at +0.0080/trade (n=141); worst: side=long at -0.0220/trade (n=114).
+- T03-4 — culled by the tournament (expectancy judge): 117 closes, final expectancy -0.0168/trade. Best: side=short at +0.0215/trade (n=38); worst: side=long at -0.0352/trade (n=79).
+- T03-6 — culled by the tournament (expectancy judge): 99 closes, final expectancy -0.0101/trade. Best: side=short at -0.0009/trade (n=38); worst: side=long at -0.0159/trade (n=61).
+- T03-9 — culled by the tournament (expectancy judge): 81 closes, final expectancy -0.0139/trade. Best: side=short at +0.0160/trade (n=49); worst: side=long at -0.0597/trade (n=32).
+- T03-10 — culled by the tournament (expectancy judge): 87 closes, final expectancy -0.0329/trade. Best: side=short at +0.0274/trade (n=26); worst: side=long at -0.0586/trade (n=61).
+- T03-11 — culled by the tournament (expectancy judge): 97 closes, final expectancy -0.0138/trade. Best: storm_bucket=calm at +0.0032/trade (n=11); worst: side=long at -0.0149/trade (n=46).
+- T03-12 — culled by the tournament (expectancy judge): 103 closes, final expectancy -0.0129/trade. Best: side=short at -0.0128/trade (n=52); worst: storm_bucket=calm at -0.0287/trade (n=9).
+- PULSE — culled by the tournament (expectancy judge): 93 closes, final expectancy -0.0120/trade. Best: side=short at -0.0108/trade (n=49); worst: side=long at -0.0133/trade (n=44).
+- DRIFT — culled by the tournament (expectancy judge): 93 closes, final expectancy -0.0122/trade. Best: side=short at -0.0110/trade (n=49); worst: side=long at -0.0134/trade (n=44).
+- XVENUE — retired by proof-or-die (REFUTED): 173 closes, final expectancy -0.0147/trade. Best: side=short at -0.0084/trade (n=85); worst: side=long at -0.0208/trade (n=88).
+- FLIPX — retired by proof-or-die (REFUTED): 90 closes, final expectancy -0.0363/trade. Best: side=short at +0.0058/trade (n=32); worst: side=long at -0.0595/trade (n=58).
+- SLOWREFLEX — retired under H-151b: no closes on record.
+- ANTIFLEET — retired by proof-or-die (REFUTED): 90 closes, final expectancy -0.0241/trade. Best: side=long at -0.0230/trade (n=55); worst: side=short at -0.0259/trade (n=35).
+- T04-5 — retired by proof-or-die (REFUTED): 90 closes, final expectancy -0.0191/trade. Best: side=short at -0.0105/trade (n=40); worst: side=long at -0.0261/trade (n=50).
+- T04-6 — retired by proof-or-die (REFUTED): 90 closes, final expectancy -0.0274/trade. Best: side=short at -0.0063/trade (n=33); worst: side=long at -0.0397/trade (n=57).
+- T05-6 — retired by proof-or-die (REFUTED): 90 closes, final expectancy -0.0211/trade. Best: side=short at -0.0207/trade (n=37); worst: side=long at -0.0214/trade (n=53).
+- T04-13 — retired by proof-or-die (REFUTED): 90 closes, final expectancy -0.0261/trade. Best: side=long at -0.0242/trade (n=50); worst: side=short at -0.0284/trade (n=40).
+- T05-5 — retired by proof-or-die (REFUTED): 106 closes, final expectancy -0.0165/trade. Best: side=long at -0.0142/trade (n=47); worst: side=short at -0.0183/trade (n=59).
+- T04-1 — retired by proof-or-die (REFUTED): 118 closes, final expectancy -0.0134/trade. Best: side=short at -0.0073/trade (n=64); worst: side=long at -0.0205/trade (n=54).
+- T04-7 — retired by proof-or-die (REFUTED): 90 closes, final expectancy -0.0213/trade. Best: side=short at -0.0009/trade (n=27); worst: side=long at -0.0301/trade (n=63).
+- T05-4 — retired by proof-or-die (REFUTED): 93 closes, final expectancy -0.0330/trade. Best: side=short at +0.0050/trade (n=34); worst: side=long at -0.0548/trade (n=59).
+- BIGPRINTFADE — retired by proof-or-die (REFUTED): 100 closes, final expectancy -0.0184/trade. Best: side=short at +0.0125/trade (n=44); worst: side=long at -0.0426/trade (n=56).
+- WHALEFADE — retired by proof-or-die (REFUTED): 90 closes, final expectancy -0.0289/trade. Best: side=short at -0.0071/trade (n=51); worst: side=long at -0.0575/trade (n=39).
+- GHOSTDEAD — retired by proof-or-die (REFUTED): 91 closes, final expectancy -0.0264/trade. Best: side=long at -0.0208/trade (n=71); worst: side=short at -0.0465/trade (n=20).
+- T04-11 — retired by proof-or-die (REFUTED): 131 closes, final expectancy -0.0151/trade. Best: side=long at -0.0147/trade (n=62); worst: side=short at -0.0155/trade (n=69).
+- MOGATE — retired by proof-or-die (REFUTED): 595 closes, final expectancy -0.0072/trade. Best: storm_bucket=watch at +0.0407/trade (n=12); worst: side=long at -0.0111/trade (n=259).
+- T04-12 — retired by proof-or-die (REFUTED): 284 closes, final expectancy -0.0112/trade. Best: side=short at -0.0042/trade (n=177); worst: storm_bucket=watch at -0.0323/trade (n=8).
+- GRAVEYARD — retired by proof-or-die (REFUTED): 271 closes, final expectancy -0.0111/trade. Best: side=short at +0.0023/trade (n=167); worst: side=long at -0.0325/trade (n=104).
+- ROUTER — retired by proof-or-die (REFUTED): 603 closes, final expectancy -0.0074/trade. Best: side=short at -0.0011/trade (n=352); worst: side=long at -0.0163/trade (n=251).
+- POSITIONING — retired by proof-or-die (REFUTED): 434 closes, final expectancy -0.0084/trade. Best: storm_bucket=calm at -0.0081/trade (n=428); worst: side=short at -0.0084/trade (n=434).
+- CBLEAD — retired by proof-or-die (REFUTED): 226 closes, final expectancy -0.0124/trade. Best: side=short at -0.0046/trade (n=125); worst: side=long at -0.0220/trade (n=101).
+- T05-1 — retired by proof-or-die (REFUTED): 478 closes, final expectancy -0.0081/trade. Best: side=long at -0.0079/trade (n=239); worst: side=short at -0.0083/trade (n=239).
+- T04-2 — retired by proof-or-die (REFUTED): 422 closes, final expectancy -0.0127/trade. Best: side=long at -0.0106/trade (n=212); worst: side=short at -0.0148/trade (n=210).
+- APPRENTICE — retired by proof-or-die (REFUTED): 90 closes, final expectancy -0.0194/trade. Best: storm_bucket=calm at -0.0183/trade (n=87); worst: side=short at -0.0194/trade (n=90).
+- MICROXVENUE — retired by proof-or-die (REFUTED): 91 closes, final expectancy -0.0192/trade. Best: side=short at -0.0188/trade (n=16); worst: side=long at -0.0192/trade (n=75).
+- BIGPRINTFOLLOW — retired by proof-or-die (REFUTED): 332 closes, final expectancy -0.0102/trade. Best: side=short at -0.0034/trade (n=179); worst: side=long at -0.0181/trade (n=153).
+- ANTIWIDE — retired by proof-or-die (REFUTED): no closes on record.
+- T06-5 — retired by proof-or-die (REFUTED): 106 closes, final expectancy -0.0124/trade. Best: side=long at -0.0101/trade (n=65); worst: side=short at -0.0159/trade (n=41).
+- T06-1 — retired by proof-or-die (REFUTED): 97 closes, final expectancy -0.0156/trade. Best: side=long at -0.0123/trade (n=53); worst: side=short at -0.0194/trade (n=44).
+- FUNDX — retired by proof-or-die (REFUTED): 90 closes, final expectancy -0.0304/trade. Best: side=pair at -0.0304/trade (n=90); worst: side=pair at -0.0304/trade (n=90).
+- T06-8 — retired by proof-or-die (REFUTED): 90 closes, final expectancy -0.0183/trade. Best: side=short at -0.0154/trade (n=43); worst: side=long at -0.0210/trade (n=47).
+- T07-4 — retired by proof-or-die (REFUTED): 91 closes, final expectancy -0.0239/trade. Best: side=short at -0.0232/trade (n=45); worst: side=long at -0.0246/trade (n=46).
+- T06-3 — retired by proof-or-die (REFUTED): 103 closes, final expectancy -0.0176/trade. Best: side=long at -0.0143/trade (n=55); worst: side=short at -0.0213/trade (n=48).
+- T06-4 — retired by proof-or-die (REFUTED): 90 closes, final expectancy -0.0342/trade. Best: side=long at -0.0233/trade (n=44); worst: side=short at -0.0446/trade (n=46).
+- T07-1 — retired by proof-or-die (REFUTED): 91 closes, final expectancy -0.0363/trade. Best: side=long at -0.0268/trade (n=48); worst: side=short at -0.0470/trade (n=43).
+- T07-3 — retired by proof-or-die (REFUTED): 179 closes, final expectancy -0.0139/trade. Best: side=short at -0.0129/trade (n=90); worst: side=long at -0.0149/trade (n=89).
+- T06-2 — retired by proof-or-die (REFUTED): 119 closes, final expectancy -0.0206/trade. Best: side=long at -0.0190/trade (n=64); worst: side=short at -0.0224/trade (n=55).
+- MONKFUND — retired by proof-or-die (REFUTED): 408 closes, final expectancy -0.0091/trade. Best: storm_bucket=calm at -0.0091/trade (n=408); worst: side=short at -0.0091/trade (n=406).
+- T07-2 — retired by proof-or-die (REFUTED): 104 closes, final expectancy -0.0224/trade. Best: side=long at -0.0147/trade (n=48); worst: side=short at -0.0289/trade (n=56).
+- T06-6 — retired by proof-or-die (REFUTED): 90 closes, final expectancy -0.0216/trade. Best: side=long at -0.0053/trade (n=32); worst: side=short at -0.0305/trade (n=58).
+- LAG — retired by proof-or-die (REFUTED): 91 closes, final expectancy -0.0267/trade. Best: storm_bucket=calm at -0.0200/trade (n=79); worst: side=long at -0.0290/trade (n=42).
+- T06-7 — retired by proof-or-die (REFUTED): 293 closes, final expectancy -0.0105/trade. Best: side=long at -0.0068/trade (n=156); worst: side=short at -0.0147/trade (n=137).
+- WHALEFOLLOW — retired by proof-or-die (REFUTED): 377 closes, final expectancy -0.0094/trade. Best: side=short at -0.0018/trade (n=190); worst: side=long at -0.0171/trade (n=187).
+- FADE1H — retired by proof-or-die (REFUTED): no closes on record.
+- INVEST — retired by the futility law (H-396): 51 closes, final expectancy -0.1341/trade. Best: storm_bucket=calm at -0.1217/trade (n=48); worst: side=long at -0.1341/trade (n=51).
+- PILEUP — retired by the futility law (H-396): 47 closes, final expectancy -0.0249/trade. Best: side=long at -0.0199/trade (n=32); worst: side=short at -0.0356/trade (n=15).
+- FUNDDRIFT — retired by the futility law (H-396): 83 closes, final expectancy -0.0233/trade. Best: side=long at -0.0215/trade (n=71); worst: side=short at -0.0339/trade (n=12).
+- SPOTBASIS — retired by the futility law (H-396): no closes on record.
+- T08-4 — retired by the futility law (H-396): 33 closes, final expectancy -0.0189/trade. Best: side=long at +0.0093/trade (n=22); worst: side=short at -0.0752/trade (n=11).
+- T08-5 — retired by the futility law (H-396): 36 closes, final expectancy -0.0156/trade. Best: side=long at +0.0083/trade (n=24); worst: side=short at -0.0635/trade (n=12).
+- T08-1 — retired by the futility law (H-396): 30 closes, final expectancy -0.0282/trade. Best: side=long at -0.0001/trade (n=15); worst: side=short at -0.0564/trade (n=15).
+- T08-8 — retired by the futility law (H-396): 33 closes, final expectancy -0.0255/trade. Best: side=long at +0.0217/trade (n=14); worst: side=short at -0.0603/trade (n=19).
+- T09-4 — retired by the futility law (H-396): 33 closes, final expectancy -0.0273/trade. Best: side=long at +0.0211/trade (n=14); worst: side=short at -0.0629/trade (n=19).
+- T08-3 — retired by the futility law (H-396): 30 closes, final expectancy -0.0283/trade. Best: side=long at +0.0130/trade (n=16); worst: side=short at -0.0755/trade (n=14).
+- VOLSELL — retired by proof-or-die (REFUTED) [backfilled 2026-12-02 — died before the obituary hook existed]: no closes on record.
+- T08-7 — retired by the futility law (H-396): 43 closes, final expectancy -0.0214/trade. Best: side=long at -0.0012/trade (n=26); worst: side=short at -0.0523/trade (n=17).
+- T09-3 — retired by the futility law (H-396): 43 closes, final expectancy -0.0224/trade. Best: side=long at -0.0022/trade (n=26); worst: side=short at -0.0532/trade (n=17).
+- T08-2 — retired by the futility law (H-396): 36 closes, final expectancy -0.0308/trade. Best: side=long at +0.0067/trade (n=23); worst: side=short at -0.0972/trade (n=13).
+- T09-1 — retired by the futility law (H-396): 42 closes, final expectancy -0.0280/trade. Best: side=long at -0.0005/trade (n=24); worst: side=short at -0.0648/trade (n=18).
+- T08-6 — retired by the futility law (H-396): 84 closes, final expectancy -0.0137/trade. Best: side=short at -0.0073/trade (n=39); worst: side=long at -0.0192/trade (n=45).
+- T09-2 — retired by the futility law (H-396): 108 closes, final expectancy -0.0172/trade. Best: side=short at -0.0000/trade (n=52); worst: side=long at -0.0332/trade (n=56).
+- FUNDX2 — retired by the futility law (H-396): 42 closes, final expectancy -0.0059/trade. Best: side=pair at -0.0059/trade (n=42); worst: side=pair at -0.0059/trade (n=42).
+- ORACLEHYPELEAD — retired by the futility law (H-396): no closes on record.
+- LIQ — retired by the futility law (H-396): 125 closes, final expectancy -0.0191/trade. Best: side=short at +0.0103/trade (n=62); worst: side=long at -0.0481/trade (n=63).
+- CARRYSTACK — retired by the futility law (H-396): 221 closes, final expectancy -0.0051/trade. Best: side=pair at -0.0051/trade (n=221); worst: side=pair at -0.0051/trade (n=221).
+- MAGNET — retired by the futility law (H-396): 83 closes, final expectancy -0.0104/trade. Best: storm_bucket=calm at -0.0097/trade (n=82); worst: side=short at -0.0104/trade (n=83).
+- T10-1 — retired by the futility law (H-396): 30 closes, final expectancy -0.0415/trade. Best: side=long at -0.0351/trade (n=15); worst: side=short at -0.0478/trade (n=15).
+- T10-5 — retired by the futility law (H-396): 33 closes, final expectancy -0.0157/trade. Best: side=long at -0.0083/trade (n=16); worst: side=short at -0.0226/trade (n=17).
+- T10-4 — retired by the futility law (H-396): 30 closes, final expectancy -0.0237/trade. Best: side=long at -0.0183/trade (n=13); worst: side=short at -0.0278/trade (n=17).
+- T10-3 — retired by the futility law (H-396): 30 closes, final expectancy -0.0462/trade. Best: side=long at -0.0340/trade (n=19); worst: side=short at -0.0673/trade (n=11).
+- T11-3 — retired by the futility law (H-396): 30 closes, final expectancy -0.0437/trade. Best: side=long at -0.0208/trade (n=15); worst: side=short at -0.0666/trade (n=15).
+- T10-6 — retired by the futility law (H-396): 41 closes, final expectancy -0.0239/trade. Best: side=long at -0.0025/trade (n=23); worst: side=short at -0.0512/trade (n=18).
+- T11-4 — retired by the futility law (H-396): 43 closes, final expectancy -0.0203/trade. Best: side=long at +0.0184/trade (n=16); worst: side=short at -0.0432/trade (n=27).
+- T10-7 — retired by the futility law (H-396): 46 closes, final expectancy -0.0218/trade. Best: side=long at -0.0053/trade (n=23); worst: side=short at -0.0383/trade (n=23).
+- T11-1 — retired by the futility law (H-396): 30 closes, final expectancy -0.0416/trade. Best: side=long at -0.0165/trade (n=17); worst: side=short at -0.0744/trade (n=13).
+- T10-2 — retired by the futility law (H-396): 46 closes, final expectancy -0.0293/trade. Best: side=long at +0.0037/trade (n=25); worst: side=short at -0.0685/trade (n=21).
+- T10-8 — retired by the futility law (H-396): 102 closes, final expectancy -0.0124/trade. Best: side=long at +0.0068/trade (n=44); worst: side=short at -0.0269/trade (n=58).
+- T11-2 — retired by the futility law (H-396): 64 closes, final expectancy -0.0233/trade. Best: side=long at +0.0222/trade (n=24); worst: side=short at -0.0506/trade (n=40).
+- CHOIR — retired by the futility law (H-396): 328 closes, final expectancy -0.0098/trade. Best: side=short at -0.0086/trade (n=224); worst: side=long at -0.0122/trade (n=104).
+- ANTI-BASISXWIDE — retired by the futility law (H-396): no closes on record.
+- ANTI-WIDE-FLOOR45 — retired by the futility law (H-396): no closes on record.
+- ANTI-WIDEFENCE50 — retired by the futility law (H-396): no closes on record.
+- T12-5 — retired by the futility law (H-396): 39 closes, final expectancy -0.0149/trade. Best: side=long at -0.0044/trade (n=22); worst: side=short at -0.0284/trade (n=17).
+- T12-1 — retired by the futility law (H-396): 30 closes, final expectancy -0.0388/trade. Best: side=long at -0.0114/trade (n=14); worst: side=short at -0.0628/trade (n=16).
+- FUNDX3 — retired by proof-or-die (REFUTED) [backfilled 2026-12-02 — died before the obituary hook existed]: no closes on record.
+- ORACLEHYPEREV — retired by proof-or-die (REFUTED) [backfilled 2026-12-02 — died before the obituary hook existed]: no closes on record.
+- ORACLEHYPEREV4 — retired by proof-or-die (REFUTED) [backfilled 2026-12-02 — died before the obituary hook existed]: no closes on record.
+- ORACLEPEPEFND — retired by proof-or-die (REFUTED) [backfilled 2026-12-02 — died before the obituary hook existed]: no closes on record.
+- TRENDDIP — retired by proof-or-die (REFUTED) [backfilled 2026-12-02 — died before the obituary hook existed]: no closes on record.
+- WGRID-F30-H48 — retired by proof-or-die (REFUTED) [backfilled 2026-12-02 — died before the obituary hook existed]: no closes on record.
+- WGRID-F35-H48 — retired by proof-or-die (REFUTED) [backfilled 2026-12-02 — died before the obituary hook existed]: no closes on record.
+- WGRID-F40-H36 — retired by proof-or-die (REFUTED) [backfilled 2026-12-02 — died before the obituary hook existed]: no closes on record.
+- WGRID-F40-H48 — retired by proof-or-die (REFUTED) [backfilled 2026-12-02 — died before the obituary hook existed]: no closes on record.
+- WGRID-F45-H48 — retired by proof-or-die (REFUTED) [backfilled 2026-12-02 — died before the obituary hook existed]: no closes on record.
+- WGRID-F50-H48 — retired by proof-or-die (REFUTED) [backfilled 2026-12-02 — died before the obituary hook existed]: no closes on record.
+- WGRID-F55-H36 — retired by proof-or-die (REFUTED) [backfilled 2026-12-02 — died before the obituary hook existed]: no closes on record.
+- WGRID-F55-H48 — retired by proof-or-die (REFUTED) [backfilled 2026-12-02 — died before the obituary hook existed]: no closes on record.
+- WGRID-F60-H36 — retired by proof-or-die (REFUTED) [backfilled 2026-12-02 — died before the obituary hook existed]: no closes on record.
+- WGRID-F60-H48 — retired by proof-or-die (REFUTED) [backfilled 2026-12-02 — died before the obituary hook existed]: no closes on record.
+- T12-3 — retired by the futility law (H-396): 30 closes, final expectancy -0.0420/trade. Best: side=long at -0.0299/trade (n=16); worst: side=short at -0.0559/trade (n=14).
+- T12-6 — retired by the futility law (H-396): 32 closes, final expectancy -0.0257/trade. Best: side=long at +0.0037/trade (n=20); worst: side=short at -0.0747/trade (n=12).
+- T13-2 — retired by the futility law (H-396): 30 closes, final expectancy -0.0380/trade. Best: side=long at -0.0079/trade (n=16); worst: side=short at -0.0725/trade (n=14).
+- T13-3 — retired by the futility law (H-396): 30 closes, final expectancy -0.0520/trade. Best: side=long at -0.0301/trade (n=16); worst: side=short at -0.0770/trade (n=14).
+- T13-1 — retired by the futility law (H-396): 30 closes, final expectancy -0.0398/trade. Best: storm_bucket=calm at -0.0398/trade (n=30); worst: side=short at -0.0398/trade (n=30).
+- T12-4 — retired by the futility law (H-396): 45 closes, final expectancy -0.0148/trade. Best: side=long at -0.0045/trade (n=22); worst: side=short at -0.0246/trade (n=23).
+- T13-4 — retired by the futility law (H-396): 102 closes, final expectancy -0.0115/trade. Best: side=long at -0.0019/trade (n=45); worst: side=short at -0.0191/trade (n=57).
+- T12-7 — retired by the futility law (H-396): 109 closes, final expectancy -0.0109/trade. Best: side=long at -0.0079/trade (n=50); worst: side=short at -0.0134/trade (n=59).
+- T12-2 — retired by the futility law (H-396): 234 closes, final expectancy -0.0097/trade. Best: side=short at -0.0023/trade (n=125); worst: side=long at -0.0181/trade (n=109).
+- T14-5 — retired by the futility law (H-396): 30 closes, final expectancy -0.0266/trade. Best: side=short at +0.0026/trade (n=9); worst: side=long at -0.0391/trade (n=21).
+- T14-7 — retired by the futility law (H-396): 30 closes, final expectancy -0.0412/trade. Best: side=short at -0.0038/trade (n=11); worst: side=long at -0.0628/trade (n=19).
+- T15-4 — retired by the futility law (H-396): 30 closes, final expectancy -0.0417/trade. Best: side=short at -0.0045/trade (n=11); worst: side=long at -0.0633/trade (n=19).
+- T15-1 — retired by the futility law (H-396): 51 closes, final expectancy -0.0170/trade. Best: side=short at -0.0034/trade (n=27); worst: side=long at -0.0323/trade (n=24).
+- T14-1 — culled by the tournament (calmar judge): 48 closes, final expectancy -0.0080/trade. Best: side=short at +0.0085/trade (n=33); worst: side=long at -0.0443/trade (n=15).
+- T14-6 — culled by the tournament (calmar judge): 34 closes, final expectancy -0.0156/trade. Best: side=short at +0.0055/trade (n=23); worst: side=long at -0.0596/trade (n=11).
+- T15-3 — culled by the tournament (expectancy judge): 34 closes, final expectancy -0.0168/trade. Best: side=short at +0.0040/trade (n=23); worst: side=long at -0.0603/trade (n=11).
+- T16-1 — retired by the futility law (H-396): 30 closes, final expectancy -0.0361/trade. Best: side=long at -0.0073/trade (n=19); worst: side=short at -0.0858/trade (n=11).
+- T16-3 — retired by the futility law (H-396): 30 closes, final expectancy -0.0227/trade. Best: side=long at +0.0015/trade (n=19); worst: side=short at -0.0645/trade (n=11).
+- T16-4 — retired by the futility law (H-396): 30 closes, final expectancy -0.0491/trade. Best: side=long at -0.0216/trade (n=15); worst: side=short at -0.0766/trade (n=15).
+- T14-3 — retired by the futility law (H-396): 71 closes, final expectancy -0.0135/trade. Best: storm_bucket=calm at -0.0135/trade (n=71); worst: side=short at -0.0135/trade (n=71).
+- T16-6 — retired by the futility law (H-396): 53 closes, final expectancy -0.0176/trade. Best: side=long at +0.0265/trade (n=16); worst: side=short at -0.0368/trade (n=37).
+- T17-3 — retired by the futility law (H-396): 53 closes, final expectancy -0.0187/trade. Best: side=long at +0.0245/trade (n=16); worst: side=short at -0.0374/trade (n=37).
+- T16-5 — retired by the futility law (H-396): 62 closes, final expectancy -0.0168/trade. Best: side=long at +0.0001/trade (n=38); worst: side=short at -0.0436/trade (n=24).
+- T17-2 — retired by the futility law (H-396): 62 closes, final expectancy -0.0169/trade. Best: side=long at -0.0001/trade (n=38); worst: side=short at -0.0436/trade (n=24).
+- T15-2 — culled by the tournament (expectancy judge): 56 closes, final expectancy -0.0070/trade. Best: side=long at +0.0024/trade (n=29); worst: side=short at -0.0172/trade (n=27).
+- T17-1 — retired by proof-or-die (REFUTED) [backfilled 2026-12-02 — died before the obituary hook existed]: 18 closes, final expectancy -0.0432/trade. Best: side=long at -0.0123/trade (n=11); worst: storm_bucket=calm at -0.0432/trade (n=18).
+- T18-3 — retired by the futility law (H-396): 30 closes, final expectancy -0.0280/trade. Best: side=short at -0.0218/trade (n=16); worst: side=long at -0.0349/trade (n=14).
+- T19-2 — retired by the futility law (H-396): 31 closes, final expectancy -0.0344/trade. Best: side=short at -0.0227/trade (n=15); worst: side=long at -0.0453/trade (n=16).
+- T18-4 — retired by the futility law (H-396): 41 closes, final expectancy -0.0153/trade. Best: side=short at -0.0127/trade (n=22); worst: side=long at -0.0183/trade (n=19).
+- T18-5 — retired by the futility law (H-396): 30 closes, final expectancy -0.0350/trade. Best: side=short at -0.0175/trade (n=16); worst: side=long at -0.0549/trade (n=14).
+- T16-2 — retired by the futility law (H-396): 43 closes, final expectancy -0.0328/trade. Best: side=long at -0.0080/trade (n=28); worst: side=short at -0.0791/trade (n=15).
+- T18-1 — retired by the futility law (H-396): 32 closes, final expectancy -0.0258/trade. Best: storm_bucket=calm at -0.0258/trade (n=32); worst: side=short at -0.0258/trade (n=32).
+- T19-1 — retired by the futility law (H-396): 32 closes, final expectancy -0.0260/trade. Best: storm_bucket=calm at -0.0260/trade (n=32); worst: side=short at -0.0260/trade (n=32).
+- T18-2 — retired by the futility law (H-396): 30 closes, final expectancy -0.0307/trade. Best: side=long at -0.0206/trade (n=15); worst: side=short at -0.0407/trade (n=15).
+- T14-2 — retired by the futility law (H-396): 41 closes, final expectancy -0.0342/trade. Best: side=long at -0.0151/trade (n=20); worst: side=short at -0.0525/trade (n=21).
+- T19-3 — retired by the futility law (H-396): 62 closes, final expectancy -0.0168/trade. Best: side=long at +0.0001/trade (n=29); worst: side=short at -0.0316/trade (n=33).
+- T18-6 — retired by the futility law (H-396): 93 closes, final expectancy -0.0120/trade. Best: side=long at -0.0116/trade (n=42); worst: side=short at -0.0124/trade (n=51).
+- T14-4 — retired by the futility law (H-396): 74 closes, final expectancy -0.0260/trade. Best: side=long at -0.0178/trade (n=38); worst: side=short at -0.0346/trade (n=36).
+- FADE-ANTUSDT — retired by the futility law (H-396): 76 closes, final expectancy -0.0172/trade. Best: side=long at -0.0157/trade (n=38); worst: side=short at -0.0186/trade (n=38).
