@@ -1,0 +1,109 @@
+{
+ "artefact": "live_bridge_proof",
+ "hypothesis": "H-882",
+ "generated_ms": 1796806356140,
+ "transport_in_build": null,
+ "results": [
+  {
+   "check": "source_scan_no_network_no_env",
+   "modules_imported": [
+    "json",
+    "os",
+    "time"
+   ],
+   "banned_found": [],
+   "pass": true
+  },
+  {
+   "check": "staging_works_with_zero_gates",
+   "pass": true
+  },
+  {
+   "check": "h298_refuses_unpayable_order",
+   "pass": true
+  },
+  {
+   "check": "cancel_staged_works",
+   "pass": true
+  },
+  {
+   "check": "all_8_gate_combinations_refuse_send",
+   "pass": true,
+   "combinations": [
+    {
+     "gates": {
+      "a": false,
+      "b": false,
+      "c": false
+     },
+     "send_refused": true,
+     "detail": "BRIDGE DARK \u2014 send refused; unmet: a_vault_trading_only_keys, b_pilot_kill_criteria_on_file, c_owner_start_word, transport_present"
+    },
+    {
+     "gates": {
+      "a": false,
+      "b": false,
+      "c": true
+     },
+     "send_refused": true,
+     "detail": "BRIDGE DARK \u2014 send refused; unmet: a_vault_trading_only_keys, b_pilot_kill_criteria_on_file, transport_present"
+    },
+    {
+     "gates": {
+      "a": false,
+      "b": true,
+      "c": false
+     },
+     "send_refused": true,
+     "detail": "BRIDGE DARK \u2014 send refused; unmet: a_vault_trading_only_keys, c_owner_start_word, transport_present"
+    },
+    {
+     "gates": {
+      "a": false,
+      "b": true,
+      "c": true
+     },
+     "send_refused": true,
+     "detail": "BRIDGE DARK \u2014 send refused; unmet: a_vault_trading_only_keys, transport_present"
+    },
+    {
+     "gates": {
+      "a": true,
+      "b": false,
+      "c": false
+     },
+     "send_refused": true,
+     "detail": "BRIDGE DARK \u2014 send refused; unmet: b_pilot_kill_criteria_on_file, c_owner_start_word, transport_present"
+    },
+    {
+     "gates": {
+      "a": true,
+      "b": false,
+      "c": true
+     },
+     "send_refused": true,
+     "detail": "BRIDGE DARK \u2014 send refused; unmet: b_pilot_kill_criteria_on_file, transport_present"
+    },
+    {
+     "gates": {
+      "a": true,
+      "b": true,
+      "c": false
+     },
+     "send_refused": true,
+     "detail": "BRIDGE DARK \u2014 send refused; unmet: c_owner_start_word, transport_present"
+    },
+    {
+     "gates": {
+      "a": true,
+      "b": true,
+      "c": true
+     },
+     "send_refused": true,
+     "detail": "BRIDGE DARK \u2014 send refused; unmet: transport_present"
+    }
+   ]
+  }
+ ],
+ "verdict": "PASS \u2014 bridge is dark on every path"
+}
