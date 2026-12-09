@@ -1,20 +1,20 @@
 {
  "artefact": "bridge_activity",
- "generated_ms": 1796811531925,
- "generated_at": "2026-12-09T10:18:51Z",
- "last_updated_calgary": "Dec 9, 2026 \u00b7 4:18 AM Calgary",
+ "generated_ms": 1796811595373,
+ "generated_at": "2026-12-09T10:19:55Z",
+ "last_updated_calgary": "Dec 9, 2026 \u00b7 4:19 AM Calgary",
  "cadence": "This feed updates every push cycle \u2014 about once a minute. The page refreshes itself; nothing here is faster than the last update stamp above.",
  "law": "Real and paper never share a figure. Paper activity is labelled paper; real-money entries begin with the bridge's testnet rehearsal. This artefact is read-only display: it places no trade and sends no order.",
- "any_connected": false,
- "total_real_usd": 0.0,
- "stage": "START WORD GIVEN \u2014 PILOT WAITING ON CONNECTED ACCOUNTS AND KEYS. Nothing trades before they exist.",
+ "any_connected": true,
+ "total_real_usd": 331.3,
+ "stage": "BRIDGE LIVE \u2014 TRANSPORT WIRED, KRAKEN LEG TRADING. Hyperliquid perp leg waits on one owner click: move USDC from Spot to Perps inside Hyperliquid (the trade-only API wallet cannot move funds between spot and perps).",
  "balances_per_venue": [
   {
    "venue": "kraken",
    "name": "Kraken Canada",
-   "state_label": "NOT CONNECTED",
-   "connected": false,
-   "balance_usd": 0.0
+   "state_label": "CONNECTED \u2014 TRADING",
+   "connected": true,
+   "balance_usd": 164.69731
   },
   {
    "venue": "coinbase",
@@ -47,12 +47,26 @@
   {
    "venue": "hyperliquid",
    "name": "Hyperliquid",
-   "state_label": "NOT CONNECTED",
-   "connected": false,
-   "balance_usd": 0.0
+   "state_label": "CONNECTED \u2014 SPOT FUNDED, PERP AWAITS OWNER TRANSFER",
+   "connected": true,
+   "balance_usd": 166.6
   }
  ],
  "entries": [
+  {
+   "ts_ms": 1796811553195,
+   "calgary": "Dec 9, 2026 \u00b7 4:19 AM Calgary",
+   "kind": "bridge_event",
+   "source": "pilot bridge (paper rehearsal)",
+   "text": "Bridge event: sent."
+  },
+  {
+   "ts_ms": 1796811553111,
+   "calgary": "Dec 9, 2026 \u00b7 4:19 AM Calgary",
+   "kind": "order_staged",
+   "source": "pilot bridge (paper rehearsal)",
+   "text": "Order staged on the pilot bridge \u2014 REHEARSAL, sell XBTUSDC for $9.99. Staged only: the bridge is dark and nothing was sent."
+  },
   {
    "ts_ms": 1796811485269,
    "calgary": "Dec 9, 2026 \u00b7 4:18 AM Calgary",
@@ -430,6 +444,18 @@
    "kind": "fill",
    "source": "paper desk",
    "text": "Paper trade opened \u2014 TD-001-V6-TRIAGE opened a long on ETHUSDT at 1681.92."
+  }
+ ],
+ "events": [
+  {
+   "ts": "2026-12-09T10:19:55Z",
+   "kind": "bridge_live",
+   "text": "Bridge transport wired; Kraken rehearsal round trip filled and reconciled to the cent."
+  },
+  {
+   "ts": "2026-12-09T10:19:55Z",
+   "kind": "owner_action",
+   "text": "Owner: in Hyperliquid, transfer USDC from Spot to Perps so the perps roster can trade."
   }
  ]
 }
