@@ -23367,5 +23367,86 @@ window.__v635ChartScale = true;
     document.addEventListener("DOMContentLoaded", boot); else boot();
 })();
 </script>
+<!-- ===== LIVE ACTIVITY FEED (2026-12-09 act) — append-only block.
+     Renders on the REAL tab: an animated banner whose moving numbers
+     are the same published figures as the cards beneath it, plus
+     plain-words activity cards, newest first, Calgary-stamped, with
+     the feed's own last-updated stamp. Cadence is honest: the feed
+     updates every push cycle (about once a minute) and this page
+     re-reads it on the same rhythm. The LIVE tab is untouched. ===== -->
+<style>
+@keyframes lfTick { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+@keyframes lfPulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+.lf-banner { overflow: hidden; white-space: nowrap; border: 1px solid #3a4152; border-radius: 10px; padding: 8px 0; margin: 10px 0; background: rgba(232,193,90,.06); }
+.lf-track { display: inline-block; padding-left: 12px; animation: lfTick 40s linear infinite; font-size: 13px; letter-spacing: .04em; }
+.lf-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #35d07f; animation: lfPulse 1.6s ease-in-out infinite; margin-right: 6px; }
+.lf-card { border: 1px solid #3a4152; border-radius: 10px; padding: 10px 12px; margin: 8px 0; }
+.lf-when { font-size: 11.5px; color: #8a93a6; letter-spacing: .05em; }
+.lf-kind { font-size: 11.5px; color: #e8c15a; letter-spacing: .08em; }
+</style>
+<script>
+(function () {
+  if (window.__livefeed1) return; window.__livefeed1 = true;
+  var BASES = ["https://raw.githubusercontent.com/Dannyyachtclub/obsidian-desk/main/",
+               "https://dannyyachtclub.github.io/obsidian-desk/"];
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>\"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function money(v) { var n = parseFloat(v); return isFinite(n) ? ((n < 0 ? "-$" : "$") + Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })) : "—"; }
+  function fetchJson(path, cb) {
+    var i = 0;
+    function next() {
+      if (i >= BASES.length) { cb(null); return; }
+      fetch(BASES[i++] + path + "?v=" + Date.now()).then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) { if (j) cb(j); else next(); }).catch(next);
+    }
+    next();
+  }
+  var box = null, tries = 0;
+  function findRealTab() {
+    var heads = document.querySelectorAll("div,section,h1,h2,h3");
+    for (var i = 0; i < heads.length; i++) {
+      if (heads[i].textContent && heads[i].textContent.indexOf("REAL MONEY — REAL ACCOUNTS ONLY") === 0) {
+        var p = heads[i];
+        for (var d = 0; d < 6 && p.parentElement; d++) p = p.parentElement;
+        return p;
+      }
+    }
+    return null;
+  }
+  function build() {
+    var host = findRealTab();
+    if (!host) { if (++tries < 40) setTimeout(build, 500); return; }
+    box = document.createElement("div");
+    box.id = "live-activity-feed";
+    box.innerHTML = '<div style="font-size:15px;margin:14px 0 4px"><span class="lf-dot"></span>LIVE ACTIVITY — WHAT THE DESK AND THE PILOT BRIDGE ARE DOING</div>' +
+      '<div id="lf-banner" class="lf-banner"><span class="lf-track" id="lf-track">Loading the latest figures…</span></div>' +
+      '<div id="lf-stamp" style="font-size:12px;color:#8a93a6"></div>' +
+      '<div id="lf-cards"></div>';
+    host.appendChild(box);
+    refresh();
+    setInterval(refresh, 60000);
+  }
+  function refresh() {
+    if (!box) return;
+    fetchJson("snapshots/bridge_activity.json", function (a) {
+      if (!a) { document.getElementById("lf-stamp").textContent = "The activity feed could not be read just now — it will try again in a minute."; return; }
+      var bits = [];
+      bits.push("ALL REAL MONEY, EVERYWHERE: " + money(a.total_real_usd));
+      (a.balances_per_venue || []).forEach(function (v) { bits.push(esc(v.name) + ": " + esc(v.state_label || "") + " · " + money(v.balance_usd)); });
+      if (a.stage) bits.push(esc(a.stage));
+      var line = bits.join("  ·  ") + "  ·  ";
+      document.getElementById("lf-track").textContent = line + line;
+      document.getElementById("lf-stamp").textContent = "Last updated " + esc(a.last_updated_calgary || "") + ". " + esc(a.cadence || "");
+      var html = "";
+      (a.entries || []).forEach(function (e) {
+        html += '<div class="lf-card"><div><span class="lf-kind">' + esc((e.kind || "activity").replace(/_/g, " ").toUpperCase()) + '</span> <span class="lf-when">' + esc(e.calgary || "") + " · " + esc(e.source || "") + '</span></div><div style="margin-top:4px;font-size:13.5px">' + esc(e.text || "") + "</div></div>";
+      });
+      if (!html) html = '<div class="lf-card">No activity has been recorded yet. When the bridge stages an order, a paper trade opens or closes, or an alert line is crossed, it will appear here.</div>';
+      document.getElementById("lf-cards").innerHTML = html;
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
+})();
+</script>
+
 </body>
 </html>

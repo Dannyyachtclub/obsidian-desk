@@ -1,8 +1,20 @@
 {
  "artefact": "recon_isolation",
- "cases_this_cycle": [],
- "cases_total": 44,
- "generated_ms": 1796751901076,
+ "cases_this_cycle": [
+  {
+   "case_key": "sweep|1796710202593|PCN-FADE",
+   "cased_ms": 1796803202118,
+   "check": "sweep.ledger-vs-history",
+   "detail": "history delta -25.4798 vs ledger sum -26.8033 (residual 1.3235)",
+   "evidence": "trailing-24h ledger-vs-history walk with normalised book names (H-885)",
+   "hypothesis": "H-885",
+   "trades": [],
+   "verdict": "UNISOLABLE",
+   "wallet": "PCN-FADE"
+  }
+ ],
+ "cases_total": 67,
+ "generated_ms": 1796803202119,
  "hypothesis": "H-885",
  "known_cases": [
   {
@@ -15,48 +27,56 @@
  "recon_generated_ms": 1796710202593,
  "rule": "every reconciliation difference is isolated to the exact trade (or named timing / missing record) the same night it appears; a clean night publishes CLEAN with zero isolations",
  "sweep": {
-  "books_walked": 355,
+  "books_walked": 403,
   "flagged": [
    {
     "book": "SLOWREFLEX",
-    "history_delta": -2.2648,
+    "history_delta": -8.3041,
     "ledger": null,
     "verdict": "LEDGER-MISSING"
+   },
+   {
+    "book": "PCN-FADE",
+    "history_delta": -25.4798,
+    "ledger_sum": -26.8033,
+    "residual": 1.3235,
+    "trades": [],
+    "verdict": "UNISOLABLE"
    }
   ],
   "largest_residuals": [
    {
-    "book": "T12-2",
-    "residual": -0.6276
+    "book": "PCN-FADE",
+    "residual": 1.3235
    },
    {
     "book": "FLOWETF",
-    "residual": 0.2928
+    "residual": 0.3183
    },
    {
-    "book": "WGRID-F50-H36",
-    "residual": 0.2597
-   },
-   {
-    "book": "WGRID-F55-H12",
-    "residual": 0.2596
+    "book": "WIDEFENCE50-OVX",
+    "residual": -0.2798
    },
    {
     "book": "WIDE-FLOOR45",
-    "residual": 0.2596
+    "residual": -0.2701
+   },
+   {
+    "book": "WGRID-F45-H36",
+    "residual": -0.2701
    }
   ],
   "mtm_excluded": [
    {
     "book": "VOLSELL",
-    "history_delta": -0.4638,
+    "history_delta": 0.0,
     "note": "mark-to-market book (open positions marked, ledger settles at expiry) \u2014 closes-based sweep does not apply"
    }
   ],
   "status": "ok",
   "window": [
-   1796665500574,
-   1796751900574
+   1796716801091,
+   1796803201091
   ]
  },
  "verdict": "DIFFERENCES-CASED"

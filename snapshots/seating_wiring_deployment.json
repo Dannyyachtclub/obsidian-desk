@@ -1,0 +1,100 @@
+{
+ "artefact": "seating_wiring_deployment",
+ "benches": {
+  "fundxdec_identity": {
+   "core_n": 25,
+   "exp": 0.337132,
+   "gate_n": 25,
+   "net": 8.4283,
+   "result": "PASS",
+   "skips": {
+    "nobar": 0,
+    "noexit": 0,
+    "open": 5
+   },
+   "vs": "scratch_h1351/partial_INTCUSDT.json field-by-field",
+   "wr": 0.64
+  },
+  "memefence_pooled": {
+   "gate_n": 5330,
+   "pooled_n": 5330,
+   "result": "PASS",
+   "slices": {
+    "1000BONKUSDT": [
+     128,
+     3053.2063
+    ],
+    "1000PEPEUSDT": [
+     113,
+     2373.3133
+    ],
+    "SHIB1000USDT": [
+     117,
+     2579.0342
+    ]
+   },
+   "vs": "scratch_meme/closes.json field-by-field"
+  },
+  "memefence_singlecoin": {
+   "core_n": {
+    "1000BONKUSDT": 166,
+    "1000PEPEUSDT": 151,
+    "SHIB1000USDT": 170
+   },
+   "gate_n": {
+    "1000BONKUSDT": 128,
+    "1000PEPEUSDT": 113,
+    "SHIB1000USDT": 117
+   },
+   "note": "single-coin form (Wave 64 generalisation) does NOT reproduce the gate closes: the pooled max-4 cap shaped each coin entry set. Not deployed.",
+   "result": "FAIL"
+  }
+ },
+ "births": {
+  "FENCE-BONK": {
+   "balance": 100.0,
+   "closes": 0
+  },
+  "FENCE-PEPE": {
+   "balance": 100.0,
+   "closes": 0
+  },
+  "FENCE-SHIB": {
+   "balance": 100.0,
+   "closes": 0
+  },
+  "FUNDXDEC-INTC": {
+   "balance": 100.0,
+   "closes": 0,
+   "history_seeded_prints": 690,
+   "watermark_print_ts": 1796688000000
+  },
+  "fence_pool": {
+   "corpus_replayed_to_ms": 1796684400000,
+   "dropped_open_pairs_at_birth": 4,
+   "first_live_pass_new_hours": 17,
+   "universe": 57
+  }
+ },
+ "channel": {
+  "bridge": "seating_publish.py -> repo/snapshots/seating_wallets.json (allowlisted in both export_display.py copies before first write)",
+  "fleet_source": "verdict_service.py fifth source seating_wallets.books (backup verdict_service.py.bak-pre-h1915-20261208; rollback rehearsed: backup+patch reproduces the landed file byte-identically)",
+  "runners": "H-782 standalone runners on the frozen gate cores (fundxdec_core.py for H-1352; pooled pit22_timecap_core.Pit22Core fence for H-1361..H-1363 via seating_fence_runner.py)",
+  "services": [
+   "seating-fundxdec.service",
+   "seating-fencepool.service",
+   "seating-publish.timer"
+  ]
+ },
+ "continuity": {
+  "engine_restart": "NONE",
+  "verdict_service": "publisher only, timer-driven; no trading path touched"
+ },
+ "fleet": {
+  "close_read": "242 active / 25 free at cap 267",
+  "open_read": "238 active / 29 free at cap 267"
+ },
+ "generated_ms": 1796752168202,
+ "hypothesis": "H-1915",
+ "nursery_born": "all four absent from nursery_config.json pre-act census (160 books) \u2014 H-1314 census test; realfee blocks print in seating_wallets.json from the nursery module itself"
+}

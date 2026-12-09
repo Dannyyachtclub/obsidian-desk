@@ -1,12 +1,12 @@
 {
  "recorder": "liq_streams_recorder.py (H-889)",
- "updated_ms": 1796751968741,
- "started_ms": 1796646177843,
+ "updated_ms": 1796805914575,
+ "started_ms": 1796800062439,
  "venues": {
   "okx": {
    "status": "BANKING (existing, H-869 datalib_recorder, untouched)",
    "file": "tape/datalib/okx_liq.jsonl",
-   "rows": 20352,
+   "rows": 24145,
    "symbols": [
     "BTC-USDT",
     "ETH-USDT",
@@ -17,7 +17,7 @@
   "bybit_normalised": {
    "status": "BANKING",
    "file": "tape/datalib/bybit_liq.jsonl",
-   "rows": 5137,
+   "rows": 6659,
    "symbols": [
     "BTCUSDT",
     "ETHUSDT",
@@ -26,15 +26,15 @@
    "source": "Bybit v5 public websocket allLiquidation",
    "connected": true,
    "subscribe_ack": true,
-   "events_this_process": 5137,
-   "last_event_ms": 1796751840767,
-   "last_ping_ms": 1796751958152,
-   "reconnects": 2
+   "events_this_process": 597,
+   "last_event_ms": 1796805788691,
+   "last_ping_ms": 1796805900842,
+   "reconnects": 0
   },
   "bybit_existing_all_symbols": {
    "status": "BANKING (existing, obsidian-recorder, untouched)",
    "file": "tape/liq-YYYY-MM-DD.jsonl",
-   "rows_today": 4452,
+   "rows_today": 1781,
    "note": "all symbols in symbols.json; overlaps the normalised majors tape by design (named, not hidden)"
   },
   "gate": {
@@ -48,7 +48,7 @@
    ],
    "source": "Gate futures liquidated_orders REST + futures.liquidates websocket \u2014 BOTH require authentication (probed 2026-12-07)",
    "probe": {
-    "ts_ms": 1796646178916,
+    "ts_ms": 1796800063458,
     "rest_status": 400,
     "body": "{\"label\":\"MISSING_REQUIRED_HEADER\",\"message\":\"Missing required header: Timestamp\"}\n",
     "verdict": "PARKED \u2014 signed auth required (MISSING_REQUIRED_HEADER); websocket futures.liquidates also returned error code 4 authentication required at registration probe"
