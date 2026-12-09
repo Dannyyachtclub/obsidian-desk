@@ -1,12 +1,12 @@
 {
  "artefact": "bridge_activity",
- "generated_ms": 1796851907497,
- "generated_at": "2026-12-09T21:31:47Z",
- "last_updated_calgary": "Dec 9, 2026 \u00b7 2:31 PM Calgary",
+ "generated_ms": 1796851953235,
+ "generated_at": "2026-12-09T21:32:33Z",
+ "last_updated_calgary": "Dec 9, 2026 \u00b7 2:32 PM Calgary",
  "cadence": "This feed updates every push cycle \u2014 about once a minute. The page refreshes itself; nothing here is faster than the last update stamp above.",
  "law": "Real and paper never share a figure. Paper activity is labelled paper; real-money entries are live venue activity through the bridge and the executor, and the bridge's one-off proof trade is labelled as a proof and never counted as a book trade. This artefact is read-only display: it places no trade and sends no order.",
  "any_connected": true,
- "total_real_usd": 208.69629342000002,
+ "total_real_usd": 358.485551478998,
  "stage": "START WORD GIVEN \u2014 AN ACCOUNT IS CONNECTED. The pilot's authority state is read from this ledger and real_money.json; stage movement still needs its registered stage-gate conditions, printed above.",
  "balances_per_venue": [
   {
@@ -14,7 +14,7 @@
    "name": "Kraken Canada",
    "state_label": "TRADING",
    "connected": true,
-   "balance_usd": 16.52521642
+   "balance_usd": 166.17223447899798
   },
   {
    "venue": "coinbase",
@@ -49,10 +49,17 @@
    "name": "Hyperliquid",
    "state_label": "TRADING",
    "connected": true,
-   "balance_usd": 192.17107700000003
+   "balance_usd": 192.31331699999998
   }
  ],
  "entries": [
+  {
+   "ts_ms": 1796851928042,
+   "calgary": "Dec 9, 2026 \u00b7 2:32 PM Calgary",
+   "kind": "executor_fenced",
+   "source": "pilot executor (live)",
+   "text": "Fenced \u2014 BASISXSMALL held off LTCUSDT: the cheap side needs a short spot leg \u2014 Kraken Canada has no margin, so this half sits out."
+  },
   {
    "ts_ms": 1796851513042,
    "calgary": "Dec 9, 2026 \u00b7 2:25 PM Calgary",
@@ -465,25 +472,18 @@
    "kind": "executor_fenced",
    "source": "pilot executor (live)",
    "text": "Fenced \u2014 WGRID-F35-H24 held off WLDUSDT: the cheap side needs a short spot leg \u2014 Kraken Canada has no margin, so this half sits out."
-  },
-  {
-   "ts_ms": 1796850073269,
-   "calgary": "Dec 9, 2026 \u00b7 2:01 PM Calgary",
-   "kind": "executor_fenced",
-   "source": "pilot executor (live)",
-   "text": "Fenced \u2014 WGRID-F30-H36 held off APTUSDT: the cheap side needs a short spot leg \u2014 Kraken Canada has no margin, so this half sits out."
   }
  ],
  "executor": {
-  "last_run_ms": 1796851904980,
-  "last_run_acts": 433,
+  "last_run_ms": 1796851950602,
+  "last_run_acts": 438,
   "halted": false,
   "halt_level": null,
   "carried": 37,
   "queued": 0,
   "committed_usd": 330.97765415,
-  "fences_total": 600,
-  "last_fence_ms": 1796851513042,
+  "fences_total": 601,
+  "last_fence_ms": 1796851928042,
   "roster_carried": [
    {
     "book": "WGRID-F60-H24",
@@ -1045,7 +1045,7 @@
     "closes": 0,
     "state": "in_trade",
     "fence_reason": null,
-    "last_ms": 1796850688927,
+    "last_ms": 1796851928042,
     "open": {
      "pair_key": "BASISXSMALL|STXUSDT|1796846865542",
      "symbol": "STXUSDT",
@@ -1087,7 +1087,7 @@
     "open": null
    }
   ],
-  "working_capital_usd": 150.72876742,
+  "working_capital_usd": 150.81411142,
   "cum_realised_usd": -0.3116390099999998
  },
  "open_pairs": [
@@ -1115,13 +1115,6 @@
   "STXUSDT": {
    "tf": 60,
    "bars": [
-    [
-     1796837460000,
-     0.211,
-     0.2116,
-     0.2099,
-     0.2105
-    ],
     [
      1796837520000,
      0.2105,
@@ -2794,6 +2787,13 @@
      0.2134,
      0.2134,
      0.2134
+    ],
+    [
+     1796851860000,
+     0.2132,
+     0.2132,
+     0.2132,
+     0.2132
     ]
    ]
   }
@@ -2801,7 +2801,7 @@
  "day_flow": {
   "day_calgary": "2026-12-09",
   "rich": 28,
-  "cheap": 574,
+  "cheap": 575,
   "basis": "executor ledger (bridge_events.jsonl), distinct pairs, Calgary day",
   "history": [
    {
@@ -3140,14 +3140,14 @@
     "cheap": 567
    },
    {
-    "ms": 1796851513042,
+    "ms": 1796851928042,
     "rich": 28,
-    "cheap": 574
+    "cheap": 575
    },
    {
-    "ms": 1796851907497,
+    "ms": 1796851953235,
     "rich": 28,
-    "cheap": 574
+    "cheap": 575
    }
   ]
  },
@@ -3172,12 +3172,6 @@
   "bucket_ms": 120000,
   "window_min": 120,
   "points": [
-   {
-    "ms": 1796844720000,
-    "acts": 0,
-    "fences": 0,
-    "events": 0
-   },
    {
     "ms": 1796844840000,
     "acts": 0,
@@ -3528,9 +3522,15 @@
    },
    {
     "ms": 1796851800000,
-    "acts": 9,
+    "acts": 10,
     "fences": 0,
     "events": 0
+   },
+   {
+    "ms": 1796851920000,
+    "acts": 4,
+    "fences": 1,
+    "events": 1
    }
   ]
  }
