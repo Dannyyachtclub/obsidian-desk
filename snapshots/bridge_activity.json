@@ -1,20 +1,20 @@
 {
  "artefact": "bridge_activity",
- "generated_ms": 1796859238710,
- "generated_at": "2026-12-09T23:33:58Z",
- "last_updated_calgary": "Dec 9, 2026 \u00b7 4:33 PM Calgary",
+ "generated_ms": 1796859284106,
+ "generated_at": "2026-12-09T23:34:44Z",
+ "last_updated_calgary": "Dec 9, 2026 \u00b7 4:34 PM Calgary",
  "cadence": "This feed updates every push cycle \u2014 about once a minute. The page refreshes itself; nothing here is faster than the last update stamp above.",
  "law": "Real and paper never share a figure. Paper activity is labelled paper; real-money entries are live venue activity through the bridge and the executor, and the bridge's one-off proof trade is labelled as a proof and never counted as a book trade. This artefact is read-only display: it places no trade and sends no order.",
- "any_connected": false,
- "total_real_usd": 0.0,
+ "any_connected": true,
+ "total_real_usd": 330.119566495826,
  "stage": "START WORD GIVEN \u2014 PILOT WAITING ON CONNECTED ACCOUNTS AND KEYS. Nothing trades before they exist.",
  "balances_per_venue": [
   {
    "venue": "kraken",
    "name": "Kraken Canada",
-   "state_label": "NOT CONNECTED",
-   "connected": false,
-   "balance_usd": 0.0
+   "state_label": "TRADING",
+   "connected": true,
+   "balance_usd": 166.267232495826
   },
   {
    "venue": "coinbase",
@@ -47,12 +47,19 @@
   {
    "venue": "hyperliquid",
    "name": "Hyperliquid",
-   "state_label": "NOT CONNECTED",
-   "connected": false,
-   "balance_usd": 0.0
+   "state_label": "TRADING",
+   "connected": true,
+   "balance_usd": 163.852334
   }
  ],
  "entries": [
+  {
+   "ts_ms": 1796859279153,
+   "calgary": "Dec 9, 2026 \u00b7 4:34 PM Calgary",
+   "kind": "executor_halt",
+   "source": "pilot executor (live)",
+   "text": "Executor halted (hard): cross-check read failed: ClientError(429, None, 'null', None, {'Content-Type': 'application/json', 'Content-Length': '4', 'Connection': 'keep-alive', 'Server': 'nginx/1.30.6', 'Date': 'Wed, 09 Dec 2026 23:34:39 GMT', 'access-control-expose-headers': '*', 'access-control-allow-origin': '*', 'vary': 'origin, access-control-request-method, access-control-request-headers', 'X-Cache': 'Error from cloudfront', 'Via': '1.1 409a6aca5eb8397c315d100bd48a91ce.cloudfront.net (CloudFront)', 'X-Amz-Cf-Pop': 'HEL51-P8', 'X-Amz-Cf-Id': 'xjziXHrWx_TAZoDOj_HCORNQxufhYo2t-wGWXrDvmFVgVdhKcdd0aQ=='})."
+  },
   {
    "ts_ms": 1796858878433,
    "calgary": "Dec 9, 2026 \u00b7 4:27 PM Calgary",
@@ -465,20 +472,13 @@
    "kind": "executor_fenced",
    "source": "pilot executor (live)",
    "text": "Fenced \u2014 WGRID-F30-H12 held off GALAUSDT: the cheap side needs a short spot leg \u2014 Kraken Canada has no margin, so this half sits out."
-  },
-  {
-   "ts_ms": 1796857172810,
-   "calgary": "Dec 9, 2026 \u00b7 3:59 PM Calgary",
-   "kind": "executor_fenced",
-   "source": "pilot executor (live)",
-   "text": "Fenced \u2014 WGRID-F30-H24 held off GALAUSDT: the cheap side needs a short spot leg \u2014 Kraken Canada has no margin, so this half sits out."
   }
  ],
  "executor": {
-  "last_run_ms": 1796859212273,
-  "last_run_acts": 31,
-  "halted": false,
-  "halt_level": null,
+  "last_run_ms": 1796859279153,
+  "last_run_acts": 36,
+  "halted": true,
+  "halt_level": "hard",
   "carried": 38,
   "queued": 0,
   "committed_usd": 330.10815042,
@@ -1603,7 +1603,7 @@
     "cheap": 871
    },
    {
-    "ms": 1796859238710,
+    "ms": 1796859284106,
     "rich": 44,
     "cheap": 871
    }
@@ -1630,12 +1630,6 @@
   "bucket_ms": 120000,
   "window_min": 120,
   "points": [
-   {
-    "ms": 1796852040000,
-    "acts": 10,
-    "fences": 0,
-    "events": 0
-   },
    {
     "ms": 1796852160000,
     "acts": 28,
@@ -1989,6 +1983,12 @@
     "acts": 9,
     "fences": 0,
     "events": 0
+   },
+   {
+    "ms": 1796859240000,
+    "acts": 5,
+    "fences": 0,
+    "events": 1
    }
   ]
  },
