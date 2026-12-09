@@ -1,12 +1,12 @@
 {
  "artefact": "bridge_activity",
- "generated_ms": 1796847971495,
- "generated_at": "2026-12-09T20:26:11Z",
- "last_updated_calgary": "Dec 9, 2026 \u00b7 1:26 PM Calgary",
+ "generated_ms": 1796848031509,
+ "generated_at": "2026-12-09T20:27:11Z",
+ "last_updated_calgary": "Dec 9, 2026 \u00b7 1:27 PM Calgary",
  "cadence": "This feed updates every push cycle \u2014 about once a minute. The page refreshes itself; nothing here is faster than the last update stamp above.",
  "law": "Real and paper never share a figure. Paper activity is labelled paper; real-money entries are live venue activity through the bridge and the executor, and the bridge's one-off proof trade is labelled as a proof and never counted as a book trade. This artefact is read-only display: it places no trade and sends no order.",
  "any_connected": true,
- "total_real_usd": 217.05339742,
+ "total_real_usd": 217.12451742,
  "stage": "START WORD GIVEN \u2014 AN ACCOUNT IS CONNECTED. The pilot's authority state is read from this ledger and real_money.json; stage movement still needs its registered stage-gate conditions, printed above.",
  "balances_per_venue": [
   {
@@ -49,10 +49,17 @@
    "name": "Hyperliquid",
    "state_label": "TRADING",
    "connected": true,
-   "balance_usd": 200.52818100000002
+   "balance_usd": 200.599301
   }
  ],
  "entries": [
+  {
+   "ts_ms": 1796847976779,
+   "calgary": "Dec 9, 2026 \u00b7 1:26 PM Calgary",
+   "kind": "executor_fenced",
+   "source": "pilot executor (live)",
+   "text": "Fenced \u2014 BASISX held off DOTUSDT: the cheap side needs a short spot leg \u2014 Kraken Canada has no margin, so this half sits out."
+  },
   {
    "ts_ms": 1796847644922,
    "calgary": "Dec 9, 2026 \u00b7 1:20 PM Calgary",
@@ -465,25 +472,18 @@
    "kind": "order_staged",
    "source": "pilot executor (live)",
    "text": "Pair leg staged \u2014 BASISXSMALL sell USDCUSD on kraken for $148.29."
-  },
-  {
-   "ts_ms": 1796846943911,
-   "calgary": "Dec 9, 2026 \u00b7 1:09 PM Calgary",
-   "kind": "order_staged",
-   "source": "pilot bridge (live)",
-   "text": "Order staged on the live bridge \u2014 BASISXSMALL, sell USDCUSD for $148.29. Staged by the executor; it sends on release."
   }
  ],
  "executor": {
-  "last_run_ms": 1796847855588,
-  "last_run_acts": 408,
+  "last_run_ms": 1796848024846,
+  "last_run_acts": 5,
   "halted": false,
   "halt_level": null,
   "carried": 37,
   "queued": 0,
   "committed_usd": 330.97765415,
-  "fences_total": 490,
-  "last_fence_ms": 1796847644922,
+  "fences_total": 491,
+  "last_fence_ms": 1796847976779,
   "roster_carried": [
    {
     "book": "WGRID-F60-H24",
@@ -1083,11 +1083,11 @@
     "closes": 0,
     "state": "fenced",
     "fence_reason": "cheap_side_no_short_spot",
-    "last_ms": 1796847090512,
+    "last_ms": 1796847976778,
     "open": null
    }
   ],
-  "working_capital_usd": 155.54028741999997,
+  "working_capital_usd": 155.15623942,
   "cum_realised_usd": -0.3116390099999998
  },
  "open_pairs": [
@@ -1114,7 +1114,7 @@
  "day_flow": {
   "day_calgary": "2026-12-09",
   "rich": 14,
-  "cheap": 478,
+  "cheap": 479,
   "basis": "executor ledger (bridge_events.jsonl), distinct pairs, Calgary day",
   "history": [
    {
@@ -1473,14 +1473,14 @@
     "cheap": 477
    },
    {
-    "ms": 1796847644922,
+    "ms": 1796847976779,
     "rich": 14,
-    "cheap": 478
+    "cheap": 479
    },
    {
-    "ms": 1796847971495,
+    "ms": 1796848031509,
     "rich": 14,
-    "cheap": 478
+    "cheap": 479
    }
   ]
  },
@@ -1862,8 +1862,8 @@
    {
     "ms": 1796847960000,
     "acts": 0,
-    "fences": 0,
-    "events": 0
+    "fences": 1,
+    "events": 1
    }
   ]
  }
