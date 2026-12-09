@@ -25203,9 +25203,15 @@ window.__v635ChartScale = true;
     return open || any || ops[0];
   }
   function pairUpnl(pair, px) {
-    if (px === null || pair.hl_fill_px == null || pair.kr_fill_px == null) return null;
+    if (px === null || pair.hl_fill_px == null) return null;
     var hs = num(pair.hl_sz), kv = num(pair.kr_vol);
-    if (hs === null || kv === null) return null;
+    if (hs === null) return null;
+    if (pair.kr_fill_px == null || kv === null) {
+      /* spot leg still working: until the pair fully opens, the live
+         P&L is the filled perp leg's own mark-to-market */
+      return pair.hl_side === "long" ? hs * (px - pair.hl_fill_px)
+                                     : hs * (pair.hl_fill_px - px);
+    }
     return kv * (px - pair.kr_fill_px) + hs * (pair.hl_fill_px - px);
   }
 
@@ -25246,8 +25252,8 @@ window.__v635ChartScale = true;
       debug.mode = "trade";
       var px = feedPx(pair.symbol);
       var key = pair.pair_key || (pair.book + "|" + pair.symbol);
-      if (px !== null && pair.hl_fill_px != null) {
-        var s = priceSeries[key] || (priceSeries[key] = [{ ms: pair.opened_ms || (Date.now() - 60000), px: pair.hl_fill_px }]);
+      if (px !== null) {
+        var s = priceSeries[key] || (priceSeries[key] = [{ ms: pair.opened_ms || (Date.now() - 60000), px: pair.hl_fill_px != null ? pair.hl_fill_px : px }]);
         var lastPt = s[s.length - 1];
         if (Date.now() - lastPt.ms > 4000 || lastPt.px !== px) s.push({ ms: Date.now(), px: px });
         if (s.length > 400) s.splice(0, s.length - 400);
@@ -25263,7 +25269,9 @@ window.__v635ChartScale = true;
       if (chips) chips.innerHTML =
         '<span class="re3-chip">LAST <b>' + pxfmt(px) + '</b></span>' +
         '<span class="re3-chip grey">ENTRY <b>' + pxfmt(pair.hl_fill_px) + '</b></span>' +
-        '<span class="re3-chip">TAKE PROFIT <b>' + pxfmt(pair.kr_fill_px) + '</b></span>' +
+        (pair.kr_fill_px != null
+          ? '<span class="re3-chip">TAKE PROFIT <b>' + pxfmt(pair.kr_fill_px) + '</b></span>'
+          : '<span class="re3-chip">SPOT WORKING <b>' + pxfmt(pair.kr_px) + '</b></span>') +
         '<span class="re3-chip grey">' + esc(pair.state || "OPEN") + "</span>";
       if (legend) legend.textContent = "Line = the coin's live market price (feed). Entry and take-profit are the real fills: the perp entry, and the spot entry where the gap closes.";
       if (sub) sub.textContent = (pair.book || "") + " · opened " + (pair.opened_ms ? hm(pair.opened_ms) : "—") + " · HL leg " + money(pair.hl_leg_usd) + " · Kraken leg " + money(pair.kr_leg_usd) + (pair.kr_pair ? " (" + esc(pair.kr_pair) + ")" : "");
@@ -25272,6 +25280,7 @@ window.__v635ChartScale = true;
       series.forEach(function (p) { vals.push(p.px); });
       if (pair.hl_fill_px != null) vals.push(pair.hl_fill_px);
       if (pair.kr_fill_px != null) vals.push(pair.kr_fill_px);
+      if (pair.kr_px != null) vals.push(pair.kr_px);
       g.font = "10px 'JetBrains Mono', monospace";
       if (!vals.length) {
         g.fillStyle = "rgba(230,225,255,0.6)";
@@ -25315,6 +25324,7 @@ window.__v635ChartScale = true;
         g.fillText(label, L + 4, yy - 4);
       }
       level(pair.kr_fill_px != null ? num(pair.kr_fill_px) : null, "#34c77b", "TAKE PROFIT " + pxfmt(pair.kr_fill_px));
+      level(pair.kr_fill_px == null && pair.kr_px != null ? num(pair.kr_px) : null, "rgba(138,147,166,0.85)", "SPOT WORKING " + pxfmt(pair.kr_px));
       level(pair.hl_fill_px != null ? num(pair.hl_fill_px) : null, "#7db8ff", "ENTRY " + pxfmt(pair.hl_fill_px));
       g.fillStyle = "rgba(230,225,255,0.85)";
       g.font = "bold 11px 'JetBrains Mono', monospace";
@@ -26431,11 +26441,15 @@ window.__v635ChartScale = true;
       var rem = null;
       if (last !== null && entry !== null && tp !== null && tp !== entry) rem = Math.abs(last - tp) / Math.abs(tp - entry);
       var hs = num(pair.hl_sz), kv = num(pair.kr_vol), upnl = null;
-      if (last !== null && entry !== null && tp !== null && hs !== null && kv !== null) upnl = kv * (last - tp) + hs * (entry - last);
+      if (last !== null && entry !== null && hs !== null) {
+        if (tp !== null && kv !== null) upnl = kv * (last - tp) + hs * (entry - last);
+        else upnl = pair.hl_side === "long" ? hs * (last - entry) : hs * (entry - last);
+      }
       h += '<div class="rf-tpmain"><span class="rf-tpsym">' + esc((pair.coin || "") + "/USDT") + '</span>' +
         '<span class="rf-dim">' + esc(pair.book || "") + " · IN TRADE</span>" +
         '<span class="rf-tpfig">' + pxfmt(last) + "</span></div>";
       h += '<div class="rf-tpline">ENTRY <b>' + pxfmt(entry) + '</b> · TAKE PROFIT <b style="color:#35d07f">' + pxfmt(tp) + "</b>" +
+        (tp === null && pair.kr_px != null ? ' · SPOT WORKING <b>' + pxfmt(pair.kr_px) + "</b>" : "") +
         (upnl !== null ? ' · OPEN P&amp;L <b style="color:' + (upnl < 0 ? "#ff5c7a" : "#35d07f") + '">' + smoney(upnl) + "</b>" : "") +
         (rem !== null ? ' · <b>' + Math.round(rem * 100) + "% OF THE WAY TO GO</b>" : "") + "</div>";
       h += '<div class="rf-sub">Opened ' + (pair.opened_ms ? stampDay(pair.opened_ms) : "—") + " Calgary · HL leg " + money(pair.hl_leg_usd) + " · Kraken leg " + money(pair.kr_leg_usd) + "</div>";
