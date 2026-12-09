@@ -1,20 +1,20 @@
 {
  "artefact": "bridge_activity",
- "generated_ms": 1796855474474,
- "generated_at": "2026-12-09T22:31:14Z",
+ "generated_ms": 1796855519481,
+ "generated_at": "2026-12-09T22:31:59Z",
  "last_updated_calgary": "Dec 9, 2026 \u00b7 3:31 PM Calgary",
  "cadence": "This feed updates every push cycle \u2014 about once a minute. The page refreshes itself; nothing here is faster than the last update stamp above.",
  "law": "Real and paper never share a figure. Paper activity is labelled paper; real-money entries are live venue activity through the bridge and the executor, and the bridge's one-off proof trade is labelled as a proof and never counted as a book trade. This artefact is read-only display: it places no trade and sends no order.",
- "any_connected": true,
- "total_real_usd": 330.11964476185403,
+ "any_connected": false,
+ "total_real_usd": 0.0,
  "stage": "START WORD GIVEN \u2014 AN ACCOUNT IS CONNECTED. The pilot's authority state is read from this ledger and real_money.json; stage movement still needs its registered stage-gate conditions, printed above.",
  "balances_per_venue": [
   {
    "venue": "kraken",
    "name": "Kraken Canada",
-   "state_label": "TRADING",
-   "connected": true,
-   "balance_usd": 166.267310761854
+   "state_label": "NOT CONNECTED",
+   "connected": false,
+   "balance_usd": 0.0
   },
   {
    "venue": "coinbase",
@@ -47,12 +47,19 @@
   {
    "venue": "hyperliquid",
    "name": "Hyperliquid",
-   "state_label": "TRADING",
-   "connected": true,
-   "balance_usd": 163.852334
+   "state_label": "NOT CONNECTED",
+   "connected": false,
+   "balance_usd": 0.0
   }
  ],
  "entries": [
+  {
+   "ts_ms": 1796855508754,
+   "calgary": "Dec 9, 2026 \u00b7 3:31 PM Calgary",
+   "kind": "roster_armed",
+   "source": "pilot executor (live)",
+   "text": "Roster armed \u2014 38 books carried, $330.11 committed, 0 queued for balance growth."
+  },
   {
    "ts_ms": 1796855420432,
    "calgary": "Dec 9, 2026 \u00b7 3:30 PM Calgary",
@@ -465,23 +472,16 @@
    "kind": "executor_fenced",
    "source": "pilot executor (live)",
    "text": "Fenced \u2014 WIDESTAGED held off ICPUSDT: the cheap side needs a short spot leg \u2014 Kraken Canada has no margin, so this half sits out."
-  },
-  {
-   "ts_ms": 1796854867988,
-   "calgary": "Dec 9, 2026 \u00b7 3:21 PM Calgary",
-   "kind": "executor_fenced",
-   "source": "pilot executor (live)",
-   "text": "Fenced \u2014 WIDESTAGED held off VIRTUALUSDT: the cheap side needs a short spot leg \u2014 Kraken Canada has no margin, so this half sits out."
   }
  ],
  "executor": {
-  "last_run_ms": 1796855465113,
-  "last_run_acts": 275,
+  "last_run_ms": 1796855512481,
+  "last_run_acts": 280,
   "halted": false,
   "halt_level": null,
-  "carried": 37,
+  "carried": 38,
   "queued": 0,
-  "committed_usd": 330.97765415,
+  "committed_usd": 330.10815042,
   "fences_total": 794,
   "last_fence_ms": 1796855420432,
   "roster_carried": [
@@ -631,6 +631,10 @@
    },
    {
     "book": "BASISX",
+    "allocation_usd": 10.0
+   },
+   {
+    "book": "BASISX-TOX",
     "allocation_usd": 10.0
    }
   ]
@@ -1216,6 +1220,17 @@
     "fence_reason": "cheap_side_no_short_spot",
     "last_ms": 1796855420432,
     "open": null
+   },
+   {
+    "book": "BASISX-TOX",
+    "allocation_usd": 10.0,
+    "capital_usd": 10.0,
+    "realised_usd": 0.0,
+    "closes": 0,
+    "state": "waiting",
+    "fence_reason": null,
+    "last_ms": 1796855512422,
+    "open": null
    }
   ],
   "working_capital_usd": 330.10815042,
@@ -1573,7 +1588,7 @@
     "cheap": 766
    },
    {
-    "ms": 1796855474474,
+    "ms": 1796855519481,
     "rich": 44,
     "cheap": 766
    }
@@ -1956,9 +1971,9 @@
    },
    {
     "ms": 1796855400000,
-    "acts": 8,
+    "acts": 13,
     "fences": 2,
-    "events": 2
+    "events": 3
    }
   ]
  },
