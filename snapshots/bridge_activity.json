@@ -1,12 +1,12 @@
 {
  "artefact": "bridge_activity",
- "generated_ms": 1796851998952,
- "generated_at": "2026-12-09T21:33:18Z",
- "last_updated_calgary": "Dec 9, 2026 \u00b7 2:33 PM Calgary",
+ "generated_ms": 1796852053363,
+ "generated_at": "2026-12-09T21:34:13Z",
+ "last_updated_calgary": "Dec 9, 2026 \u00b7 2:34 PM Calgary",
  "cadence": "This feed updates every push cycle \u2014 about once a minute. The page refreshes itself; nothing here is faster than the last update stamp above.",
  "law": "Real and paper never share a figure. Paper activity is labelled paper; real-money entries are live venue activity through the bridge and the executor, and the bridge's one-off proof trade is labelled as a proof and never counted as a book trade. This artefact is read-only display: it places no trade and sends no order.",
  "any_connected": true,
- "total_real_usd": 356.709243438512,
+ "total_real_usd": 358.317145313286,
  "stage": "START WORD GIVEN \u2014 AN ACCOUNT IS CONNECTED. The pilot's authority state is read from this ledger and real_money.json; stage movement still needs its registered stage-gate conditions, printed above.",
  "balances_per_venue": [
   {
@@ -14,7 +14,7 @@
    "name": "Kraken Canada",
    "state_label": "TRADING",
    "connected": true,
-   "balance_usd": 166.053022438512
+   "balance_usd": 167.013732313286
   },
   {
    "venue": "coinbase",
@@ -49,7 +49,7 @@
    "name": "Hyperliquid",
    "state_label": "TRADING",
    "connected": true,
-   "balance_usd": 190.656221
+   "balance_usd": 191.303413
   }
  ],
  "entries": [
@@ -475,8 +475,8 @@
   }
  ],
  "executor": {
-  "last_run_ms": 1796851995019,
-  "last_run_acts": 442,
+  "last_run_ms": 1796852043805,
+  "last_run_acts": 446,
   "halted": false,
   "halt_level": null,
   "carried": 37,
@@ -1087,7 +1087,7 @@
     "open": null
    }
   ],
-  "working_capital_usd": 149.75584641999998,
+  "working_capital_usd": 150.29351341999998,
   "cum_realised_usd": -0.3116390099999998
  },
  "open_pairs": [
@@ -1108,7 +1108,17 @@
    "route": "USD",
    "hl_side": "short",
    "hl_filled_ms": 1796846943653,
-   "kr_px": 0.2099
+   "kr_px": 0.2099,
+   "mark": 0.2146,
+   "coin_value_usd": 150.48622462451402,
+   "kr_upnl_usd": 3.3659546980320187,
+   "hl_upnl_usd": -2.154936,
+   "hl_margin_usd": 30.43367,
+   "upnl_usd": 1.2110186980320186,
+   "waiting_for": {
+    "rule": "paper_twin_close",
+    "text": "the paper version of this trade to close \u2014 this real pair exits when it does"
+   }
   }
  ],
  "pair_candles": {
@@ -3145,7 +3155,7 @@
     "cheap": 575
    },
    {
-    "ms": 1796851998952,
+    "ms": 1796852053363,
     "rich": 28,
     "cheap": 575
    }
@@ -3172,12 +3182,6 @@
   "bucket_ms": 120000,
   "window_min": 120,
   "points": [
-   {
-    "ms": 1796844840000,
-    "acts": 0,
-    "fences": 6,
-    "events": 6
-   },
    {
     "ms": 1796844960000,
     "acts": 41,
@@ -3528,10 +3532,102 @@
    },
    {
     "ms": 1796851920000,
-    "acts": 8,
+    "acts": 11,
     "fences": 1,
     "events": 1
+   },
+   {
+    "ms": 1796852040000,
+    "acts": 1,
+    "fences": 0,
+    "events": 0
    }
   ]
+ },
+ "funnel": {
+  "judged": 603,
+  "rich": 28,
+  "attempted": 2,
+  "legs_filled": 2,
+  "opened": 2,
+  "closed": 1
+ },
+ "fences_today": {
+  "total": 601,
+  "by_reason": [
+   {
+    "reason": "cheap_side_no_short_spot",
+    "count": 575,
+    "top_coins": [
+     {
+      "coin": "ATOM",
+      "count": 61
+     },
+     {
+      "coin": "GALA",
+      "count": 41
+     },
+     {
+      "coin": "ETC",
+      "count": 38
+     }
+    ]
+   },
+   {
+    "reason": "pool_insufficient",
+    "count": 18,
+    "top_coins": [
+     {
+      "coin": "STX",
+      "count": 12
+     },
+     {
+      "coin": "VIRTUAL",
+      "count": 6
+     }
+    ]
+   },
+   {
+    "reason": "capacity",
+    "count": 8,
+    "top_coins": [
+     {
+      "coin": "VIRTUAL",
+      "count": 8
+     }
+    ]
+   }
+  ]
+ },
+ "pool": {
+  "slots_used": 1,
+  "slots_max": 14,
+  "in_trades_usd": 180.92,
+  "idle_usd": 150.29351341999998,
+  "reserve_usd": 25.0,
+  "reserve_intact": true
+ },
+ "speed": {
+  "book": "BASISXSMALL",
+  "coin": null,
+  "symbol": "STXUSDT",
+  "signal_ms": 1796846865542,
+  "open_ms": 1796847262738,
+  "seconds": 397.2,
+  "ladder_s": [
+   397,
+   200,
+   100,
+   50
+  ]
+ },
+ "scoreboard": {
+  "closes": 1,
+  "wins": 0,
+  "losses": 1,
+  "realised_usd": -0.31,
+  "fees_usd": null,
+  "pace_rung_usd": 8.0,
+  "pace_basis": "measured closes only"
  }
 }
