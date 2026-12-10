@@ -1,12 +1,12 @@
 {
  "artefact": "bridge_activity",
- "generated_ms": 1796911601228,
- "generated_at": "2026-12-10T14:06:41Z",
- "last_updated_calgary": "Dec 10, 2026 \u00b7 7:06 AM Calgary",
+ "generated_ms": 1796911646286,
+ "generated_at": "2026-12-10T14:07:26Z",
+ "last_updated_calgary": "Dec 10, 2026 \u00b7 7:07 AM Calgary",
  "cadence": "This feed updates every push cycle \u2014 about once a minute. The page refreshes itself; nothing here is faster than the last update stamp above.",
  "law": "Real and paper never share a figure. Paper activity is labelled paper; real-money entries are live venue activity through the bridge and the executor, and the bridge's one-off proof trade is labelled as a proof and never counted as a book trade. This artefact is read-only display: it places no trade and sends no order.",
  "any_connected": true,
- "total_real_usd": 1064.1740635557849,
+ "total_real_usd": 1064.126252947675,
  "stage": "START WORD GIVEN \u2014 AN ACCOUNT IS CONNECTED. The pilot's authority state is read from this ledger and real_money.json; stage movement still needs its registered stage-gate conditions, printed above.",
  "balances_per_venue": [
   {
@@ -14,7 +14,7 @@
    "name": "Kraken Canada",
    "state_label": "TRADING",
    "connected": true,
-   "balance_usd": 532.097005555785
+   "balance_usd": 532.072864947675
   },
   {
    "venue": "coinbase",
@@ -49,10 +49,35 @@
    "name": "Hyperliquid",
    "state_label": "TRADING",
    "connected": true,
-   "balance_usd": 532.077058
+   "balance_usd": 532.053388
   }
  ],
  "entries": [
+  {
+   "ts_ms": 1796911626216,
+   "calgary": "Dec 10, 2026 \u00b7 7:07 AM Calgary",
+   "kind": "fill",
+   "source": "pilot executor (live)",
+   "coin": null,
+   "symbol": null,
+   "leg": "hl",
+   "px": 60.22,
+   "sz": 0.5,
+   "text": "Real order filled \u2014 EXAM-1 hl leg: 0.5 @ 60.22.",
+   "line": "Real order filled \u2014 EXAM-1 hl leg: 0.5 @ 60.22."
+  },
+  {
+   "ts_ms": 1796911626216,
+   "calgary": "Dec 10, 2026 \u00b7 7:07 AM Calgary",
+   "kind": "pair_open",
+   "source": "pilot executor (live)",
+   "coin": "SOL",
+   "symbol": "SOLUSDT",
+   "hl_leg_usd": 30.0,
+   "kr_leg_usd": 29.6578631452581,
+   "text": "Real pair opened \u2014 EXAM-1 SOLUSDT: HL leg $30.00 \u00b7 Kraken leg $29.66.",
+   "line": "Real pair opened \u2014 EXAM-1 SOLUSDT: HL leg $30.00 \u00b7 Kraken leg $29.66."
+  },
   {
    "ts_ms": 1796911601088,
    "calgary": "Dec 10, 2026 \u00b7 7:06 AM Calgary",
@@ -668,30 +693,11 @@
    "reason": "cheap_side_no_short_spot",
    "text": "Fenced \u2014 BXEXITB held off JUPUSDT: the cheap side needs a short spot leg \u2014 Kraken Canada has no margin, so this half sits out.",
    "line": "BXEXITB held off JUPUSDT \u2014 the cheap side needs a short spot leg \u2014 Kraken Canada has no margin, so this half sits out."
-  },
-  {
-   "ts_ms": 1796910496925,
-   "calgary": "Dec 10, 2026 \u00b7 6:48 AM Calgary",
-   "kind": "real_close",
-   "source": "pilot executor (live)",
-   "coin": "SOL",
-   "symbol": "SOLUSDT",
-   "text": "Real trade closed \u2014 EXAM-3 closed SOLUSDT, -$9.03.",
-   "pnl": -9.03,
-   "line": "Real trade closed \u2014 EXAM-3 closed SOLUSDT, -$9.03."
-  },
-  {
-   "ts_ms": 1796910496924,
-   "calgary": "Dec 10, 2026 \u00b7 6:48 AM Calgary",
-   "kind": "alert",
-   "source": "alert lines",
-   "text": "Alert line: exit watchdog: EXAM-1 SOL exit_hl refused by the venue (minimum order size)",
-   "line": "Alert line: exit watchdog: EXAM-1 SOL exit_hl refused by the venue (minimum order size)"
   }
  ],
  "executor": {
-  "last_run_ms": 1796911601088,
-  "last_run_acts": 14,
+  "last_run_ms": 1796911632392,
+  "last_run_acts": 24,
   "halted": false,
   "halt_level": null,
   "carried": 42,
@@ -1153,6 +1159,14 @@
    "symbol": "SOLUSDT",
    "coin": "SOL",
    "pnl": -9.03
+  },
+  {
+   "ms": 1796911626216,
+   "kind": "open",
+   "pair_key": "EXAM-1|SOLUSDT|1796911574855",
+   "book": "EXAM-1",
+   "symbol": "SOLUSDT",
+   "coin": "SOL"
   }
  ],
  "squad": {
@@ -1620,7 +1634,7 @@
     "open": null
    }
   ],
-  "working_capital_usd": 1062.7440194199999,
+  "working_capital_usd": 1031.45196442,
   "cum_realised_usd": -1.3816390100000007
  },
  "day_flow": {
@@ -1975,7 +1989,7 @@
     "cheap": 738
    },
    {
-    "ms": 1796911601228,
+    "ms": 1796911646286,
     "rich": 8,
     "cheap": 738
    }
@@ -2360,7 +2374,7 @@
     "ms": 1796911560000,
     "acts": 0,
     "fences": 4,
-    "events": 10
+    "events": 12
    }
   ]
  },
@@ -2369,7 +2383,7 @@
   "rich": 8,
   "attempted": 4,
   "legs_filled": 3,
-  "opened": 0,
+  "opened": 1,
   "closed": 6
  },
  "fences_today": {
@@ -2399,17 +2413,17 @@
   "slots_used": 0,
   "slots_max": 14,
   "in_trades_usd": 0.0,
-  "idle_usd": 1062.7440194199999,
+  "idle_usd": 1031.45196442,
   "reserve_usd": 25.0,
   "reserve_intact": true
  },
  "speed": {
-  "book": "BASISXSMALL",
+  "book": "EXAM-1",
   "coin": null,
-  "symbol": "STXUSDT",
-  "signal_ms": 1796846865542,
-  "open_ms": 1796847262738,
-  "seconds": 397.2,
+  "symbol": "SOLUSDT",
+  "signal_ms": 1796911574855,
+  "open_ms": 1796911626216,
+  "seconds": 51.4,
   "ladder_s": [
    397,
    200,
