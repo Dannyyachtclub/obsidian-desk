@@ -1,12 +1,12 @@
 {
  "artefact": "bridge_activity",
- "generated_ms": 1796893182994,
- "generated_at": "2026-12-10T08:59:42Z",
- "last_updated_calgary": "Dec 10, 2026 \u00b7 1:59 AM Calgary",
+ "generated_ms": 1796893243521,
+ "generated_at": "2026-12-10T09:00:43Z",
+ "last_updated_calgary": "Dec 10, 2026 \u00b7 2:00 AM Calgary",
  "cadence": "This feed updates every push cycle \u2014 about once a minute. The page refreshes itself; nothing here is faster than the last update stamp above.",
  "law": "Real and paper never share a figure. Paper activity is labelled paper; real-money entries are live venue activity through the bridge and the executor, and the bridge's one-off proof trade is labelled as a proof and never counted as a book trade. This artefact is read-only display: it places no trade and sends no order.",
  "any_connected": true,
- "total_real_usd": 1063.099394294648,
+ "total_real_usd": 1063.099390103191,
  "stage": "START WORD GIVEN \u2014 AN ACCOUNT IS CONNECTED. The pilot's authority state is read from this ledger and real_money.json; stage movement still needs its registered stage-gate conditions, printed above.",
  "balances_per_venue": [
   {
@@ -14,7 +14,7 @@
    "name": "Kraken Canada",
    "state_label": "TRADING",
    "connected": true,
-   "balance_usd": 532.557060294648
+   "balance_usd": 532.5570561031909
   },
   {
    "venue": "coinbase",
@@ -53,6 +53,13 @@
   }
  ],
  "entries": [
+  {
+   "ts_ms": 1796893190083,
+   "calgary": "Dec 10, 2026 \u00b7 1:59 AM Calgary",
+   "kind": "alert",
+   "source": "alert lines",
+   "text": "Alert line: ENTRY WEDGED: EXAM-1|SOLUSDT|1796893062371 (AGG|EXAM-COMBINED-EXIT-1|1796893062371) sat in HL_WORKING for 127s with no leg ever staged -- stood down unopened; no venue position exists"
+  },
   {
    "ts_ms": 1796893067199,
    "calgary": "Dec 10, 2026 \u00b7 1:57 AM Calgary",
@@ -570,18 +577,11 @@
    "kind": "alert",
    "source": "alert lines",
    "text": "Alert line: ENTRY WEDGED: EXAM-1|BTCUSDT|1796892068441 (AGG|EXAM-COMBINED-EXIT-1|1796892068441) sat in HL_WORKING for 350s with no leg ever staged -- stood down unopened; no venue position exists"
-  },
-  {
-   "ts_ms": 1796892417404,
-   "calgary": "Dec 10, 2026 \u00b7 1:46 AM Calgary",
-   "kind": "order_sent",
-   "source": "pilot bridge (live)",
-   "text": "Order sent \u2014 BTC on hyperliquid."
   }
  ],
  "executor": {
-  "last_run_ms": 1796893178831,
-  "last_run_acts": 74,
+  "last_run_ms": 1796893235198,
+  "last_run_acts": 81,
   "halted": false,
   "halt_level": null,
   "carried": 42,
@@ -1769,7 +1769,7 @@
     "cheap": 243
    },
    {
-    "ms": 1796893182994,
+    "ms": 1796893243521,
     "rich": 1,
     "cheap": 243
    }
@@ -1796,12 +1796,6 @@
   "bucket_ms": 120000,
   "window_min": 120,
   "points": [
-   {
-    "ms": 1796886000000,
-    "acts": 12,
-    "fences": 0,
-    "events": 0
-   },
    {
     "ms": 1796886120000,
     "acts": 14,
@@ -2154,6 +2148,12 @@
     "ms": 1796893080000,
     "acts": 26,
     "fences": 0,
+    "events": 1
+   },
+   {
+    "ms": 1796893200000,
+    "acts": 7,
+    "fences": 0,
     "events": 0
    }
   ]
@@ -2221,29 +2221,5 @@
   "pace_rung_usd": 8.0,
   "pace_basis": "measured closes only",
   "era_started_ms": 1796887396237
- },
- "exams": [
-  {
-   "exam_id": "EXAM-COMBINED-EXIT-1",
-   "exam": true,
-   "status": "closed",
-   "group_id": "AGG|EXAM-COMBINED-EXIT-1|1796893062371",
-   "armed_ms": 1796893062371,
-   "grade": {
-    "exam_id": "EXAM-COMBINED-EXIT-1",
-    "group_id": "AGG|EXAM-COMBINED-EXIT-1|1796893062371",
-    "legs": {},
-    "combined_exit": {
-     "closed_ms": 1796893190084,
-     "residue_usd": 0.0,
-     "group_realised_usd": 0.0,
-     "distributions": {},
-     "exit_leg_fill_count": 0,
-     "combined_only": false
-    },
-    "anomalies": [],
-    "verdict": "INCOMPLETE"
-   }
-  }
- ]
+ }
 }
