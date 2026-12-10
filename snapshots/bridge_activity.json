@@ -1,12 +1,12 @@
 {
  "artefact": "bridge_activity",
- "generated_ms": 1796867438731,
- "generated_at": "2026-12-10T01:50:38Z",
- "last_updated_calgary": "Dec 9, 2026 \u00b7 6:50 PM Calgary",
+ "generated_ms": 1796867484459,
+ "generated_at": "2026-12-10T01:51:24Z",
+ "last_updated_calgary": "Dec 9, 2026 \u00b7 6:51 PM Calgary",
  "cadence": "This feed updates every push cycle \u2014 about once a minute. The page refreshes itself; nothing here is faster than the last update stamp above.",
  "law": "Real and paper never share a figure. Paper activity is labelled paper; real-money entries are live venue activity through the bridge and the executor, and the bridge's one-off proof trade is labelled as a proof and never counted as a book trade. This artefact is read-only display: it places no trade and sends no order.",
  "any_connected": true,
- "total_real_usd": 330.119326025059,
+ "total_real_usd": 330.11933321927404,
  "stage": "START WORD GIVEN \u2014 AN ACCOUNT IS CONNECTED. The pilot's authority state is read from this ledger and real_money.json; stage movement still needs its registered stage-gate conditions, printed above.",
  "balances_per_venue": [
   {
@@ -14,7 +14,7 @@
    "name": "Kraken Canada",
    "state_label": "TRADING",
    "connected": true,
-   "balance_usd": 166.266992025059
+   "balance_usd": 166.266999219274
   },
   {
    "venue": "coinbase",
@@ -53,6 +53,16 @@
   }
  ],
  "entries": [
+  {
+   "ts_ms": 1796867474759,
+   "calgary": "Dec 9, 2026 \u00b7 6:51 PM Calgary",
+   "kind": "executor_fenced",
+   "source": "pilot executor (live)",
+   "coin": "HYPER",
+   "symbol": "HYPERUSDT",
+   "reason": "cheap_side_no_short_spot",
+   "text": "Fenced \u2014 BASISXMAKER held off HYPERUSDT: the cheap side needs a short spot leg \u2014 Kraken Canada has no margin, so this half sits out."
+  },
   {
    "ts_ms": 1796867228216,
    "calgary": "Dec 9, 2026 \u00b7 6:47 PM Calgary",
@@ -642,28 +652,18 @@
    "symbol": "CRVUSDT",
    "reason": "cheap_side_no_short_spot",
    "text": "Fenced \u2014 WGRID-F30-H36 held off CRVUSDT: the cheap side needs a short spot leg \u2014 Kraken Canada has no margin, so this half sits out."
-  },
-  {
-   "ts_ms": 1796866896517,
-   "calgary": "Dec 9, 2026 \u00b7 6:41 PM Calgary",
-   "kind": "executor_fenced",
-   "source": "pilot executor (live)",
-   "coin": "CRV",
-   "symbol": "CRVUSDT",
-   "reason": "cheap_side_no_short_spot",
-   "text": "Fenced \u2014 WGRID-F30-H12 held off CRVUSDT: the cheap side needs a short spot leg \u2014 Kraken Canada has no margin, so this half sits out."
   }
  ],
  "executor": {
-  "last_run_ms": 1796867431857,
-  "last_run_acts": 980,
+  "last_run_ms": 1796867474807,
+  "last_run_acts": 986,
   "halted": false,
   "halt_level": null,
   "carried": 38,
   "queued": 0,
   "committed_usd": 330.10815042,
-  "fences_total": 1161,
-  "last_fence_ms": 1796867228216,
+  "fences_total": 1162,
+  "last_fence_ms": 1796867474759,
   "roster_carried": [
    {
     "book": "WGRID-F60-H24",
@@ -1302,7 +1302,7 @@
     "closes": 0,
     "state": "fenced",
     "fence_reason": "cheap_side_no_short_spot",
-    "last_ms": 1796863544538,
+    "last_ms": 1796867474759,
     "open": null
    },
    {
@@ -1455,7 +1455,7 @@
  "day_flow": {
   "day_calgary": "2026-12-09",
   "rich": 44,
-  "cheap": 1133,
+  "cheap": 1134,
   "basis": "executor ledger (bridge_events.jsonl), distinct pairs, Calgary day",
   "history": [
    {
@@ -1809,14 +1809,14 @@
     "cheap": 1130
    },
    {
-    "ms": 1796867228216,
+    "ms": 1796867474759,
     "rich": 44,
-    "cheap": 1133
+    "cheap": 1134
    },
    {
-    "ms": 1796867438731,
+    "ms": 1796867484459,
     "rich": 44,
-    "cheap": 1133
+    "cheap": 1134
    }
   ]
  },
@@ -2197,14 +2197,14 @@
    },
    {
     "ms": 1796867400000,
-    "acts": 3,
-    "fences": 0,
-    "events": 0
+    "acts": 9,
+    "fences": 1,
+    "events": 1
    }
   ]
  },
  "funnel": {
-  "judged": 1177,
+  "judged": 1178,
   "rich": 44,
   "attempted": 16,
   "legs_filled": 16,
@@ -2212,11 +2212,11 @@
   "closed": 0
  },
  "fences_today": {
-  "total": 1161,
+  "total": 1162,
   "by_reason": [
    {
     "reason": "cheap_side_no_short_spot",
-    "count": 1133,
+    "count": 1134,
     "top_coins": [
      {
       "coin": "GALA",
