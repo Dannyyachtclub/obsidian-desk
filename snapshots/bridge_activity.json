@@ -1,12 +1,12 @@
 {
  "artefact": "bridge_activity",
- "generated_ms": 1796873548733,
- "generated_at": "2026-12-10T03:32:28Z",
- "last_updated_calgary": "Dec 9, 2026 \u00b7 8:32 PM Calgary",
+ "generated_ms": 1796873594293,
+ "generated_at": "2026-12-10T03:33:14Z",
+ "last_updated_calgary": "Dec 9, 2026 \u00b7 8:33 PM Calgary",
  "cadence": "This feed updates every push cycle \u2014 about once a minute. The page refreshes itself; nothing here is faster than the last update stamp above.",
  "law": "Real and paper never share a figure. Paper activity is labelled paper; real-money entries are live venue activity through the bridge and the executor, and the bridge's one-off proof trade is labelled as a proof and never counted as a book trade. This artefact is read-only display: it places no trade and sends no order.",
  "any_connected": true,
- "total_real_usd": 330.1194776235,
+ "total_real_usd": 330.119483224858,
  "stage": "START WORD GIVEN \u2014 AN ACCOUNT IS CONNECTED. The pilot's authority state is read from this ledger and real_money.json; stage movement still needs its registered stage-gate conditions, printed above.",
  "balances_per_venue": [
   {
@@ -14,7 +14,7 @@
    "name": "Kraken Canada",
    "state_label": "TRADING",
    "connected": true,
-   "balance_usd": 166.2671436235
+   "balance_usd": 166.267149224858
   },
   {
    "venue": "coinbase",
@@ -53,6 +53,13 @@
   }
  ],
  "entries": [
+  {
+   "ts_ms": 1796873585500,
+   "calgary": "Dec 9, 2026 \u00b7 8:33 PM Calgary",
+   "kind": "roster_armed",
+   "source": "pilot executor (live)",
+   "text": "Roster armed \u2014 42 books carried, $330.11 committed, 0 queued for balance growth."
+  },
   {
    "ts_ms": 1796872026313,
    "calgary": "Dec 9, 2026 \u00b7 8:07 PM Calgary",
@@ -636,24 +643,14 @@
    "symbol": "BCHUSDT",
    "reason": "cheap_side_no_short_spot",
    "text": "Fenced \u2014 WIDESTAGED held off BCHUSDT: the cheap side needs a short spot leg \u2014 Kraken Canada has no margin, so this half sits out."
-  },
-  {
-   "ts_ms": 1796870315864,
-   "calgary": "Dec 9, 2026 \u00b7 7:38 PM Calgary",
-   "kind": "executor_fenced",
-   "source": "pilot executor (live)",
-   "coin": "BCH",
-   "symbol": "BCHUSDT",
-   "reason": "cheap_side_no_short_spot",
-   "text": "Fenced \u2014 WIDE-RACE-B held off BCHUSDT: the cheap side needs a short spot leg \u2014 Kraken Canada has no margin, so this half sits out."
   }
  ],
  "executor": {
-  "last_run_ms": 1796873546343,
-  "last_run_acts": 297,
+  "last_run_ms": 1796873592218,
+  "last_run_acts": 308,
   "halted": false,
   "halt_level": null,
-  "carried": 38,
+  "carried": 42,
   "queued": 0,
   "committed_usd": 330.10815042,
   "fences_total": 1297,
@@ -809,6 +806,22 @@
    },
    {
     "book": "BASISX-TOX",
+    "allocation_usd": 10.0
+   },
+   {
+    "book": "SEAT-TOX",
+    "allocation_usd": 10.0
+   },
+   {
+    "book": "BASISXWIDE-TOX",
+    "allocation_usd": 10.0
+   },
+   {
+    "book": "WIDESTAGED-TOX",
+    "allocation_usd": 10.0
+   },
+   {
+    "book": "WIDESMALL-TOX",
     "allocation_usd": 10.0
    }
   ]
@@ -1446,6 +1459,50 @@
     "fence_reason": "capacity",
     "last_ms": 1796872026313,
     "open": null
+   },
+   {
+    "book": "SEAT-TOX",
+    "allocation_usd": 10.0,
+    "capital_usd": 10.0,
+    "realised_usd": 0.0,
+    "closes": 0,
+    "state": "waiting",
+    "fence_reason": null,
+    "last_ms": null,
+    "open": null
+   },
+   {
+    "book": "BASISXWIDE-TOX",
+    "allocation_usd": 10.0,
+    "capital_usd": 10.0,
+    "realised_usd": 0.0,
+    "closes": 0,
+    "state": "waiting",
+    "fence_reason": null,
+    "last_ms": null,
+    "open": null
+   },
+   {
+    "book": "WIDESTAGED-TOX",
+    "allocation_usd": 10.0,
+    "capital_usd": 10.0,
+    "realised_usd": 0.0,
+    "closes": 0,
+    "state": "waiting",
+    "fence_reason": null,
+    "last_ms": null,
+    "open": null
+   },
+   {
+    "book": "WIDESMALL-TOX",
+    "allocation_usd": 10.0,
+    "capital_usd": 10.0,
+    "realised_usd": 0.0,
+    "closes": 0,
+    "state": "waiting",
+    "fence_reason": null,
+    "last_ms": null,
+    "open": null
    }
   ],
   "working_capital_usd": 330.10815042,
@@ -1471,11 +1528,11 @@
    "hl_filled_ms": null,
    "kr_px": null,
    "sub_min_hold": null,
-   "mark": 0.02862,
+   "mark": 0.02872,
    "kr_mark": 0.02856,
    "kr_bid": 0.02872,
    "kr_ask": 0.02877,
-   "kr_mark_ms": 1796873548896,
+   "kr_mark_ms": 1796873594466,
    "kr_mark_src": "kraken_public_ticker",
    "waiting_for": {
     "rule": "paper_twin_close",
@@ -1487,13 +1544,6 @@
   "SANDUSDT": {
    "tf": 60,
    "bars": [
-    [
-     1796859120000,
-     0.0287,
-     0.02877,
-     0.0287,
-     0.02877
-    ],
     [
      1796859180000,
      0.02877,
@@ -3166,6 +3216,13 @@
      0.02862,
      0.02862,
      0.02862
+    ],
+    [
+     1796873520000,
+     0.02872,
+     0.02872,
+     0.02872,
+     0.02872
     ]
    ]
   }
@@ -3532,7 +3589,7 @@
     "cheap": 1223
    },
    {
-    "ms": 1796873548733,
+    "ms": 1796873594293,
     "rich": 90,
     "cheap": 1223
    }
@@ -3915,9 +3972,9 @@
    },
    {
     "ms": 1796873520000,
-    "acts": 7,
+    "acts": 18,
     "fences": 0,
-    "events": 0
+    "events": 1
    }
   ]
  },
