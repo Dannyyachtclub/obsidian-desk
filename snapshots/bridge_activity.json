@@ -1,12 +1,12 @@
 {
  "artefact": "bridge_activity",
- "generated_ms": 1796870141493,
- "generated_at": "2026-12-10T02:35:41Z",
- "last_updated_calgary": "Dec 9, 2026 \u00b7 7:35 PM Calgary",
+ "generated_ms": 1796870186895,
+ "generated_at": "2026-12-10T02:36:26Z",
+ "last_updated_calgary": "Dec 9, 2026 \u00b7 7:36 PM Calgary",
  "cadence": "This feed updates every push cycle \u2014 about once a minute. The page refreshes itself; nothing here is faster than the last update stamp above.",
  "law": "Real and paper never share a figure. Paper activity is labelled paper; real-money entries are live venue activity through the bridge and the executor, and the bridge's one-off proof trade is labelled as a proof and never counted as a book trade. This artefact is read-only display: it places no trade and sends no order.",
  "any_connected": true,
- "total_real_usd": 330.119454212325,
+ "total_real_usd": 330.119451613725,
  "stage": "START WORD GIVEN \u2014 AN ACCOUNT IS CONNECTED. The pilot's authority state is read from this ledger and real_money.json; stage movement still needs its registered stage-gate conditions, printed above.",
  "balances_per_venue": [
   {
@@ -14,7 +14,7 @@
    "name": "Kraken Canada",
    "state_label": "TRADING",
    "connected": true,
-   "balance_usd": 166.267120212325
+   "balance_usd": 166.267117613725
   },
   {
    "venue": "coinbase",
@@ -53,6 +53,16 @@
   }
  ],
  "entries": [
+  {
+   "ts_ms": 1796870176424,
+   "calgary": "Dec 9, 2026 \u00b7 7:36 PM Calgary",
+   "kind": "executor_fenced",
+   "source": "pilot executor (live)",
+   "coin": "APT",
+   "symbol": "APTUSDT",
+   "reason": "cheap_side_no_short_spot",
+   "text": "Fenced \u2014 BASISX-TOX held off APTUSDT: the cheap side needs a short spot leg \u2014 Kraken Canada has no margin, so this half sits out."
+  },
   {
    "ts_ms": 1796869909682,
    "calgary": "Dec 9, 2026 \u00b7 7:31 PM Calgary",
@@ -633,28 +643,18 @@
    "symbol": "HYPERUSDT",
    "reason": "cheap_side_no_short_spot",
    "text": "Fenced \u2014 WGRID-F50-H24 held off HYPERUSDT: the cheap side needs a short spot leg \u2014 Kraken Canada has no margin, so this half sits out."
-  },
-  {
-   "ts_ms": 1796867170728,
-   "calgary": "Dec 9, 2026 \u00b7 6:46 PM Calgary",
-   "kind": "executor_fenced",
-   "source": "pilot executor (live)",
-   "coin": "RENDER",
-   "symbol": "RENDERUSDT",
-   "reason": "cheap_side_no_short_spot",
-   "text": "Fenced \u2014 WGRID-F50-H24 held off RENDERUSDT: the cheap side needs a short spot leg \u2014 Kraken Canada has no margin, so this half sits out."
   }
  ],
  "executor": {
-  "last_run_ms": 1796870140303,
-  "last_run_acts": 158,
+  "last_run_ms": 1796870183295,
+  "last_run_acts": 170,
   "halted": false,
   "halt_level": null,
   "carried": 38,
   "queued": 0,
   "committed_usd": 330.10815042,
-  "fences_total": 1208,
-  "last_fence_ms": 1796869909682,
+  "fences_total": 1209,
+  "last_fence_ms": 1796870176424,
   "roster_carried": [
    {
     "book": "WGRID-F60-H24",
@@ -1441,7 +1441,7 @@
     "closes": 0,
     "state": "fenced",
     "fence_reason": "cheap_side_no_short_spot",
-    "last_ms": 1796869909682,
+    "last_ms": 1796870176424,
     "open": null
    }
   ],
@@ -1468,11 +1468,11 @@
    "hl_filled_ms": null,
    "kr_px": null,
    "sub_min_hold": null,
-   "mark": 0.02853,
-   "kr_mark": 0.02854,
+   "mark": 0.02851,
+   "kr_mark": 0.02856,
    "kr_bid": 0.02852,
-   "kr_ask": 0.02856,
-   "kr_mark_ms": 1796870141669,
+   "kr_ask": 0.02857,
+   "kr_mark_ms": 1796870187040,
    "kr_mark_src": "kraken_public_ticker",
    "waiting_for": {
     "rule": "paper_twin_close",
@@ -1484,13 +1484,6 @@
   "SANDUSDT": {
    "tf": 60,
    "bars": [
-    [
-     1796855700000,
-     0.0288,
-     0.02885,
-     0.0288,
-     0.02884
-    ],
     [
      1796855760000,
      0.02884,
@@ -3163,6 +3156,13 @@
      0.02851,
      0.02851,
      0.02851
+    ],
+    [
+     1796870160000,
+     0.02851,
+     0.02851,
+     0.02851,
+     0.02851
     ]
    ]
   }
@@ -3170,7 +3170,7 @@
  "day_flow": {
   "day_calgary": "2026-12-09",
   "rich": 59,
-  "cheap": 1165,
+  "cheap": 1166,
   "basis": "executor ledger (bridge_events.jsonl), distinct pairs, Calgary day",
   "history": [
    {
@@ -3181,87 +3181,82 @@
    {
     "ms": 1796823683192,
     "rich": 0,
-    "cheap": 18
+    "cheap": 19
    },
    {
-    "ms": 1796824466660,
-    "rich": 0,
-    "cheap": 35
+    "ms": 1796826935993,
+    "rich": 1,
+    "cheap": 36
    },
    {
     "ms": 1796827056883,
     "rich": 1,
-    "cheap": 51
+    "cheap": 54
    },
    {
-    "ms": 1796828559523,
+    "ms": 1796828619491,
     "rich": 1,
-    "cheap": 68
+    "cheap": 72
    },
    {
-    "ms": 1796831203542,
+    "ms": 1796832824975,
     "rich": 1,
-    "cheap": 85
-   },
-   {
-    "ms": 1796835049071,
-    "rich": 1,
-    "cheap": 102
+    "cheap": 90
    },
    {
     "ms": 1796835049072,
     "rich": 1,
-    "cheap": 119
+    "cheap": 108
    },
    {
-    "ms": 1796835590911,
+    "ms": 1796835229682,
     "rich": 1,
-    "cheap": 136
+    "cheap": 126
+   },
+   {
+    "ms": 1796836993613,
+    "rich": 1,
+    "cheap": 144
    },
    {
     "ms": 1796838943961,
     "rich": 1,
-    "cheap": 153
+    "cheap": 162
    },
    {
-    "ms": 1796838943962,
+    "ms": 1796841288904,
     "rich": 1,
-    "cheap": 170
-   },
-   {
-    "ms": 1796841353937,
-    "rich": 1,
-    "cheap": 187
+    "cheap": 180
    },
    {
     "ms": 1796841419509,
     "rich": 1,
-    "cheap": 204
+    "cheap": 198
    },
    {
-    "ms": 1796842710259,
+    "ms": 1796842170024,
     "rich": 1,
-    "cheap": 221
+    "cheap": 216
    },
    {
     "ms": 1796842710260,
     "rich": 1,
-    "cheap": 238
+    "cheap": 234
+   },
+   {
+    "ms": 1796842710260,
+    "rich": 1,
+    "cheap": 252
    },
    {
     "ms": 1796842710265,
     "rich": 1,
-    "cheap": 255
-   },
-   {
-    "ms": 1796842853867,
-    "rich": 1,
-    "cheap": 272
+    "cheap": 270
    },
    {
     "ms": 1796842853868,
     "rich": 1,
-    "cheap": 289
+    "cheap": 288
    },
    {
     "ms": 1796842979110,
@@ -3271,87 +3266,82 @@
    {
     "ms": 1796843038297,
     "rich": 1,
-    "cheap": 323
+    "cheap": 324
    },
    {
     "ms": 1796843877402,
     "rich": 1,
-    "cheap": 340
+    "cheap": 342
    },
    {
-    "ms": 1796844978302,
+    "ms": 1796844978303,
     "rich": 1,
-    "cheap": 357
+    "cheap": 360
    },
    {
-    "ms": 1796844978304,
+    "ms": 1796844978305,
     "rich": 1,
-    "cheap": 374
+    "cheap": 378
    },
    {
-    "ms": 1796845648157,
+    "ms": 1796845648158,
     "rich": 1,
-    "cheap": 391
+    "cheap": 396
    },
    {
-    "ms": 1796845648159,
+    "ms": 1796846259324,
     "rich": 1,
-    "cheap": 408
+    "cheap": 414
    },
    {
-    "ms": 1796846747698,
-    "rich": 1,
-    "cheap": 425
-   },
-   {
-    "ms": 1796846875787,
-    "rich": 14,
+    "ms": 1796846874222,
+    "rich": 4,
     "cheap": 429
    },
    {
-    "ms": 1796847231126,
+    "ms": 1796847017353,
     "rich": 14,
-    "cheap": 446
+    "cheap": 437
    },
    {
-    "ms": 1796847644921,
+    "ms": 1796847644920,
     "rich": 14,
-    "cheap": 463
+    "cheap": 455
    },
    {
-    "ms": 1796848320203,
-    "rich": 15,
+    "ms": 1796847644922,
+    "rich": 14,
+    "cheap": 473
+   },
+   {
+    "ms": 1796848320273,
+    "rich": 26,
     "cheap": 479
-   },
-   {
-    "ms": 1796849454563,
-    "rich": 28,
-    "cheap": 483
    },
    {
     "ms": 1796850073268,
     "rich": 28,
-    "cheap": 500
+    "cheap": 495
    },
    {
-    "ms": 1796850073270,
+    "ms": 1796850073269,
     "rich": 28,
-    "cheap": 517
+    "cheap": 513
    },
    {
     "ms": 1796850201486,
     "rich": 28,
-    "cheap": 534
+    "cheap": 531
    },
    {
-    "ms": 1796850552676,
+    "ms": 1796850494481,
     "rich": 28,
-    "cheap": 551
+    "cheap": 549
    },
    {
-    "ms": 1796851242429,
+    "ms": 1796850755969,
     "rich": 28,
-    "cheap": 568
+    "cheap": 567
    },
    {
     "ms": 1796852262563,
@@ -3359,89 +3349,84 @@
     "cheap": 585
    },
    {
-    "ms": 1796852304427,
-    "rich": 37,
+    "ms": 1796852307888,
+    "rich": 38,
     "cheap": 593
    },
    {
     "ms": 1796853025290,
     "rich": 42,
-    "cheap": 605
+    "cheap": 607
    },
    {
     "ms": 1796853025291,
     "rich": 42,
-    "cheap": 622
+    "cheap": 625
    },
    {
-    "ms": 1796853025292,
-    "rich": 42,
-    "cheap": 639
-   },
-   {
-    "ms": 1796853708618,
+    "ms": 1796853217424,
     "rich": 44,
-    "cheap": 654
+    "cheap": 641
    },
    {
-    "ms": 1796854470627,
+    "ms": 1796854403009,
     "rich": 44,
-    "cheap": 671
+    "cheap": 659
    },
    {
-    "ms": 1796854867986,
+    "ms": 1796854470628,
     "rich": 44,
-    "cheap": 688
+    "cheap": 677
    },
    {
-    "ms": 1796854867988,
+    "ms": 1796854867987,
     "rich": 44,
-    "cheap": 705
+    "cheap": 695
    },
    {
     "ms": 1796854934392,
     "rich": 44,
-    "cheap": 722
+    "cheap": 713
    },
    {
-    "ms": 1796855287819,
+    "ms": 1796855080972,
     "rich": 44,
-    "cheap": 739
+    "cheap": 731
    },
    {
-    "ms": 1796855287821,
+    "ms": 1796855287820,
     "rich": 44,
-    "cheap": 756
+    "cheap": 749
    },
    {
-    "ms": 1796856032396,
+    "ms": 1796855964230,
     "rich": 44,
-    "cheap": 773
+    "cheap": 767
    },
    {
-    "ms": 1796856589884,
+    "ms": 1796856579955,
     "rich": 44,
-    "cheap": 790
+    "cheap": 785
    },
    {
-    "ms": 1796857172809,
+    "ms": 1796857172808,
     "rich": 44,
-    "cheap": 807
+    "cheap": 803
    },
    {
-    "ms": 1796857298168,
+    "ms": 1796857172810,
     "rich": 44,
-    "cheap": 824
+    "cheap": 821
    },
    {
     "ms": 1796857298169,
     "rich": 44,
-    "cheap": 841
+    "cheap": 839
    },
    {
     "ms": 1796857503071,
     "rich": 44,
-    "cheap": 858
+    "cheap": 857
    },
    {
     "ms": 1796860106575,
@@ -3449,99 +3434,94 @@
     "cheap": 875
    },
    {
-    "ms": 1796860112668,
+    "ms": 1796860112669,
     "rich": 44,
-    "cheap": 892
+    "cheap": 893
    },
    {
     "ms": 1796860501378,
     "rich": 44,
-    "cheap": 909
+    "cheap": 911
    },
    {
-    "ms": 1796860769236,
+    "ms": 1796860769237,
     "rich": 44,
-    "cheap": 926
+    "cheap": 929
    },
    {
-    "ms": 1796862242449,
+    "ms": 1796862242450,
     "rich": 44,
-    "cheap": 943
+    "cheap": 947
    },
    {
-    "ms": 1796862433692,
+    "ms": 1796863233850,
     "rich": 44,
-    "cheap": 960
+    "cheap": 965
    },
    {
-    "ms": 1796863233852,
+    "ms": 1796863233853,
     "rich": 44,
-    "cheap": 977
+    "cheap": 983
    },
    {
-    "ms": 1796863436488,
+    "ms": 1796863544538,
     "rich": 44,
-    "cheap": 994
+    "cheap": 1001
    },
    {
-    "ms": 1796865158939,
+    "ms": 1796865227297,
     "rich": 44,
-    "cheap": 1011
+    "cheap": 1019
    },
    {
     "ms": 1796865366827,
     "rich": 44,
-    "cheap": 1028
+    "cheap": 1037
    },
    {
-    "ms": 1796865366828,
+    "ms": 1796866704101,
     "rich": 44,
-    "cheap": 1045
-   },
-   {
-    "ms": 1796866763634,
-    "rich": 44,
-    "cheap": 1062
+    "cheap": 1055
    },
    {
     "ms": 1796866896517,
     "rich": 44,
-    "cheap": 1079
+    "cheap": 1073
    },
    {
     "ms": 1796867170727,
     "rich": 44,
-    "cheap": 1096
+    "cheap": 1091
    },
    {
     "ms": 1796867170728,
     "rich": 44,
-    "cheap": 1113
+    "cheap": 1109
    },
    {
-    "ms": 1796867206363,
+    "ms": 1796867170728,
     "rich": 44,
-    "cheap": 1130
+    "cheap": 1127
    },
    {
     "ms": 1796868570431,
     "rich": 44,
-    "cheap": 1147
+    "cheap": 1145
    },
    {
-    "ms": 1796869852477,
+    "ms": 1796869381721,
     "rich": 44,
-    "cheap": 1164
+    "cheap": 1163
    },
    {
-    "ms": 1796869909682,
+    "ms": 1796870176424,
     "rich": 59,
-    "cheap": 1165
+    "cheap": 1166
    },
    {
-    "ms": 1796870141493,
+    "ms": 1796870186895,
     "rich": 59,
-    "cheap": 1165
+    "cheap": 1166
    }
   ]
  },
@@ -3566,12 +3546,6 @@
   "bucket_ms": 120000,
   "window_min": 120,
   "points": [
-   {
-    "ms": 1796862960000,
-    "acts": 12,
-    "fences": 0,
-    "events": 0
-   },
    {
     "ms": 1796863080000,
     "acts": 10,
@@ -3922,14 +3896,20 @@
    },
    {
     "ms": 1796870040000,
-    "acts": 27,
+    "acts": 31,
     "fences": 0,
     "events": 0
+   },
+   {
+    "ms": 1796870160000,
+    "acts": 8,
+    "fences": 1,
+    "events": 1
    }
   ]
  },
  "funnel": {
-  "judged": 1224,
+  "judged": 1225,
   "rich": 59,
   "attempted": 16,
   "legs_filled": 16,
@@ -3937,11 +3917,11 @@
   "closed": 0
  },
  "fences_today": {
-  "total": 1208,
+  "total": 1209,
   "by_reason": [
    {
     "reason": "cheap_side_no_short_spot",
-    "count": 1165,
+    "count": 1166,
     "top_coins": [
      {
       "coin": "GALA",
