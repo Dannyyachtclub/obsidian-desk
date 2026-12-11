@@ -1,8 +1,20 @@
 {
  "artefact": "recon_isolation",
- "cases_this_cycle": [],
- "cases_total": 95,
- "generated_ms": 1796961600701,
+ "cases_this_cycle": [
+  {
+   "case_key": "sweep|1796958353031|TRENDUNIVERSE",
+   "cased_ms": 1796962500974,
+   "check": "sweep.ledger-vs-history",
+   "detail": "history delta 0.0 vs ledger sum 1.4438 (residual -1.4438)",
+   "evidence": "trailing-24h ledger-vs-history walk with normalised book names (H-885)",
+   "hypothesis": "H-885",
+   "trades": [],
+   "verdict": "UNISOLABLE",
+   "wallet": "TRENDUNIVERSE"
+  }
+ ],
+ "cases_total": 96,
+ "generated_ms": 1796962500974,
  "hypothesis": "H-885",
  "known_cases": [
   {
@@ -22,28 +34,44 @@
     "history_delta": 5.3897,
     "ledger": null,
     "verdict": "LEDGER-MISSING"
+   },
+   {
+    "book": "TRENDUNIVERSE",
+    "history_delta": 0.0,
+    "ledger_sum": 1.4438,
+    "residual": -1.4438,
+    "trades": [],
+    "verdict": "UNISOLABLE"
+   },
+   {
+    "book": "PMK-JOIN",
+    "history_delta": 0.9539,
+    "ledger_sum": 2.3176,
+    "residual": -1.3637,
+    "trades": [],
+    "verdict": "UNISOLABLE"
    }
   ],
   "largest_residuals": [
    {
-    "book": "JOIN-SPORTS",
-    "residual": 0.3218
+    "book": "TRENDUNIVERSE",
+    "residual": -1.4438
+   },
+   {
+    "book": "PMK-JOIN",
+    "residual": -1.3637
    },
    {
     "book": "FUNDTERM",
-    "residual": -0.2908
+    "residual": -0.597
    },
    {
-    "book": "SNIPER1H",
-    "residual": -0.2456
+    "book": "WIDEFENCE50-OVX",
+    "residual": -0.1449
    },
    {
-    "book": "WIDEFENCE50",
-    "residual": -0.1835
-   },
-   {
-    "book": "WGRID-F50-H36",
-    "residual": -0.1835
+    "book": "BASISX",
+    "residual": -0.1429
    }
   ],
   "mtm_excluded": [
@@ -55,8 +83,8 @@
   ],
   "status": "ok",
   "window": [
-   1796875200189,
-   1796961600189
+   1796876100126,
+   1796962500126
   ]
  },
  "verdict": "CLEAN"
