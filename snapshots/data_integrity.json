@@ -1,5 +1,5 @@
 {
- "updated_ms": 1796950265215,
+ "updated_ms": 1796950564472,
  "hypothesis": "H-194",
  "sources": {
   "bybit": {
@@ -21,51 +21,91 @@
  "consecutive_needed": 2,
  "worst": [
   {
-   "symbol": "GRASSUSDT",
-   "disagreement_pct": 0.6985,
+   "symbol": "STXUSDT",
+   "disagreement_pct": 0.7406,
    "prices": {
-    "bybit": 0.301,
-    "gate": 0.2996,
-    "okx": 0.3017
+    "bybit": 0.2031,
+    "gate": 0.2018,
+    "okx": 0.2033
    }
   },
   {
-   "symbol": "STXUSDT",
-   "disagreement_pct": 0.5929,
+   "symbol": "SAHARAUSDT",
+   "disagreement_pct": 0.7059,
    "prices": {
-    "bybit": 0.2028,
-    "gate": 0.2018,
-    "okx": 0.203
+    "bybit": 0.003695,
+    "gate": 0.00367,
+    "okx": 0.003696
    }
   },
   {
    "symbol": "EQTUSDT",
-   "disagreement_pct": 0.5519,
+   "disagreement_pct": 0.5265,
    "prices": {
     "bybit": 50.77,
     "gate": 50.82,
-    "okx": 51.051
+    "okx": 51.038
    }
   },
   {
-   "symbol": "ERAUSDT",
-   "disagreement_pct": 0.5175,
+   "symbol": "HYPERUSDT",
+   "disagreement_pct": 0.4285,
    "prices": {
-    "bybit": 0.04456,
-    "gate": 0.04433
+    "bybit": 0.03274,
+    "gate": 0.0326
    }
   },
   {
-   "symbol": "AEROUSDT",
-   "disagreement_pct": 0.4795,
+   "symbol": "CCUSDT",
+   "disagreement_pct": 0.4217,
    "prices": {
-    "bybit": 0.3329,
-    "gate": 0.3345,
-    "okx": 0.3335
+    "bybit": 0.06891,
+    "gate": 0.06863,
+    "okx": 0.06892
    }
   }
  ],
- "flagged": [],
- "flag_on": false,
+ "flagged": [
+  {
+   "symbol": "STXUSDT",
+   "disagreement_pct": 0.7406,
+   "prices": {
+    "bybit": 0.2031,
+    "gate": 0.2018,
+    "okx": 0.2033
+   },
+   "consecutive_checks": 2
+  },
+  {
+   "symbol": "EQTUSDT",
+   "disagreement_pct": 0.5265,
+   "prices": {
+    "bybit": 50.77,
+    "gate": 50.82,
+    "okx": 51.038
+   },
+   "consecutive_checks": 2
+  },
+  {
+   "symbol": "ATOMUSDT",
+   "disagreement_pct": 0.4032,
+   "prices": {
+    "bybit": 0.993,
+    "gate": 0.99,
+    "okx": 0.994
+   },
+   "consecutive_checks": 2
+  },
+  {
+   "symbol": "ERAUSDT",
+   "disagreement_pct": 0.3143,
+   "prices": {
+    "bybit": 0.04461,
+    "gate": 0.04447
+   },
+   "consecutive_checks": 2
+  }
+ ],
+ "flag_on": true,
  "note": "Every 5 minutes the same three public ticker pulls the engine's fallback chain makes (Bybit, OKX, Gate), parsed the engine's way, compared symbol by symbol: disagreement = (highest - lowest) / midpoint. A symbol flags after 2 consecutive checks above 0.30% apart. The pulls are near-simultaneous, not tick-matched, so small gaps are ordinary noise. A source that fails to answer is named as missing in sources; a check with fewer than 2 sources cannot raise the flag."
 }
