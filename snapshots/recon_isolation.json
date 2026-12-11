@@ -2,30 +2,63 @@
  "artefact": "recon_isolation",
  "cases_this_cycle": [
   {
-   "case_key": "sweep|1796955596570|PRL-ALL",
-   "cased_ms": 1796956201161,
-   "check": "sweep.ledger-vs-history",
-   "detail": "history delta 1.9587 vs ledger sum 3.0071 (residual -1.0484)",
-   "evidence": "trailing-24h ledger-vs-history walk with normalised book names (H-885)",
+   "case_key": "1796956873374|fleet.books: fleet_wallets.json vs fleet_books_state (151 books)",
+   "cased_ms": 1796956876291,
+   "check": "fleet.books: fleet_wallets.json vs fleet_books_state (151 books)",
+   "detail": "disagreeing books: ['PRL-ALL', 'PRL-SPORTS']",
+   "evidence": "no single close or pair in the 24 h before the reconciliation stamp sums to the residual (None) in the surviving ledger for this wallet; see the sweep block for the fleet walk",
    "hypothesis": "H-885",
-   "trades": [],
+   "recon_generated_ms": 1796956873374,
    "verdict": "UNISOLABLE",
-   "wallet": "PRL-ALL"
+   "wallet": null
   },
   {
-   "case_key": "sweep|1796955596570|PRL-SPORTS",
-   "cased_ms": 1796956201162,
-   "check": "sweep.ledger-vs-history",
-   "detail": "history delta 0.8592 vs ledger sum 1.9076 (residual -1.0484)",
-   "evidence": "trailing-24h ledger-vs-history walk with normalised book names (H-885)",
+   "case_key": "1796956873374|era.artefact.champ-PERPS.closes: stats_era vs era ledger slice as-of its generation",
+   "cased_ms": 1796956876294,
+   "check": "era.artefact.champ-PERPS.closes: stats_era vs era ledger slice as-of its generation",
+   "detail": "published 1778 vs recomputed 1457",
+   "evidence": "count delta -321 with no close in +/-1 h of the artefact stamp (1796956364671) whose net matches the sibling net diff (19.4637); the explaining row is not in the surviving ledger",
    "hypothesis": "H-885",
-   "trades": [],
+   "recon_generated_ms": 1796956873374,
    "verdict": "UNISOLABLE",
-   "wallet": "PRL-SPORTS"
+   "wallet": "champ-PERPS"
+  },
+  {
+   "case_key": "1796956873374|era.artefact.champ-PERPS.net: stats_era vs era ledger slice as-of its generation",
+   "cased_ms": 1796956876302,
+   "check": "era.artefact.champ-PERPS.net: stats_era vs era ledger slice as-of its generation",
+   "detail": "published 85.5307 vs recomputed 66.0670 (diff +19.4637)",
+   "evidence": "no single close or pair in the 24 h before the reconciliation stamp sums to the residual (19.4637) in the surviving ledger for this wallet; see the sweep block for the fleet walk",
+   "hypothesis": "H-885",
+   "recon_generated_ms": 1796956873374,
+   "verdict": "UNISOLABLE",
+   "wallet": "champ-PERPS"
+  },
+  {
+   "case_key": "1796956873374|era.artefact.champ-PREDICTION.closes: stats_era vs era ledger slice as-of its generation",
+   "cased_ms": 1796956876302,
+   "check": "era.artefact.champ-PREDICTION.closes: stats_era vs era ledger slice as-of its generation",
+   "detail": "published 468 vs recomputed 409",
+   "evidence": "count delta -59 with no close in +/-1 h of the artefact stamp (1796956364671) whose net matches the sibling net diff (-18.0319); the explaining row is not in the surviving ledger",
+   "hypothesis": "H-885",
+   "recon_generated_ms": 1796956873374,
+   "verdict": "UNISOLABLE",
+   "wallet": "champ-PREDICTION"
+  },
+  {
+   "case_key": "1796956873374|era.artefact.champ-PREDICTION.net: stats_era vs era ledger slice as-of its generation",
+   "cased_ms": 1796956876303,
+   "check": "era.artefact.champ-PREDICTION.net: stats_era vs era ledger slice as-of its generation",
+   "detail": "published 91.8743 vs recomputed 109.9063 (diff -18.0319)",
+   "evidence": "no single close or pair in the 24 h before the reconciliation stamp sums to the residual (-18.0319) in the surviving ledger for this wallet; see the sweep block for the fleet walk",
+   "hypothesis": "H-885",
+   "recon_generated_ms": 1796956873374,
+   "verdict": "UNISOLABLE",
+   "wallet": "champ-PREDICTION"
   }
  ],
- "cases_total": 81,
- "generated_ms": 1796956201162,
+ "cases_total": 86,
+ "generated_ms": 1796956876444,
  "hypothesis": "H-885",
  "known_cases": [
   {
@@ -35,48 +68,31 @@
   }
  ],
  "open_differences": 5,
- "recon_generated_ms": 1796955596570,
+ "recon_generated_ms": 1796956873374,
  "rule": "every reconciliation difference is isolated to the exact trade (or named timing / missing record) the same night it appears; a clean night publishes CLEAN with zero isolations",
  "sweep": {
   "books_walked": 443,
-  "flagged": [
-   {
-    "book": "PRL-ALL",
-    "history_delta": 1.9587,
-    "ledger_sum": 3.0071,
-    "residual": -1.0484,
-    "trades": [],
-    "verdict": "UNISOLABLE"
-   },
-   {
-    "book": "PRL-SPORTS",
-    "history_delta": 0.8592,
-    "ledger_sum": 1.9076,
-    "residual": -1.0484,
-    "trades": [],
-    "verdict": "UNISOLABLE"
-   }
-  ],
+  "flagged": [],
   "largest_residuals": [
    {
-    "book": "PRL-SPORTS",
-    "residual": -1.0484
+    "book": "WIDESTAGED",
+    "residual": 0.4161
    },
    {
-    "book": "PRL-ALL",
-    "residual": -1.0484
+    "book": "WIDESMALL",
+    "residual": 0.4161
    },
    {
-    "book": "SNIPER1H",
-    "residual": -0.3577
+    "book": "WGRID-F30-H24",
+    "residual": 0.4161
    },
    {
-    "book": "WIDEFENCE50",
-    "residual": 0.3161
+    "book": "BASISXWIDE",
+    "residual": 0.4161
    },
    {
-    "book": "WGRID-F50-H36",
-    "residual": 0.3161
+    "book": "WGRID-F30-H36",
+    "residual": 0.416
    }
   ],
   "mtm_excluded": [
@@ -88,8 +104,8 @@
   ],
   "status": "ok",
   "window": [
-   1796869800376,
-   1796956200376
+   1796870475448,
+   1796956875448
   ]
  },
  "verdict": "DIFFERENCES-CASED"
