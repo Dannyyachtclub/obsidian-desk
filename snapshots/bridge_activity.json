@@ -1,12 +1,12 @@
 {
  "artefact": "bridge_activity",
- "generated_ms": 1797019831285,
- "generated_at": "2026-12-11T20:10:31Z",
- "last_updated_calgary": "Dec 11, 2026 \u00b7 1:10 PM Calgary",
+ "generated_ms": 1797019876332,
+ "generated_at": "2026-12-11T20:11:16Z",
+ "last_updated_calgary": "Dec 11, 2026 \u00b7 1:11 PM Calgary",
  "cadence": "This feed updates every push cycle \u2014 about once a minute. The page refreshes itself; nothing here is faster than the last update stamp above.",
  "law": "Real and paper never share a figure. Paper activity is labelled paper; real-money entries are live venue activity through the bridge and the executor, and the bridge's one-off proof trade is labelled as a proof and never counted as a book trade. This artefact is read-only display: it places no trade and sends no order.",
  "any_connected": true,
- "total_real_usd": 1060.896492387924,
+ "total_real_usd": 1060.896492681481,
  "stage": "START WORD GIVEN \u2014 AN ACCOUNT IS CONNECTED. The pilot's authority state is read from this ledger and real_money.json; stage movement still needs its registered stage-gate conditions, printed above.",
  "balances_per_venue": [
   {
@@ -14,7 +14,7 @@
    "name": "Kraken Canada",
    "state_label": "TRADING",
    "connected": true,
-   "balance_usd": 530.463697387924
+   "balance_usd": 530.463697681481
   },
   {
    "venue": "coinbase",
@@ -53,6 +53,17 @@
   }
  ],
  "entries": [
+  {
+   "ts_ms": 1797019869932,
+   "calgary": "Dec 11, 2026 \u00b7 1:11 PM Calgary",
+   "kind": "executor_fenced",
+   "source": "pilot executor (live)",
+   "coin": "XLM",
+   "symbol": "XLMUSDT",
+   "reason": "cheap_side_no_short_spot",
+   "text": "Fenced \u2014 BXEXITB held off XLMUSDT: the cheap side needs a short spot leg \u2014 Kraken Canada has no margin, so this half sits out.",
+   "line": "BXEXITB held off XLMUSDT \u2014 the cheap side needs a short spot leg \u2014 Kraken Canada has no margin, so this half sits out."
+  },
   {
    "ts_ms": 1797019340393,
    "calgary": "Dec 11, 2026 \u00b7 1:02 PM Calgary",
@@ -701,29 +712,18 @@
    "reason": "cheap_side_no_short_spot",
    "text": "Fenced \u2014 WIDE-FLOOR45 held off GALAUSDT: the cheap side needs a short spot leg \u2014 Kraken Canada has no margin, so this half sits out.",
    "line": "WIDE-FLOOR45 held off GALAUSDT \u2014 the cheap side needs a short spot leg \u2014 Kraken Canada has no margin, so this half sits out."
-  },
-  {
-   "ts_ms": 1797011933362,
-   "calgary": "Dec 11, 2026 \u00b7 10:58 AM Calgary",
-   "kind": "executor_fenced",
-   "source": "pilot executor (live)",
-   "coin": "GALA",
-   "symbol": "GALAUSDT",
-   "reason": "cheap_side_no_short_spot",
-   "text": "Fenced \u2014 WGRID-F60-H24 held off GALAUSDT: the cheap side needs a short spot leg \u2014 Kraken Canada has no margin, so this half sits out.",
-   "line": "WGRID-F60-H24 held off GALAUSDT \u2014 the cheap side needs a short spot leg \u2014 Kraken Canada has no margin, so this half sits out."
   }
  ],
  "executor": {
-  "last_run_ms": 1797019822666,
-  "last_run_acts": 464,
+  "last_run_ms": 1797019869934,
+  "last_run_acts": 469,
   "halted": false,
   "halt_level": null,
   "carried": 42,
   "queued": 0,
   "committed_usd": 1062.18512842,
-  "fences_total": 5760,
-  "last_fence_ms": 1797019340393,
+  "fences_total": 5761,
+  "last_fence_ms": 1797019869932,
   "roster_carried": [
    {
     "book": "WGRID-F60-H24",
@@ -1495,7 +1495,7 @@
     "closes": 2,
     "state": "fenced",
     "fence_reason": "cheap_side_no_short_spot",
-    "last_ms": 1797019272481,
+    "last_ms": 1797019869932,
     "open": null
    },
    {
@@ -1813,7 +1813,7 @@
  "day_flow": {
   "day_calgary": "2026-12-11",
   "rich": 138,
-  "cheap": 998,
+  "cheap": 999,
   "basis": "executor ledger (bridge_events.jsonl), distinct pairs, Calgary day",
   "history": [
    {
@@ -2172,14 +2172,14 @@
     "cheap": 983
    },
    {
-    "ms": 1797019340393,
+    "ms": 1797019869932,
     "rich": 138,
-    "cheap": 998
+    "cheap": 999
    },
    {
-    "ms": 1797019831285,
+    "ms": 1797019876332,
     "rich": 138,
-    "cheap": 998
+    "cheap": 999
    }
   ]
  },
@@ -2560,14 +2560,14 @@
    },
    {
     "ms": 1797019800000,
-    "acts": 3,
-    "fences": 0,
-    "events": 0
+    "acts": 8,
+    "fences": 1,
+    "events": 1
    }
   ]
  },
  "funnel": {
-  "judged": 1136,
+  "judged": 1137,
   "rich": 138,
   "attempted": 0,
   "legs_filled": 0,
@@ -2575,11 +2575,11 @@
   "closed": 0
  },
  "fences_today": {
-  "total": 1125,
+  "total": 1126,
   "by_reason": [
    {
     "reason": "cheap_side_no_short_spot",
-    "count": 998,
+    "count": 999,
     "top_coins": [
      {
       "coin": "AERO",
