@@ -2,8 +2,8 @@
  "artefact": "recon_isolation",
  "cases_this_cycle": [
   {
-   "case_key": "sweep|1796957066165|SLOWREFLEX",
-   "cased_ms": 1796958001527,
+   "case_key": "sweep|1796958353031|SLOWREFLEX",
+   "cased_ms": 1796958391567,
    "check": "sweep.ledger-vs-history",
    "detail": "history delta 9.5874 vs ledger sum None (residual None)",
    "evidence": "trailing-24h ledger-vs-history walk with normalised book names (H-885)",
@@ -11,10 +11,43 @@
    "trades": [],
    "verdict": "LEDGER-MISSING",
    "wallet": "SLOWREFLEX"
+  },
+  {
+   "case_key": "sweep|1796958353031|PMK-JOIN",
+   "cased_ms": 1796958391567,
+   "check": "sweep.ledger-vs-history",
+   "detail": "history delta -1.6597 vs ledger sum -0.2961 (residual -1.3636)",
+   "evidence": "trailing-24h ledger-vs-history walk with normalised book names (H-885)",
+   "hypothesis": "H-885",
+   "trades": [],
+   "verdict": "UNISOLABLE",
+   "wallet": "PMK-JOIN"
+  },
+  {
+   "case_key": "sweep|1796958353031|PRL-ALL",
+   "cased_ms": 1796958391567,
+   "check": "sweep.ledger-vs-history",
+   "detail": "history delta 5.5334 vs ledger sum 9.1021 (residual -3.5687)",
+   "evidence": "trailing-24h ledger-vs-history walk with normalised book names (H-885)",
+   "hypothesis": "H-885",
+   "trades": [],
+   "verdict": "UNISOLABLE",
+   "wallet": "PRL-ALL"
+  },
+  {
+   "case_key": "sweep|1796958353031|PRL-SPORTS",
+   "cased_ms": 1796958391567,
+   "check": "sweep.ledger-vs-history",
+   "detail": "history delta 5.9009 vs ledger sum 9.2874 (residual -3.3865)",
+   "evidence": "trailing-24h ledger-vs-history walk with normalised book names (H-885)",
+   "hypothesis": "H-885",
+   "trades": [],
+   "verdict": "UNISOLABLE",
+   "wallet": "PRL-SPORTS"
   }
  ],
- "cases_total": 91,
- "generated_ms": 1796958001530,
+ "cases_total": 95,
+ "generated_ms": 1796958391568,
  "hypothesis": "H-885",
  "known_cases": [
   {
@@ -24,7 +57,7 @@
   }
  ],
  "open_differences": 0,
- "recon_generated_ms": 1796957066165,
+ "recon_generated_ms": 1796958353031,
  "rule": "every reconciliation difference is isolated to the exact trade (or named timing / missing record) the same night it appears; a clean night publishes CLEAN with zero isolations",
  "sweep": {
   "books_walked": 443,
@@ -36,30 +69,42 @@
     "verdict": "LEDGER-MISSING"
    },
    {
+    "book": "PMK-JOIN",
+    "history_delta": -1.6597,
+    "ledger_sum": -0.2961,
+    "residual": -1.3636,
+    "trades": [],
+    "verdict": "UNISOLABLE"
+   },
+   {
     "book": "PRL-ALL",
     "history_delta": 5.5334,
-    "ledger_sum": 7.5188,
-    "residual": -1.9854,
+    "ledger_sum": 9.1021,
+    "residual": -3.5687,
     "trades": [],
     "verdict": "UNISOLABLE"
    },
    {
     "book": "PRL-SPORTS",
     "history_delta": 5.9009,
-    "ledger_sum": 7.8863,
-    "residual": -1.9854,
+    "ledger_sum": 9.2874,
+    "residual": -3.3865,
     "trades": [],
     "verdict": "UNISOLABLE"
    }
   ],
   "largest_residuals": [
    {
-    "book": "PRL-SPORTS",
-    "residual": -1.9854
+    "book": "PRL-ALL",
+    "residual": -3.5687
    },
    {
-    "book": "PRL-ALL",
-    "residual": -1.9854
+    "book": "PRL-SPORTS",
+    "residual": -3.3865
+   },
+   {
+    "book": "PMK-JOIN",
+    "residual": -1.3636
    },
    {
     "book": "JOIN-BTC",
@@ -68,10 +113,6 @@
    {
     "book": "JOIN-CRYPTO",
     "residual": -0.8823
-   },
-   {
-    "book": "BASISX-XPERP",
-    "residual": 0.2341
    }
   ],
   "mtm_excluded": [
@@ -83,8 +124,8 @@
   ],
   "status": "ok",
   "window": [
-   1796871600171,
-   1796958000171
+   1796871991115,
+   1796958391115
   ]
  },
  "verdict": "CLEAN"
