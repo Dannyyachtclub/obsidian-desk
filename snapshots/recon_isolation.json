@@ -1,8 +1,20 @@
 {
  "artefact": "recon_isolation",
- "cases_this_cycle": [],
- "cases_total": 90,
- "generated_ms": 1796957101203,
+ "cases_this_cycle": [
+  {
+   "case_key": "sweep|1796957066165|SLOWREFLEX",
+   "cased_ms": 1796958001527,
+   "check": "sweep.ledger-vs-history",
+   "detail": "history delta 9.5874 vs ledger sum None (residual None)",
+   "evidence": "trailing-24h ledger-vs-history walk with normalised book names (H-885)",
+   "hypothesis": "H-885",
+   "trades": [],
+   "verdict": "LEDGER-MISSING",
+   "wallet": "SLOWREFLEX"
+  }
+ ],
+ "cases_total": 91,
+ "generated_ms": 1796958001530,
  "hypothesis": "H-885",
  "known_cases": [
   {
@@ -18,18 +30,24 @@
   "books_walked": 443,
   "flagged": [
    {
+    "book": "SLOWREFLEX",
+    "history_delta": 9.5874,
+    "ledger": null,
+    "verdict": "LEDGER-MISSING"
+   },
+   {
     "book": "PRL-ALL",
-    "history_delta": 6.5979,
-    "ledger_sum": 8.5833,
+    "history_delta": 5.5334,
+    "ledger_sum": 7.5188,
     "residual": -1.9854,
     "trades": [],
     "verdict": "UNISOLABLE"
    },
    {
     "book": "PRL-SPORTS",
-    "history_delta": 6.9654,
-    "ledger_sum": 8.9509,
-    "residual": -1.9855,
+    "history_delta": 5.9009,
+    "ledger_sum": 7.8863,
+    "residual": -1.9854,
     "trades": [],
     "verdict": "UNISOLABLE"
    }
@@ -37,23 +55,23 @@
   "largest_residuals": [
    {
     "book": "PRL-SPORTS",
-    "residual": -1.9855
+    "residual": -1.9854
    },
    {
     "book": "PRL-ALL",
     "residual": -1.9854
    },
    {
-    "book": "WIDESTAGED",
-    "residual": 0.4161
+    "book": "JOIN-BTC",
+    "residual": -0.8824
    },
    {
-    "book": "WIDESMALL",
-    "residual": 0.4161
+    "book": "JOIN-CRYPTO",
+    "residual": -0.8823
    },
    {
-    "book": "WGRID-F30-H24",
-    "residual": 0.4161
+    "book": "BASISX-XPERP",
+    "residual": 0.2341
    }
   ],
   "mtm_excluded": [
@@ -65,8 +83,8 @@
   ],
   "status": "ok",
   "window": [
-   1796870700170,
-   1796957100170
+   1796871600171,
+   1796958000171
   ]
  },
  "verdict": "CLEAN"
