@@ -1,0 +1,66 @@
+{
+ "artefact": "fee_revenue_line",
+ "components": {
+  "maker_vs_taker_savings": {
+   "amount_usd": 0.1821,
+   "hl": {
+    "desk_era_start_ms": 1796515200000,
+    "maker_eff_bps": 1.4398,
+    "maker_fees_paid_usd": 0.091036,
+    "maker_fills": 26,
+    "maker_notional_usd": 632.2672,
+    "saved_bps_per_maker_dollar": 2.8801,
+    "source": "HL venue userFillsByTime, desk era from 2026-12-07T00:00Z, L1-LEAD-2 audit method",
+    "taker_eff_bps": 4.3199
+   },
+   "kind": "avoided_cost_NOT_revenue",
+   "label": "AVOIDED COST \u2014 not cash income, never added to revenue"
+  },
+  "programme_rebates_received": {
+   "amount_usd": 0.0,
+   "hl": {
+    "builder_rewards_usd": 0.0,
+    "claimed_rewards_usd": 0.0,
+    "distance_to_first_tier": {
+     "desk_maker_volume_usd_per_day": 117.97,
+     "first_mm_rebate_tier_required_maker_volume_usd_per_day": 28663596.28,
+     "shortfall_multiple": 242973.6,
+     "source": "hl_fee_audit.json item120_programme_audit (venue-reported) + fresh fills for desk volume"
+    },
+    "negative_fee_credit_usd": 0,
+    "negative_fee_fills": 0
+   },
+   "kind": "revenue_received",
+   "note": "the 4% HL referral discount the account receives as referee is already inside the measured maker/taker rates; it is not double-counted as a rebate here"
+  },
+  "tier_improvements_banked": {
+   "amount_usd": 0.0,
+   "banked_note": "no tier improvement has taken effect on the real Kraken account yet, so nothing is banked; the climb position is carried below",
+   "excluded_reading": "snapshots/kraken_tier.json tracks PAPER flow volume (Tier 8 floor on $573,825 of paper closes) \u2014 that is not the real account's tier and is never banked here",
+   "kind": "revenue_received",
+   "kraken": {
+    "current_tier": {
+     "maker_pct": 0.4,
+     "spot_threshold_usd": 0,
+     "taker_pct": 0.8,
+     "tier": "Tier 1"
+    },
+    "next_tier": {
+     "maker_pct": 0.3,
+     "remaining_usd": 1750.81,
+     "spot_threshold_usd": 2500,
+     "taker_pct": 0.6,
+     "tier": "Tier 2"
+    },
+    "real_pairs_counted": 4,
+    "real_volume_30d_usd": 749.19,
+    "schedule_source": "kraken_tier_tracker.TIERS (H-1348), verified vs Kraken's published schedule 2026-12-08",
+    "volume_source": "fidelity_per_trade.jsonl kr legs (fees_source=venue_fills), one count per execution pair, entry+exit"
+   }
+  }
+ },
+ "generated_ms": 1796978281238,
+ "headline": "Fee & rebate line: programme rebates received $0.00 (first HL rebate tier needs $28,663,596 of maker volume/day vs the desk's $117.97/day); Kraken tier improvements banked $0.00 (real 30-day volume $749.19 vs the $2,500 Tier 2 line, maker 0.3%); maker-vs-taker savings $0.1821 \u2014 AVOIDED COST, not income.",
+ "item": "L1-110",
+ "standard": "a programme counts as revenue only on realised credits at the standard proof bar (L1-LEAD-2 audit standard); avoided cost is labelled avoided cost, never income"
+}
