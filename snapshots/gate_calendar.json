@@ -2,18 +2,18 @@
  "artefact": "gate_calendar",
  "item": "L1-28",
  "schema": 1,
- "generated_ms": 1796993806516,
- "generated_at": "2026-12-11T12:56:46Z",
- "horizon_end_ms": 1800881806516,
+ "generated_ms": 1796997406522,
+ "generated_at": "2026-12-11T13:56:46Z",
+ "horizon_end_ms": 1800885406522,
  "seed_artefact": "repo/snapshots/event_calendar.json (H-345)",
  "reader_api": "event_gate.py \u2014 GateCalendar (stdlib only)",
  "counts_by_kind": {
-  "MACRO_PRINT": 2,
   "DESK_CLOCK": 110,
   "OPTIONS_EXPIRY": 7,
-  "FUNDING_RESET": 189
+  "FUNDING_RESET": 189,
+  "MACRO_PRINT": 1
  },
- "n_entries": 308,
+ "n_entries": 307,
  "funding_next_by_symbol": {
   "BTCUSDT": 1797004800000,
   "ETHUSDT": 1797004800000,
@@ -120,7 +120,7 @@
   "COSTUSDT": 1797004800000
  },
  "notes": [
-  "macro prints: 2 forward",
+  "macro prints: 1 forward",
   "seed carry-forward: 117 entries; etf_deadlines: 0 (note: No dated ETF decision deadline is carried on any desk artefact (checked 2026-12-04: etf_flows.py, unlocks, verdict_calen)",
   "token unlocks: 0 in calendar; source_status: No free unlock calendar is reachable from this server: DefiLlama's emissions API now charges for it (it answers 'paid plan only'), and the other calendars sit b",
   "listings/delistings: 0 (board typed + radar hits; radar hits today: 0)",
@@ -128,19 +128,6 @@
  ],
  "gate_semantics": "ADVISORY ONLY in L1-28: gate windows are suggested pre/post minutes per kind. No book consumes this calendar until its own family registration wires consumption (e.g. L1-42).",
  "entries": [
-  {
-   "ts_ms": 1796909400000,
-   "utc": "2026-12-10T13:30:00Z",
-   "kind": "MACRO_PRINT",
-   "name": "CPI release 2026-12-10",
-   "symbols": [],
-   "source": "macro_calendar.json (H-44) <- https://www.bls.gov/schedule/news_release/cpi.htm",
-   "gate": {
-    "pre_min": 15,
-    "post_min": 30
-   },
-   "macro_kind": "CPI"
-  },
   {
    "ts_ms": 1796966280000,
    "utc": "2026-12-11T05:18:00Z",
@@ -247,18 +234,6 @@
    "gate": {
     "pre_min": 0,
     "post_min": 0
-   }
-  },
-  {
-   "ts_ms": 1796994000000,
-   "utc": "2026-12-11T13:00:00Z",
-   "kind": "FUNDING_RESET",
-   "name": "Hyperliquid funding reset 2026-12-11 13:00 UTC",
-   "symbols": [],
-   "source": "Hyperliquid hourly funding convention (on the hour)",
-   "gate": {
-    "pre_min": 15,
-    "post_min": 15
    }
   },
   {
@@ -3326,6 +3301,18 @@
    "utc": "2026-12-18T12:00:00Z",
    "kind": "FUNDING_RESET",
    "name": "Hyperliquid funding reset 2026-12-18 12:00 UTC",
+   "symbols": [],
+   "source": "Hyperliquid hourly funding convention (on the hour)",
+   "gate": {
+    "pre_min": 15,
+    "post_min": 15
+   }
+  },
+  {
+   "ts_ms": 1797598800000,
+   "utc": "2026-12-18T13:00:00Z",
+   "kind": "FUNDING_RESET",
+   "name": "Hyperliquid funding reset 2026-12-18 13:00 UTC",
    "symbols": [],
    "source": "Hyperliquid hourly funding convention (on the hour)",
    "gate": {
