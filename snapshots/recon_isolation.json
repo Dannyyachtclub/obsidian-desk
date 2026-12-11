@@ -1,8 +1,20 @@
 {
  "artefact": "recon_isolation",
- "cases_this_cycle": [],
- "cases_total": 97,
- "generated_ms": 1796977802366,
+ "cases_this_cycle": [
+  {
+   "case_key": "sweep|1796969401594|T24-2",
+   "cased_ms": 1796978701455,
+   "check": "sweep.ledger-vs-history",
+   "detail": "history delta -0.3618 vs ledger sum -1.3807 (residual 1.0189)",
+   "evidence": "trailing-24h ledger-vs-history walk with normalised book names (H-885)",
+   "hypothesis": "H-885",
+   "trades": [],
+   "verdict": "UNISOLABLE",
+   "wallet": "T24-2"
+  }
+ ],
+ "cases_total": 98,
+ "generated_ms": 1796978701457,
  "hypothesis": "H-885",
  "known_cases": [
   {
@@ -22,28 +34,36 @@
     "history_delta": -29.2451,
     "ledger": null,
     "verdict": "LEDGER-MISSING"
+   },
+   {
+    "book": "T24-2",
+    "history_delta": -0.3618,
+    "ledger_sum": -1.3807,
+    "residual": 1.0189,
+    "trades": [],
+    "verdict": "UNISOLABLE"
    }
   ],
   "largest_residuals": [
    {
     "book": "T24-2",
-    "residual": 0.6272
+    "residual": 1.0189
+   },
+   {
+    "book": "T24-7",
+    "residual": -0.4802
    },
    {
     "book": "T24-4",
-    "residual": -0.3865
+    "residual": -0.4031
    },
    {
-    "book": "T25-3",
-    "residual": 0.3816
+    "book": "T25-2",
+    "residual": -0.3144
    },
    {
     "book": "WIDEFENCE50-OVX",
-    "residual": -0.2684
-   },
-   {
-    "book": "T24-6",
-    "residual": -0.2387
+    "residual": -0.303
    }
   ],
   "mtm_excluded": [
@@ -55,8 +75,8 @@
   ],
   "status": "ok",
   "window": [
-   1796891400249,
-   1796977800249
+   1796892300211,
+   1796978700211
   ]
  },
  "verdict": "CLEAN"
