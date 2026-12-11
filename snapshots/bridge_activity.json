@@ -1,12 +1,12 @@
 {
  "artefact": "bridge_activity",
- "generated_ms": 1796979224738,
- "generated_at": "2026-12-11T08:53:44Z",
- "last_updated_calgary": "Dec 11, 2026 \u00b7 1:53 AM Calgary",
+ "generated_ms": 1796979269787,
+ "generated_at": "2026-12-11T08:54:29Z",
+ "last_updated_calgary": "Dec 11, 2026 \u00b7 1:54 AM Calgary",
  "cadence": "This feed updates every push cycle \u2014 about once a minute. The page refreshes itself; nothing here is faster than the last update stamp above.",
  "law": "Real and paper never share a figure. Paper activity is labelled paper; real-money entries are live venue activity through the bridge and the executor, and the bridge's one-off proof trade is labelled as a proof and never counted as a book trade. This artefact is read-only display: it places no trade and sends no order.",
  "any_connected": true,
- "total_real_usd": 1062.200361428429,
+ "total_real_usd": 1062.200362087531,
  "stage": "START WORD GIVEN \u2014 AN ACCOUNT IS CONNECTED. The pilot's authority state is read from this ledger and real_money.json; stage movement still needs its registered stage-gate conditions, printed above.",
  "balances_per_venue": [
   {
@@ -14,7 +14,7 @@
    "name": "Kraken Canada",
    "state_label": "TRADING",
    "connected": true,
-   "balance_usd": 532.002349428429
+   "balance_usd": 532.002350087531
   },
   {
    "venue": "coinbase",
@@ -53,6 +53,14 @@
   }
  ],
  "entries": [
+  {
+   "ts_ms": 1796979237624,
+   "calgary": "Dec 11, 2026 \u00b7 1:53 AM Calgary",
+   "kind": "executor_halt",
+   "source": "pilot executor (live)",
+   "text": "Executor paused \u2014 bridge gates not all true: {'transport present': False}.",
+   "line": "Executor paused \u2014 bridge gates not all true: {'transport present': False}."
+  },
   {
    "ts_ms": 1796979183667,
    "calgary": "Dec 11, 2026 \u00b7 1:53 AM Calgary",
@@ -701,24 +709,13 @@
    "reason": "choke_admission",
    "text": "Fenced \u2014 WIDE-FLOOR45 held off ICPUSDT: the gap at the venues right now is -1.0 bps, but this route needs 48.5 bps to cover its measured costs (friction 32.3 bps x 1.5 safety margin) -- a trade that cannot pay its way stays on paper.",
    "line": "WIDE-FLOOR45 held off ICPUSDT \u2014 the gap at the venues right now is -1.0 bps, but this route needs 48.5 bps to cover its measured costs (friction 32.3 bps x 1.5 safety margin) -- a trade that cannot pay its way stays on paper."
-  },
-  {
-   "ts_ms": 1796977945264,
-   "calgary": "Dec 11, 2026 \u00b7 1:32 AM Calgary",
-   "kind": "executor_fenced",
-   "source": "pilot executor (live)",
-   "coin": "ICP",
-   "symbol": "ICPUSDT",
-   "reason": "choke_admission",
-   "text": "Fenced \u2014 WIDE-RACE-B held off ICPUSDT: the gap at the venues right now is -1.0 bps, but this route needs 48.5 bps to cover its measured costs (friction 32.3 bps x 1.5 safety margin) -- a trade that cannot pay its way stays on paper.",
-   "line": "WIDE-RACE-B held off ICPUSDT \u2014 the gap at the venues right now is -1.0 bps, but this route needs 48.5 bps to cover its measured costs (friction 32.3 bps x 1.5 safety margin) -- a trade that cannot pay its way stays on paper."
   }
  ],
  "executor": {
-  "last_run_ms": 1796979186100,
-  "last_run_acts": 34,
-  "halted": false,
-  "halt_level": null,
+  "last_run_ms": 1796979266872,
+  "last_run_acts": 10,
+  "halted": true,
+  "halt_level": "soft",
   "carried": 42,
   "queued": 0,
   "committed_usd": 1062.18512842,
@@ -2154,7 +2151,7 @@
     "cheap": 251
    },
    {
-    "ms": 1796979224738,
+    "ms": 1796979269787,
     "rich": 30,
     "cheap": 251
    }
@@ -2181,12 +2178,6 @@
   "bucket_ms": 120000,
   "window_min": 120,
   "points": [
-   {
-    "ms": 1796972040000,
-    "acts": 9,
-    "fences": 0,
-    "events": 0
-   },
    {
     "ms": 1796972160000,
     "acts": 2,
@@ -2539,7 +2530,13 @@
     "ms": 1796979120000,
     "acts": 0,
     "fences": 20,
-    "events": 20
+    "events": 21
+   },
+   {
+    "ms": 1796979240000,
+    "acts": 0,
+    "fences": 0,
+    "events": 0
    }
   ]
  },
