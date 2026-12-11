@@ -1,5 +1,5 @@
 {
- "updated_ms": 1796958366140,
+ "updated_ms": 1796958665725,
  "hypothesis": "H-194",
  "sources": {
   "bybit": {
@@ -22,50 +22,60 @@
  "worst": [
   {
    "symbol": "SAHARAUSDT",
-   "disagreement_pct": 0.3818,
+   "disagreement_pct": 0.5993,
    "prices": {
-    "bybit": 0.003673,
+    "bybit": 0.003681,
     "gate": 0.00366,
-    "okx": 0.003674
-   }
-  },
-  {
-   "symbol": "ADAUSDT",
-   "disagreement_pct": 0.3239,
-   "prices": {
-    "bybit": 0.1237,
-    "gate": 0.1237,
-    "okx": 0.1233
-   }
-  },
-  {
-   "symbol": "STXUSDT",
-   "disagreement_pct": 0.303,
-   "prices": {
-    "bybit": 0.1977,
-    "gate": 0.1983,
-    "okx": 0.198
+    "okx": 0.003682
    }
   },
   {
    "symbol": "ERAUSDT",
-   "disagreement_pct": 0.2722,
+   "disagreement_pct": 0.4521,
    "prices": {
-    "bybit": 0.04415,
-    "gate": 0.04403
+    "bybit": 0.04434,
+    "gate": 0.04414
    }
   },
   {
    "symbol": "EQTUSDT",
-   "disagreement_pct": 0.2284,
+   "disagreement_pct": 0.4183,
    "prices": {
-    "bybit": 50.74,
+    "bybit": 50.81,
     "gate": 50.82,
-    "okx": 50.856
+    "okx": 51.023
+   }
+  },
+  {
+   "symbol": "CFGUSDT",
+   "disagreement_pct": 0.3178,
+   "prices": {
+    "bybit": 0.04412,
+    "gate": 0.04398
+   }
+  },
+  {
+   "symbol": "CCUSDT",
+   "disagreement_pct": 0.2803,
+   "prices": {
+    "bybit": 0.06789,
+    "gate": 0.0677,
+    "okx": 0.06784
    }
   }
  ],
- "flagged": [],
- "flag_on": false,
+ "flagged": [
+  {
+   "symbol": "SAHARAUSDT",
+   "disagreement_pct": 0.5993,
+   "prices": {
+    "bybit": 0.003681,
+    "gate": 0.00366,
+    "okx": 0.003682
+   },
+   "consecutive_checks": 2
+  }
+ ],
+ "flag_on": true,
  "note": "Every 5 minutes the same three public ticker pulls the engine's fallback chain makes (Bybit, OKX, Gate), parsed the engine's way, compared symbol by symbol: disagreement = (highest - lowest) / midpoint. A symbol flags after 2 consecutive checks above 0.30% apart. The pulls are near-simultaneous, not tick-matched, so small gaps are ordinary noise. A source that fails to answer is named as missing in sources; a check with fewer than 2 sources cannot raise the flag."
 }
