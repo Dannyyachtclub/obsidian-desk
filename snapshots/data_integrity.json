@@ -1,5 +1,5 @@
 {
- "updated_ms": 1797008787297,
+ "updated_ms": 1797009086997,
  "hypothesis": "H-194",
  "sources": {
   "bybit": {
@@ -21,51 +21,62 @@
  "consecutive_needed": 2,
  "worst": [
   {
-   "symbol": "GRASSUSDT",
-   "disagreement_pct": 0.4001,
-   "prices": {
-    "bybit": 0.3243,
-    "gate": 0.3256,
-    "okx": 0.3248
-   }
-  },
-  {
    "symbol": "EQTUSDT",
-   "disagreement_pct": 0.2778,
+   "disagreement_pct": 0.3712,
    "prices": {
-    "bybit": 50.33,
+    "bybit": 50.38,
     "gate": 50.47,
-    "okx": 50.413
+    "okx": 50.283
    }
   },
   {
    "symbol": "SAHARAUSDT",
-   "disagreement_pct": 0.2649,
+   "disagreement_pct": 0.3707,
    "prices": {
-    "bybit": 0.00377,
-    "gate": 0.00378,
-    "okx": 0.003774
+    "bybit": 0.003783,
+    "gate": 0.00377,
+    "okx": 0.003784
    }
   },
   {
-   "symbol": "FILUSDT",
-   "disagreement_pct": 0.2543,
+   "symbol": "GRASSUSDT",
+   "disagreement_pct": 0.309,
    "prices": {
-    "bybit": 0.3936,
-    "gate": 0.3937,
-    "okx": 0.3927
+    "bybit": 0.3231,
+    "gate": 0.3241,
+    "okx": 0.3233
    }
   },
   {
-   "symbol": "CFGUSDT",
-   "disagreement_pct": 0.2379,
+   "symbol": "HYPERUSDT",
+   "disagreement_pct": 0.2651,
    "prices": {
-    "bybit": 0.04619,
-    "gate": 0.0463
+    "bybit": 0.03399,
+    "gate": 0.0339
+   }
+  },
+  {
+   "symbol": "SPXUSDT",
+   "disagreement_pct": 0.2531,
+   "prices": {
+    "bybit": 0.2368,
+    "gate": 0.2374,
+    "okx": 0.237
    }
   }
  ],
- "flagged": [],
- "flag_on": false,
+ "flagged": [
+  {
+   "symbol": "GRASSUSDT",
+   "disagreement_pct": 0.309,
+   "prices": {
+    "bybit": 0.3231,
+    "gate": 0.3241,
+    "okx": 0.3233
+   },
+   "consecutive_checks": 2
+  }
+ ],
+ "flag_on": true,
  "note": "Every 5 minutes the same three public ticker pulls the engine's fallback chain makes (Bybit, OKX, Gate), parsed the engine's way, compared symbol by symbol: disagreement = (highest - lowest) / midpoint. A symbol flags after 2 consecutive checks above 0.30% apart. The pulls are near-simultaneous, not tick-matched, so small gaps are ordinary noise. A source that fails to answer is named as missing in sources; a check with fewer than 2 sources cannot raise the flag."
 }
