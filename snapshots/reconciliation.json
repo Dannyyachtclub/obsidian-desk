@@ -1,27 +1,42 @@
 {
  "artefact": "reconciliation",
  "hypothesis": "H-397",
- "generated_ms": 1796710202593,
+ "generated_ms": 1796955551151,
  "sources_ms": {
-  "feed_heartbeat_ms": 1796710185025,
-  "champions_generated_ms": 1796710167946,
-  "verdicts_generated_ms": 1796709902155,
-  "second_market_wallets_updated_ms": 1796710198477,
-  "fleet_wallets_updated_ms": 1796710196357,
-  "stats_era_generated_ms": 1796710168033
+  "feed_heartbeat_ms": 1796955548515,
+  "champions_generated_ms": 1796955523482,
+  "verdicts_generated_ms": 1796955303923,
+  "second_market_wallets_updated_ms": 1796873580025,
+  "fleet_wallets_updated_ms": 1796955546706,
+  "stats_era_generated_ms": 1796955523478
  },
  "checks_total": 109,
- "checks_clean": 107,
+ "checks_clean": 104,
  "differences": [
   {
-   "name": "era.artefact.champ-PERPS.closes: stats_era vs era ledger slice as-of its generation",
+   "name": "champions.PERPS.realised: artefact vs ledger as-of artefact generation",
    "status": "DIFFERENCE",
-   "detail": "published 870 vs recomputed 872"
+   "detail": "published 81.8500 vs recomputed 101.3416 (diff -19.4916)"
   },
   {
-   "name": "era.artefact.champ-PERPS.net: stats_era vs era ledger slice as-of its generation",
+   "name": "champions.PERPS.closes: artefact vs ledger as-of artefact generation",
    "status": "DIFFERENCE",
-   "detail": "published 43.1762 vs recomputed 43.2919 (diff -0.1157)"
+   "detail": "published 1688 vs recomputed 2011"
+  },
+  {
+   "name": "champions.PREDICTION.realised: artefact vs ledger as-of artefact generation",
+   "status": "DIFFERENCE",
+   "detail": "published 105.5700 vs recomputed 90.8412 (diff +14.7288)"
+  },
+  {
+   "name": "champions.PREDICTION.closes: artefact vs ledger as-of artefact generation",
+   "status": "DIFFERENCE",
+   "detail": "published 407 vs recomputed 468"
+  },
+  {
+   "name": "verdicts.crypto_books: counts vs recount (crypto market minus seat row)",
+   "status": "DIFFERENCE",
+   "detail": "published 230 vs recomputed 331"
   }
  ],
  "known_cases": [
@@ -30,229 +45,229 @@
    "status": "EXPLAINED",
    "definition": "(pre-ledger baseline realised -4.25743162020 + sum of trade_ledger net_full) - state realised_pnl, corrected for in-flight entry fees (open pairs / open directional positions have paid fees out of realised_pnl with no close row yet). Cause, per the H-397 forensic (2026-12-05): a pre-split (2026-12-01 to 2026-12-03) realised-accumulator discrepancy from a since-changed code path; the permanent item is +0.2840345544, frozen ever since, with both live close paths proven exact to the digit. The +0.3170 first pinned for this case was the same item plus two in-flight pair fees, unseparated. The ledger is the record and is never edited. Any movement off +0.2840 in this corrected figure is a new, unexplained difference.",
    "size": 0.284,
-   "raw_size": 0.284,
-   "inflight_correction": 0.0,
+   "raw_size": 0.3471,
+   "inflight_correction": 0.063,
    "explained_size": 0.284,
    "previous_size": 0.284,
    "moved_since_last_run": 0.0,
-   "ledger_closes": 1106
+   "ledger_closes": 1399
   }
  ],
  "all_checks": [
   {
    "name": "seat.balance: state vs feed desk",
    "status": "clean",
-   "detail": "published 115.0621 vs recomputed 115.0621 (diff +0.0000)"
+   "detail": "published 120.9286 vs recomputed 120.9286 (diff +0.0000)"
   },
   {
    "name": "seat.balance: state vs feed top-level",
    "status": "clean",
-   "detail": "published 115.0621 vs recomputed 115.0621 (diff +0.0000)"
+   "detail": "published 120.9286 vs recomputed 120.9286 (diff +0.0000)"
   },
   {
    "name": "seat.realised: state vs feed desk",
    "status": "clean",
-   "detail": "published 15.0621 vs recomputed 15.0621 (diff +0.0000)"
+   "detail": "published 20.9286 vs recomputed 20.9286 (diff +0.0000)"
   },
   {
    "name": "seat.fees: state vs feed desk",
    "status": "clean",
-   "detail": "published 32.6497 vs recomputed 32.6497 (diff +0.0000)"
+   "detail": "published 45.4737 vs recomputed 45.4737 (diff +0.0000)"
   },
   {
    "name": "seat.all_time_wins: feed desk vs ledger recount",
    "status": "clean",
-   "detail": "published 778 vs recomputed 778"
+   "detail": "published 994 vs recomputed 994"
   },
   {
    "name": "seat.all_time_losses: feed desk vs ledger recount",
    "status": "clean",
-   "detail": "published 328 vs recomputed 328"
+   "detail": "published 405 vs recomputed 405"
   },
   {
    "name": "seat.all_time_gross_profit: feed desk vs ledger recount",
    "status": "clean",
-   "detail": "published 39.8201 vs recomputed 39.8201 (diff +0.0000)"
+   "detail": "published 47.7403 vs recomputed 47.7403 (diff +0.0000)"
   },
   {
    "name": "seat.all_time_gross_loss: feed desk vs ledger recount",
    "status": "clean",
-   "detail": "published -20.2165 vs recomputed -20.2165 (diff +0.0000)"
+   "detail": "published -22.2072 vs recomputed -22.2072 (diff +0.0000)"
   },
   {
    "name": "seat.drift case #1: explained size holds",
    "status": "clean",
-   "detail": "in-flight-corrected drift +0.2840 vs explained +0.2840 (raw +0.2840, in-flight fees 0.0000)"
+   "detail": "in-flight-corrected drift +0.2840 vs explained +0.2840 (raw +0.3471, in-flight fees 0.0630)"
   },
   {
    "name": "champions.FOREX.balance: artefact vs daemon state",
    "status": "clean",
-   "detail": "published 100.1300 vs recomputed 100.1254 (diff +0.0046)"
+   "detail": "published 100.0700 vs recomputed 100.0667 (diff +0.0033)"
   },
   {
    "name": "champions.FOREX.realised: artefact vs daemon state",
    "status": "clean",
-   "detail": "published 0.1300 vs recomputed 0.1254 (diff +0.0046)"
+   "detail": "published 0.0700 vs recomputed 0.0667 (diff +0.0033)"
   },
   {
    "name": "champions.FOREX.closes: artefact vs daemon state",
    "status": "clean",
-   "detail": "published 4 vs recomputed 4"
+   "detail": "published 6 vs recomputed 6"
   },
   {
    "name": "champions.FOREX.identity: balance == 100 + realised",
    "status": "clean",
-   "detail": "published 100.1254 vs recomputed 100.1254 (diff +0.0000)"
+   "detail": "published 100.0667 vs recomputed 100.0667 (diff +0.0000)"
   },
   {
    "name": "champions.FOREX.identity: closes == wins + losses",
    "status": "clean",
-   "detail": "published 4 vs recomputed 4"
+   "detail": "published 6 vs recomputed 6"
   },
   {
    "name": "champions.FOREX.identity: eq_series last == balance",
    "status": "clean",
-   "detail": "published 100.1254 vs recomputed 100.1254 (diff +0.0000)"
+   "detail": "published 100.0667 vs recomputed 100.0667 (diff -0.0000)"
   },
   {
    "name": "champions.FOREX.realised: artefact vs ledger as-of artefact generation",
    "status": "clean",
-   "detail": "published 0.1300 vs recomputed 0.1254 (diff +0.0046)"
+   "detail": "published 0.0700 vs recomputed 0.0667 (diff +0.0033)"
   },
   {
    "name": "champions.FOREX.closes: artefact vs ledger as-of artefact generation",
    "status": "clean",
-   "detail": "published 4 vs recomputed 4"
+   "detail": "published 6 vs recomputed 6"
   },
   {
    "name": "champions.METALS.balance: artefact vs daemon state",
    "status": "clean",
-   "detail": "published 100.0400 vs recomputed 100.0410 (diff -0.0010)"
+   "detail": "published 100.0100 vs recomputed 100.0060 (diff +0.0040)"
   },
   {
    "name": "champions.METALS.realised: artefact vs daemon state",
    "status": "clean",
-   "detail": "published 0.0400 vs recomputed 0.0410 (diff -0.0010)"
+   "detail": "published 0.0100 vs recomputed 0.0060 (diff +0.0040)"
   },
   {
    "name": "champions.METALS.closes: artefact vs daemon state",
    "status": "clean",
-   "detail": "published 5 vs recomputed 5"
+   "detail": "published 10 vs recomputed 10"
   },
   {
    "name": "champions.METALS.identity: balance == 100 + realised",
    "status": "clean",
-   "detail": "published 100.0410 vs recomputed 100.0410 (diff -0.0000)"
+   "detail": "published 100.0060 vs recomputed 100.0060 (diff -0.0000)"
   },
   {
    "name": "champions.METALS.identity: closes == wins + losses",
    "status": "clean",
-   "detail": "published 5 vs recomputed 5"
+   "detail": "published 10 vs recomputed 10"
   },
   {
    "name": "champions.METALS.identity: eq_series last == balance",
    "status": "clean",
-   "detail": "published 100.0410 vs recomputed 100.0410 (diff +0.0000)"
+   "detail": "published 100.0060 vs recomputed 100.0060 (diff -0.0000)"
   },
   {
    "name": "champions.METALS.realised: artefact vs ledger as-of artefact generation",
    "status": "clean",
-   "detail": "published 0.0400 vs recomputed 0.0410 (diff -0.0010)"
+   "detail": "published 0.0100 vs recomputed 0.0060 (diff +0.0040)"
   },
   {
    "name": "champions.METALS.closes: artefact vs ledger as-of artefact generation",
    "status": "clean",
-   "detail": "published 5 vs recomputed 5"
+   "detail": "published 10 vs recomputed 10"
   },
   {
    "name": "champions.PERPS.balance: artefact vs daemon state",
    "status": "clean",
-   "detail": "published 159.1500 vs recomputed 159.1547 (diff -0.0047)"
+   "detail": "published 181.8500 vs recomputed 181.8459 (diff +0.0041)"
   },
   {
    "name": "champions.PERPS.realised: artefact vs daemon state",
    "status": "clean",
-   "detail": "published 59.1500 vs recomputed 59.1547 (diff -0.0047)"
+   "detail": "published 81.8500 vs recomputed 81.8459 (diff +0.0041)"
   },
   {
    "name": "champions.PERPS.closes: artefact vs daemon state",
    "status": "clean",
-   "detail": "published 1107 vs recomputed 1107"
+   "detail": "published 1688 vs recomputed 1688"
   },
   {
    "name": "champions.PERPS.identity: balance == 100 + realised",
    "status": "clean",
-   "detail": "published 159.1547 vs recomputed 159.1547 (diff +0.0000)"
+   "detail": "published 181.8459 vs recomputed 181.8459 (diff +0.0000)"
   },
   {
    "name": "champions.PERPS.identity: closes == wins + losses",
    "status": "clean",
-   "detail": "published 1107 vs recomputed 1107"
+   "detail": "published 1688 vs recomputed 1688"
   },
   {
    "name": "champions.PERPS.identity: eq_series last == balance",
    "status": "clean",
-   "detail": "published 159.1547 vs recomputed 159.1547 (diff -0.0000)"
+   "detail": "published 181.8459 vs recomputed 181.8459 (diff +0.0000)"
   },
   {
    "name": "champions.PERPS.realised: artefact vs ledger as-of artefact generation",
-   "status": "clean",
-   "detail": "published 59.1500 vs recomputed 59.1547 (diff -0.0047)"
+   "status": "DIFFERENCE",
+   "detail": "published 81.8500 vs recomputed 101.3416 (diff -19.4916)"
   },
   {
    "name": "champions.PERPS.closes: artefact vs ledger as-of artefact generation",
-   "status": "clean",
-   "detail": "published 1107 vs recomputed 1107"
+   "status": "DIFFERENCE",
+   "detail": "published 1688 vs recomputed 2011"
   },
   {
    "name": "champions.PREDICTION.balance: artefact vs daemon state",
    "status": "clean",
-   "detail": "published 188.2800 vs recomputed 188.2784 (diff +0.0016)"
+   "detail": "published 205.5700 vs recomputed 205.5731 (diff -0.0031)"
   },
   {
    "name": "champions.PREDICTION.realised: artefact vs daemon state",
    "status": "clean",
-   "detail": "published 88.2800 vs recomputed 88.2784 (diff +0.0016)"
+   "detail": "published 105.5700 vs recomputed 105.5731 (diff -0.0031)"
   },
   {
    "name": "champions.PREDICTION.closes: artefact vs daemon state",
    "status": "clean",
-   "detail": "published 259 vs recomputed 259"
+   "detail": "published 407 vs recomputed 407"
   },
   {
    "name": "champions.PREDICTION.identity: balance == 100 + realised",
    "status": "clean",
-   "detail": "published 188.2784 vs recomputed 188.2784 (diff +0.0000)"
+   "detail": "published 205.5731 vs recomputed 205.5731 (diff -0.0000)"
   },
   {
    "name": "champions.PREDICTION.identity: closes == wins + losses",
    "status": "clean",
-   "detail": "published 259 vs recomputed 259"
+   "detail": "published 407 vs recomputed 407"
   },
   {
    "name": "champions.PREDICTION.identity: eq_series last == balance",
    "status": "clean",
-   "detail": "published 188.2784 vs recomputed 188.2784 (diff +0.0000)"
+   "detail": "published 205.5731 vs recomputed 205.5731 (diff -0.0000)"
   },
   {
    "name": "champions.PREDICTION.realised: artefact vs ledger as-of artefact generation",
-   "status": "clean",
-   "detail": "published 88.2800 vs recomputed 88.2784 (diff +0.0016)"
+   "status": "DIFFERENCE",
+   "detail": "published 105.5700 vs recomputed 90.8412 (diff +14.7288)"
   },
   {
    "name": "champions.PREDICTION.closes: artefact vs ledger as-of artefact generation",
-   "status": "clean",
-   "detail": "published 259 vs recomputed 259"
+   "status": "DIFFERENCE",
+   "detail": "published 407 vs recomputed 468"
   },
   {
    "name": "verdicts.books: counts vs list length",
    "status": "clean",
-   "detail": "published 374 vs recomputed 374"
+   "detail": "published 504 vs recomputed 504"
   },
   {
    "name": "verdicts.by_market.crypto: counts vs recount",
    "status": "clean",
-   "detail": "published 203 vs recomputed 203"
+   "detail": "published 332 vs recomputed 332"
   },
   {
    "name": "verdicts.by_market.forex: counts vs recount",
@@ -262,7 +277,7 @@
   {
    "name": "verdicts.by_market.prediction: counts vs recount",
    "status": "clean",
-   "detail": "published 43 vs recomputed 43"
+   "detail": "published 44 vs recomputed 44"
   },
   {
    "name": "verdicts.by_market.metals: counts vs recount",
@@ -272,17 +287,17 @@
   {
    "name": "verdicts.proven: counts vs recount",
    "status": "clean",
-   "detail": "published 34 vs recomputed 34"
+   "detail": "published 64 vs recomputed 64"
   },
   {
    "name": "verdicts.refuted: counts vs recount",
    "status": "clean",
-   "detail": "published 45 vs recomputed 45"
+   "detail": "published 46 vs recomputed 46"
   },
   {
    "name": "verdicts.busted: counts vs recount",
    "status": "clean",
-   "detail": "published 2 vs recomputed 2"
+   "detail": "published 3 vs recomputed 3"
   },
   {
    "name": "verdicts.voided: counts vs recount",
@@ -297,17 +312,17 @@
   {
    "name": "verdicts.rank_eligible: counts vs recount",
    "status": "clean",
-   "detail": "published 248 vs recomputed 248"
+   "detail": "published 259 vs recomputed 259"
   },
   {
    "name": "verdicts.rank_ineligible: counts vs recount",
    "status": "clean",
-   "detail": "published 126 vs recomputed 126"
+   "detail": "published 245 vs recomputed 245"
   },
   {
    "name": "verdicts.crypto_books: counts vs recount (crypto market minus seat row)",
-   "status": "clean",
-   "detail": "published 202 vs recomputed 202"
+   "status": "DIFFERENCE",
+   "detail": "published 230 vs recomputed 331"
   },
   {
    "name": "verdicts.second_market_books: counts vs second_books_state",
@@ -317,17 +332,17 @@
   {
    "name": "verdicts.fleet_books: counts vs fleet_books_state",
    "status": "clean",
-   "detail": "published 162 vs recomputed 162"
+   "detail": "published 163 vs recomputed 163"
   },
   {
    "name": "category.FXCOIN.balance: published vs second_books_state",
    "status": "clean",
-   "detail": "published 99.9423 vs recomputed 99.9423 (diff -0.0000)"
+   "detail": "published 99.3366 vs recomputed 99.3366 (diff +0.0000)"
   },
   {
    "name": "category.FXCOIN.closes: published vs second_books_state",
    "status": "clean",
-   "detail": "published 3 vs recomputed 3"
+   "detail": "published 8 vs recomputed 8"
   },
   {
    "name": "category.FXCOIN.wins: published vs second_books_state",
@@ -337,7 +352,7 @@
   {
    "name": "category.FXCOIN.losses: published vs second_books_state",
    "status": "clean",
-   "detail": "published 2 vs recomputed 2"
+   "detail": "published 7 vs recomputed 7"
   },
   {
    "name": "category.FXCOUNCIL.balance: published vs second_books_state",
@@ -362,12 +377,12 @@
   {
    "name": "category.FXSLOW.balance: published vs second_books_state",
    "status": "clean",
-   "detail": "published 100.2320 vs recomputed 100.2320 (diff -0.0000)"
+   "detail": "published 100.1100 vs recomputed 100.1100 (diff -0.0000)"
   },
   {
    "name": "category.FXSLOW.closes: published vs second_books_state",
    "status": "clean",
-   "detail": "published 5 vs recomputed 5"
+   "detail": "published 6 vs recomputed 6"
   },
   {
    "name": "category.FXSLOW.wins: published vs second_books_state",
@@ -377,27 +392,27 @@
   {
    "name": "category.FXSLOW.losses: published vs second_books_state",
    "status": "clean",
-   "detail": "published 2 vs recomputed 2"
+   "detail": "published 3 vs recomputed 3"
   },
   {
    "name": "category.PREDCOIN.balance: published vs second_books_state",
    "status": "clean",
-   "detail": "published 52.7766 vs recomputed 52.7766 (diff -0.0000)"
+   "detail": "published 40.5256 vs recomputed 40.5256 (diff -0.0000)"
   },
   {
    "name": "category.PREDCOIN.closes: published vs second_books_state",
    "status": "clean",
-   "detail": "published 36 vs recomputed 36"
+   "detail": "published 48 vs recomputed 48"
   },
   {
    "name": "category.PREDCOIN.wins: published vs second_books_state",
    "status": "clean",
-   "detail": "published 12 vs recomputed 12"
+   "detail": "published 16 vs recomputed 16"
   },
   {
    "name": "category.PREDCOIN.losses: published vs second_books_state",
    "status": "clean",
-   "detail": "published 22 vs recomputed 22"
+   "detail": "published 27 vs recomputed 27"
   },
   {
    "name": "category.PREDMAKER.balance: published vs second_books_state",
@@ -427,12 +442,12 @@
   {
    "name": "category.sum.forex: published vs recomputed (voided excluded)",
    "status": "clean",
-   "detail": "published 300.1743 vs recomputed 300.1743 (diff -0.0000)"
+   "detail": "published 299.4466 vs recomputed 299.4466 (diff +0.0000)"
   },
   {
    "name": "category.sum.prediction: published vs recomputed (voided excluded)",
    "status": "clean",
-   "detail": "published 135.6506 vs recomputed 135.6506 (diff -0.0000)"
+   "detail": "published 123.3996 vs recomputed 123.3996 (diff -0.0000)"
   },
   {
    "name": "category.sum.metals: published vs recomputed (voided excluded)",
@@ -457,107 +472,107 @@
   {
    "name": "era.seat.wins: feed desk vs era ledger slice as-of heartbeat",
    "status": "clean",
-   "detail": "published 352 vs recomputed 352"
+   "detail": "published 568 vs recomputed 568"
   },
   {
    "name": "era.seat.losses: feed desk vs era ledger slice as-of heartbeat",
    "status": "clean",
-   "detail": "published 40 vs recomputed 40"
+   "detail": "published 117 vs recomputed 117"
   },
   {
    "name": "era.seat.gross_profit: feed desk vs era ledger slice as-of heartbeat",
    "status": "clean",
-   "detail": "published 15.5505 vs recomputed 15.5505 (diff +0.0000)"
+   "detail": "published 23.4707 vs recomputed 23.4707 (diff +0.0000)"
   },
   {
    "name": "era.seat.gross_loss: feed desk vs era ledger slice as-of heartbeat",
    "status": "clean",
-   "detail": "published -0.8289 vs recomputed -0.8289 (diff +0.0000)"
+   "detail": "published -2.8196 vs recomputed -2.8196 (diff +0.0000)"
   },
   {
    "name": "era.seat.realised: feed desk era_realised vs era net - era in-flight fees",
    "status": "clean",
-   "detail": "published 14.7217 vs recomputed 14.7217 (diff +0.0000)"
+   "detail": "published 20.5881 vs recomputed 20.5881 (diff +0.0000)"
   },
   {
    "name": "era.seat.inflight: feed desk era_inflight_fees vs recomputed",
    "status": "clean",
-   "detail": "published 0.0000 vs recomputed 0.0000 (diff +0.0000)"
+   "detail": "published 0.0630 vs recomputed 0.0630 (diff +0.0000)"
   },
   {
    "name": "era.lw.seat.closes: feed row vs era ledger slice as-of heartbeat",
    "status": "clean",
-   "detail": "published 392 vs recomputed 392"
+   "detail": "published 685 vs recomputed 685"
   },
   {
    "name": "era.lw.BASISXWIDE.closes: feed row vs era ledger slice as-of heartbeat",
    "status": "clean",
-   "detail": "published 374 vs recomputed 374"
+   "detail": "published 677 vs recomputed 677"
   },
   {
    "name": "era.lw.BASISXWIDE.wins: feed row vs era ledger slice as-of heartbeat",
    "status": "clean",
-   "detail": "published 346 vs recomputed 346"
+   "detail": "published 573 vs recomputed 573"
   },
   {
    "name": "era.lw.WIDESMALL.closes: feed row vs era ledger slice as-of heartbeat",
    "status": "clean",
-   "detail": "published 373 vs recomputed 373"
+   "detail": "published 676 vs recomputed 676"
   },
   {
    "name": "era.lw.WIDESMALL.wins: feed row vs era ledger slice as-of heartbeat",
    "status": "clean",
-   "detail": "published 346 vs recomputed 346"
+   "detail": "published 573 vs recomputed 573"
   },
   {
    "name": "era.artefact.seat.closes: stats_era vs era ledger slice as-of its generation",
    "status": "clean",
-   "detail": "published 392 vs recomputed 392"
+   "detail": "published 685 vs recomputed 685"
   },
   {
    "name": "era.artefact.seat.net: stats_era vs era ledger slice as-of its generation",
    "status": "clean",
-   "detail": "published 14.7217 vs recomputed 14.7217 (diff +0.0000)"
+   "detail": "published 20.6512 vs recomputed 20.6512 (diff +0.0000)"
   },
   {
    "name": "era.artefact.champ-PERPS.closes: stats_era vs era ledger slice as-of its generation",
-   "status": "DIFFERENCE",
-   "detail": "published 870 vs recomputed 872"
+   "status": "clean",
+   "detail": "published 1776 vs recomputed 1776"
   },
   {
    "name": "era.artefact.champ-PERPS.net: stats_era vs era ledger slice as-of its generation",
-   "status": "DIFFERENCE",
-   "detail": "published 43.1762 vs recomputed 43.2919 (diff -0.1157)"
+   "status": "clean",
+   "detail": "published 85.4788 vs recomputed 85.4788 (diff +0.0000)"
   },
   {
    "name": "era.artefact.champ-FOREX.closes: stats_era vs era ledger slice as-of its generation",
    "status": "clean",
-   "detail": "published 4 vs recomputed 4"
+   "detail": "published 6 vs recomputed 6"
   },
   {
    "name": "era.artefact.champ-FOREX.net: stats_era vs era ledger slice as-of its generation",
    "status": "clean",
-   "detail": "published 0.1254 vs recomputed 0.1254 (diff +0.0000)"
+   "detail": "published 0.0667 vs recomputed 0.0667 (diff +0.0000)"
   },
   {
    "name": "era.artefact.champ-PREDICTION.closes: stats_era vs era ledger slice as-of its generation",
    "status": "clean",
-   "detail": "published 258 vs recomputed 258"
+   "detail": "published 467 vs recomputed 467"
   },
   {
    "name": "era.artefact.champ-PREDICTION.net: stats_era vs era ledger slice as-of its generation",
    "status": "clean",
-   "detail": "published 88.2631 vs recomputed 88.2631 (diff +0.0000)"
+   "detail": "published 90.8260 vs recomputed 90.8260 (diff +0.0000)"
   },
   {
    "name": "era.artefact.champ-METALS.closes: stats_era vs era ledger slice as-of its generation",
    "status": "clean",
-   "detail": "published 5 vs recomputed 5"
+   "detail": "published 10 vs recomputed 10"
   },
   {
    "name": "era.artefact.champ-METALS.net: stats_era vs era ledger slice as-of its generation",
    "status": "clean",
-   "detail": "published 0.0410 vs recomputed 0.0410 (diff -0.0000)"
+   "detail": "published 0.0060 vs recomputed 0.0060 (diff +0.0000)"
   },
   {
    "name": "era.artefact.PMK-PARALLEL.closes: stats_era vs era ledger slice as-of its generation",
@@ -582,8 +597,8 @@
   {
    "name": "era.opening: stats_era era_opening_balance == epoch capture for every wallet",
    "status": "clean",
-   "detail": "all pre-epoch wallets agree; 115 post-epoch wallet(s) exempt (no epoch capture, era_opening_balance None): ['LIQ2', 'T10-1', 'T10-2', 'T10-3', 'T10-4', 'T10-5', 'T10-6', 'T10-7', 'T10-8', 'T11-1']"
+   "detail": "all pre-epoch wallets agree; 167 post-epoch wallet(s) exempt (no epoch capture, era_opening_balance None): ['LIQ2', 'T10-1', 'T10-2', 'T10-3', 'T10-4', 'T10-5', 'T10-6', 'T10-7', 'T10-8', 'T11-1']"
   }
  ],
- "verdict": "2 DIFFERENCE(S) NAMED \u2014 see differences; no source was edited."
+ "verdict": "5 DIFFERENCE(S) NAMED \u2014 see differences; no source was edited."
 }
