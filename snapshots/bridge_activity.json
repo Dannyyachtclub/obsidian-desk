@@ -1,12 +1,12 @@
 {
  "artefact": "bridge_activity",
- "generated_ms": 1797003135232,
- "generated_at": "2026-12-11T15:32:15Z",
- "last_updated_calgary": "Dec 11, 2026 \u00b7 8:32 AM Calgary",
+ "generated_ms": 1797003225317,
+ "generated_at": "2026-12-11T15:33:45Z",
+ "last_updated_calgary": "Dec 11, 2026 \u00b7 8:33 AM Calgary",
  "cadence": "This feed updates every push cycle \u2014 about once a minute. The page refreshes itself; nothing here is faster than the last update stamp above.",
  "law": "Real and paper never share a figure. Paper activity is labelled paper; real-money entries are live venue activity through the bridge and the executor, and the bridge's one-off proof trade is labelled as a proof and never counted as a book trade. This artefact is read-only display: it places no trade and sends no order.",
  "any_connected": true,
- "total_real_usd": 1061.130716882772,
+ "total_real_usd": 1061.130816931179,
  "stage": "START WORD GIVEN \u2014 AN ACCOUNT IS CONNECTED. The pilot's authority state is read from this ledger and real_money.json; stage movement still needs its registered stage-gate conditions, printed above.",
  "balances_per_venue": [
   {
@@ -14,7 +14,7 @@
    "name": "Kraken Canada",
    "state_label": "TRADING",
    "connected": true,
-   "balance_usd": 530.4637038827719
+   "balance_usd": 530.463803931179
   },
   {
    "venue": "coinbase",
@@ -53,6 +53,28 @@
   }
  ],
  "entries": [
+  {
+   "ts_ms": 1797003204816,
+   "calgary": "Dec 11, 2026 \u00b7 8:33 AM Calgary",
+   "kind": "executor_fenced",
+   "source": "pilot executor (live)",
+   "coin": "HYPER",
+   "symbol": "HYPERUSDT",
+   "reason": "no_fundable_kraken_spot_pair",
+   "text": "Fenced \u2014 BASISX-TOX held off HYPERUSDT: no fundable kraken spot pair.",
+   "line": "BASISX-TOX held off HYPERUSDT \u2014 no fundable kraken spot pair."
+  },
+  {
+   "ts_ms": 1797003193282,
+   "calgary": "Dec 11, 2026 \u00b7 8:33 AM Calgary",
+   "kind": "executor_fenced",
+   "source": "pilot executor (live)",
+   "coin": "HYPER",
+   "symbol": "HYPERUSDT",
+   "reason": "no_fundable_kraken_spot_pair",
+   "text": "Fenced \u2014 BXEXITB held off HYPERUSDT: no fundable kraken spot pair.",
+   "line": "BXEXITB held off HYPERUSDT \u2014 no fundable kraken spot pair."
+  },
   {
    "ts_ms": 1797002910437,
    "calgary": "Dec 11, 2026 \u00b7 8:28 AM Calgary",
@@ -662,37 +684,18 @@
    "text": "Test trade closed \u2014 EXAM-2 closed SOLUSDT, -$0.24. A manufactured exam trade (a test of the pipes), not a strategy trade.",
    "pnl": -0.24,
    "line": "Test trade closed \u2014 EXAM-2 closed SOLUSDT, -$0.24. A manufactured exam trade (a test of the pipes), not a strategy trade."
-  },
-  {
-   "ts_ms": 1797000987213,
-   "calgary": "Dec 11, 2026 \u00b7 7:56 AM Calgary",
-   "kind": "real_close",
-   "source": "pilot executor (live)",
-   "coin": "SOL",
-   "symbol": "SOLUSDT",
-   "text": "Test trade closed \u2014 EXAM-3 closed SOLUSDT, -$0.24. A manufactured exam trade (a test of the pipes), not a strategy trade.",
-   "pnl": -0.24,
-   "line": "Test trade closed \u2014 EXAM-3 closed SOLUSDT, -$0.24. A manufactured exam trade (a test of the pipes), not a strategy trade."
-  },
-  {
-   "ts_ms": 1797000987212,
-   "calgary": "Dec 11, 2026 \u00b7 7:56 AM Calgary",
-   "kind": "alert",
-   "source": "alert lines",
-   "text": "Alert line: exit watchdog: EXAM-1 SOL exit_hl refused by the venue (venue error: Post only order would have immediately matched, bbo was 56.178@56.1)",
-   "line": "Alert line: exit watchdog: EXAM-1 SOL exit_hl refused by the venue (venue error: Post only order would have immediately matched, bbo was 56.178@56.1)"
   }
  ],
  "executor": {
-  "last_run_ms": 1797003134051,
-  "last_run_acts": 319,
+  "last_run_ms": 1797003223995,
+  "last_run_acts": 330,
   "halted": false,
   "halt_level": null,
   "carried": 42,
   "queued": 0,
   "committed_usd": 1062.18512842,
-  "fences_total": 5590,
-  "last_fence_ms": 1797002910437,
+  "fences_total": 5592,
+  "last_fence_ms": 1797003204816,
   "roster_carried": [
    {
     "book": "WGRID-F60-H24",
@@ -1445,8 +1448,8 @@
     "realised_usd": -0.31163901,
     "closes": 2,
     "state": "fenced",
-    "fence_reason": "cheap_side_no_short_spot",
-    "last_ms": 1797001905503,
+    "fence_reason": "no_fundable_kraken_spot_pair",
+    "last_ms": 1797003193282,
     "open": null
    },
    {
@@ -1709,8 +1712,8 @@
     "realised_usd": 0.0,
     "closes": 0,
     "state": "fenced",
-    "fence_reason": "cheap_side_no_short_spot",
-    "last_ms": 1797002296602,
+    "fence_reason": "no_fundable_kraken_spot_pair",
+    "last_ms": 1797003204816,
     "open": null
    },
    {
@@ -1763,7 +1766,7 @@
  },
  "day_flow": {
   "day_calgary": "2026-12-11",
-  "rich": 118,
+  "rich": 120,
   "cheap": 846,
   "basis": "executor ledger (bridge_events.jsonl), distinct pairs, Calgary day",
   "history": [
@@ -2113,13 +2116,13 @@
     "cheap": 840
    },
    {
-    "ms": 1797002910437,
-    "rich": 118,
+    "ms": 1797003204816,
+    "rich": 120,
     "cheap": 846
    },
    {
-    "ms": 1797003135232,
-    "rich": 118,
+    "ms": 1797003225317,
+    "rich": 120,
     "cheap": 846
    }
   ]
@@ -2501,22 +2504,22 @@
    },
    {
     "ms": 1797003120000,
-    "acts": 2,
-    "fences": 0,
-    "events": 0
+    "acts": 13,
+    "fences": 2,
+    "events": 2
    }
   ]
  },
  "funnel": {
-  "judged": 964,
-  "rich": 118,
+  "judged": 966,
+  "rich": 120,
   "attempted": 0,
   "legs_filled": 0,
   "opened": 0,
   "closed": 0
  },
  "fences_today": {
-  "total": 955,
+  "total": 957,
   "by_reason": [
    {
     "reason": "cheap_side_no_short_spot",
@@ -2538,11 +2541,11 @@
    },
    {
     "reason": "no_fundable_kraken_spot_pair",
-    "count": 79,
+    "count": 81,
     "top_coins": [
      {
       "coin": "HYPER",
-      "count": 79
+      "count": 81
      }
     ]
    },
