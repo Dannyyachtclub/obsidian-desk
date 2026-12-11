@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated_ms": 1796946578807,
+ "generated_ms": 1796976630211,
  "closes_counted": 38,
  "execution_records": 4,
  "rolling": {
@@ -16,7 +16,8 @@
    "n0": 5,
    "blended_median_s": 46.797,
    "measured_weight": 0.4444,
-   "measured_dominant": false
+   "measured_dominant": false,
+   "takeover": false
   },
   "hl_spot": {
    "prior_median_s": 90,
@@ -25,7 +26,8 @@
    "n0": 10,
    "blended_median_s": 90,
    "measured_weight": 0.0,
-   "measured_dominant": false
+   "measured_dominant": false,
+   "takeover": false
   },
   "kraken_spot_usd": {
    "prior_median_s": 1025,
@@ -34,7 +36,8 @@
    "n0": 5,
    "blended_median_s": 639.299,
    "measured_weight": 0.4444,
-   "measured_dominant": false
+   "measured_dominant": false,
+   "takeover": false
   },
   "kraken_spot_usdc": {
    "prior_median_s": 300,
@@ -43,7 +46,8 @@
    "n0": 10,
    "blended_median_s": 300,
    "measured_weight": 0.0,
-   "measured_dominant": false
+   "measured_dominant": false,
+   "takeover": false
   }
  },
  "fee_drag_bps": {
@@ -52,7 +56,8 @@
    "measured_median_bps": 32.33,
    "n0": 5,
    "measured_weight": 0.4444,
-   "measured_dominant": false
+   "measured_dominant": false,
+   "takeover": false
   }
  },
  "books": {
@@ -309,7 +314,7 @@
    "note": "flag only \u2014 roster changes follow the proof rules; no auto-disarm"
   }
  ],
- "blend_rule": "blended = (N0*prior + n*measured)/(N0+n); N0=5 measured-anchored legs + fee drag, N0=10 pure priors; measured_dominant at weight >= 0.8",
+ "blend_rule": "blended = (N0*prior + n*measured)/(N0+n); N0=5 measured-anchored legs + fee drag, N0=10 pure priors; measured_dominant at weight >= 0.8; L1-95 TAKEOVER: at n >= 4*N0 the measured value takes over fully (weight 1.0, assumption weight 0)",
  "latest_records": [
   {
    "version": 1,
