@@ -1,12 +1,12 @@
 {
  "artefact": "bridge_activity",
- "generated_ms": 1797116269140,
- "generated_at": "2026-12-12T22:57:49Z",
- "last_updated_calgary": "Dec 12, 2026 \u00b7 3:57 PM Calgary",
+ "generated_ms": 1797116360058,
+ "generated_at": "2026-12-12T22:59:20Z",
+ "last_updated_calgary": "Dec 12, 2026 \u00b7 3:59 PM Calgary",
  "cadence": "This feed updates every push cycle \u2014 about once a minute. The page refreshes itself; nothing here is faster than the last update stamp above.",
  "law": "Real and paper never share a figure. Paper activity is labelled paper; real-money entries are live venue activity through the bridge and the executor, and the bridge's one-off proof trade is labelled as a proof and never counted as a book trade. This artefact is read-only display: it places no trade and sends no order.",
  "any_connected": true,
- "total_real_usd": 1058.12425728527,
+ "total_real_usd": 1058.124242464106,
  "stage": "START WORD GIVEN \u2014 AN ACCOUNT IS CONNECTED. The pilot's authority state is read from this ledger and real_money.json; stage movement still needs its registered stage-gate conditions, printed above.",
  "balances_per_venue": [
   {
@@ -14,7 +14,7 @@
    "name": "Kraken Canada",
    "state_label": "TRADING",
    "connected": true,
-   "balance_usd": 530.46460328527
+   "balance_usd": 530.464588464106
   },
   {
    "venue": "coinbase",
@@ -698,8 +698,8 @@
   }
  ],
  "executor": {
-  "last_run_ms": 1797116268425,
-  "last_run_acts": 54,
+  "last_run_ms": 1797116357560,
+  "last_run_acts": 61,
   "halted": false,
   "halt_level": null,
   "carried": 42,
@@ -879,31 +879,31 @@
   ]
  },
  "real_stats": {
-  "closed_book_trades": 2,
+  "closed_book_trades": 1,
   "wins": 1,
-  "losses": 1,
+  "losses": 0,
   "flat": 0,
-  "realised_pnl_usd": -2.764748,
+  "realised_pnl_usd": 0.5903149999999999,
   "gross_profit_usd": 0.5903149999999999,
-  "gross_loss_usd": 3.355063,
-  "era": 4,
-  "era_started_ms": 1797011287610,
-  "era_started_calgary": "Dec 11, 2026 \u00b7 10:48 AM Calgary",
+  "gross_loss_usd": 0.0,
+  "era": 5,
+  "era_started_ms": 1797113146906,
+  "era_started_calgary": "Dec 12, 2026 \u00b7 3:05 PM Calgary",
   "capital_base_usd": 1060.897105514314,
-  "win_rate_pct": 50.0,
-  "roi_pct": -0.261
+  "win_rate_pct": 100.0,
+  "roi_pct": 0.056
  },
  "period_pnl": {
-  "today": -2.76,
-  "week": -2.76,
-  "month": -2.76,
-  "all": -2.76,
+  "today": 0.59,
+  "week": 0.59,
+  "month": 0.59,
+  "all": 0.59,
   "basis": "Era-scoped realised trading profit from the executor's own closes. Deposits and withdrawals are capital flows, not earnings, and never enter these windows."
  },
  "era": {
-  "current_era": 4,
-  "started_ms": 1797011287610,
-  "started_calgary": "Dec 11, 2026 \u00b7 10:48 AM Calgary",
+  "current_era": 5,
+  "started_ms": 1797113146906,
+  "started_calgary": "Dec 12, 2026 \u00b7 3:05 PM Calgary",
   "capital_base_usd": 1060.897105514314,
   "archive": [
    {
@@ -958,6 +958,24 @@
     ],
     "capital_base_usd": 1063.099541134156,
     "capital_note": "the owner\u2019s Dec 10 injection total (Kraken 532.5572 / Hyperliquid 530.5423). The FIL strategy group close (\u2212/bin/bash.28) is the era\u2019s named execution; the balance of the \u2212/bin/bash.32 came from small fenced basis-roster book closes. Manufactured exam test trades were never counted in these counters."
+   },
+   {
+    "era": 4,
+    "label": "Era 4 \u2014 the perp line-up",
+    "span": "Dec 11, 2026 \u2014 Dec 12, 2026 (closed by the live era reset)",
+    "closed_book_trades": 1,
+    "wins": 0,
+    "losses": 1,
+    "flat": 0,
+    "realised_pnl_usd": -3.355063,
+    "executions": [
+     {
+      "name": "FR5-MON \u2014 MONUSDT, the first live FR-5 pair (defect-hit close: exit sizing + 429 ladder, both since fixed and verified)",
+      "realised_usd": -3.355063
+     }
+    ],
+    "capital_base_usd": 1060.897105514314,
+    "capital_note": "Era 4's only book trade was the defect-hit MON close. The era's second close \u2014 the FR5-MON win, +$0.590315 at the reset stamp \u2014 opens Era 5 by owner order and is counted there, not here. A $0.010747 residual close on the first pair also sits in this window; it is not a book trade and is counted in neither era's book record. Full history stays in the executor ledger, unmodified."
    }
   ]
  },
@@ -2099,7 +2117,7 @@
     "cheap": 151
    },
    {
-    "ms": 1797116269140,
+    "ms": 1797116360058,
     "rich": 4,
     "cheap": 151
    }
@@ -2126,12 +2144,6 @@
   "bucket_ms": 120000,
   "window_min": 120,
   "points": [
-   {
-    "ms": 1797109080000,
-    "acts": 11,
-    "fences": 0,
-    "events": 0
-   },
    {
     "ms": 1797109200000,
     "acts": 12,
@@ -2485,6 +2497,12 @@
     "acts": 12,
     "fences": 0,
     "events": 0
+   },
+   {
+    "ms": 1797116280000,
+    "acts": 7,
+    "fences": 0,
+    "events": 0
    }
   ]
  },
@@ -2494,7 +2512,7 @@
   "attempted": 2,
   "legs_filled": 2,
   "opened": 2,
-  "closed": 2
+  "closed": 1
  },
  "fences_today": {
   "total": 153,
@@ -2556,14 +2574,14 @@
   ]
  },
  "scoreboard": {
-  "closes": 2,
+  "closes": 1,
   "wins": 1,
-  "losses": 1,
+  "losses": 0,
   "flat": 0,
-  "realised_usd": -2.76,
+  "realised_usd": 0.59,
   "fees_usd": null,
   "pace_rung_usd": 8.0,
   "pace_basis": "measured closes only",
-  "era_started_ms": 1797011287610
+  "era_started_ms": 1797113146906
  }
 }
