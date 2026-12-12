@@ -1,12 +1,12 @@
 {
  "artefact": "bridge_activity",
- "generated_ms": 1797059885654,
- "generated_at": "2026-12-12T07:18:05Z",
+ "generated_ms": 1797059930708,
+ "generated_at": "2026-12-12T07:18:50Z",
  "last_updated_calgary": "Dec 12, 2026 \u00b7 12:18 AM Calgary",
  "cadence": "This feed updates every push cycle \u2014 about once a minute. The page refreshes itself; nothing here is faster than the last update stamp above.",
  "law": "Real and paper never share a figure. Paper activity is labelled paper; real-money entries are live venue activity through the bridge and the executor, and the bridge's one-off proof trade is labelled as a proof and never counted as a book trade. This artefact is read-only display: it places no trade and sends no order.",
  "any_connected": true,
- "total_real_usd": 1060.897640903019,
+ "total_real_usd": 1060.897641336119,
  "stage": "START WORD GIVEN \u2014 AN ACCOUNT IS CONNECTED. The pilot's authority state is read from this ledger and real_money.json; stage movement still needs its registered stage-gate conditions, printed above.",
  "balances_per_venue": [
   {
@@ -14,7 +14,7 @@
    "name": "Kraken Canada",
    "state_label": "TRADING",
    "connected": true,
-   "balance_usd": 530.464845903019
+   "balance_usd": 530.464846336119
   },
   {
    "venue": "coinbase",
@@ -53,6 +53,17 @@
   }
  ],
  "entries": [
+  {
+   "ts_ms": 1797059910938,
+   "calgary": "Dec 12, 2026 \u00b7 12:18 AM Calgary",
+   "kind": "executor_fenced",
+   "source": "pilot executor (live)",
+   "coin": "WIF",
+   "symbol": "WIFUSDT",
+   "reason": "cheap_side_no_short_spot",
+   "text": "Fenced \u2014 BASISX-TOX held off WIFUSDT: the cheap side needs a short spot leg \u2014 Kraken Canada has no margin, so this half sits out.",
+   "line": "BASISX-TOX held off WIFUSDT \u2014 the cheap side needs a short spot leg \u2014 Kraken Canada has no margin, so this half sits out."
+  },
   {
    "ts_ms": 1797058825547,
    "calgary": "Dec 12, 2026 \u00b7 12:00 AM Calgary",
@@ -701,29 +712,18 @@
    "reason": "cheap_side_no_short_spot",
    "text": "Fenced \u2014 BASISX-TOX held off HYPERUSDT: the cheap side needs a short spot leg \u2014 Kraken Canada has no margin, so this half sits out.",
    "line": "BASISX-TOX held off HYPERUSDT \u2014 the cheap side needs a short spot leg \u2014 Kraken Canada has no margin, so this half sits out."
-  },
-  {
-   "ts_ms": 1797040950508,
-   "calgary": "Dec 11, 2026 \u00b7 7:02 PM Calgary",
-   "kind": "executor_fenced",
-   "source": "pilot executor (live)",
-   "coin": "XLM",
-   "symbol": "XLMUSDT",
-   "reason": "cheap_side_no_short_spot",
-   "text": "Fenced \u2014 BASISX-TOX held off XLMUSDT: the cheap side needs a short spot leg \u2014 Kraken Canada has no margin, so this half sits out.",
-   "line": "BASISX-TOX held off XLMUSDT \u2014 the cheap side needs a short spot leg \u2014 Kraken Canada has no margin, so this half sits out."
   }
  ],
  "executor": {
-  "last_run_ms": 1797059883348,
-  "last_run_acts": 4115,
+  "last_run_ms": 1797059930040,
+  "last_run_acts": 4120,
   "halted": false,
   "halt_level": null,
   "carried": 42,
   "queued": 0,
   "committed_usd": 1062.18512842,
-  "fences_total": 5992,
-  "last_fence_ms": 1797058825547,
+  "fences_total": 5993,
+  "last_fence_ms": 1797059910938,
   "roster_carried": [
    {
     "book": "WGRID-F60-H24",
@@ -1759,7 +1759,7 @@
     "closes": 0,
     "state": "fenced",
     "fence_reason": "cheap_side_no_short_spot",
-    "last_ms": 1797058682547,
+    "last_ms": 1797059910938,
     "open": null
    },
    {
@@ -1813,7 +1813,7 @@
  "day_flow": {
   "day_calgary": "2026-12-12",
   "rich": 0,
-  "cheap": 2,
+  "cheap": 3,
   "basis": "executor ledger (bridge_events.jsonl), distinct pairs, Calgary day",
   "history": [
    {
@@ -1827,9 +1827,14 @@
     "cheap": 2
    },
    {
-    "ms": 1797059885654,
+    "ms": 1797059910938,
     "rich": 0,
-    "cheap": 2
+    "cheap": 3
+   },
+   {
+    "ms": 1797059930708,
+    "rich": 0,
+    "cheap": 3
    }
   ]
  },
@@ -2210,14 +2215,14 @@
    },
    {
     "ms": 1797059880000,
-    "acts": 1,
-    "fences": 0,
-    "events": 0
+    "acts": 6,
+    "fences": 1,
+    "events": 1
    }
   ]
  },
  "funnel": {
-  "judged": 2,
+  "judged": 3,
   "rich": 0,
   "attempted": 0,
   "legs_filled": 0,
@@ -2225,15 +2230,19 @@
   "closed": 0
  },
  "fences_today": {
-  "total": 2,
+  "total": 3,
   "by_reason": [
    {
     "reason": "cheap_side_no_short_spot",
-    "count": 2,
+    "count": 3,
     "top_coins": [
      {
       "coin": "ETC",
       "count": 2
+     },
+     {
+      "coin": "WIF",
+      "count": 1
      }
     ]
    }
