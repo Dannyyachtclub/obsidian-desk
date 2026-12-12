@@ -1,8 +1,20 @@
 {
  "artefact": "recon_isolation",
- "cases_this_cycle": [],
- "cases_total": 102,
- "generated_ms": 1797039901965,
+ "cases_this_cycle": [
+  {
+   "case_key": "sweep|1796969401594|PFD-OTHER",
+   "cased_ms": 1797040801976,
+   "check": "sweep.ledger-vs-history",
+   "detail": "history delta -5.8515 vs ledger sum -8.5787 (residual 2.7272)",
+   "evidence": "trailing-24h ledger-vs-history walk with normalised book names (H-885)",
+   "hypothesis": "H-885",
+   "trades": [],
+   "verdict": "UNISOLABLE",
+   "wallet": "PFD-OTHER"
+  }
+ ],
+ "cases_total": 103,
+ "generated_ms": 1797040801977,
  "hypothesis": "H-885",
  "known_cases": [
   {
@@ -16,27 +28,42 @@
  "rule": "every reconciliation difference is isolated to the exact trade (or named timing / missing record) the same night it appears; a clean night publishes CLEAN with zero isolations",
  "sweep": {
   "books_walked": 457,
-  "flagged": [],
+  "flagged": [
+   {
+    "book": "SLOWREFLEX",
+    "history_delta": -28.9133,
+    "ledger": null,
+    "verdict": "LEDGER-MISSING"
+   },
+   {
+    "book": "PFD-OTHER",
+    "history_delta": -5.8515,
+    "ledger_sum": -8.5787,
+    "residual": 2.7272,
+    "trades": [],
+    "verdict": "UNISOLABLE"
+   }
+  ],
   "largest_residuals": [
    {
+    "book": "PFD-OTHER",
+    "residual": 2.7272
+   },
+   {
     "book": "FUNDTERM",
-    "residual": 0.2161
+    "residual": 0.2932
    },
    {
-    "book": "WGRID-F50-H24",
-    "residual": 0.1717
+    "book": "WGRID-F45-H36",
+    "residual": -0.154
    },
    {
-    "book": "WGRID-F45-H24",
-    "residual": 0.1668
+    "book": "WIDE-FLOOR45",
+    "residual": -0.154
    },
    {
-    "book": "WGRID-F45-H12",
-    "residual": 0.1668
-   },
-   {
-    "book": "WGRID-F40-H12",
-    "residual": 0.1595
+    "book": "WIDEFENCE50",
+    "residual": -0.1166
    }
   ],
   "mtm_excluded": [
@@ -48,8 +75,8 @@
   ],
   "status": "ok",
   "window": [
-   1796953500345,
-   1797039900345
+   1796954400485,
+   1797040800485
   ]
  },
  "verdict": "CLEAN"
