@@ -1,0 +1,24 @@
+{
+ "artefact": "feature_store",
+ "item": "EXTENDED BUILD LIST E17",
+ "generated_ts": 1797060478131,
+ "freshness_s": 112.2,
+ "latest_coverage": {
+  "rows": 5146,
+  "coins": 5146,
+  "perp_coins": 179,
+  "spot_coins": 4967,
+  "funding_nonnull": 179,
+  "oi_nonnull": 179,
+  "book_nonnull": 1773,
+  "ts_min": 1796947250460,
+  "ts_max": 1797060365963
+ },
+ "families": {
+  "funding": "perps only (spot funding is null on the HL ctx tape -- honest null)",
+  "oi": "perps only (same)",
+  "book": "as-of join on the FR-0 book tape; book_age_s printed per row"
+ },
+ "query": "python3 feature_store.py --query COIN [--day YYYY-MM-DD]",
+ "series_dir": "tape/feature_store/"
+}
