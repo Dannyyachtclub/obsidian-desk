@@ -2,18 +2,18 @@
  "artefact": "gate_calendar",
  "item": "L1-28",
  "schema": 1,
- "generated_ms": 1797051407468,
- "generated_at": "2026-12-12T04:56:47Z",
- "horizon_end_ms": 1800939407468,
+ "generated_ms": 1797055007720,
+ "generated_at": "2026-12-12T05:56:47Z",
+ "horizon_end_ms": 1800943007720,
  "seed_artefact": "repo/snapshots/event_calendar.json (H-345)",
  "reader_api": "event_gate.py \u2014 GateCalendar (stdlib only)",
  "counts_by_kind": {
-  "DESK_CLOCK": 110,
-  "OPTIONS_EXPIRY": 7,
+  "DESK_CLOCK": 106,
   "FUNDING_RESET": 189,
+  "OPTIONS_EXPIRY": 6,
   "MACRO_PRINT": 1
  },
- "n_entries": 307,
+ "n_entries": 302,
  "funding_next_by_symbol": {
   "BTCUSDT": 1797062400000,
   "ETHUSDT": 1797062400000,
@@ -121,61 +121,13 @@
  },
  "notes": [
   "macro prints: 1 forward",
-  "seed carry-forward: 117 entries; etf_deadlines: 0 (note: No dated ETF decision deadline is carried on any desk artefact (checked 2026-12-04: etf_flows.py, unlocks, verdict_calen)",
+  "seed carry-forward: 112 entries; etf_deadlines: 0 (note: No dated ETF decision deadline is carried on any desk artefact (checked 2026-12-04: etf_flows.py, unlocks, verdict_calen)",
   "token unlocks: 0 in calendar; source_status: No free unlock calendar is reachable from this server: DefiLlama's emissions API now charges for it (it answers 'paid plan only'), and the other calendars sit b",
   "listings/delistings: 0 (board typed + radar hits; radar hits today: 0)",
   "funding resets: 189 forward entries (7d); per-symbol next Bybit reset read for 103 symbols"
  ],
  "gate_semantics": "ADVISORY ONLY in L1-28: gate windows are suggested pre/post minutes per kind. No book consumes this calendar until its own family registration wires consumption (e.g. L1-42).",
  "entries": [
-  {
-   "ts_ms": 1796966280000,
-   "utc": "2026-12-11T05:18:00Z",
-   "kind": "DESK_CLOCK",
-   "name": "Deployment promise due: H-233 THE HALF-LIFE MAP \u2014 per-coin gap-close clocks as a daily artefact (obsidia",
-   "symbols": [],
-   "source": "seed event_calendar.json (H-345) <- deployments.jsonl (H-196: deploy ms + expect_by_days)",
-   "gate": {
-    "pre_min": 0,
-    "post_min": 0
-   }
-  },
-  {
-   "ts_ms": 1796966340000,
-   "utc": "2026-12-11T05:19:00Z",
-   "kind": "DESK_CLOCK",
-   "name": "Deployment promise due: H-235 THE SEAT REGRET REPORT \u2014 weekly seat-vs-best-shadow artefact (obsidian-sea",
-   "symbols": [],
-   "source": "seed event_calendar.json (H-345) <- deployments.jsonl (H-196: deploy ms + expect_by_days)",
-   "gate": {
-    "pre_min": 0,
-    "post_min": 0
-   }
-  },
-  {
-   "ts_ms": 1796966340000,
-   "utc": "2026-12-11T05:19:00Z",
-   "kind": "DESK_CLOCK",
-   "name": "Deployment promise due: H-237 EXPLAIN-THIS-TRADE \u2014 hourly artefact of plain-words paragraphs for the sea",
-   "symbols": [],
-   "source": "seed event_calendar.json (H-345) <- deployments.jsonl (H-196: deploy ms + expect_by_days)",
-   "gate": {
-    "pre_min": 0,
-    "post_min": 0
-   }
-  },
-  {
-   "ts_ms": 1796966400000,
-   "utc": "2026-12-11T05:20:00Z",
-   "kind": "DESK_CLOCK",
-   "name": "Deployment promise due: H-234 THE WITNESS RECORDER \u2014 independent OKX-path tape diffed against the main t",
-   "symbols": [],
-   "source": "seed event_calendar.json (H-345) <- deployments.jsonl (H-196: deploy ms + expect_by_days)",
-   "gate": {
-    "pre_min": 0,
-    "post_min": 0
-   }
-  },
   {
    "ts_ms": 1796973120000,
    "utc": "2026-12-11T07:12:00Z",
@@ -210,18 +162,6 @@
    "gate": {
     "pre_min": 0,
     "post_min": 0
-   }
-  },
-  {
-   "ts_ms": 1796976000000,
-   "utc": "2026-12-11T08:00:00Z",
-   "kind": "OPTIONS_EXPIRY",
-   "name": "Deribit weekly expiry 2026-12-11 08:00 UTC",
-   "symbols": [],
-   "source": "seed event_calendar.json (H-345) <- Deribit weekly options expiry convention, Fridays 08:00 UTC; cross-checked vs tape/chain-*.jsonl recorded expiries",
-   "gate": {
-    "pre_min": 60,
-    "post_min": 60
    }
   },
   {
@@ -750,18 +690,6 @@
    "gate": {
     "pre_min": 0,
     "post_min": 0
-   }
-  },
-  {
-   "ts_ms": 1797051600000,
-   "utc": "2026-12-12T05:00:00Z",
-   "kind": "FUNDING_RESET",
-   "name": "Hyperliquid funding reset 2026-12-12 05:00 UTC",
-   "symbols": [],
-   "source": "Hyperliquid hourly funding convention (on the hour)",
-   "gate": {
-    "pre_min": 15,
-    "post_min": 15
    }
   },
   {
@@ -3048,7 +2976,7 @@
    "ts_ms": 1797580800000,
    "utc": "2026-12-18T08:00:00Z",
    "kind": "OPTIONS_EXPIRY",
-   "name": "Deribit weekly expiry 2026-12-18 08:00 UTC (recorded in chain tape)",
+   "name": "Deribit weekly expiry 2026-12-18 08:00 UTC",
    "symbols": [],
    "source": "seed event_calendar.json (H-345) <- Deribit weekly options expiry convention, Fridays 08:00 UTC; cross-checked vs tape/chain-*.jsonl recorded expiries",
    "gate": {
@@ -3321,6 +3249,18 @@
    }
   },
   {
+   "ts_ms": 1797656400000,
+   "utc": "2026-12-19T05:00:00Z",
+   "kind": "FUNDING_RESET",
+   "name": "Hyperliquid funding reset 2026-12-19 05:00 UTC",
+   "symbols": [],
+   "source": "Hyperliquid hourly funding convention (on the hour)",
+   "gate": {
+    "pre_min": 15,
+    "post_min": 15
+   }
+  },
+  {
    "ts_ms": 1797664080000,
    "utc": "2026-12-19T07:08:00Z",
    "kind": "DESK_CLOCK",
@@ -3348,7 +3288,7 @@
    "ts_ms": 1798185600000,
    "utc": "2026-12-25T08:00:00Z",
    "kind": "OPTIONS_EXPIRY",
-   "name": "Deribit weekly expiry 2026-12-25 08:00 UTC",
+   "name": "Deribit weekly expiry 2026-12-25 08:00 UTC (recorded in chain tape)",
    "symbols": [],
    "source": "seed event_calendar.json (H-345) <- Deribit weekly options expiry convention, Fridays 08:00 UTC; cross-checked vs tape/chain-*.jsonl recorded expiries",
    "gate": {
