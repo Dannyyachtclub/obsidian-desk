@@ -1,8 +1,20 @@
 {
  "artefact": "recon_isolation",
- "cases_this_cycle": [],
- "cases_total": 185,
- "generated_ms": 1797087601778,
+ "cases_this_cycle": [
+  {
+   "case_key": "sweep|1797055802948|T2405-7",
+   "cased_ms": 1797088503184,
+   "check": "sweep.ledger-vs-history",
+   "detail": "history delta -1.4166 vs ledger sum -0.3186 (residual -1.098)",
+   "evidence": "trailing-24h ledger-vs-history walk with normalised book names (H-885)",
+   "hypothesis": "H-885",
+   "trades": [],
+   "verdict": "UNISOLABLE",
+   "wallet": "T2405-7"
+  }
+ ],
+ "cases_total": 186,
+ "generated_ms": 1797088503187,
  "hypothesis": "H-885",
  "known_cases": [
   {
@@ -17,6 +29,14 @@
  "sweep": {
   "books_walked": 467,
   "flagged": [
+   {
+    "book": "T2405-7",
+    "history_delta": -1.4166,
+    "ledger_sum": -0.3186,
+    "residual": -1.098,
+    "trades": [],
+    "verdict": "UNISOLABLE"
+   },
    {
     "book": "FR5-0G",
     "history_delta": -3.0641,
@@ -248,24 +268,24 @@
   ],
   "largest_residuals": [
    {
-    "book": "T2405-6",
-    "residual": 0.891
+    "book": "T2405-7",
+    "residual": -1.098
    },
    {
-    "book": "T2405-7",
-    "residual": -0.46
+    "book": "T2405-6",
+    "residual": 0.9736
    },
    {
     "book": "T2406-3",
-    "residual": -0.351
+    "residual": -0.9453
    },
    {
-    "book": "T2405-4",
-    "residual": 0.2477
+    "book": "T2406-1",
+    "residual": -0.141
    },
    {
-    "book": "PREDATOR",
-    "residual": 0.1308
+    "book": "WIDEFENCE50-OVX",
+    "residual": 0.1334
    }
   ],
   "mtm_excluded": [
@@ -277,8 +297,8 @@
   ],
   "status": "ok",
   "window": [
-   1797001200476,
-   1797087600476
+   1797002100259,
+   1797088500259
   ]
  },
  "verdict": "CLEAN"
