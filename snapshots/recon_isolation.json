@@ -1,8 +1,31 @@
 {
  "artefact": "recon_isolation",
- "cases_this_cycle": [],
- "cases_total": 103,
- "generated_ms": 1797042601132,
+ "cases_this_cycle": [
+  {
+   "case_key": "sweep|1796969401594|PRL-ALL",
+   "cased_ms": 1797043502039,
+   "check": "sweep.ledger-vs-history",
+   "detail": "history delta 7.1096 vs ledger sum 8.5767 (residual -1.4671)",
+   "evidence": "trailing-24h ledger-vs-history walk with normalised book names (H-885)",
+   "hypothesis": "H-885",
+   "trades": [],
+   "verdict": "UNISOLABLE",
+   "wallet": "PRL-ALL"
+  },
+  {
+   "case_key": "sweep|1796969401594|PRL-SPORTS",
+   "cased_ms": 1797043502039,
+   "check": "sweep.ledger-vs-history",
+   "detail": "history delta 6.0382 vs ledger sum 7.5052 (residual -1.467)",
+   "evidence": "trailing-24h ledger-vs-history walk with normalised book names (H-885)",
+   "hypothesis": "H-885",
+   "trades": [],
+   "verdict": "UNISOLABLE",
+   "wallet": "PRL-SPORTS"
+  }
+ ],
+ "cases_total": 105,
+ "generated_ms": 1797043502040,
  "hypothesis": "H-885",
  "known_cases": [
   {
@@ -22,28 +45,44 @@
     "history_delta": -28.9133,
     "ledger": null,
     "verdict": "LEDGER-MISSING"
+   },
+   {
+    "book": "PRL-ALL",
+    "history_delta": 7.1096,
+    "ledger_sum": 8.5767,
+    "residual": -1.4671,
+    "trades": [],
+    "verdict": "UNISOLABLE"
+   },
+   {
+    "book": "PRL-SPORTS",
+    "history_delta": 6.0382,
+    "ledger_sum": 7.5052,
+    "residual": -1.467,
+    "trades": [],
+    "verdict": "UNISOLABLE"
    }
   ],
   "largest_residuals": [
+   {
+    "book": "PRL-ALL",
+    "residual": -1.4671
+   },
+   {
+    "book": "PRL-SPORTS",
+    "residual": -1.467
+   },
+   {
+    "book": "FS11-SIZESHADOW",
+    "residual": -0.3303
+   },
    {
     "book": "FUNDTERM",
     "residual": 0.2932
    },
    {
-    "book": "SQUEEZE1H",
-    "residual": -0.1654
-   },
-   {
-    "book": "FRAG-AMD",
-    "residual": 0.1309
-   },
-   {
-    "book": "WGRID-F40-H48-QD4",
-    "residual": 0.0922
-   },
-   {
-    "book": "WGRID-F40-H36-QD4",
-    "residual": 0.0922
+    "book": "BASISX-TOX",
+    "residual": -0.2793
    }
   ],
   "mtm_excluded": [
@@ -55,8 +94,8 @@
   ],
   "status": "ok",
   "window": [
-   1796956200161,
-   1797042600161
+   1796957100187,
+   1797043500187
   ]
  },
  "verdict": "CLEAN"
