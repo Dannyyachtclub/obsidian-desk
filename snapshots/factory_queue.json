@@ -1,6 +1,6 @@
 {
  "job": "factory_mill (H-323)",
- "updated_ms": 1796977200621,
+ "updated_ms": 1797063600238,
  "note": "Append-only candidate queue. The mill proposes; the court owns every status transition after QUEUED. H-414: BREADTH seeds (same rule, more symbols/markets) are preferred for rare-trigger books; no seed loosens a trigger to manufacture frequency.",
  "sources_missing": [
   "repo/snapshots/gate_queue.json"
@@ -1319,6 +1319,150 @@
    "parent": "BASISXSMALL-TOX",
    "payer_hypothesis": "Leveraged speculators pay: their rush to enter or exit shoves the futures price away from spot, and the gap closes when the rush passes.",
    "falsification_sketch": "Falsified if the child fails to beat BASISXSMALL-TOX and its schedule-matched coin at the gate, or its forward expectancy is not above zero after 90 fresh closes.",
+   "status": "QUEUED",
+   "registration": null
+  },
+  {
+   "id": "FAC-20261212-111",
+   "created_ms": 1797063600238,
+   "source": "BREADTH",
+   "market": "crypto",
+   "mechanism": "BREADTH (H-414 widen-the-net) for ORACLEANTFND: the parent rule UNCHANGED, gated across the full eligible symbol set of its market and proposed in every market where its data honestly exists \u2014 frequency from breadth, never from a looser trigger (parent read at seed time: 19.0 closes, expectancy +0.0306)",
+   "parent": "ORACLEANTFND",
+   "payer_hypothesis": "Slow institutions and scheduled hedgers pay: they move size gradually and predictably, and the trend book rides the drift they create.",
+   "falsification_sketch": "Falsified if the widened gate fails on the full symbol set, or the widened book's forward expectancy is not above zero after 90 fresh closes.",
+   "status": "QUEUED",
+   "registration": null
+  },
+  {
+   "id": "FAC-20261212-112",
+   "created_ms": 1797063600238,
+   "source": "NEAR-MISS",
+   "market": "crypto",
+   "mechanism": "one-dial child of FUNDTERM: the parent rule with exactly one entry-threshold dial tightened one step",
+   "parent": "FUNDTERM",
+   "payer_hypothesis": "Funding payers pay: leveraged longs pay funding every few hours just to keep their positions.",
+   "falsification_sketch": "Falsified if the child fails to beat FUNDTERM and its schedule-matched coin at the gate, or its forward expectancy is not above zero after 90 fresh closes.",
+   "status": "QUEUED",
+   "registration": null
+  },
+  {
+   "id": "FAC-20261212-113",
+   "created_ms": 1797063600238,
+   "source": "MIRROR",
+   "market": "crypto",
+   "mechanism": "flipped (mirror) variant of LIQ2: every signal direction of the parent reversed (mirror estimate +0.0233/trade over 85 closes vs live -0.0563)",
+   "parent": "LIQ2",
+   "payer_hypothesis": "Leveraged speculators pay: crowded one-sided positioning overshoots and the correction pays the other side.",
+   "falsification_sketch": "Falsified if the flipped variant's gate expectancy is not above its coin's, or its forward record turns negative over 90 fresh closes.",
+   "status": "QUEUED",
+   "registration": null
+  },
+  {
+   "id": "FAC-20261212-114",
+   "created_ms": 1797063600238,
+   "source": "REFUSAL",
+   "market": "crypto",
+   "mechanism": "basis-family fence-relax child: the OPEN refusal class counterfactual record is one-sided (+0.0508/close over 311 tracked closes, the refused entries would have profited), so the entry fence moves one step looser for that class",
+   "parent": "BASISXWIDE",
+   "payer_hypothesis": "Leveraged speculators pay: their rush to enter or exit shoves the futures price away from spot, and the gap closes when the rush passes.",
+   "falsification_sketch": "Falsified if, after the fence-relax, the OPEN class's counterfactual expectancy moves to the other side of zero or the child's gate expectancy is not above its coin's.",
+   "status": "QUEUED",
+   "registration": null
+  },
+  {
+   "id": "FAC-20261212-115",
+   "created_ms": 1797063600238,
+   "source": "BREADTH",
+   "market": "crypto",
+   "mechanism": "BREADTH (H-414 widen-the-net) for BASISX-FF: the parent rule UNCHANGED, gated across the full eligible symbol set of its market and proposed in every market where its data honestly exists \u2014 frequency from breadth, never from a looser trigger (parent read at seed time: 21.0 closes, expectancy +0.1463)",
+   "parent": "BASISX-FF",
+   "payer_hypothesis": "Leveraged speculators pay: their rush to enter or exit shoves the futures price away from spot, and the gap closes when the rush passes.",
+   "falsification_sketch": "Falsified if the widened gate fails on the full symbol set, or the widened book's forward expectancy is not above zero after 90 fresh closes.",
+   "status": "QUEUED",
+   "registration": null
+  },
+  {
+   "id": "FAC-20261212-116",
+   "created_ms": 1797063600238,
+   "source": "NEAR-MISS",
+   "market": "crypto",
+   "mechanism": "one-dial child of ANTIRAW: the parent rule with exactly one entry-threshold dial tightened one step",
+   "parent": "ANTIRAW",
+   "payer_hypothesis": "Leveraged speculators pay: crowded one-sided positioning overshoots and the correction pays the other side.",
+   "falsification_sketch": "Falsified if the child fails to beat ANTIRAW and its schedule-matched coin at the gate, or its forward expectancy is not above zero after 90 fresh closes.",
+   "status": "QUEUED",
+   "registration": null
+  },
+  {
+   "id": "FAC-20261212-117",
+   "created_ms": 1797063600238,
+   "source": "REFUSAL",
+   "market": "crypto",
+   "mechanism": "basis-family fence-relax child: the COOLDOWN refusal class counterfactual record is one-sided (+0.0410/close over 190 tracked closes, the refused entries would have profited), so the entry fence moves one step looser for that class",
+   "parent": "BASISXWIDE",
+   "payer_hypothesis": "Leveraged speculators pay: their rush to enter or exit shoves the futures price away from spot, and the gap closes when the rush passes.",
+   "falsification_sketch": "Falsified if, after the fence-relax, the COOLDOWN class's counterfactual expectancy moves to the other side of zero or the child's gate expectancy is not above its coin's.",
+   "status": "QUEUED",
+   "registration": null
+  },
+  {
+   "id": "FAC-20261212-118",
+   "created_ms": 1797063600238,
+   "source": "BREADTH",
+   "market": "crypto",
+   "mechanism": "BREADTH (H-414 widen-the-net) for BASISXSMALL-FF: the parent rule UNCHANGED, gated across the full eligible symbol set of its market and proposed in every market where its data honestly exists \u2014 frequency from breadth, never from a looser trigger (parent read at seed time: 21.0 closes, expectancy +0.1463)",
+   "parent": "BASISXSMALL-FF",
+   "payer_hypothesis": "Leveraged speculators pay: their rush to enter or exit shoves the futures price away from spot, and the gap closes when the rush passes.",
+   "falsification_sketch": "Falsified if the widened gate fails on the full symbol set, or the widened book's forward expectancy is not above zero after 90 fresh closes.",
+   "status": "QUEUED",
+   "registration": null
+  },
+  {
+   "id": "FAC-20261212-119",
+   "created_ms": 1797063600238,
+   "source": "BREADTH",
+   "market": "crypto",
+   "mechanism": "BREADTH (H-414 widen-the-net) for BASISXWIDE-FF: the parent rule UNCHANGED, gated across the full eligible symbol set of its market and proposed in every market where its data honestly exists \u2014 frequency from breadth, never from a looser trigger (parent read at seed time: 21.0 closes, expectancy +0.1463)",
+   "parent": "BASISXWIDE-FF",
+   "payer_hypothesis": "Leveraged speculators pay: their rush to enter or exit shoves the futures price away from spot, and the gap closes when the rush passes.",
+   "falsification_sketch": "Falsified if the widened gate fails on the full symbol set, or the widened book's forward expectancy is not above zero after 90 fresh closes.",
+   "status": "QUEUED",
+   "registration": null
+  },
+  {
+   "id": "FAC-20261212-120",
+   "created_ms": 1797063600238,
+   "source": "BREADTH",
+   "market": "crypto",
+   "mechanism": "BREADTH (H-414 widen-the-net) for SEAT-FF: the parent rule UNCHANGED, gated across the full eligible symbol set of its market and proposed in every market where its data honestly exists \u2014 frequency from breadth, never from a looser trigger (parent read at seed time: 21.0 closes, expectancy +0.1463)",
+   "parent": "SEAT-FF",
+   "payer_hypothesis": "Leveraged speculators pay: crowded one-sided positioning overshoots and the correction pays the other side.",
+   "falsification_sketch": "Falsified if the widened gate fails on the full symbol set, or the widened book's forward expectancy is not above zero after 90 fresh closes.",
+   "status": "QUEUED",
+   "registration": null
+  },
+  {
+   "id": "FAC-20261212-121",
+   "created_ms": 1797063600238,
+   "source": "BREADTH",
+   "market": "crypto",
+   "mechanism": "BREADTH (H-414 widen-the-net) for WIDE-FLOOR35-FF: the parent rule UNCHANGED, gated across the full eligible symbol set of its market and proposed in every market where its data honestly exists \u2014 frequency from breadth, never from a looser trigger (parent read at seed time: 21.0 closes, expectancy +0.1463)",
+   "parent": "WIDE-FLOOR35-FF",
+   "payer_hypothesis": "Leveraged speculators pay: their rush to enter or exit shoves the futures price away from spot, and the gap closes when the rush passes.",
+   "falsification_sketch": "Falsified if the widened gate fails on the full symbol set, or the widened book's forward expectancy is not above zero after 90 fresh closes.",
+   "status": "QUEUED",
+   "registration": null
+  },
+  {
+   "id": "FAC-20261212-122",
+   "created_ms": 1797063600238,
+   "source": "BREADTH",
+   "market": "crypto",
+   "mechanism": "BREADTH (H-414 widen-the-net) for WIDE-FLOOR45-FF: the parent rule UNCHANGED, gated across the full eligible symbol set of its market and proposed in every market where its data honestly exists \u2014 frequency from breadth, never from a looser trigger (parent read at seed time: 21.0 closes, expectancy +0.1463)",
+   "parent": "WIDE-FLOOR45-FF",
+   "payer_hypothesis": "Leveraged speculators pay: their rush to enter or exit shoves the futures price away from spot, and the gap closes when the rush passes.",
+   "falsification_sketch": "Falsified if the widened gate fails on the full symbol set, or the widened book's forward expectancy is not above zero after 90 fresh closes.",
    "status": "QUEUED",
    "registration": null
   }
