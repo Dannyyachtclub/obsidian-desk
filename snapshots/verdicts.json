@@ -1,8 +1,8 @@
 {
  "artefact": "verdicts",
  "hypothesis": "H-351",
- "generated_at": "2026-12-12T12:35:01Z",
- "generated_at_ms": 1797078901604,
+ "generated_at": "2026-12-12T12:38:29Z",
+ "generated_at_ms": 1797079109606,
  "law": "Rank eligibility is computed here, at publication: BUSTED, REFUTED, retired, balance <= 0 and no-live-wallet books are rank_eligible=false with the reason in plain words. Verdicts come from each book's own stats/feed record; a book with no verdict on record is FORWARD/UNPROVEN, never upgraded by this service. A retired book whose record verdict is FORWARD is stamped RETIRED instead, never FORWARD. A book voided by owner directive publishes as VOID (see \"voids\") and is excluded from every total and ranking downstream of this file; a void corrects the published record, it never edits the book's own ledger.",
  "voids": [
   {
@@ -41,8 +41,8 @@
   "cap": 267,
   "definition": "Active fleet: books holding a live wallet with a verdict of PROVEN, UNPROVEN or FORWARD, excluding retired and busted books.",
   "ruling": "Owner ruling 2026-12-05: 'Yes -- fix the count to live books only.' The cap (267) and the one-in-one-out discipline are unchanged; books retired before the cap law existed are excluded from the count permanently, and every retirement now moves the count by one.",
-  "active_fleet": 276,
-  "free_slots": -9,
+  "active_fleet": 260,
+  "free_slots": 7,
   "excluded_retired": [
    "ADV",
    "ADVLATE",
@@ -447,9 +447,9 @@
  "sources": {
   "terminal_feed": {
    "path": "/opt/obsidian-engine/out/terminal_feed.json",
-   "mtime": 1797078900.9039445,
-   "mtime_iso": "2026-12-12T12:35:00Z",
-   "live_wallets_updated_ms": 1797078891400,
+   "mtime": 1797079104.6594734,
+   "mtime_iso": "2026-12-12T12:38:24Z",
+   "live_wallets_updated_ms": 1797079104323,
    "live_wallets_count": 231
   },
   "book_tags": {
@@ -481,15 +481,15 @@
   },
   "fleet_wallets": {
    "path": "/opt/obsidian-engine/repo/snapshots/fleet_wallets.json",
-   "mtime": 1797078895.8138812,
-   "mtime_iso": "2026-12-12T12:34:55Z",
-   "updated_ms": 1797078895764,
+   "mtime": 1797079106.879501,
+   "mtime_iso": "2026-12-12T12:38:26Z",
+   "updated_ms": 1797079106792,
    "fleet_books_count": 163
   },
   "fleet_books_state": {
    "path": "/opt/obsidian-engine/fleet_books_state.json",
-   "mtime": 1797078897.0338964,
-   "mtime_iso": "2026-12-12T12:34:57Z",
+   "mtime": 1797079108.1975174,
+   "mtime_iso": "2026-12-12T12:38:28Z",
    "busted_books": [
     "PFD-CRYPTO",
     "PMK-MM-SPORTS"
@@ -497,9 +497,9 @@
   },
   "seating_wallets": {
    "path": "/opt/obsidian-engine/repo/snapshots/seating_wallets.json",
-   "mtime": 1797078842.0752141,
-   "mtime_iso": "2026-12-12T12:34:02Z",
-   "updated_ms": 1797078842064,
+   "mtime": 1797079108.5845222,
+   "mtime_iso": "2026-12-12T12:38:28Z",
+   "updated_ms": 1797079108572,
    "seating_books_count": 224
   }
  },
@@ -516,8 +516,8 @@
    "metals": 14,
    "prediction": 44
   },
-  "rank_eligible": 276,
-  "rank_ineligible": 351,
+  "rank_eligible": 260,
+  "rank_ineligible": 367,
   "busted": 3,
   "voided": 2,
   "proven": 63,
@@ -9385,11 +9385,11 @@
    "verdict": "FORWARD/UNPROVEN",
    "proof_state": "UNPROVEN",
    "busted": false,
-   "retired": false,
-   "live": true,
+   "retired": true,
+   "live": false,
    "live_real": false,
-   "rank_eligible": true,
-   "ineligibility_reason": null,
+   "rank_eligible": false,
+   "ineligibility_reason": "Retired: this book has been retired and no longer trades, so it cannot hold a rank. No live wallet: this book holds no live wallet and is not fielded, so it cannot hold a rank.",
    "source": "seating_wallets.books"
   },
   {
@@ -9490,11 +9490,11 @@
    "verdict": "FORWARD/UNPROVEN",
    "proof_state": "UNPROVEN",
    "busted": false,
-   "retired": false,
-   "live": true,
+   "retired": true,
+   "live": false,
    "live_real": false,
-   "rank_eligible": true,
-   "ineligibility_reason": null,
+   "rank_eligible": false,
+   "ineligibility_reason": "Retired: this book has been retired and no longer trades, so it cannot hold a rank. No live wallet: this book holds no live wallet and is not fielded, so it cannot hold a rank.",
    "source": "seating_wallets.books"
   },
   {
@@ -9511,11 +9511,11 @@
    "verdict": "FORWARD/UNPROVEN",
    "proof_state": "UNPROVEN",
    "busted": false,
-   "retired": false,
-   "live": true,
+   "retired": true,
+   "live": false,
    "live_real": false,
-   "rank_eligible": true,
-   "ineligibility_reason": null,
+   "rank_eligible": false,
+   "ineligibility_reason": "Retired: this book has been retired and no longer trades, so it cannot hold a rank. No live wallet: this book holds no live wallet and is not fielded, so it cannot hold a rank.",
    "source": "seating_wallets.books"
   },
   {
@@ -9532,11 +9532,11 @@
    "verdict": "FORWARD/UNPROVEN",
    "proof_state": "UNPROVEN",
    "busted": false,
-   "retired": false,
-   "live": true,
+   "retired": true,
+   "live": false,
    "live_real": false,
-   "rank_eligible": true,
-   "ineligibility_reason": null,
+   "rank_eligible": false,
+   "ineligibility_reason": "Retired: this book has been retired and no longer trades, so it cannot hold a rank. No live wallet: this book holds no live wallet and is not fielded, so it cannot hold a rank.",
    "source": "seating_wallets.books"
   },
   {
@@ -9637,11 +9637,11 @@
    "verdict": "FORWARD/UNPROVEN",
    "proof_state": "UNPROVEN",
    "busted": false,
-   "retired": false,
-   "live": true,
+   "retired": true,
+   "live": false,
    "live_real": false,
-   "rank_eligible": true,
-   "ineligibility_reason": null,
+   "rank_eligible": false,
+   "ineligibility_reason": "Retired: this book has been retired and no longer trades, so it cannot hold a rank. No live wallet: this book holds no live wallet and is not fielded, so it cannot hold a rank.",
    "source": "seating_wallets.books"
   },
   {
@@ -9658,11 +9658,11 @@
    "verdict": "FORWARD/UNPROVEN",
    "proof_state": "UNPROVEN",
    "busted": false,
-   "retired": false,
-   "live": true,
+   "retired": true,
+   "live": false,
    "live_real": false,
-   "rank_eligible": true,
-   "ineligibility_reason": null,
+   "rank_eligible": false,
+   "ineligibility_reason": "Retired: this book has been retired and no longer trades, so it cannot hold a rank. No live wallet: this book holds no live wallet and is not fielded, so it cannot hold a rank.",
    "source": "seating_wallets.books"
   },
   {
@@ -9826,11 +9826,11 @@
    "verdict": "FORWARD/UNPROVEN",
    "proof_state": "UNPROVEN",
    "busted": false,
-   "retired": false,
-   "live": true,
+   "retired": true,
+   "live": false,
    "live_real": false,
-   "rank_eligible": true,
-   "ineligibility_reason": null,
+   "rank_eligible": false,
+   "ineligibility_reason": "Retired: this book has been retired and no longer trades, so it cannot hold a rank. No live wallet: this book holds no live wallet and is not fielded, so it cannot hold a rank.",
    "source": "seating_wallets.books"
   },
   {
@@ -9858,11 +9858,11 @@
    "name": "FR5-HMSTR-5M",
    "market": "crypto",
    "family": "cross-venue dislocation",
-   "balance": 100.0,
-   "closes": 0,
-   "wins": 0,
+   "balance": 100.147195,
+   "closes": 1,
+   "wins": 1,
    "losses": 0,
-   "expectancy": null,
+   "expectancy": 0.1471949999999964,
    "ci_lo": null,
    "ci_hi": null,
    "verdict": "FORWARD/UNPROVEN",
@@ -9910,11 +9910,11 @@
    "verdict": "FORWARD/UNPROVEN",
    "proof_state": "UNPROVEN",
    "busted": false,
-   "retired": false,
-   "live": true,
+   "retired": true,
+   "live": false,
    "live_real": false,
-   "rank_eligible": true,
-   "ineligibility_reason": null,
+   "rank_eligible": false,
+   "ineligibility_reason": "Retired: this book has been retired and no longer trades, so it cannot hold a rank. No live wallet: this book holds no live wallet and is not fielded, so it cannot hold a rank.",
    "source": "seating_wallets.books"
   },
   {
@@ -10099,11 +10099,11 @@
    "verdict": "FORWARD/UNPROVEN",
    "proof_state": "UNPROVEN",
    "busted": false,
-   "retired": false,
-   "live": true,
+   "retired": true,
+   "live": false,
    "live_real": false,
-   "rank_eligible": true,
-   "ineligibility_reason": null,
+   "rank_eligible": false,
+   "ineligibility_reason": "Retired: this book has been retired and no longer trades, so it cannot hold a rank. No live wallet: this book holds no live wallet and is not fielded, so it cannot hold a rank.",
    "source": "seating_wallets.books"
   },
   {
@@ -10204,11 +10204,11 @@
    "verdict": "FORWARD/UNPROVEN",
    "proof_state": "UNPROVEN",
    "busted": false,
-   "retired": false,
-   "live": true,
+   "retired": true,
+   "live": false,
    "live_real": false,
-   "rank_eligible": true,
-   "ineligibility_reason": null,
+   "rank_eligible": false,
+   "ineligibility_reason": "Retired: this book has been retired and no longer trades, so it cannot hold a rank. No live wallet: this book holds no live wallet and is not fielded, so it cannot hold a rank.",
    "source": "seating_wallets.books"
   },
   {
@@ -10414,11 +10414,11 @@
    "verdict": "FORWARD/UNPROVEN",
    "proof_state": "UNPROVEN",
    "busted": false,
-   "retired": false,
-   "live": true,
+   "retired": true,
+   "live": false,
    "live_real": false,
-   "rank_eligible": true,
-   "ineligibility_reason": null,
+   "rank_eligible": false,
+   "ineligibility_reason": "Retired: this book has been retired and no longer trades, so it cannot hold a rank. No live wallet: this book holds no live wallet and is not fielded, so it cannot hold a rank.",
    "source": "seating_wallets.books"
   },
   {
@@ -10687,11 +10687,11 @@
    "verdict": "FORWARD/UNPROVEN",
    "proof_state": "UNPROVEN",
    "busted": false,
-   "retired": false,
-   "live": true,
+   "retired": true,
+   "live": false,
    "live_real": false,
-   "rank_eligible": true,
-   "ineligibility_reason": null,
+   "rank_eligible": false,
+   "ineligibility_reason": "Retired: this book has been retired and no longer trades, so it cannot hold a rank. No live wallet: this book holds no live wallet and is not fielded, so it cannot hold a rank.",
    "source": "seating_wallets.books"
   },
   {
@@ -10729,11 +10729,11 @@
    "verdict": "FORWARD/UNPROVEN",
    "proof_state": "UNPROVEN",
    "busted": false,
-   "retired": false,
-   "live": true,
+   "retired": true,
+   "live": false,
    "live_real": false,
-   "rank_eligible": true,
-   "ineligibility_reason": null,
+   "rank_eligible": false,
+   "ineligibility_reason": "Retired: this book has been retired and no longer trades, so it cannot hold a rank. No live wallet: this book holds no live wallet and is not fielded, so it cannot hold a rank.",
    "source": "seating_wallets.books"
   },
   {
@@ -10939,11 +10939,11 @@
    "verdict": "FORWARD/UNPROVEN",
    "proof_state": "UNPROVEN",
    "busted": false,
-   "retired": false,
-   "live": true,
+   "retired": true,
+   "live": false,
    "live_real": false,
-   "rank_eligible": true,
-   "ineligibility_reason": null,
+   "rank_eligible": false,
+   "ineligibility_reason": "Retired: this book has been retired and no longer trades, so it cannot hold a rank. No live wallet: this book holds no live wallet and is not fielded, so it cannot hold a rank.",
    "source": "seating_wallets.books"
   },
   {
@@ -11086,11 +11086,11 @@
    "verdict": "FORWARD/UNPROVEN",
    "proof_state": "UNPROVEN",
    "busted": false,
-   "retired": false,
-   "live": true,
+   "retired": true,
+   "live": false,
    "live_real": false,
-   "rank_eligible": true,
-   "ineligibility_reason": null,
+   "rank_eligible": false,
+   "ineligibility_reason": "Retired: this book has been retired and no longer trades, so it cannot hold a rank. No live wallet: this book holds no live wallet and is not fielded, so it cannot hold a rank.",
    "source": "seating_wallets.books"
   },
   {
@@ -13375,11 +13375,11 @@
    "verdict": "FORWARD/UNPROVEN",
    "proof_state": "UNPROVEN",
    "busted": false,
-   "retired": false,
-   "live": true,
+   "retired": true,
+   "live": false,
    "live_real": false,
-   "rank_eligible": true,
-   "ineligibility_reason": null,
+   "rank_eligible": false,
+   "ineligibility_reason": "Retired: this book has been retired and no longer trades, so it cannot hold a rank. No live wallet: this book holds no live wallet and is not fielded, so it cannot hold a rank.",
    "source": "seating_wallets.books"
   },
   {
