@@ -1,8 +1,8 @@
 {
  "artefact": "verdicts",
  "hypothesis": "H-351",
- "generated_at": "2026-12-12T10:50:02Z",
- "generated_at_ms": 1797072602013,
+ "generated_at": "2026-12-12T10:55:02Z",
+ "generated_at_ms": 1797072902251,
  "law": "Rank eligibility is computed here, at publication: BUSTED, REFUTED, retired, balance <= 0 and no-live-wallet books are rank_eligible=false with the reason in plain words. Verdicts come from each book's own stats/feed record; a book with no verdict on record is FORWARD/UNPROVEN, never upgraded by this service. A retired book whose record verdict is FORWARD is stamped RETIRED instead, never FORWARD. A book voided by owner directive publishes as VOID (see \"voids\") and is excluded from every total and ranking downstream of this file; a void corrects the published record, it never edits the book's own ledger.",
  "voids": [
   {
@@ -41,8 +41,8 @@
   "cap": 267,
   "definition": "Active fleet: books holding a live wallet with a verdict of PROVEN, UNPROVEN or FORWARD, excluding retired and busted books.",
   "ruling": "Owner ruling 2026-12-05: 'Yes -- fix the count to live books only.' The cap (267) and the one-in-one-out discipline are unchanged; books retired before the cap law existed are excluded from the count permanently, and every retirement now moves the count by one.",
-  "active_fleet": 204,
-  "free_slots": 63,
+  "active_fleet": 203,
+  "free_slots": 64,
   "excluded_retired": [
    "ADV",
    "ADVLATE",
@@ -272,6 +272,7 @@
    "T2407-6",
    "T2408-1",
    "T2408-2",
+   "T2408-3",
    "TERMSLOPE",
    "TRENDDIP",
    "VOLSELL",
@@ -446,9 +447,9 @@
  "sources": {
   "terminal_feed": {
    "path": "/opt/obsidian-engine/out/terminal_feed.json",
-   "mtime": 1797072600.0027847,
-   "mtime_iso": "2026-12-12T10:50:00Z",
-   "live_wallets_updated_ms": 1797072599725,
+   "mtime": 1797072898.4964597,
+   "mtime_iso": "2026-12-12T10:54:58Z",
+   "live_wallets_updated_ms": 1797072898228,
    "live_wallets_count": 231
   },
   "book_tags": {
@@ -480,15 +481,15 @@
   },
   "fleet_wallets": {
    "path": "/opt/obsidian-engine/repo/snapshots/fleet_wallets.json",
-   "mtime": 1797072596.4127402,
-   "mtime_iso": "2026-12-12T10:49:56Z",
-   "updated_ms": 1797072596341,
+   "mtime": 1797072900.8994892,
+   "mtime_iso": "2026-12-12T10:55:00Z",
+   "updated_ms": 1797072894466,
    "fleet_books_count": 163
   },
   "fleet_books_state": {
    "path": "/opt/obsidian-engine/fleet_books_state.json",
-   "mtime": 1797072597.605755,
-   "mtime_iso": "2026-12-12T10:49:57Z",
+   "mtime": 1797072895.7694263,
+   "mtime_iso": "2026-12-12T10:54:55Z",
    "busted_books": [
     "PFD-CRYPTO",
     "PMK-MM-SPORTS"
@@ -496,9 +497,9 @@
   },
   "seating_wallets": {
    "path": "/opt/obsidian-engine/repo/snapshots/seating_wallets.json",
-   "mtime": 1797072580.7725465,
-   "mtime_iso": "2026-12-12T10:49:40Z",
-   "updated_ms": 1797072580765,
+   "mtime": 1797072881.098246,
+   "mtime_iso": "2026-12-12T10:54:41Z",
+   "updated_ms": 1797072881079,
    "seating_books_count": 151
   }
  },
@@ -515,8 +516,8 @@
    "metals": 14,
    "prediction": 44
   },
-  "rank_eligible": 204,
-  "rank_ineligible": 350,
+  "rank_eligible": 203,
+  "rank_ineligible": 351,
   "busted": 3,
   "voided": 2,
   "proven": 63,
@@ -3765,13 +3766,13 @@
    "name": "T2408-2",
    "market": "crypto",
    "family": "other",
-   "balance": 99.22698766448822,
-   "closes": 38,
+   "balance": 99.1433607800661,
+   "closes": 39,
    "wins": 16,
-   "losses": 22,
-   "expectancy": -0.0195,
-   "ci_lo": -0.0459,
-   "ci_hi": 0.0069,
+   "losses": 23,
+   "expectancy": -0.0213,
+   "ci_lo": -0.0473,
+   "ci_hi": 0.0047,
    "verdict": "UNPROVEN",
    "proof_state": "UNPROVEN",
    "busted": false,
@@ -3796,11 +3797,11 @@
    "verdict": "UNPROVEN",
    "proof_state": "UNPROVEN",
    "busted": false,
-   "retired": false,
+   "retired": true,
    "live": true,
    "live_real": false,
-   "rank_eligible": true,
-   "ineligibility_reason": null,
+   "rank_eligible": false,
+   "ineligibility_reason": "Retired: this book has been retired and no longer trades, so it cannot hold a rank.",
    "source": "terminal_feed.live_wallets.books"
   },
   {
