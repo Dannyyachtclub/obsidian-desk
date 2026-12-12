@@ -1,6 +1,6 @@
 {
  "hypothesis": "H-340",
- "updated_ms": 1796974800217,
+ "updated_ms": 1797061200292,
  "formula": "risk(book) = open_notional_now + realised_vol_30d; open_notional_now = sum of open position notionals in state (pairs count both legs at recorded leg size; second-market books = open_positions x $15); realised_vol_30d = population stdev of the book's daily net P&L sums over the trailing 30 UTC days (no-close days count 0) from ledger net_full; share(family) = family risk / total desk risk",
  "budget_lines_basis": "first publication (H-340): each family's current share + 5pp headroom, floored at 10%",
  "budget_lines_set_ms": 1796394609032,
@@ -8,22 +8,22 @@
   {
    "family": "basis pairs",
    "books": 31,
-   "open_notional": 540.0,
-   "realised_vol_30d": 10.4782,
-   "risk": 550.4782,
-   "share": 0.2339,
+   "open_notional": 330.0,
+   "realised_vol_30d": 10.5687,
+   "risk": 340.5687,
+   "share": 0.1221,
    "budget_line": 0.2326,
-   "over_budget": true
+   "over_budget": false
   },
   {
    "family": "slow trend",
    "books": 24,
-   "open_notional": 1035.48,
-   "realised_vol_30d": 5.4297,
-   "risk": 1040.9097,
-   "share": 0.4423,
+   "open_notional": 990.48,
+   "realised_vol_30d": 5.4712,
+   "risk": 995.9512,
+   "share": 0.357,
    "budget_line": 0.4302,
-   "over_budget": true
+   "over_budget": false
   },
   {
    "family": "maker",
@@ -31,7 +31,7 @@
    "open_notional": 90.0,
    "realised_vol_30d": 1.32,
    "risk": 91.32,
-   "share": 0.0388,
+   "share": 0.0327,
    "budget_line": 0.1,
    "over_budget": false
   },
@@ -41,7 +41,7 @@
    "open_notional": 60.0,
    "realised_vol_30d": 0.0,
    "risk": 60.0,
-   "share": 0.0255,
+   "share": 0.0215,
    "budget_line": 0.1,
    "over_budget": false
   },
@@ -51,24 +51,23 @@
    "open_notional": 105.0,
    "realised_vol_30d": 0.0,
    "risk": 105.0,
-   "share": 0.0446,
+   "share": 0.0376,
    "budget_line": 0.1065,
    "over_budget": false
   },
   {
    "family": "other",
-   "books": 160,
-   "open_notional": 465.0,
-   "realised_vol_30d": 40.8055,
-   "risk": 505.8055,
-   "share": 0.2149,
+   "books": 170,
+   "open_notional": 1155.0,
+   "realised_vol_30d": 41.6755,
+   "risk": 1196.6755,
+   "share": 0.429,
    "budget_line": 0.351,
-   "over_budget": false
+   "over_budget": true
   }
  ],
  "families_over_budget": [
-  "basis pairs",
-  "slow trend"
+  "other"
  ],
  "coverage_note": "second-market books (prediction/forex/metals families) contribute open notional only \u2014 their ledgers live in the second-books daemon, outside this state; their realised-vol component reads 0 here and that is stated, not hidden",
  "note": "PUBLISH ONLY (H-340). Enforcement is a separate registration citing this artefact's first month; nothing is paused or resized by this job."
