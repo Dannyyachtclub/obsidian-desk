@@ -1,8 +1,31 @@
 {
  "artefact": "recon_isolation",
- "cases_this_cycle": [],
- "cases_total": 188,
- "generated_ms": 1797091202049,
+ "cases_this_cycle": [
+  {
+   "case_key": "sweep|1797055802948|GEO4HTRAIL",
+   "cased_ms": 1797092102953,
+   "check": "sweep.ledger-vs-history",
+   "detail": "history delta 2.5458 vs ledger sum 0 (residual 2.5458)",
+   "evidence": "trailing-24h ledger-vs-history walk with normalised book names (H-885)",
+   "hypothesis": "H-885",
+   "trades": [],
+   "verdict": "UNISOLABLE",
+   "wallet": "GEO4HTRAIL"
+  },
+  {
+   "case_key": "sweep|1797055802948|PMK-T2",
+   "cased_ms": 1797092102954,
+   "check": "sweep.ledger-vs-history",
+   "detail": "history delta 0.0 vs ledger sum -13.8668 (residual 13.8668)",
+   "evidence": "trailing-24h ledger-vs-history walk with normalised book names (H-885)",
+   "hypothesis": "H-885",
+   "trades": [],
+   "verdict": "UNISOLABLE",
+   "wallet": "PMK-T2"
+  }
+ ],
+ "cases_total": 190,
+ "generated_ms": 1797092102954,
  "hypothesis": "H-885",
  "known_cases": [
   {
@@ -17,6 +40,22 @@
  "sweep": {
   "books_walked": 467,
   "flagged": [
+   {
+    "book": "GEO4HTRAIL",
+    "history_delta": 2.5458,
+    "ledger_sum": 0,
+    "residual": 2.5458,
+    "trades": [],
+    "verdict": "UNISOLABLE"
+   },
+   {
+    "book": "PMK-T2",
+    "history_delta": 0.0,
+    "ledger_sum": -13.8668,
+    "residual": 13.8668,
+    "trades": [],
+    "verdict": "UNISOLABLE"
+   },
    {
     "book": "FR5-0G",
     "history_delta": -3.0641,
@@ -248,24 +287,24 @@
   ],
   "largest_residuals": [
    {
-    "book": "PREDATOR",
-    "residual": 0.1552
+    "book": "PMK-T2",
+    "residual": 13.8668
    },
    {
-    "book": "T2405-6",
-    "residual": -0.1502
+    "book": "GEO4HTRAIL",
+    "residual": 2.5458
    },
    {
     "book": "T2406-1",
-    "residual": -0.1303
+    "residual": -0.6766
    },
    {
-    "book": "WIDEFENCE50-OVX",
-    "residual": 0.0945
+    "book": "FS11-SIZESHADOW",
+    "residual": 0.32
    },
    {
-    "book": "SEAT",
-    "residual": -0.0723
+    "book": "ORACLEANTFND",
+    "residual": 0.3183
    }
   ],
   "mtm_excluded": [
@@ -277,8 +316,8 @@
   ],
   "status": "ok",
   "window": [
-   1797004800404,
-   1797091200404
+   1797005700370,
+   1797092100370
   ]
  },
  "verdict": "CLEAN"
