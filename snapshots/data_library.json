@@ -1,0 +1,77 @@
+{
+ "recorder": "datalib_recorder.py (H-869)",
+ "updated_ms": 1797075600129,
+ "first_banked_ms": 1796594212783,
+ "counts": {
+  "hl_perp.jsonl": 1337667,
+  "peg.jsonl": 31512,
+  "chain_intraday-2026-12-07.jsonl": 187488,
+  "okx_liq.jsonl": 50653,
+  "chain_intraday-2026-12-08.jsonl": 179986,
+  "bybit_liq.jsonl": 12181,
+  "chain_intraday-2026-12-10.jsonl": 179880,
+  "kalshi.jsonl": 315800,
+  "chain_intraday-2026-12-09.jsonl": 182888,
+  "kraken_minute.jsonl": 78780,
+  "macro_values.jsonl": 15,
+  "chain_intraday-2026-12-11.jsonl": 178154,
+  "chain_intraday-2026-12-12.jsonl": 85996
+ },
+ "errors": {
+  "bls_CPI": "'series'",
+  "bls_PPI": "'series'",
+  "bls_UNEMPLOYMENT": "'series'",
+  "bls_PAYROLL": "'series'",
+  "bls_HOURLY_EARNINGS": "'series'",
+  "hl_perp": "HTTP Error 429: Too Many Requests"
+ },
+ "cycle_written": {
+  "hl_perp": 179,
+  "kraken": 14,
+  "okx_liq": 0
+ },
+ "streams": {
+  "hl_perp": {
+   "file": "tape/datalib/hl_perp.jsonl",
+   "cadence_s": 60,
+   "source": "Hyperliquid public info API",
+   "reopens": "H-205 live-route fee rehearsal (Wave 36 Idea 51); BASISX-XPERP / FUNDTERM venue extension"
+  },
+  "kraken_minute": {
+   "file": "tape/datalib/kraken_minute.jsonl",
+   "cadence_s": 60,
+   "source": "Kraken public REST ticker",
+   "reopens": "H-205 live-route fee rehearsal (Wave 36 Idea 51)"
+  },
+  "peg": {
+   "file": "tape/datalib/peg.jsonl",
+   "cadence_s": 60,
+   "source": "Kraken + Coinbase public tickers",
+   "reopens": "Wave 34 item 14 (stablecoin peg)"
+  },
+  "kalshi": {
+   "file": "tape/datalib/kalshi.jsonl",
+   "cadence_s": 300,
+   "source": "Kalshi public trade-api (first page, 200 open markets)",
+   "reopens": "Wave 35 item 2 (Polymarket x Kalshi gaps)"
+  },
+  "chain_intraday": {
+   "file": "tape/datalib/chain_intraday-YYYY-MM-DD.jsonl",
+   "cadence_s": 900,
+   "source": "Deribit public book summaries BTC+ETH options",
+   "reopens": "VOLSSELL family gates (intraday chain; daily bank was 5 of 90 days)"
+  },
+  "okx_liq": {
+   "file": "tape/datalib/okx_liq.jsonl",
+   "cadence_s": 60,
+   "source": "OKX public liquidation-orders",
+   "reopens": "LIQ2 family cross-venue cascades"
+  },
+  "macro_values": {
+   "file": "tape/datalib/macro_values.jsonl",
+   "cadence_s": 3600,
+   "source": "BLS public API (unregistered), latest values only on new period",
+   "reopens": "PRINT-twin / event-vol family (release VALUES, not just calendar)"
+  }
+ }
+}
