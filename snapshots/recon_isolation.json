@@ -1,8 +1,64 @@
 {
  "artefact": "recon_isolation",
- "cases_this_cycle": [],
- "cases_total": 193,
- "generated_ms": 1797140701347,
+ "cases_this_cycle": [
+  {
+   "case_key": "1797142202730|champions.PREDICTION.identity: closes == wins + losses",
+   "cased_ms": 1797142501327,
+   "check": "champions.PREDICTION.identity: closes == wins + losses",
+   "detail": "published 485 vs recomputed 484",
+   "evidence": "no single close or pair in the 24 h before the reconciliation stamp sums to the residual (1.0) in the surviving ledger for this wallet; see the sweep block for the fleet walk",
+   "hypothesis": "H-885",
+   "recon_generated_ms": 1797142202730,
+   "verdict": "UNISOLABLE",
+   "wallet": null
+  },
+  {
+   "case_key": "1797142202730|era.lw.BASISXWIDE.closes: feed row vs era ledger slice as-of heartbeat",
+   "cased_ms": 1797142501328,
+   "check": "era.lw.BASISXWIDE.closes: feed row vs era ledger slice as-of heartbeat",
+   "detail": "published 734 vs recomputed 100",
+   "evidence": "count delta -634 with no close in +/-1 h of the artefact stamp (1797142144989) whose net matches the sibling net diff (None); the explaining row is not in the surviving ledger",
+   "hypothesis": "H-885",
+   "recon_generated_ms": 1797142202730,
+   "verdict": "UNISOLABLE",
+   "wallet": "BASISXWIDE"
+  },
+  {
+   "case_key": "1797142202730|era.lw.BASISXWIDE.wins: feed row vs era ledger slice as-of heartbeat",
+   "cased_ms": 1797142501328,
+   "check": "era.lw.BASISXWIDE.wins: feed row vs era ledger slice as-of heartbeat",
+   "detail": "published 599 vs recomputed 40",
+   "evidence": "count delta -559 with no close in +/-1 h of the artefact stamp (1797142144989) whose net matches the sibling net diff (None); the explaining row is not in the surviving ledger",
+   "hypothesis": "H-885",
+   "recon_generated_ms": 1797142202730,
+   "verdict": "UNISOLABLE",
+   "wallet": "BASISXWIDE"
+  },
+  {
+   "case_key": "1797142202730|era.lw.WIDESMALL.closes: feed row vs era ledger slice as-of heartbeat",
+   "cased_ms": 1797142501328,
+   "check": "era.lw.WIDESMALL.closes: feed row vs era ledger slice as-of heartbeat",
+   "detail": "published 733 vs recomputed 100",
+   "evidence": "count delta -633 with no close in +/-1 h of the artefact stamp (1797142144989) whose net matches the sibling net diff (None); the explaining row is not in the surviving ledger",
+   "hypothesis": "H-885",
+   "recon_generated_ms": 1797142202730,
+   "verdict": "UNISOLABLE",
+   "wallet": "WIDESMALL"
+  },
+  {
+   "case_key": "1797142202730|era.lw.WIDESMALL.wins: feed row vs era ledger slice as-of heartbeat",
+   "cased_ms": 1797142501328,
+   "check": "era.lw.WIDESMALL.wins: feed row vs era ledger slice as-of heartbeat",
+   "detail": "published 599 vs recomputed 40",
+   "evidence": "count delta -559 with no close in +/-1 h of the artefact stamp (1797142144989) whose net matches the sibling net diff (None); the explaining row is not in the surviving ledger",
+   "hypothesis": "H-885",
+   "recon_generated_ms": 1797142202730,
+   "verdict": "UNISOLABLE",
+   "wallet": "WIDESMALL"
+  }
+ ],
+ "cases_total": 198,
+ "generated_ms": 1797142501639,
  "hypothesis": "H-885",
  "known_cases": [
   {
@@ -11,8 +67,8 @@
    "status": "EXPLAINED"
   }
  ],
- "open_differences": 0,
- "recon_generated_ms": 1797055802948,
+ "open_differences": 5,
+ "recon_generated_ms": 1797142202730,
  "rule": "every reconciliation difference is isolated to the exact trade (or named timing / missing record) the same night it appears; a clean night publishes CLEAN with zero isolations",
  "sweep": {
   "books_walked": 467,
@@ -20,23 +76,23 @@
   "largest_residuals": [
    {
     "book": "FUNDTERM",
-    "residual": -0.6368
+    "residual": 0.3109
    },
    {
     "book": "ORACLEXRPFND",
-    "residual": 0.1283
-   },
-   {
-    "book": "SEAT",
-    "residual": -0.0837
+    "residual": 0.1332
    },
    {
     "book": "BASISX-TOX",
-    "residual": 0.0775
+    "residual": -0.0909
    },
    {
     "book": "BASISXSMALL-TOX",
-    "residual": 0.0774
+    "residual": -0.0909
+   },
+   {
+    "book": "SEAT",
+    "residual": -0.0385
    }
   ],
   "mtm_excluded": [
@@ -48,9 +104,9 @@
   ],
   "status": "ok",
   "window": [
-   1797054300255,
-   1797140700255
+   1797056100336,
+   1797142500336
   ]
  },
- "verdict": "CLEAN"
+ "verdict": "DIFFERENCES-CASED"
 }
