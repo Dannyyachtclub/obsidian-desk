@@ -1,8 +1,20 @@
 {
  "artefact": "recon_isolation",
- "cases_this_cycle": [],
- "cases_total": 198,
- "generated_ms": 1797161400954,
+ "cases_this_cycle": [
+  {
+   "case_key": "sweep|1797144131932|FR5-PONS-1M",
+   "cased_ms": 1797162301108,
+   "check": "sweep.ledger-vs-history",
+   "detail": "history delta 1.4092 vs ledger sum None (residual None)",
+   "evidence": "trailing-24h ledger-vs-history walk with normalised book names (H-885)",
+   "hypothesis": "H-885",
+   "trades": [],
+   "verdict": "LEDGER-MISSING",
+   "wallet": "FR5-PONS-1M"
+  }
+ ],
+ "cases_total": 199,
+ "generated_ms": 1797162301110,
  "hypothesis": "H-885",
  "known_cases": [
   {
@@ -16,7 +28,14 @@
  "rule": "every reconciliation difference is isolated to the exact trade (or named timing / missing record) the same night it appears; a clean night publishes CLEAN with zero isolations",
  "sweep": {
   "books_walked": 476,
-  "flagged": [],
+  "flagged": [
+   {
+    "book": "FR5-PONS-1M",
+    "history_delta": 1.4092,
+    "ledger": null,
+    "verdict": "LEDGER-MISSING"
+   }
+  ],
   "largest_residuals": [
    {
     "book": "T2407-3",
@@ -27,16 +46,16 @@
     "residual": -0.1656
    },
    {
-    "book": "T2407-4",
-    "residual": 0.1382
-   },
-   {
     "book": "BASISX-TOX",
-    "residual": -0.1244
+    "residual": -0.1198
    },
    {
     "book": "BASISXSMALL-TOX",
-    "residual": -0.102
+    "residual": -0.0973
+   },
+   {
+    "book": "T2407-6",
+    "residual": 0.0929
    }
   ],
   "mtm_excluded": [
@@ -48,8 +67,8 @@
   ],
   "status": "ok",
   "window": [
-   1797075000311,
-   1797161400311
+   1797075900216,
+   1797162300216
   ]
  },
  "verdict": "CLEAN"
