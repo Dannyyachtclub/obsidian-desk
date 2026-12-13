@@ -1,12 +1,12 @@
 {
  "artefact": "bridge_activity",
- "generated_ms": 1797139861249,
- "generated_at": "2026-12-13T05:31:01Z",
+ "generated_ms": 1797139906386,
+ "generated_at": "2026-12-13T05:31:46Z",
  "last_updated_calgary": "Dec 12, 2026 \u00b7 10:31 PM Calgary",
  "cadence": "This feed updates every push cycle \u2014 about once a minute. The page refreshes itself; nothing here is faster than the last update stamp above.",
  "law": "Real and paper never share a figure. Paper activity is labelled paper; real-money entries are live venue activity through the bridge and the executor, and the bridge's one-off proof trade is labelled as a proof and never counted as a book trade. This artefact is read-only display: it places no trade and sends no order.",
  "any_connected": true,
- "total_real_usd": 1056.349500062353,
+ "total_real_usd": 1056.349517211625,
  "stage": "START WORD GIVEN \u2014 AN ACCOUNT IS CONNECTED. The pilot's authority state is read from this ledger and real_money.json; stage movement still needs its registered stage-gate conditions, printed above.",
  "balances_per_venue": [
   {
@@ -14,7 +14,7 @@
    "name": "Kraken Canada",
    "state_label": "TRADING",
    "connected": true,
-   "balance_usd": 530.4651800623529
+   "balance_usd": 530.465197211625
   },
   {
    "venue": "coinbase",
@@ -53,6 +53,28 @@
   }
  ],
  "entries": [
+  {
+   "ts_ms": 1797139866302,
+   "calgary": "Dec 12, 2026 \u00b7 10:31 PM Calgary",
+   "kind": "executor_fenced",
+   "source": "pilot executor (live)",
+   "coin": "FIL",
+   "symbol": "FILUSDT",
+   "reason": "choke_admission",
+   "text": "Fenced \u2014 WIDE-FLOOR45 held off FILUSDT: the gap at the venues right now is -2.3 bps, but this route needs 48.5 bps to cover its measured costs (friction 32.3 bps x 1.5 safety margin) -- a trade that cannot pay its way stays on paper.",
+   "line": "WIDE-FLOOR45 held off FILUSDT \u2014 the gap at the venues right now is -2.3 bps, but this route needs 48.5 bps to cover its measured costs (friction 32.3 bps x 1.5 safety margin) -- a trade that cannot pay its way stays on paper."
+  },
+  {
+   "ts_ms": 1797139866301,
+   "calgary": "Dec 12, 2026 \u00b7 10:31 PM Calgary",
+   "kind": "executor_fenced",
+   "source": "pilot executor (live)",
+   "coin": "FIL",
+   "symbol": "FILUSDT",
+   "reason": "choke_admission",
+   "text": "Fenced \u2014 WGRID-F45-H36 held off FILUSDT: the gap at the venues right now is -2.3 bps, but this route needs 48.5 bps to cover its measured costs (friction 32.3 bps x 1.5 safety margin) -- a trade that cannot pay its way stays on paper.",
+   "line": "WGRID-F45-H36 held off FILUSDT \u2014 the gap at the venues right now is -2.3 bps, but this route needs 48.5 bps to cover its measured costs (friction 32.3 bps x 1.5 safety margin) -- a trade that cannot pay its way stays on paper."
+  },
   {
    "ts_ms": 1797139463248,
    "calgary": "Dec 12, 2026 \u00b7 10:24 PM Calgary",
@@ -628,36 +650,18 @@
    "text": "Pair leg staged \u2014 FR5-MON long MON-PERP on hyperliquid for $98.62.",
    "coin": "MON-PERP",
    "line": "Pair leg staged \u2014 FR5-MON long MON-PERP on hyperliquid for $98.62."
-  },
-  {
-   "ts_ms": 1797136508049,
-   "calgary": "Dec 12, 2026 \u00b7 9:35 PM Calgary",
-   "kind": "order_staged",
-   "source": "pilot executor (live)",
-   "text": "Pair close staged \u2014 FR5-MON MONUSDT.",
-   "coin": "MON",
-   "line": "Pair close staged \u2014 FR5-MON MONUSDT."
-  },
-  {
-   "ts_ms": 1797136506390,
-   "calgary": "Dec 12, 2026 \u00b7 9:35 PM Calgary",
-   "kind": "order_staged",
-   "source": "pilot bridge (live)",
-   "text": "Order staged on the live bridge \u2014 FR5-MON, long MON-PERP for $98.62. Staged by the executor; it sends on release.",
-   "coin": "MON-PERP",
-   "line": "Order staged on the live bridge \u2014 FR5-MON, long MON-PERP for $98.62. Staged by the executor; it sends on release."
   }
  ],
  "executor": {
-  "last_run_ms": 1797139823740,
-  "last_run_acts": 198,
+  "last_run_ms": 1797139901119,
+  "last_run_acts": 205,
   "halted": false,
   "halt_level": null,
   "carried": 42,
   "queued": 0,
   "committed_usd": 1062.18512842,
-  "fences_total": 6278,
-  "last_fence_ms": 1797139463248,
+  "fences_total": 6280,
+  "last_fence_ms": 1797139866302,
   "roster_carried": [
    {
     "book": "WGRID-F60-H24",
@@ -1475,8 +1479,8 @@
     "realised_usd": -0.06,
     "closes": 2,
     "state": "fenced",
-    "fence_reason": "depth_thin_l2_12",
-    "last_ms": 1797138937942,
+    "fence_reason": "choke_admission",
+    "last_ms": 1797139866301,
     "open": null
    },
    {
@@ -1497,8 +1501,8 @@
     "realised_usd": -0.02,
     "closes": 1,
     "state": "fenced",
-    "fence_reason": "depth_thin_l2_12",
-    "last_ms": 1797138937943,
+    "fence_reason": "choke_admission",
+    "last_ms": 1797139866302,
     "open": null
    },
    {
@@ -1837,7 +1841,7 @@
  },
  "day_flow": {
   "day_calgary": "2026-12-12",
-  "rich": 20,
+  "rich": 22,
   "cheap": 271,
   "basis": "executor ledger (bridge_events.jsonl), distinct pairs, Calgary day",
   "history": [
@@ -2137,8 +2141,13 @@
     "cheap": 271
    },
    {
-    "ms": 1797139861249,
-    "rich": 20,
+    "ms": 1797139866302,
+    "rich": 22,
+    "cheap": 271
+   },
+   {
+    "ms": 1797139906386,
+    "rich": 22,
     "cheap": 271
    }
   ]
@@ -2520,22 +2529,22 @@
    },
    {
     "ms": 1797139800000,
-    "acts": 4,
-    "fences": 0,
-    "events": 0
+    "acts": 11,
+    "fences": 2,
+    "events": 2
    }
   ]
  },
  "funnel": {
-  "judged": 291,
-  "rich": 20,
+  "judged": 293,
+  "rich": 22,
   "attempted": 3,
   "legs_filled": 3,
   "opened": 3,
   "closed": 0
  },
  "fences_today": {
-  "total": 288,
+  "total": 290,
   "by_reason": [
    {
     "reason": "cheap_side_no_short_spot",
@@ -2567,11 +2576,11 @@
    },
    {
     "reason": "choke_admission",
-    "count": 6,
+    "count": 8,
     "top_coins": [
      {
       "coin": "FIL",
-      "count": 5
+      "count": 7
      },
      {
       "coin": "STX",
