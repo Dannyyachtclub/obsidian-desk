@@ -2,18 +2,18 @@
  "artefact": "gate_calendar",
  "item": "L1-28",
  "schema": 1,
- "generated_ms": 1797197746778,
- "generated_at": "2026-12-13T21:35:46Z",
- "horizon_end_ms": 1801085746778,
+ "generated_ms": 1797201346844,
+ "generated_at": "2026-12-13T22:35:46Z",
+ "horizon_end_ms": 1801089346844,
  "seed_artefact": "repo/snapshots/event_calendar.json (H-345)",
  "reader_api": "event_gate.py \u2014 GateCalendar (stdlib only)",
  "counts_by_kind": {
-  "DESK_CLOCK": 49,
+  "DESK_CLOCK": 41,
   "FUNDING_RESET": 189,
   "OPTIONS_EXPIRY": 6,
   "MACRO_PRINT": 2
  },
- "n_entries": 246,
+ "n_entries": 238,
  "funding_next_by_symbol": {
   "BTCUSDT": 1797206400000,
   "ETHUSDT": 1797206400000,
@@ -121,109 +121,13 @@
  },
  "notes": [
   "macro prints: 2 forward",
-  "seed carry-forward: 55 entries; etf_deadlines: 0 (note: No dated ETF decision deadline is carried on any desk artefact (checked 2026-12-04: etf_flows.py, unlocks, verdict_calen)",
+  "seed carry-forward: 47 entries; etf_deadlines: 0 (note: No dated ETF decision deadline is carried on any desk artefact (checked 2026-12-04: etf_flows.py, unlocks, verdict_calen)",
   "token unlocks: 0 in calendar; source_status: No free unlock calendar is reachable from this server: DefiLlama's emissions API now charges for it (it answers 'paid plan only'), and the other calendars sit b",
   "listings/delistings: 0 (board typed + radar hits; radar hits today: 0)",
   "funding resets: 189 forward entries (7d); per-symbol next Bybit reset read for 103 symbols"
  ],
  "gate_semantics": "ADVISORY ONLY in L1-28: gate windows are suggested pre/post minutes per kind. No book consumes this calendar until its own family registration wires consumption (e.g. L1-42).",
  "entries": [
-  {
-   "ts_ms": 1797114094000,
-   "utc": "2026-12-12T22:21:34Z",
-   "kind": "DESK_CLOCK",
-   "name": "Deployment promise due: BOTTLENECK PASS A: WGRID-F60-H36/H48/H24 deployed (H-485/H-486/H-484) into PFD-A",
-   "symbols": [],
-   "source": "seed event_calendar.json (H-345) <- deployments.jsonl (H-196: deploy ms + expect_by_days)",
-   "gate": {
-    "pre_min": 0,
-    "post_min": 0
-   }
-  },
-  {
-   "ts_ms": 1797114094000,
-   "utc": "2026-12-12T22:21:34Z",
-   "kind": "DESK_CLOCK",
-   "name": "Deployment promise due: BOTTLENECK PASS A: WIDE-RACE-A + WIDE-RACE-B deployed (H-463) into PFD-CRYPTO/PF",
-   "symbols": [],
-   "source": "seed event_calendar.json (H-345) <- deployments.jsonl (H-196: deploy ms + expect_by_days)",
-   "gate": {
-    "pre_min": 0,
-    "post_min": 0
-   }
-  },
-  {
-   "ts_ms": 1797114094000,
-   "utc": "2026-12-12T22:21:34Z",
-   "kind": "DESK_CLOCK",
-   "name": "Deployment promise due: BOTTLENECK PASS A: court retirements executed \u2014 PFD-CRYPTO, PFD6-ALL, PFD-ALL, P",
-   "symbols": [],
-   "source": "seed event_calendar.json (H-345) <- deployments.jsonl (H-196: deploy ms + expect_by_days)",
-   "gate": {
-    "pre_min": 0,
-    "post_min": 0
-   }
-  },
-  {
-   "ts_ms": 1797114094000,
-   "utc": "2026-12-12T22:21:34Z",
-   "kind": "DESK_CLOCK",
-   "name": "Deployment promise due: BOTTLENECK PASS B: DOUBLEPAYER deployed (H-459 outcome) as standalone daemon, ow",
-   "symbols": [],
-   "source": "seed event_calendar.json (H-345) <- deployments.jsonl (H-196: deploy ms + expect_by_days)",
-   "gate": {
-    "pre_min": 0,
-    "post_min": 0
-   }
-  },
-  {
-   "ts_ms": 1797114094000,
-   "utc": "2026-12-12T22:21:34Z",
-   "kind": "DESK_CLOCK",
-   "name": "Deployment promise due: BOTTLENECK PASS C: spot-leg widening \u2014 Bybit spotdeep +3 multiplier legs, Gate s",
-   "symbols": [],
-   "source": "seed event_calendar.json (H-345) <- deployments.jsonl (H-196: deploy ms + expect_by_days)",
-   "gate": {
-    "pre_min": 0,
-    "post_min": 0
-   }
-  },
-  {
-   "ts_ms": 1797114094000,
-   "utc": "2026-12-12T22:21:34Z",
-   "kind": "DESK_CLOCK",
-   "name": "Deployment promise due: BOTTLENECK PASS D: predbook recording universe widened top-50 -> top-100 (record",
-   "symbols": [],
-   "source": "seed event_calendar.json (H-345) <- deployments.jsonl (H-196: deploy ms + expect_by_days)",
-   "gate": {
-    "pre_min": 0,
-    "post_min": 0
-   }
-  },
-  {
-   "ts_ms": 1797114094000,
-   "utc": "2026-12-12T22:21:34Z",
-   "kind": "DESK_CLOCK",
-   "name": "Deployment promise due: BOTTLENECK PASS E: build-lane lock live (/opt/obsidian-engine/lane_lock.py); hel",
-   "symbols": [],
-   "source": "seed event_calendar.json (H-345) <- deployments.jsonl (H-196: deploy ms + expect_by_days)",
-   "gate": {
-    "pre_min": 0,
-    "post_min": 0
-   }
-  },
-  {
-   "ts_ms": 1797114094000,
-   "utc": "2026-12-12T22:21:34Z",
-   "kind": "DESK_CLOCK",
-   "name": "Deployment promise due: BOTTLENECK PASS F: grade-due backfill \u2014 326 correction entries appended to deplo",
-   "symbols": [],
-   "source": "seed event_calendar.json (H-345) <- deployments.jsonl (H-196: deploy ms + expect_by_days)",
-   "gate": {
-    "pre_min": 0,
-    "post_min": 0
-   }
-  },
   {
    "ts_ms": 1797117619000,
    "utc": "2026-12-12T23:20:19Z",
@@ -282,18 +186,6 @@
    "gate": {
     "pre_min": 0,
     "post_min": 0
-   }
-  },
-  {
-   "ts_ms": 1797199200000,
-   "utc": "2026-12-13T22:00:00Z",
-   "kind": "FUNDING_RESET",
-   "name": "Hyperliquid funding reset 2026-12-13 22:00 UTC",
-   "symbols": [],
-   "source": "Hyperliquid hourly funding convention (on the hour)",
-   "gate": {
-    "pre_min": 15,
-    "post_min": 15
    }
   },
   {
@@ -2581,6 +2473,18 @@
    "utc": "2026-12-20T21:00:00Z",
    "kind": "FUNDING_RESET",
    "name": "Hyperliquid funding reset 2026-12-20 21:00 UTC",
+   "symbols": [],
+   "source": "Hyperliquid hourly funding convention (on the hour)",
+   "gate": {
+    "pre_min": 15,
+    "post_min": 15
+   }
+  },
+  {
+   "ts_ms": 1797804000000,
+   "utc": "2026-12-20T22:00:00Z",
+   "kind": "FUNDING_RESET",
+   "name": "Hyperliquid funding reset 2026-12-20 22:00 UTC",
    "symbols": [],
    "source": "Hyperliquid hourly funding convention (on the hour)",
    "gate": {
