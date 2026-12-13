@@ -1,12 +1,12 @@
 {
  "artefact": "bridge_activity",
- "generated_ms": 1797201090479,
- "generated_at": "2026-12-13T22:31:30Z",
- "last_updated_calgary": "Dec 13, 2026 \u00b7 3:31 PM Calgary",
+ "generated_ms": 1797201167766,
+ "generated_at": "2026-12-13T22:32:47Z",
+ "last_updated_calgary": "Dec 13, 2026 \u00b7 3:32 PM Calgary",
  "cadence": "This feed updates every push cycle \u2014 about once a minute. The page refreshes itself; nothing here is faster than the last update stamp above.",
  "law": "Real and paper never share a figure. Paper activity is labelled paper; real-money entries are live venue activity through the bridge and the executor, and the bridge's one-off proof trade is labelled as a proof and never counted as a book trade. This artefact is read-only display: it places no trade and sends no order.",
  "any_connected": true,
- "total_real_usd": 1053.038732141214,
+ "total_real_usd": 1053.038796673436,
  "stage": "START WORD GIVEN \u2014 AN ACCOUNT IS CONNECTED. The pilot's authority state is read from this ledger and real_money.json; stage movement still needs its registered stage-gate conditions, printed above.",
  "balances_per_venue": [
   {
@@ -14,7 +14,7 @@
    "name": "Kraken Canada",
    "state_label": "TRADING",
    "connected": true,
-   "balance_usd": 530.464510141214
+   "balance_usd": 530.464574673436
   },
   {
    "venue": "coinbase",
@@ -53,6 +53,17 @@
   }
  ],
  "entries": [
+  {
+   "ts_ms": 1797201155802,
+   "calgary": "Dec 13, 2026 \u00b7 3:32 PM Calgary",
+   "kind": "executor_fenced",
+   "source": "pilot executor (live)",
+   "coin": "FIL",
+   "symbol": "FILUSDT",
+   "reason": "choke_admission",
+   "text": "Fenced \u2014 BXEXITB held off FILUSDT: the gap at the venues right now is -4.5 bps, but this route needs 48.5 bps to cover its measured costs (friction 32.3 bps x 1.5 safety margin) -- a trade that cannot pay its way stays on paper.",
+   "line": "BXEXITB held off FILUSDT \u2014 the gap at the venues right now is -4.5 bps, but this route needs 48.5 bps to cover its measured costs (friction 32.3 bps x 1.5 safety margin) -- a trade that cannot pay its way stays on paper."
+  },
   {
    "ts_ms": 1797200891681,
    "calgary": "Dec 13, 2026 \u00b7 3:28 PM Calgary",
@@ -628,29 +639,18 @@
    "text": "Order staged on the live bridge \u2014 FR5-AZTEC-1M, short AZTEC-PERP for $99.30. Staged by the executor; it sends on release.",
    "coin": "AZTEC-PERP",
    "line": "Order staged on the live bridge \u2014 FR5-AZTEC-1M, short AZTEC-PERP for $99.30. Staged by the executor; it sends on release."
-  },
-  {
-   "ts_ms": 1797197126841,
-   "calgary": "Dec 13, 2026 \u00b7 2:25 PM Calgary",
-   "kind": "real_close",
-   "source": "pilot executor (live)",
-   "coin": "BOME",
-   "symbol": "BOMEUSDT",
-   "text": "Real trade closed \u2014 FR5-BOME-1M closed BOMEUSDT, -$0.30 (HL -$0.30 \u00b7 Kraken $0.00).",
-   "pnl": -0.304346,
-   "line": "Real trade closed \u2014 FR5-BOME-1M closed BOMEUSDT, -$0.30 (HL -$0.30 \u00b7 Kraken $0.00)."
   }
  ],
  "executor": {
-  "last_run_ms": 1797201089515,
-  "last_run_acts": 1606,
+  "last_run_ms": 1797201163257,
+  "last_run_acts": 1647,
   "halted": false,
   "halt_level": null,
   "carried": 42,
   "queued": 0,
   "committed_usd": 1062.18512842,
-  "fences_total": 6532,
-  "last_fence_ms": 1797200211407,
+  "fences_total": 6533,
+  "last_fence_ms": 1797201155802,
   "roster_carried": [
    {
     "book": "WGRID-F60-H24",
@@ -1780,8 +1780,8 @@
     "realised_usd": -0.31163901,
     "closes": 2,
     "state": "fenced",
-    "fence_reason": "cheap_side_no_short_spot",
-    "last_ms": 1797183487647,
+    "fence_reason": "choke_admission",
+    "last_ms": 1797201155802,
     "open": null
    },
    {
@@ -2098,7 +2098,7 @@
  },
  "day_flow": {
   "day_calgary": "2026-12-13",
-  "rich": 20,
+  "rich": 21,
   "cheap": 216,
   "basis": "executor ledger (bridge_events.jsonl), distinct pairs, Calgary day",
   "history": [
@@ -2398,13 +2398,13 @@
     "cheap": 214
    },
    {
-    "ms": 1797200531440,
-    "rich": 20,
+    "ms": 1797201155802,
+    "rich": 21,
     "cheap": 216
    },
    {
-    "ms": 1797201090479,
-    "rich": 20,
+    "ms": 1797201167766,
+    "rich": 21,
     "cheap": 216
    }
   ]
@@ -2430,12 +2430,6 @@
   "bucket_ms": 120000,
   "window_min": 120,
   "points": [
-   {
-    "ms": 1797193920000,
-    "acts": 18,
-    "fences": 0,
-    "events": 0
-   },
    {
     "ms": 1797194040000,
     "acts": 22,
@@ -2786,22 +2780,28 @@
    },
    {
     "ms": 1797201000000,
-    "acts": 45,
+    "acts": 61,
     "fences": 0,
     "events": 0
+   },
+   {
+    "ms": 1797201120000,
+    "acts": 25,
+    "fences": 1,
+    "events": 1
    }
   ]
  },
  "funnel": {
-  "judged": 236,
-  "rich": 20,
+  "judged": 237,
+  "rich": 21,
   "attempted": 12,
   "legs_filled": 11,
   "opened": 11,
   "closed": 2
  },
  "fences_today": {
-  "total": 224,
+  "total": 225,
   "by_reason": [
    {
     "reason": "cheap_side_no_short_spot",
@@ -2823,7 +2823,7 @@
    },
    {
     "reason": "choke_admission",
-    "count": 8,
+    "count": 9,
     "top_coins": [
      {
       "coin": "ETC",
@@ -2831,6 +2831,10 @@
      },
      {
       "coin": "VIRTUAL",
+      "count": 1
+     },
+     {
+      "coin": "FIL",
       "count": 1
      }
     ]
