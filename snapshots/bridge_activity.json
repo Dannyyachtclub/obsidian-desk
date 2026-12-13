@@ -1,12 +1,12 @@
 {
  "artefact": "bridge_activity",
- "generated_ms": 1797189819676,
- "generated_at": "2026-12-13T19:23:39Z",
- "last_updated_calgary": "Dec 13, 2026 \u00b7 12:23 PM Calgary",
+ "generated_ms": 1797189894850,
+ "generated_at": "2026-12-13T19:24:54Z",
+ "last_updated_calgary": "Dec 13, 2026 \u00b7 12:24 PM Calgary",
  "cadence": "This feed updates every push cycle \u2014 about once a minute. The page refreshes itself; nothing here is faster than the last update stamp above.",
  "law": "Real and paper never share a figure. Paper activity is labelled paper; real-money entries are live venue activity through the bridge and the executor, and the bridge's one-off proof trade is labelled as a proof and never counted as a book trade. This artefact is read-only display: it places no trade and sends no order.",
  "any_connected": true,
- "total_real_usd": 1276.253467705163,
+ "total_real_usd": 1173.4196101211269,
  "stage": "START WORD GIVEN \u2014 AN ACCOUNT IS CONNECTED. The pilot's authority state is read from this ledger and real_money.json; stage movement still needs its registered stage-gate conditions, printed above.",
  "balances_per_venue": [
   {
@@ -14,7 +14,7 @@
    "name": "Kraken Canada",
    "state_label": "TRADING",
    "connected": true,
-   "balance_usd": 530.464635705163
+   "balance_usd": 530.464629121127
   },
   {
    "venue": "coinbase",
@@ -49,10 +49,34 @@
    "name": "Hyperliquid",
    "state_label": "TRADING",
    "connected": true,
-   "balance_usd": 745.7888320000001
+   "balance_usd": 642.954981
   }
  ],
  "entries": [
+  {
+   "ts_ms": 1797189851896,
+   "calgary": "Dec 13, 2026 \u00b7 12:24 PM Calgary",
+   "kind": "fill",
+   "source": "pilot executor (live)",
+   "coin": null,
+   "symbol": null,
+   "leg": "exit_hl",
+   "px": 0.14801,
+   "sz": null,
+   "text": "Real order filled \u2014 FR5-PONS-1M exit_hl leg:  @ 0.14801.",
+   "line": "Real order filled \u2014 FR5-PONS-1M exit_hl leg:  @ 0.14801."
+  },
+  {
+   "ts_ms": 1797189851896,
+   "calgary": "Dec 13, 2026 \u00b7 12:24 PM Calgary",
+   "kind": "real_close",
+   "source": "pilot executor (live)",
+   "coin": "PONS",
+   "symbol": "PONSUSDT",
+   "text": "Real trade closed \u2014 FR5-PONS-1M closed PONSUSDT, -$0.17 (HL -$0.17 \u00b7 Kraken $0.00).",
+   "pnl": -0.168604,
+   "line": "Real trade closed \u2014 FR5-PONS-1M closed PONSUSDT, -$0.17 (HL -$0.17 \u00b7 Kraken $0.00)."
+  },
   {
    "ts_ms": 1797189810851,
    "calgary": "Dec 13, 2026 \u00b7 12:23 PM Calgary",
@@ -592,28 +616,11 @@
    "text": "Pair leg staged \u2014 FR5-LINEA-1M short LINEA-PERP on hyperliquid for $99.76.",
    "coin": "LINEA-PERP",
    "line": "Pair leg staged \u2014 FR5-LINEA-1M short LINEA-PERP on hyperliquid for $99.76."
-  },
-  {
-   "ts_ms": 1797185231809,
-   "calgary": "Dec 13, 2026 \u00b7 11:07 AM Calgary",
-   "kind": "executor_reprice",
-   "source": "pilot executor (live)",
-   "text": "Executor repriced \u2014 FR5-LINEA-1M hl leg to 0.001704.",
-   "line": "Executor repriced \u2014 FR5-LINEA-1M hl leg to 0.001704."
-  },
-  {
-   "ts_ms": 1797185229377,
-   "calgary": "Dec 13, 2026 \u00b7 11:07 AM Calgary",
-   "kind": "order_staged",
-   "source": "pilot bridge (live)",
-   "text": "Order staged on the live bridge \u2014 FR5-LINEA-1M, short LINEA-PERP for $99.76. Staged by the executor; it sends on release.",
-   "coin": "LINEA-PERP",
-   "line": "Order staged on the live bridge \u2014 FR5-LINEA-1M, short LINEA-PERP for $99.76. Staged by the executor; it sends on release."
   }
  ],
  "executor": {
-  "last_run_ms": 1797189810851,
-  "last_run_acts": 335,
+  "last_run_ms": 1797189872209,
+  "last_run_acts": 351,
   "halted": false,
   "halt_level": null,
   "carried": 42,
@@ -793,25 +800,25 @@
   ]
  },
  "real_stats": {
-  "closed_book_trades": 8,
+  "closed_book_trades": 9,
   "wins": 0,
-  "losses": 8,
+  "losses": 9,
   "flat": 0,
-  "realised_pnl_usd": -1.449378,
+  "realised_pnl_usd": -1.617982,
   "gross_profit_usd": 0.0,
-  "gross_loss_usd": 1.449378,
+  "gross_loss_usd": 1.617982,
   "era": 1,
   "era_started_ms": 1797139810002,
   "era_started_calgary": "Dec 12, 2026 \u00b7 10:30 PM Calgary",
   "capital_base_usd": 1056.30403642,
   "win_rate_pct": 0.0,
-  "roi_pct": -0.137
+  "roi_pct": -0.153
  },
  "period_pnl": {
-  "today": -1.45,
-  "week": -1.45,
-  "month": -1.45,
-  "all": -1.45,
+  "today": -1.62,
+  "week": -1.62,
+  "month": -1.62,
+  "all": -1.62,
   "basis": "Era-scoped realised trading profit from the executor's own closes. Deposits and withdrawals are capital flows, not earnings, and never enter these windows."
  },
  "era": {
@@ -1464,6 +1471,15 @@
    "book": "FR5-AZTEC-1M",
    "symbol": "AZTECUSDT",
    "coin": "AZTEC"
+  },
+  {
+   "ms": 1797189851896,
+   "kind": "close",
+   "pair_key": "FR5-PONS-1M|PONSUSDT|1797189360000",
+   "book": "FR5-PONS-1M",
+   "symbol": "PONSUSDT",
+   "coin": "PONS",
+   "pnl": -0.168604
   }
  ],
  "squad": {
@@ -1932,7 +1948,7 @@
    }
   ],
   "working_capital_usd": 832.17767442,
-  "cum_realised_usd": -9.277284009999999
+  "cum_realised_usd": -9.44588801
  },
  "day_flow": {
   "day_calgary": "2026-12-13",
@@ -2266,7 +2282,7 @@
     "cheap": 176
    },
    {
-    "ms": 1797189819676,
+    "ms": 1797189894850,
     "rich": 17,
     "cheap": 176
    }
@@ -2277,9 +2293,9 @@
   "pair_key": "FR5-PONS-1M|PONSUSDT|1797189360000",
   "coin": "PONS",
   "symbol": "PONSUSDT",
-  "close_ms": 1797189563246,
-  "pnl": -0.02272,
-  "hl_pnl": -0.02272,
+  "close_ms": 1797189851896,
+  "pnl": -0.168604,
+  "hl_pnl": -0.168604,
   "kr_pnl": 0.0,
   "open_ms": 1797189656054,
   "hl_entry_px": 0.14781,
@@ -2287,18 +2303,12 @@
   "kr_entry_px": null,
   "kr_vol": null,
   "kr_exit_px": null,
-  "hl_exit_px": null
+  "hl_exit_px": 0.14801
  },
  "pulse_series": {
   "bucket_ms": 120000,
   "window_min": 120,
   "points": [
-   {
-    "ms": 1797182640000,
-    "acts": 14,
-    "fences": 0,
-    "events": 2
-   },
    {
     "ms": 1797182760000,
     "acts": 15,
@@ -2649,9 +2659,15 @@
    },
    {
     "ms": 1797189720000,
-    "acts": 26,
+    "acts": 31,
     "fences": 0,
     "events": 3
+   },
+   {
+    "ms": 1797189840000,
+    "acts": 11,
+    "fences": 0,
+    "events": 2
    }
   ]
  },
@@ -2723,11 +2739,11 @@
   ]
  },
  "scoreboard": {
-  "closes": 8,
+  "closes": 9,
   "wins": 0,
-  "losses": 8,
+  "losses": 9,
   "flat": 0,
-  "realised_usd": -1.45,
+  "realised_usd": -1.62,
   "fees_usd": null,
   "pace_rung_usd": 8.0,
   "pace_basis": "measured closes only",
