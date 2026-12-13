@@ -2,18 +2,18 @@
  "artefact": "gate_calendar",
  "item": "L1-28",
  "schema": 1,
- "generated_ms": 1797186946420,
- "generated_at": "2026-12-13T18:35:46Z",
- "horizon_end_ms": 1801074946420,
+ "generated_ms": 1797190546729,
+ "generated_at": "2026-12-13T19:35:46Z",
+ "horizon_end_ms": 1801078546729,
  "seed_artefact": "repo/snapshots/event_calendar.json (H-345)",
  "reader_api": "event_gate.py \u2014 GateCalendar (stdlib only)",
  "counts_by_kind": {
   "DESK_CLOCK": 49,
   "FUNDING_RESET": 189,
   "OPTIONS_EXPIRY": 6,
-  "MACRO_PRINT": 1
+  "MACRO_PRINT": 2
  },
- "n_entries": 245,
+ "n_entries": 246,
  "funding_next_by_symbol": {
   "BTCUSDT": 1797206400000,
   "ETHUSDT": 1797206400000,
@@ -120,7 +120,7 @@
   "COSTUSDT": 1797206400000
  },
  "notes": [
-  "macro prints: 1 forward",
+  "macro prints: 2 forward",
   "seed carry-forward: 55 entries; etf_deadlines: 0 (note: No dated ETF decision deadline is carried on any desk artefact (checked 2026-12-04: etf_flows.py, unlocks, verdict_calen)",
   "token unlocks: 0 in calendar; source_status: No free unlock calendar is reachable from this server: DefiLlama's emissions API now charges for it (it answers 'paid plan only'), and the other calendars sit b",
   "listings/delistings: 0 (board typed + radar hits; radar hits today: 0)",
@@ -282,18 +282,6 @@
    "gate": {
     "pre_min": 0,
     "post_min": 0
-   }
-  },
-  {
-   "ts_ms": 1797188400000,
-   "utc": "2026-12-13T19:00:00Z",
-   "kind": "FUNDING_RESET",
-   "name": "Hyperliquid funding reset 2026-12-13 19:00 UTC",
-   "symbols": [],
-   "source": "Hyperliquid hourly funding convention (on the hour)",
-   "gate": {
-    "pre_min": 15,
-    "post_min": 15
    }
   },
   {
@@ -2589,6 +2577,18 @@
    }
   },
   {
+   "ts_ms": 1797793200000,
+   "utc": "2026-12-20T19:00:00Z",
+   "kind": "FUNDING_RESET",
+   "name": "Hyperliquid funding reset 2026-12-20 19:00 UTC",
+   "symbols": [],
+   "source": "Hyperliquid hourly funding convention (on the hour)",
+   "gate": {
+    "pre_min": 15,
+    "post_min": 15
+   }
+  },
+  {
    "ts_ms": 1797843600000,
    "utc": "2026-12-21T09:00:00Z",
    "kind": "DESK_CLOCK",
@@ -3068,6 +3068,19 @@
     "pre_min": 60,
     "post_min": 60
    }
+  },
+  {
+   "ts_ms": 1801076400000,
+   "utc": "2027-01-27T19:00:00Z",
+   "kind": "MACRO_PRINT",
+   "name": "FOMC statement 2027-01-27",
+   "symbols": [],
+   "source": "macro_calendar.json (H-44) <- https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+   "gate": {
+    "pre_min": 15,
+    "post_min": 30
+   },
+   "macro_kind": "FOMC"
   }
  ]
 }
