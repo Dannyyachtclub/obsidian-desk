@@ -1,8 +1,8 @@
 {
  "artefact": "bridge_activity",
- "generated_ms": 1797121119370,
- "generated_at": "2026-12-13T00:18:39Z",
- "last_updated_calgary": "Dec 12, 2026 \u00b7 5:18 PM Calgary",
+ "generated_ms": 1797121149572,
+ "generated_at": "2026-12-13T00:19:09Z",
+ "last_updated_calgary": "Dec 12, 2026 \u00b7 5:19 PM Calgary",
  "cadence": "This feed updates every push cycle \u2014 about once a minute. The page refreshes itself; nothing here is faster than the last update stamp above.",
  "law": "Real and paper never share a figure. Paper activity is labelled paper; real-money entries are live venue activity through the bridge and the executor, and the bridge's one-off proof trade is labelled as a proof and never counted as a book trade. This artefact is read-only display: it places no trade and sends no order.",
  "any_connected": true,
@@ -53,6 +53,17 @@
   }
  ],
  "entries": [
+  {
+   "ts_ms": 1797121141820,
+   "calgary": "Dec 12, 2026 \u00b7 5:19 PM Calgary",
+   "kind": "executor_fenced",
+   "source": "pilot executor (live)",
+   "coin": "FIL",
+   "symbol": "FILUSDT",
+   "reason": "choke_admission",
+   "text": "Fenced \u2014 BASISX-TOX held off FILUSDT: the gap at the venues right now is -4.8 bps, but this route needs 48.5 bps to cover its measured costs (friction 32.3 bps x 1.5 safety margin) -- a trade that cannot pay its way stays on paper.",
+   "line": "BASISX-TOX held off FILUSDT \u2014 the gap at the venues right now is -4.8 bps, but this route needs 48.5 bps to cover its measured costs (friction 32.3 bps x 1.5 safety margin) -- a trade that cannot pay its way stays on paper."
+  },
   {
    "ts_ms": 1797121054932,
    "calgary": "Dec 12, 2026 \u00b7 5:17 PM Calgary",
@@ -684,29 +695,18 @@
    "reason": "cheap_side_no_short_spot",
    "text": "Fenced \u2014 WGRID-F50-H36 held off GALAUSDT: the cheap side needs a short spot leg \u2014 Kraken Canada has no margin, so this half sits out.",
    "line": "WGRID-F50-H36 held off GALAUSDT \u2014 the cheap side needs a short spot leg \u2014 Kraken Canada has no margin, so this half sits out."
-  },
-  {
-   "ts_ms": 1797106185286,
-   "calgary": "Dec 12, 2026 \u00b7 1:09 PM Calgary",
-   "kind": "executor_fenced",
-   "source": "pilot executor (live)",
-   "coin": "GALA",
-   "symbol": "GALAUSDT",
-   "reason": "cheap_side_no_short_spot",
-   "text": "Fenced \u2014 WGRID-F50-H12 held off GALAUSDT: the cheap side needs a short spot leg \u2014 Kraken Canada has no margin, so this half sits out.",
-   "line": "WGRID-F50-H12 held off GALAUSDT \u2014 the cheap side needs a short spot leg \u2014 Kraken Canada has no margin, so this half sits out."
   }
  ],
  "executor": {
-  "last_run_ms": 1797121116219,
-  "last_run_acts": 613,
+  "last_run_ms": 1797121143852,
+  "last_run_acts": 618,
   "halted": false,
   "halt_level": null,
   "carried": 42,
   "queued": 0,
   "committed_usd": 1062.18512842,
-  "fences_total": 6162,
-  "last_fence_ms": 1797121054932,
+  "fences_total": 6163,
+  "last_fence_ms": 1797121141820,
   "roster_carried": [
    {
     "book": "WGRID-F60-H24",
@@ -1793,8 +1793,8 @@
     "realised_usd": 0.0,
     "closes": 0,
     "state": "fenced",
-    "fence_reason": "cheap_side_no_short_spot",
-    "last_ms": 1797121054932,
+    "fence_reason": "choke_admission",
+    "last_ms": 1797121141820,
     "open": null
    },
    {
@@ -1847,7 +1847,7 @@
  },
  "day_flow": {
   "day_calgary": "2026-12-12",
-  "rich": 4,
+  "rich": 5,
   "cheap": 170,
   "basis": "executor ledger (bridge_events.jsonl), distinct pairs, Calgary day",
   "history": [
@@ -2142,13 +2142,13 @@
     "cheap": 168
    },
    {
-    "ms": 1797121054932,
-    "rich": 4,
+    "ms": 1797121141820,
+    "rich": 5,
     "cheap": 170
    },
    {
-    "ms": 1797121119370,
-    "rich": 4,
+    "ms": 1797121149572,
+    "rich": 5,
     "cheap": 170
    }
   ]
@@ -2530,22 +2530,22 @@
    },
    {
     "ms": 1797121080000,
-    "acts": 5,
-    "fences": 0,
-    "events": 0
+    "acts": 10,
+    "fences": 1,
+    "events": 1
    }
   ]
  },
  "funnel": {
-  "judged": 174,
-  "rich": 4,
+  "judged": 175,
+  "rich": 5,
   "attempted": 2,
   "legs_filled": 2,
   "opened": 2,
   "closed": 1
  },
  "fences_today": {
-  "total": 172,
+  "total": 173,
   "by_reason": [
    {
     "reason": "cheap_side_no_short_spot",
@@ -2567,14 +2567,14 @@
    },
    {
     "reason": "choke_admission",
-    "count": 2,
+    "count": 3,
     "top_coins": [
      {
-      "coin": "STX",
-      "count": 1
+      "coin": "FIL",
+      "count": 2
      },
      {
-      "coin": "FIL",
+      "coin": "STX",
       "count": 1
      }
     ]
