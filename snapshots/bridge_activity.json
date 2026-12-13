@@ -1,12 +1,12 @@
 {
  "artefact": "bridge_activity",
- "generated_ms": 1797180253085,
- "generated_at": "2026-12-13T16:44:13Z",
- "last_updated_calgary": "Dec 13, 2026 \u00b7 9:44 AM Calgary",
+ "generated_ms": 1797180313240,
+ "generated_at": "2026-12-13T16:45:13Z",
+ "last_updated_calgary": "Dec 13, 2026 \u00b7 9:45 AM Calgary",
  "cadence": "This feed updates every push cycle \u2014 about once a minute. The page refreshes itself; nothing here is faster than the last update stamp above.",
  "law": "Real and paper never share a figure. Paper activity is labelled paper; real-money entries are live venue activity through the bridge and the executor, and the bridge's one-off proof trade is labelled as a proof and never counted as a book trade. This artefact is read-only display: it places no trade and sends no order.",
  "any_connected": true,
- "total_real_usd": 1157.4097794200002,
+ "total_real_usd": 1156.416005375526,
  "stage": "START WORD GIVEN \u2014 AN ACCOUNT IS CONNECTED. The pilot's authority state is read from this ledger and real_money.json; stage movement still needs its registered stage-gate conditions, printed above.",
  "balances_per_venue": [
   {
@@ -14,7 +14,7 @@
    "name": "Kraken Canada",
    "state_label": "TRADING",
    "connected": true,
-   "balance_usd": 530.41971642
+   "balance_usd": 530.464383375526
   },
   {
    "venue": "coinbase",
@@ -49,10 +49,35 @@
    "name": "Hyperliquid",
    "state_label": "TRADING",
    "connected": true,
-   "balance_usd": 626.9900630000001
+   "balance_usd": 625.951622
   }
  ],
  "entries": [
+  {
+   "ts_ms": 1797180288805,
+   "calgary": "Dec 13, 2026 \u00b7 9:44 AM Calgary",
+   "kind": "pair_open",
+   "source": "pilot executor (live)",
+   "coin": "BOME",
+   "symbol": "BOMEUSDT",
+   "hl_leg_usd": 100.68793,
+   "kr_leg_usd": 0.0,
+   "text": "Real pair opened \u2014 FR5-BOME-1M BOMEUSDT: HL leg $100.69 \u00b7 Kraken leg $0.00.",
+   "line": "Real pair opened \u2014 FR5-BOME-1M BOMEUSDT: HL leg $100.69 \u00b7 Kraken leg $0.00."
+  },
+  {
+   "ts_ms": 1797180288804,
+   "calgary": "Dec 13, 2026 \u00b7 9:44 AM Calgary",
+   "kind": "fill",
+   "source": "pilot executor (live)",
+   "coin": null,
+   "symbol": null,
+   "leg": "hl",
+   "px": 0.000405,
+   "sz": 249228.0,
+   "text": "Real order filled \u2014 FR5-BOME-1M hl leg: 249228.0 @ 0.000405.",
+   "line": "Real order filled \u2014 FR5-BOME-1M hl leg: 249228.0 @ 0.000405."
+  },
   {
    "ts_ms": 1797180187085,
    "calgary": "Dec 13, 2026 \u00b7 9:43 AM Calgary",
@@ -609,27 +634,11 @@
    "source": "pilot executor (live)",
    "text": "Executor paused \u2014 the engine's safe-mode check couldn't be confirmed for a moment.",
    "line": "Executor paused \u2014 the engine's safe-mode check couldn't be confirmed for a moment."
-  },
-  {
-   "ts_ms": 1797177186759,
-   "calgary": "Dec 13, 2026 \u00b7 8:53 AM Calgary",
-   "kind": "order_sent",
-   "source": "pilot bridge (live)",
-   "text": "Order sent \u2014 LINEA on hyperliquid.",
-   "line": "Order sent \u2014 LINEA on hyperliquid."
-  },
-  {
-   "ts_ms": 1797177186759,
-   "calgary": "Dec 13, 2026 \u00b7 8:53 AM Calgary",
-   "kind": "order_sent",
-   "source": "pilot bridge (live)",
-   "text": "Order sent \u2014 LINEA on hyperliquid.",
-   "line": "Order sent \u2014 LINEA on hyperliquid."
   }
  ],
  "executor": {
-  "last_run_ms": 1797180252906,
-  "last_run_acts": 434,
+  "last_run_ms": 1797180309027,
+  "last_run_acts": 444,
   "halted": false,
   "halt_level": null,
   "carried": 42,
@@ -1395,6 +1404,14 @@
    "symbol": "LINEAUSDT",
    "coin": "LINEA",
    "pnl": -0.14688
+  },
+  {
+   "ms": 1797180288805,
+   "kind": "open",
+   "pair_key": "FR5-BOME-1M|BOMEUSDT|1797179880000",
+   "book": "FR5-BOME-1M",
+   "symbol": "BOMEUSDT",
+   "coin": "BOME"
   }
  ],
  "squad": {
@@ -2137,7 +2154,7 @@
     "cheap": 143
    },
    {
-    "ms": 1797180253085,
+    "ms": 1797180313240,
     "rich": 12,
     "cheap": 143
    }
@@ -2520,9 +2537,9 @@
    },
    {
     "ms": 1797180240000,
-    "acts": 8,
+    "acts": 18,
     "fences": 0,
-    "events": 0
+    "events": 2
    }
   ]
  },
@@ -2530,8 +2547,8 @@
   "judged": 155,
   "rich": 12,
   "attempted": 4,
-  "legs_filled": 3,
-  "opened": 3,
+  "legs_filled": 4,
+  "opened": 4,
   "closed": 3
  },
  "fences_today": {
@@ -2580,12 +2597,12 @@
   "reserve_intact": true
  },
  "speed": {
-  "book": "FR5-LINEA-1M",
+  "book": "FR5-BOME-1M",
   "coin": null,
-  "symbol": "LINEAUSDT",
-  "signal_ms": 1797177000000,
-  "open_ms": 1797177404602,
-  "seconds": 404.6,
+  "symbol": "BOMEUSDT",
+  "signal_ms": 1797179880000,
+  "open_ms": 1797180288805,
+  "seconds": 408.8,
   "ladder_s": [
    397,
    200,
