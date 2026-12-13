@@ -1,12 +1,12 @@
 {
  "artefact": "bridge_activity",
- "generated_ms": 1797137626500,
- "generated_at": "2026-12-13T04:53:46Z",
- "last_updated_calgary": "Dec 12, 2026 \u00b7 9:53 PM Calgary",
+ "generated_ms": 1797137671627,
+ "generated_at": "2026-12-13T04:54:31Z",
+ "last_updated_calgary": "Dec 12, 2026 \u00b7 9:54 PM Calgary",
  "cadence": "This feed updates every push cycle \u2014 about once a minute. The page refreshes itself; nothing here is faster than the last update stamp above.",
  "law": "Real and paper never share a figure. Paper activity is labelled paper; real-money entries are live venue activity through the bridge and the executor, and the bridge's one-off proof trade is labelled as a proof and never counted as a book trade. This artefact is read-only display: it places no trade and sends no order.",
  "any_connected": true,
- "total_real_usd": 1056.349057606905,
+ "total_real_usd": 1056.349045211498,
  "stage": "START WORD GIVEN \u2014 AN ACCOUNT IS CONNECTED. The pilot's authority state is read from this ledger and real_money.json; stage movement still needs its registered stage-gate conditions, printed above.",
  "balances_per_venue": [
   {
@@ -14,7 +14,7 @@
    "name": "Kraken Canada",
    "state_label": "TRADING",
    "connected": true,
-   "balance_usd": 530.464737606905
+   "balance_usd": 530.464725211498
   },
   {
    "venue": "coinbase",
@@ -53,6 +53,22 @@
   }
  ],
  "entries": [
+  {
+   "ts_ms": 1797137670889,
+   "calgary": "Dec 12, 2026 \u00b7 9:54 PM Calgary",
+   "kind": "executor_halt",
+   "source": "pilot executor (live)",
+   "text": "Executor paused \u2014 bridge gates not all true: {'transport present': False}.",
+   "line": "Executor paused \u2014 bridge gates not all true: {'transport present': False}."
+  },
+  {
+   "ts_ms": 1797137670381,
+   "calgary": "Dec 12, 2026 \u00b7 9:54 PM Calgary",
+   "kind": "executor_halt",
+   "source": "pilot executor (live)",
+   "text": "Executor paused \u2014 cross check unreadable for 306s: venue reads keep failing (cross check read failed: AttributeError(\"'NoneType' object has no attribute 'hl'\"))   halting until venue truth is readable; this is a read outage, not a books disagreement.",
+   "line": "Executor paused \u2014 cross check unreadable for 306s: venue reads keep failing (cross check read failed: AttributeError(\"'NoneType' object has no attribute 'hl'\"))   halting until venue truth is readable; this is a read outage, not a books disagreement."
+  },
   {
    "ts_ms": 1797137604966,
    "calgary": "Dec 12, 2026 \u00b7 9:53 PM Calgary",
@@ -631,33 +647,11 @@
    "reason": "cheap_side_no_short_spot",
    "text": "Fenced \u2014 WGRID-F50-H12 held off GALAUSDT: the cheap side needs a short spot leg \u2014 Kraken Canada has no margin, so this half sits out.",
    "line": "WGRID-F50-H12 held off GALAUSDT \u2014 the cheap side needs a short spot leg \u2014 Kraken Canada has no margin, so this half sits out."
-  },
-  {
-   "ts_ms": 1797131893052,
-   "calgary": "Dec 12, 2026 \u00b7 8:18 PM Calgary",
-   "kind": "executor_fenced",
-   "source": "pilot executor (live)",
-   "coin": "GALA",
-   "symbol": "GALAUSDT",
-   "reason": "cheap_side_no_short_spot",
-   "text": "Fenced \u2014 WIDEFENCE50 held off GALAUSDT: the cheap side needs a short spot leg \u2014 Kraken Canada has no margin, so this half sits out.",
-   "line": "WIDEFENCE50 held off GALAUSDT \u2014 the cheap side needs a short spot leg \u2014 Kraken Canada has no margin, so this half sits out."
-  },
-  {
-   "ts_ms": 1797131893052,
-   "calgary": "Dec 12, 2026 \u00b7 8:18 PM Calgary",
-   "kind": "executor_fenced",
-   "source": "pilot executor (live)",
-   "coin": "GALA",
-   "symbol": "GALAUSDT",
-   "reason": "cheap_side_no_short_spot",
-   "text": "Fenced \u2014 WGRID-F45-H36 held off GALAUSDT: the cheap side needs a short spot leg \u2014 Kraken Canada has no margin, so this half sits out.",
-   "line": "WGRID-F45-H36 held off GALAUSDT \u2014 the cheap side needs a short spot leg \u2014 Kraken Canada has no margin, so this half sits out."
   }
  ],
  "executor": {
-  "last_run_ms": 1797137625602,
-  "last_run_acts": 36,
+  "last_run_ms": 1797137670382,
+  "last_run_acts": 52,
   "halted": true,
   "halt_level": "soft",
   "carried": 42,
@@ -2157,7 +2151,7 @@
     "cheap": 251
    },
    {
-    "ms": 1797137626500,
+    "ms": 1797137671627,
     "rich": 10,
     "cheap": 251
    }
@@ -2184,12 +2178,6 @@
   "bucket_ms": 120000,
   "window_min": 120,
   "points": [
-   {
-    "ms": 1797130440000,
-    "acts": 12,
-    "fences": 0,
-    "events": 0
-   },
    {
     "ms": 1797130560000,
     "acts": 11,
@@ -2541,6 +2529,12 @@
    {
     "ms": 1797137520000,
     "acts": 0,
+    "fences": 0,
+    "events": 2
+   },
+   {
+    "ms": 1797137640000,
+    "acts": 16,
     "fences": 0,
     "events": 2
    }
