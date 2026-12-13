@@ -1,8 +1,31 @@
 {
  "artefact": "recon_isolation",
- "cases_this_cycle": [],
- "cases_total": 191,
- "generated_ms": 1797129001062,
+ "cases_this_cycle": [
+  {
+   "case_key": "sweep|1797055802948|PRL-ALL",
+   "cased_ms": 1797129901223,
+   "check": "sweep.ledger-vs-history",
+   "detail": "history delta 18.293 vs ledger sum 19.5811 (residual -1.2881)",
+   "evidence": "trailing-24h ledger-vs-history walk with normalised book names (H-885)",
+   "hypothesis": "H-885",
+   "trades": [],
+   "verdict": "UNISOLABLE",
+   "wallet": "PRL-ALL"
+  },
+  {
+   "case_key": "sweep|1797055802948|PRL-SPORTS",
+   "cased_ms": 1797129901224,
+   "check": "sweep.ledger-vs-history",
+   "detail": "history delta 18.293 vs ledger sum 19.5811 (residual -1.2881)",
+   "evidence": "trailing-24h ledger-vs-history walk with normalised book names (H-885)",
+   "hypothesis": "H-885",
+   "trades": [],
+   "verdict": "UNISOLABLE",
+   "wallet": "PRL-SPORTS"
+  }
+ ],
+ "cases_total": 193,
+ "generated_ms": 1797129901225,
  "hypothesis": "H-885",
  "known_cases": [
   {
@@ -16,27 +39,44 @@
  "rule": "every reconciliation difference is isolated to the exact trade (or named timing / missing record) the same night it appears; a clean night publishes CLEAN with zero isolations",
  "sweep": {
   "books_walked": 467,
-  "flagged": [],
+  "flagged": [
+   {
+    "book": "PRL-ALL",
+    "history_delta": 18.293,
+    "ledger_sum": 19.5811,
+    "residual": -1.2881,
+    "trades": [],
+    "verdict": "UNISOLABLE"
+   },
+   {
+    "book": "PRL-SPORTS",
+    "history_delta": 18.293,
+    "ledger_sum": 19.5811,
+    "residual": -1.2881,
+    "trades": [],
+    "verdict": "UNISOLABLE"
+   }
+  ],
   "largest_residuals": [
    {
-    "book": "SEAT",
-    "residual": -0.1115
+    "book": "PRL-SPORTS",
+    "residual": -1.2881
    },
    {
-    "book": "WIDEFENCE50",
-    "residual": -0.1073
+    "book": "PRL-ALL",
+    "residual": -1.2881
    },
    {
-    "book": "WGRID-F50-H12",
-    "residual": -0.1073
+    "book": "FS11-SIZESHADOW",
+    "residual": 0.3269
    },
    {
-    "book": "WGRID-F50-H36",
-    "residual": -0.1072
+    "book": "BASISX-TOX",
+    "residual": 0.1539
    },
    {
-    "book": "WGRID-F55-H24",
-    "residual": -0.0919
+    "book": "BASISXSMALL-TOX",
+    "residual": 0.1066
    }
   ],
   "mtm_excluded": [
@@ -48,8 +88,8 @@
   ],
   "status": "ok",
   "window": [
-   1797042600388,
-   1797129000388
+   1797043500288,
+   1797129900288
   ]
  },
  "verdict": "CLEAN"
