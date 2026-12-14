@@ -1,8 +1,8 @@
 {
  "version": 1,
- "generated_ms": 1797223152838,
- "closes_counted": 74,
- "completed_closes_counted": 50,
+ "generated_ms": 1797225019602,
+ "closes_counted": 75,
+ "completed_closes_counted": 51,
  "entry_aborts": {
   "n_closes": 24,
   "n_executions": 4,
@@ -36,7 +36,7 @@
   ],
   "note": "deadline-gate one-legged entry aborts (live.unwound) -- excluded from the rolling capture/hold medians; their round-trip cost is carried here as its own class"
  },
- "execution_records": 40,
+ "execution_records": 41,
  "slippage_ledger": {
   "schema": "l1-9/v1",
   "coins": {
@@ -146,16 +146,16 @@
     "watch": false
    },
    "BOME": {
-    "n_executions": 8,
+    "n_executions": 9,
     "n_with_pair_slippage": 0,
     "total_slippage_usd": 0.0,
     "twin_edge_usd": 2.250931,
-    "quoted_absent_legs": 16,
-    "legs_seen": 32,
+    "quoted_absent_legs": 18,
+    "legs_seen": 36,
     "median_entry_gap_bps": null,
     "median_exit_gap_bps": null,
     "leg_median_adverse_bps": {
-     "hl_entry": 11.96,
+     "hl_entry": -0.0,
      "exit_hl": -24.1
     },
     "slippage_share_of_edge": 0.0,
@@ -194,10 +194,10 @@
  "leg_latency_s": {
   "hl_perp": {
    "prior_median_s": 56,
-   "n": 38,
-   "measured_median_s": 12.66,
+   "n": 39,
+   "measured_median_s": 10.469,
    "n0": 5,
-   "blended_median_s": 12.66,
+   "blended_median_s": 10.469,
    "measured_weight": 1.0,
    "measured_dominant": true,
    "takeover": true
@@ -243,8 +243,8 @@
    "takeover": false
   },
   "hl_native": {
-   "n": 33,
-   "measured_median_bps": 5.73,
+   "n": 34,
+   "measured_median_bps": 5.74,
    "n0": 5,
    "measured_weight": 1.0,
    "measured_dominant": true,
@@ -367,8 +367,8 @@
    "capture_negative_flag": true
   },
   "FR5-BOME-1M": {
-   "n_closes": 8,
-   "live_net_sum": -0.675627,
+   "n_closes": 9,
+   "live_net_sum": -0.972819,
    "median_capture": -0.2003598253548832,
    "capture_negative_flag": true
   },
@@ -399,9 +399,9 @@
   {
    "book": "FR5-BOME-1M",
    "flag": "measured_capture_negative",
-   "n_closes": 8,
+   "n_closes": 9,
    "median_capture": -0.2003598253548832,
-   "live_net_sum": -0.675627,
+   "live_net_sum": -0.972819,
    "note": "flag only \u2014 roster changes follow the proof rules; no auto-disarm"
   },
   {
@@ -418,215 +418,6 @@
  ],
  "blend_rule": "blended = (N0*prior + n*measured)/(N0+n); N0=5 measured-anchored legs + fee drag, N0=10 pure priors; measured_dominant at weight >= 0.8; L1-95 TAKEOVER: at n >= 4*N0 the measured value takes over fully (weight 1.0, assumption weight 0)",
  "latest_records": [
-  {
-   "version": 1,
-   "kind": "pair",
-   "recorded_ms": 1797215418910,
-   "pair_key": "FR5-AZTEC-1M|AZTECUSDT|1797215220000",
-   "book": "FR5-AZTEC-1M",
-   "symbol": "AZTECUSDT",
-   "coin": "AZTEC",
-   "route": "hl_native",
-   "group_id": null,
-   "signal_ms": 1797215220000,
-   "exit_refusals": [],
-   "exit_refusal_recovered": false,
-   "sub_min_hold": null,
-   "sub_min_recovered": false,
-   "twin": null,
-   "live": {
-    "realised_usd": -0.381457,
-    "hl_pnl": -0.381457,
-    "kr_pnl": 0.0,
-    "capital_hl_leg_usd": 98.890245,
-    "kr_leg_usd": 0.0,
-    "unwound": false,
-    "closed_ms": 1797215417244
-   },
-   "capture": {
-    "live_return": -0.003857377438998154,
-    "twin_return": null,
-    "capture_rate": null,
-    "capture_case": "twin_missing",
-    "excess_return": null,
-    "divergence_raw_usd": null,
-    "divergence_size_matched_usd": null
-   },
-   "hold": {
-    "twin_s": null,
-    "live_signal_to_closed_s": 197.244,
-    "live_open_to_closed_s": 123.136,
-    "hold_ratio": null
-   },
-   "stamps_ms": {
-    "signal": 1797215220000,
-    "hl_staged": 1797215291232,
-    "hl_filled": 1797215294107,
-    "conv_in_filled": null,
-    "kr_filled": null,
-    "pair_open": 1797215294108,
-    "paper_exit": null,
-    "exit_act": 1797215300085,
-    "exit_kr_filled": null,
-    "exit_hl_filled": 1797215417244,
-    "conv_out_filled": null,
-    "pair_closed": 1797215417244
-   },
-   "entry_lag": {
-    "signal_to_hl_staged_s": 71.232,
-    "hl_staged_to_filled_s": 2.875,
-    "signal_to_conv_in_filled_s": null,
-    "conv_in_filled_to_kr_filled_s": null,
-    "hl_filled_to_pair_open_s": 0.001,
-    "signal_to_pair_open_s": 74.108,
-    "kr_reprices": 1
-   },
-   "exit_lag": {
-    "exit_latency_s": null,
-    "executable_latency_s": null,
-    "act_to_exit_kr_filled_s": null,
-    "act_to_exit_hl_filled_s": 117.159,
-    "last_fill_to_closed_s": 0.0,
-    "close_latency_s": null
-   },
-   "exit_stages": [
-    {
-     "stage": "signal->hl_staged",
-     "start_ms": 1797215220000,
-     "end_ms": 1797215291232,
-     "seconds": 71.232
-    },
-    {
-     "stage": "hl_staged->hl_filled",
-     "start_ms": 1797215291232,
-     "end_ms": 1797215294107,
-     "seconds": 2.875
-    },
-    {
-     "stage": "hl_filled->pair_open",
-     "start_ms": 1797215294107,
-     "end_ms": 1797215294108,
-     "seconds": 0.001
-    },
-    {
-     "stage": "pair_open->exit_act",
-     "start_ms": 1797215294108,
-     "end_ms": 1797215300085,
-     "seconds": 5.977
-    },
-    {
-     "stage": "exit_act->exit_hl_filled",
-     "start_ms": 1797215300085,
-     "end_ms": 1797215417244,
-     "seconds": 117.159
-    },
-    {
-     "stage": "exit_hl_filled->pair_closed",
-     "start_ms": 1797215417244,
-     "end_ms": 1797215417244,
-     "seconds": 0.0
-    }
-   ],
-   "executor_exit_timeline_ms": {
-    "reaction_ms": 2485,
-    "open_to_closed_ms": 123136,
-    "capital_free_ms": 1797215417244,
-    "exit_hl_ms": 120651,
-    "exit_fill_ms": 1797215417244
-   },
-   "fees": {
-    "hl_entry": 0.042689,
-    "hl_exit": 0.014276,
-    "kr_entry": null,
-    "kr_exit": null,
-    "conv_in": null,
-    "conv_out": null,
-    "total": 0.056965,
-    "complete": true,
-    "unpriced_roles": []
-   },
-   "fees_source": "venue_fills",
-   "fee_drag_bps": 5.76,
-   "slippage": {
-    "per_leg": null,
-    "basis_level": null
-   },
-   "slippage_ledger": {
-    "schema": "l1-9/v1",
-    "coin": "AZTEC",
-    "route": "hl_native",
-    "legs": {
-     "hl_entry": {
-      "venue_leg": "hl",
-      "side": "short",
-      "quoted_px": 0.008533,
-      "quoted_px_initial": 0.008533,
-      "quoted_source": "order_sent.mid_at_send",
-      "fill_px": 0.008527,
-      "fill_ts_ms": 1797215294107,
-      "size": 11589.0,
-      "slippage_bps_raw": -7.03,
-      "adverse_bps": 7.03,
-      "adverse_usd": 0.06947
-     },
-     "kr_entry": {
-      "venue_leg": "kr",
-      "side": null,
-      "quoted_px": null,
-      "quoted_px_initial": null,
-      "quoted_source": null,
-      "fill_px": null,
-      "fill_ts_ms": null,
-      "size": null,
-      "slippage_bps_raw": null,
-      "adverse_bps": null,
-      "adverse_usd": null
-     },
-     "exit_hl": {
-      "venue_leg": "exit_hl",
-      "side": "long",
-      "quoted_px": 0.00854,
-      "quoted_px_initial": 0.008534,
-      "quoted_source": "executor_reprice_final",
-      "fill_px": 0.008555,
-      "fill_ts_ms": 1797215417244,
-      "size": null,
-      "slippage_bps_raw": 17.56,
-      "adverse_bps": 17.56,
-      "adverse_usd": null
-     },
-     "exit_kr": {
-      "venue_leg": "exit_kr",
-      "side": null,
-      "quoted_px": null,
-      "quoted_px_initial": null,
-      "quoted_source": null,
-      "fill_px": null,
-      "fill_ts_ms": null,
-      "size": null,
-      "slippage_bps_raw": null,
-      "adverse_bps": null,
-      "adverse_usd": null
-     }
-    },
-    "pair": {
-     "entry_basis_gap_bps": null,
-     "exit_basis_gap_bps": null,
-     "entry_slippage_usd": null,
-     "exit_slippage_usd": null,
-     "total_slippage_usd": null,
-     "attribution_crosscheck_usd": null,
-     "notional_usd": 98.819403,
-     "twin_edge_bps": null,
-     "twin_edge_usd": null,
-     "slippage_share_of_edge": null,
-     "eats_edge": null
-    },
-    "note": "positive = cost to the desk. Leg adverse_usd is the standalone leg view and does not sum to the pair total (hedged pair); pair.total_slippage_usd is the basis-gap cost vs the twin. Null fields were never recorded \u2014 absent, not zero."
-   },
-   "attribution": null,
-   "slow_components": []
-  },
   {
    "version": 1,
    "kind": "pair",
@@ -2670,6 +2461,238 @@
      "component": "close_latency_s",
      "seconds": 1030.316,
      "threshold_s": 900.0
+    }
+   ]
+  },
+  {
+   "version": 1,
+   "kind": "pair",
+   "recorded_ms": 1797225019572,
+   "pair_key": "FR5-BOME-1M|BOMEUSDT|1797224520000",
+   "book": "FR5-BOME-1M",
+   "symbol": "BOMEUSDT",
+   "coin": "BOME",
+   "route": "hl_native",
+   "group_id": null,
+   "signal_ms": 1797224520000,
+   "exit_refusals": [
+    {
+     "leg": "exit_hl",
+     "error": "(429, None, 'null', None, {'Content-Type': 'application/json', 'Content-Length': '4', 'Connection': 'keep-alive', 'Server': 'nginx/1.30.6', 'Date': 'Mon, 14 Dec",
+     "min_size": null,
+     "refusals": 1,
+     "ts_ms": 1797224974206,
+     "kind": "executor_leg_failed"
+    },
+    {
+     "leg": "exit_hl",
+     "error": "(429, None, 'null', None, {'Content-Type': 'application/json', 'Content-Length': '4', 'Connection': 'keep-alive', 'Server': 'nginx/1.30.6', 'Date': 'Mon, 14 Dec",
+     "min_size": false,
+     "refusals": 1,
+     "ts_ms": 1797224974206,
+     "kind": "executor_exit_refused"
+    }
+   ],
+   "exit_refusal_recovered": true,
+   "sub_min_hold": null,
+   "sub_min_recovered": false,
+   "twin": null,
+   "live": {
+    "realised_usd": -0.297192,
+    "hl_pnl": -0.297192,
+    "kr_pnl": 0.0,
+    "capital_hl_leg_usd": 100.10883199999999,
+    "kr_leg_usd": 0.0,
+    "unwound": false,
+    "closed_ms": 1797225013730
+   },
+   "capture": {
+    "live_return": -0.0029686891162609913,
+    "twin_return": null,
+    "capture_rate": null,
+    "capture_case": "twin_missing",
+    "excess_return": null,
+    "divergence_raw_usd": null,
+    "divergence_size_matched_usd": null
+   },
+   "hold": {
+    "twin_s": null,
+    "live_signal_to_closed_s": 493.73,
+    "live_open_to_closed_s": 422.258,
+    "hold_ratio": null
+   },
+   "stamps_ms": {
+    "signal": 1797224520000,
+    "hl_staged": 1797224588802,
+    "hl_filled": 1797224591472,
+    "conv_in_filled": null,
+    "kr_filled": null,
+    "pair_open": 1797224591472,
+    "paper_exit": null,
+    "exit_act": 1797224597660,
+    "exit_kr_filled": null,
+    "exit_hl_filled": 1797225013730,
+    "conv_out_filled": null,
+    "pair_closed": 1797225013730
+   },
+   "entry_lag": {
+    "signal_to_hl_staged_s": 68.802,
+    "hl_staged_to_filled_s": 2.67,
+    "signal_to_conv_in_filled_s": null,
+    "conv_in_filled_to_kr_filled_s": null,
+    "hl_filled_to_pair_open_s": 0.0,
+    "signal_to_pair_open_s": 71.472,
+    "kr_reprices": 0
+   },
+   "exit_lag": {
+    "exit_latency_s": null,
+    "executable_latency_s": null,
+    "act_to_exit_kr_filled_s": null,
+    "act_to_exit_hl_filled_s": 416.07,
+    "last_fill_to_closed_s": 0.0,
+    "close_latency_s": null
+   },
+   "exit_stages": [
+    {
+     "stage": "signal->hl_staged",
+     "start_ms": 1797224520000,
+     "end_ms": 1797224588802,
+     "seconds": 68.802
+    },
+    {
+     "stage": "hl_staged->hl_filled",
+     "start_ms": 1797224588802,
+     "end_ms": 1797224591472,
+     "seconds": 2.67
+    },
+    {
+     "stage": "hl_filled->pair_open",
+     "start_ms": 1797224591472,
+     "end_ms": 1797224591472,
+     "seconds": 0.0
+    },
+    {
+     "stage": "pair_open->exit_act",
+     "start_ms": 1797224591472,
+     "end_ms": 1797224597660,
+     "seconds": 6.188
+    },
+    {
+     "stage": "exit_act->exit_hl_filled",
+     "start_ms": 1797224597660,
+     "end_ms": 1797225013730,
+     "seconds": 416.07
+    },
+    {
+     "stage": "exit_hl_filled->pair_closed",
+     "start_ms": 1797225013730,
+     "end_ms": 1797225013730,
+     "seconds": 0.0
+    }
+   ],
+   "executor_exit_timeline_ms": {
+    "reaction_ms": 3152,
+    "open_to_closed_ms": 422258,
+    "capital_free_ms": 1797225013730,
+    "exit_hl_ms": 419106,
+    "exit_fill_ms": 1797225013730
+   },
+   "fees": {
+    "hl_entry": 0.043247,
+    "hl_exit": 0.01445,
+    "kr_entry": null,
+    "kr_exit": null,
+    "conv_in": null,
+    "conv_out": null,
+    "total": 0.057697,
+    "complete": true,
+    "unpriced_roles": []
+   },
+   "fees_source": "venue_fills",
+   "fee_drag_bps": 5.76,
+   "slippage": {
+    "per_leg": null,
+    "basis_level": null
+   },
+   "slippage_ledger": {
+    "schema": "l1-9/v1",
+    "coin": "BOME",
+    "route": "hl_native",
+    "legs": {
+     "hl_entry": {
+      "venue_leg": "hl",
+      "side": "short",
+      "quoted_px": 0.000418,
+      "quoted_px_initial": 0.000418,
+      "quoted_source": "order_sent.mid_at_send",
+      "fill_px": 0.000418,
+      "fill_ts_ms": 1797224591472,
+      "size": 239495.0,
+      "slippage_bps_raw": 0.0,
+      "adverse_bps": -0.0,
+      "adverse_usd": -0.0
+     },
+     "kr_entry": {
+      "venue_leg": "kr",
+      "side": null,
+      "quoted_px": null,
+      "quoted_px_initial": null,
+      "quoted_source": null,
+      "fill_px": null,
+      "fill_ts_ms": null,
+      "size": null,
+      "slippage_bps_raw": null,
+      "adverse_bps": null,
+      "adverse_usd": null
+     },
+     "exit_hl": {
+      "venue_leg": "exit_hl",
+      "side": "long",
+      "quoted_px": 0.000418,
+      "quoted_px_initial": 0.000418,
+      "quoted_source": "order_sent.mid_at_send",
+      "fill_px": 0.000419,
+      "fill_ts_ms": 1797225013730,
+      "size": null,
+      "slippage_bps_raw": 23.92,
+      "adverse_bps": 23.92,
+      "adverse_usd": null
+     },
+     "exit_kr": {
+      "venue_leg": "exit_kr",
+      "side": null,
+      "quoted_px": null,
+      "quoted_px_initial": null,
+      "quoted_source": null,
+      "fill_px": null,
+      "fill_ts_ms": null,
+      "size": null,
+      "slippage_bps_raw": null,
+      "adverse_bps": null,
+      "adverse_usd": null
+     }
+    },
+    "pair": {
+     "entry_basis_gap_bps": null,
+     "exit_basis_gap_bps": null,
+     "entry_slippage_usd": null,
+     "exit_slippage_usd": null,
+     "total_slippage_usd": null,
+     "attribution_crosscheck_usd": null,
+     "notional_usd": 100.10891,
+     "twin_edge_bps": null,
+     "twin_edge_usd": null,
+     "slippage_share_of_edge": null,
+     "eats_edge": null
+    },
+    "note": "positive = cost to the desk. Leg adverse_usd is the standalone leg view and does not sum to the pair total (hedged pair); pair.total_slippage_usd is the basis-gap cost vs the twin. Null fields were never recorded \u2014 absent, not zero."
+   },
+   "attribution": null,
+   "slow_components": [
+    {
+     "component": "exit_leg_fill_s",
+     "seconds": 416.07,
+     "threshold_s": 300.0
     }
    ]
   }
