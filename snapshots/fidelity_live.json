@@ -1,8 +1,8 @@
 {
  "version": 1,
- "generated_ms": 1797267868967,
- "closes_counted": 105,
- "completed_closes_counted": 81,
+ "generated_ms": 1797267907779,
+ "closes_counted": 106,
+ "completed_closes_counted": 82,
  "entry_aborts": {
   "n_closes": 24,
   "n_executions": 4,
@@ -36,7 +36,7 @@
   ],
   "note": "deadline-gate one-legged entry aborts (live.unwound) -- excluded from the rolling capture/hold medians; their round-trip cost is carried here as its own class"
  },
- "execution_records": 76,
+ "execution_records": 77,
  "slippage_ledger": {
   "schema": "l1-9/v1",
   "coins": {
@@ -146,16 +146,16 @@
     "watch": false
    },
    "BOME": {
-    "n_executions": 15,
+    "n_executions": 16,
     "n_with_pair_slippage": 0,
     "total_slippage_usd": 0.0,
-    "twin_edge_usd": 3.52215,
-    "quoted_absent_legs": 30,
-    "legs_seen": 60,
+    "twin_edge_usd": 3.730546,
+    "quoted_absent_legs": 32,
+    "legs_seen": 64,
     "median_entry_gap_bps": null,
     "median_exit_gap_bps": null,
     "leg_median_adverse_bps": {
-     "hl_entry": 23.81,
+     "hl_entry": 11.905,
      "exit_hl": -23.98
     },
     "slippage_share_of_edge": 0.0,
@@ -186,18 +186,18 @@
   "watch_coins": []
  },
  "rolling": {
-  "median_capture": -0.7138705919805085,
-  "median_hold_ratio": 3.0231,
-  "capture_n": 48,
-  "hold_n": 55
+  "median_capture": -0.7196662994813031,
+  "median_hold_ratio": 3.1972,
+  "capture_n": 49,
+  "hold_n": 56
  },
  "leg_latency_s": {
   "hl_perp": {
    "prior_median_s": 56,
-   "n": 66,
-   "measured_median_s": 7.192,
+   "n": 67,
+   "measured_median_s": 7.9,
    "n0": 5,
-   "blended_median_s": 7.192,
+   "blended_median_s": 7.9,
    "measured_weight": 1.0,
    "measured_dominant": true,
    "takeover": true
@@ -243,8 +243,8 @@
    "takeover": false
   },
   "hl_native": {
-   "n": 61,
-   "measured_median_bps": 5.73,
+   "n": 62,
+   "measured_median_bps": 5.74,
    "n0": 5,
    "measured_weight": 1.0,
    "measured_dominant": true,
@@ -379,9 +379,9 @@
    "capture_negative_flag": true
   },
   "FR5-BOME-1M": {
-   "n_closes": 15,
-   "live_net_sum": -3.756292,
-   "median_capture": -0.43223797228088295,
+   "n_closes": 16,
+   "live_net_sum": -4.047248,
+   "median_capture": -0.9135812492749483,
    "capture_negative_flag": true
   },
   "FR5-PONS-1M": {
@@ -411,9 +411,9 @@
   {
    "book": "FR5-BOME-1M",
    "flag": "measured_capture_negative",
-   "n_closes": 15,
-   "median_capture": -0.43223797228088295,
-   "live_net_sum": -3.756292,
+   "n_closes": 16,
+   "median_capture": -0.9135812492749483,
+   "live_net_sum": -4.047248,
    "note": "flag only \u2014 roster changes follow the proof rules; no auto-disarm"
   },
   {
@@ -438,1107 +438,6 @@
  ],
  "blend_rule": "blended = (N0*prior + n*measured)/(N0+n); N0=5 measured-anchored legs + fee drag, N0=10 pure priors; measured_dominant at weight >= 0.8; L1-95 TAKEOVER: at n >= 4*N0 the measured value takes over fully (weight 1.0, assumption weight 0)",
  "latest_records": [
-  {
-   "version": 1,
-   "kind": "pair",
-   "recorded_ms": 1797267573728,
-   "pair_key": "FR5-AZTEC-1M|AZTECUSDT|1797234540000",
-   "book": "FR5-AZTEC-1M",
-   "symbol": "AZTECUSDT",
-   "coin": "AZTEC",
-   "route": "hl_native",
-   "group_id": null,
-   "signal_ms": 1797234540000,
-   "exit_refusals": [
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0527 under venue minimum 10.0",
-     "min_size": null,
-     "refusals": null,
-     "ts_ms": 1797234683400,
-     "kind": "executor_leg_failed"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0527 under venue minimum 10.0",
-     "min_size": true,
-     "refusals": 1,
-     "ts_ms": 1797234683401,
-     "kind": "executor_exit_refused"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": null,
-     "refusals": 2,
-     "ts_ms": 1797234722578,
-     "kind": "executor_leg_failed"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": true,
-     "refusals": 2,
-     "ts_ms": 1797234722578,
-     "kind": "executor_exit_refused"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": null,
-     "refusals": 3,
-     "ts_ms": 1797234722578,
-     "kind": "executor_leg_failed"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": true,
-     "refusals": 3,
-     "ts_ms": 1797234722578,
-     "kind": "executor_exit_refused"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": null,
-     "refusals": 4,
-     "ts_ms": 1797234728612,
-     "kind": "executor_leg_failed"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": true,
-     "refusals": 4,
-     "ts_ms": 1797234728612,
-     "kind": "executor_exit_refused"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": null,
-     "refusals": 5,
-     "ts_ms": 1797234728612,
-     "kind": "executor_leg_failed"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": true,
-     "refusals": 5,
-     "ts_ms": 1797234728612,
-     "kind": "executor_exit_refused"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": null,
-     "refusals": 6,
-     "ts_ms": 1797234731595,
-     "kind": "executor_leg_failed"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": true,
-     "refusals": 6,
-     "ts_ms": 1797234731595,
-     "kind": "executor_exit_refused"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": null,
-     "refusals": 7,
-     "ts_ms": 1797234731595,
-     "kind": "executor_leg_failed"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": true,
-     "refusals": 7,
-     "ts_ms": 1797234731595,
-     "kind": "executor_exit_refused"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": null,
-     "refusals": 8,
-     "ts_ms": 1797234734511,
-     "kind": "executor_leg_failed"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": true,
-     "refusals": 8,
-     "ts_ms": 1797234734511,
-     "kind": "executor_exit_refused"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": null,
-     "refusals": 9,
-     "ts_ms": 1797234734512,
-     "kind": "executor_leg_failed"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": true,
-     "refusals": 9,
-     "ts_ms": 1797234734512,
-     "kind": "executor_exit_refused"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": null,
-     "refusals": 10,
-     "ts_ms": 1797234737376,
-     "kind": "executor_leg_failed"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": true,
-     "refusals": 10,
-     "ts_ms": 1797234737376,
-     "kind": "executor_exit_refused"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": null,
-     "refusals": 11,
-     "ts_ms": 1797234737377,
-     "kind": "executor_leg_failed"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": true,
-     "refusals": 11,
-     "ts_ms": 1797234737377,
-     "kind": "executor_exit_refused"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": null,
-     "refusals": 12,
-     "ts_ms": 1797234740140,
-     "kind": "executor_leg_failed"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": true,
-     "refusals": 12,
-     "ts_ms": 1797234740140,
-     "kind": "executor_exit_refused"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": null,
-     "refusals": 13,
-     "ts_ms": 1797234740141,
-     "kind": "executor_leg_failed"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": true,
-     "refusals": 13,
-     "ts_ms": 1797234740141,
-     "kind": "executor_exit_refused"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": null,
-     "refusals": 14,
-     "ts_ms": 1797234748316,
-     "kind": "executor_leg_failed"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": true,
-     "refusals": 14,
-     "ts_ms": 1797234748316,
-     "kind": "executor_exit_refused"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": null,
-     "refusals": 15,
-     "ts_ms": 1797234748316,
-     "kind": "executor_leg_failed"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": true,
-     "refusals": 15,
-     "ts_ms": 1797234748316,
-     "kind": "executor_exit_refused"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": null,
-     "refusals": 16,
-     "ts_ms": 1797234782661,
-     "kind": "executor_leg_failed"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": true,
-     "refusals": 16,
-     "ts_ms": 1797234782661,
-     "kind": "executor_exit_refused"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": null,
-     "refusals": 17,
-     "ts_ms": 1797234785692,
-     "kind": "executor_leg_failed"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": true,
-     "refusals": 17,
-     "ts_ms": 1797234785692,
-     "kind": "executor_exit_refused"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": null,
-     "refusals": 18,
-     "ts_ms": 1797234785693,
-     "kind": "executor_leg_failed"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": true,
-     "refusals": 18,
-     "ts_ms": 1797234785693,
-     "kind": "executor_exit_refused"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": null,
-     "refusals": 19,
-     "ts_ms": 1797234790102,
-     "kind": "executor_leg_failed"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": true,
-     "refusals": 19,
-     "ts_ms": 1797234790102,
-     "kind": "executor_exit_refused"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": null,
-     "refusals": 20,
-     "ts_ms": 1797234790102,
-     "kind": "executor_leg_failed"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": true,
-     "refusals": 20,
-     "ts_ms": 1797234790102,
-     "kind": "executor_exit_refused"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": null,
-     "refusals": 21,
-     "ts_ms": 1797234793367,
-     "kind": "executor_leg_failed"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": true,
-     "refusals": 21,
-     "ts_ms": 1797234793367,
-     "kind": "executor_exit_refused"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": null,
-     "refusals": 22,
-     "ts_ms": 1797234793367,
-     "kind": "executor_leg_failed"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": true,
-     "refusals": 22,
-     "ts_ms": 1797234793367,
-     "kind": "executor_exit_refused"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": null,
-     "refusals": 23,
-     "ts_ms": 1797234796767,
-     "kind": "executor_leg_failed"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": true,
-     "refusals": 23,
-     "ts_ms": 1797234796767,
-     "kind": "executor_exit_refused"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": null,
-     "refusals": 24,
-     "ts_ms": 1797234796767,
-     "kind": "executor_leg_failed"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": true,
-     "refusals": 24,
-     "ts_ms": 1797234796767,
-     "kind": "executor_exit_refused"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": null,
-     "refusals": 25,
-     "ts_ms": 1797234800421,
-     "kind": "executor_leg_failed"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": true,
-     "refusals": 25,
-     "ts_ms": 1797234800422,
-     "kind": "executor_exit_refused"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": null,
-     "refusals": 26,
-     "ts_ms": 1797234800422,
-     "kind": "executor_leg_failed"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": true,
-     "refusals": 26,
-     "ts_ms": 1797234800422,
-     "kind": "executor_exit_refused"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": null,
-     "refusals": 27,
-     "ts_ms": 1797234803855,
-     "kind": "executor_leg_failed"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": true,
-     "refusals": 27,
-     "ts_ms": 1797234803855,
-     "kind": "executor_exit_refused"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": null,
-     "refusals": 28,
-     "ts_ms": 1797234803855,
-     "kind": "executor_leg_failed"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": true,
-     "refusals": 28,
-     "ts_ms": 1797234803858,
-     "kind": "executor_exit_refused"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": null,
-     "refusals": 29,
-     "ts_ms": 1797234842175,
-     "kind": "executor_leg_failed"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": true,
-     "refusals": 29,
-     "ts_ms": 1797234842176,
-     "kind": "executor_exit_refused"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": null,
-     "refusals": 30,
-     "ts_ms": 1797234845977,
-     "kind": "executor_leg_failed"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": true,
-     "refusals": 30,
-     "ts_ms": 1797234845977,
-     "kind": "executor_exit_refused"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": null,
-     "refusals": 31,
-     "ts_ms": 1797234845977,
-     "kind": "executor_leg_failed"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": true,
-     "refusals": 31,
-     "ts_ms": 1797234845978,
-     "kind": "executor_exit_refused"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": null,
-     "refusals": 32,
-     "ts_ms": 1797234849823,
-     "kind": "executor_leg_failed"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": true,
-     "refusals": 32,
-     "ts_ms": 1797234849826,
-     "kind": "executor_exit_refused"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": null,
-     "refusals": 33,
-     "ts_ms": 1797234849826,
-     "kind": "executor_leg_failed"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": true,
-     "refusals": 33,
-     "ts_ms": 1797234849826,
-     "kind": "executor_exit_refused"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": null,
-     "refusals": 34,
-     "ts_ms": 1797234854681,
-     "kind": "executor_leg_failed"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": true,
-     "refusals": 34,
-     "ts_ms": 1797234854681,
-     "kind": "executor_exit_refused"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": null,
-     "refusals": 35,
-     "ts_ms": 1797234854681,
-     "kind": "executor_leg_failed"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": true,
-     "refusals": 35,
-     "ts_ms": 1797234854681,
-     "kind": "executor_exit_refused"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0637 under venue minimum 10.0",
-     "min_size": null,
-     "refusals": 36,
-     "ts_ms": 1797234884050,
-     "kind": "executor_leg_failed"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0637 under venue minimum 10.0",
-     "min_size": true,
-     "refusals": 36,
-     "ts_ms": 1797234884050,
-     "kind": "executor_exit_refused"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0601 under venue minimum 10.0",
-     "min_size": null,
-     "refusals": 37,
-     "ts_ms": 1797234902431,
-     "kind": "executor_leg_failed"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0601 under venue minimum 10.0",
-     "min_size": true,
-     "refusals": 37,
-     "ts_ms": 1797234902431,
-     "kind": "executor_exit_refused"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0601 under venue minimum 10.0",
-     "min_size": null,
-     "refusals": 38,
-     "ts_ms": 1797234902436,
-     "kind": "executor_leg_failed"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0601 under venue minimum 10.0",
-     "min_size": true,
-     "refusals": 38,
-     "ts_ms": 1797234902436,
-     "kind": "executor_exit_refused"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0591 under venue minimum 10.0",
-     "min_size": null,
-     "refusals": 39,
-     "ts_ms": 1797234907185,
-     "kind": "executor_leg_failed"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0591 under venue minimum 10.0",
-     "min_size": true,
-     "refusals": 39,
-     "ts_ms": 1797234907185,
-     "kind": "executor_exit_refused"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0591 under venue minimum 10.0",
-     "min_size": null,
-     "refusals": 40,
-     "ts_ms": 1797234907185,
-     "kind": "executor_leg_failed"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0591 under venue minimum 10.0",
-     "min_size": true,
-     "refusals": 40,
-     "ts_ms": 1797234907185,
-     "kind": "executor_exit_refused"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0591 under venue minimum 10.0",
-     "min_size": null,
-     "refusals": 41,
-     "ts_ms": 1797234910621,
-     "kind": "executor_leg_failed"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0591 under venue minimum 10.0",
-     "min_size": true,
-     "refusals": 41,
-     "ts_ms": 1797234910621,
-     "kind": "executor_exit_refused"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0591 under venue minimum 10.0",
-     "min_size": null,
-     "refusals": 42,
-     "ts_ms": 1797234910621,
-     "kind": "executor_leg_failed"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0591 under venue minimum 10.0",
-     "min_size": true,
-     "refusals": 42,
-     "ts_ms": 1797234910621,
-     "kind": "executor_exit_refused"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0591 under venue minimum 10.0",
-     "min_size": null,
-     "refusals": 43,
-     "ts_ms": 1797234914206,
-     "kind": "executor_leg_failed"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0591 under venue minimum 10.0",
-     "min_size": true,
-     "refusals": 43,
-     "ts_ms": 1797234914206,
-     "kind": "executor_exit_refused"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0591 under venue minimum 10.0",
-     "min_size": null,
-     "refusals": 44,
-     "ts_ms": 1797234914207,
-     "kind": "executor_leg_failed"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0591 under venue minimum 10.0",
-     "min_size": true,
-     "refusals": 44,
-     "ts_ms": 1797234914207,
-     "kind": "executor_exit_refused"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": null,
-     "refusals": 45,
-     "ts_ms": 1797234918347,
-     "kind": "executor_leg_failed"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": true,
-     "refusals": 45,
-     "ts_ms": 1797234918348,
-     "kind": "executor_exit_refused"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": null,
-     "refusals": 46,
-     "ts_ms": 1797234918348,
-     "kind": "executor_leg_failed"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": true,
-     "refusals": 46,
-     "ts_ms": 1797234918348,
-     "kind": "executor_exit_refused"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": null,
-     "refusals": 47,
-     "ts_ms": 1797234921677,
-     "kind": "executor_leg_failed"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": true,
-     "refusals": 47,
-     "ts_ms": 1797234921678,
-     "kind": "executor_exit_refused"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": null,
-     "refusals": 48,
-     "ts_ms": 1797234921678,
-     "kind": "executor_leg_failed"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": true,
-     "refusals": 48,
-     "ts_ms": 1797234921678,
-     "kind": "executor_exit_refused"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": null,
-     "refusals": 49,
-     "ts_ms": 1797234925219,
-     "kind": "executor_leg_failed"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": true,
-     "refusals": 49,
-     "ts_ms": 1797234925219,
-     "kind": "executor_exit_refused"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": null,
-     "refusals": 50,
-     "ts_ms": 1797234925220,
-     "kind": "executor_leg_failed"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": true,
-     "refusals": 50,
-     "ts_ms": 1797234925220,
-     "kind": "executor_exit_refused"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": null,
-     "refusals": 51,
-     "ts_ms": 1797234929709,
-     "kind": "executor_leg_failed"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": true,
-     "refusals": 51,
-     "ts_ms": 1797234929709,
-     "kind": "executor_exit_refused"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": null,
-     "refusals": 52,
-     "ts_ms": 1797234929709,
-     "kind": "executor_leg_failed"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0564 under venue minimum 10.0",
-     "min_size": true,
-     "refusals": 52,
-     "ts_ms": 1797234929709,
-     "kind": "executor_exit_refused"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0490 under venue minimum 10.0",
-     "min_size": null,
-     "refusals": 53,
-     "ts_ms": 1797234965069,
-     "kind": "executor_leg_failed"
-    },
-    {
-     "leg": "exit_hl",
-     "error": "sub-minimum exit_hl order on hyperliquid: $8.0490 under venue minimum 10.0",
-     "min_size": true,
-     "refusals": 53,
-     "ts_ms": 1797234965070,
-     "kind": "executor_exit_refused"
-    }
-   ],
-   "exit_refusal_recovered": false,
-   "sub_min_hold": {
-    "leg": "exit_hl",
-    "usd": 8.048964,
-    "minimum": 10.0,
-    "ts_ms": 1797234965071
-   },
-   "sub_min_recovered": true,
-   "twin": {
-    "exit_ms": 1797234660000,
-    "exit_kind": null,
-    "perp_side": "long",
-    "capital_usd": 15.0,
-    "gross_usd": null,
-    "net_usd": 0.064757,
-    "net_full_usd": 0.064757,
-    "entry_fee_usd": null,
-    "exit_fee_usd": null,
-    "entry_basis_bps": -66.55,
-    "exit_basis_bps": null,
-    "perp_entry_px": 0.008686,
-    "spot_entry_px": null,
-    "perp_exit_px": 0.008726,
-    "spot_exit_px": null,
-    "hold_s": 120.0,
-    "px_source": "seating_ledger"
-   },
-   "live": {
-    "realised_usd": -0.6366949999999997,
-    "hl_pnl": -0.6366949999999997,
-    "kr_pnl": 0.0,
-    "capital_hl_leg_usd": 96.83683099999999,
-    "kr_leg_usd": 0.0,
-    "unwound": false,
-    "closed_ms": 1797267569180
-   },
-   "capture": {
-    "live_return": -0.006574926021691062,
-    "twin_return": 0.004317133333333333,
-    "capture_rate": -1.522984238389146,
-    "capture_case": "normal",
-    "excess_return": -0.010892059355024394,
-    "divergence_raw_usd": -0.7014519999999996,
-    "divergence_size_matched_usd": -1.0547525110044662
-   },
-   "hold": {
-    "twin_s": 120.0,
-    "live_signal_to_closed_s": 33029.18,
-    "live_open_to_closed_s": 32954.15,
-    "hold_ratio": 275.2432
-   },
-   "stamps_ms": {
-    "signal": 1797234540000,
-    "hl_staged": 1797234608791,
-    "hl_filled": 1797234615029,
-    "conv_in_filled": null,
-    "kr_filled": null,
-    "pair_open": 1797234615030,
-    "paper_exit": 1797234660000,
-    "exit_act": 1797234623751,
-    "exit_kr_filled": null,
-    "exit_hl_filled": null,
-    "conv_out_filled": null,
-    "pair_closed": 1797267569180
-   },
-   "entry_lag": {
-    "signal_to_hl_staged_s": 68.791,
-    "hl_staged_to_filled_s": 6.238,
-    "signal_to_conv_in_filled_s": null,
-    "conv_in_filled_to_kr_filled_s": null,
-    "hl_filled_to_pair_open_s": 0.001,
-    "signal_to_pair_open_s": 75.03,
-    "kr_reprices": 0
-   },
-   "exit_lag": {
-    "exit_latency_s": -36.249,
-    "executable_latency_s": -36.249,
-    "act_to_exit_kr_filled_s": null,
-    "act_to_exit_hl_filled_s": null,
-    "last_fill_to_closed_s": null,
-    "close_latency_s": 32909.18
-   },
-   "exit_stages": [
-    {
-     "stage": "signal->hl_staged",
-     "start_ms": 1797234540000,
-     "end_ms": 1797234608791,
-     "seconds": 68.791
-    },
-    {
-     "stage": "hl_staged->hl_filled",
-     "start_ms": 1797234608791,
-     "end_ms": 1797234615029,
-     "seconds": 6.238
-    },
-    {
-     "stage": "hl_filled->pair_open",
-     "start_ms": 1797234615029,
-     "end_ms": 1797234615030,
-     "seconds": 0.001
-    },
-    {
-     "stage": "pair_open->paper_exit",
-     "start_ms": 1797234615030,
-     "end_ms": 1797234660000,
-     "seconds": 44.97
-    },
-    {
-     "stage": "paper_exit->exit_act",
-     "start_ms": 1797234660000,
-     "end_ms": 1797234623751,
-     "seconds": -36.249
-    },
-    {
-     "stage": "exit_act->pair_closed",
-     "start_ms": 1797234623751,
-     "end_ms": 1797267569180,
-     "seconds": 32945.429
-    }
-   ],
-   "executor_exit_timeline_ms": {
-    "reaction_ms": 5275,
-    "open_to_closed_ms": 32954150,
-    "capital_free_ms": 1797267569180,
-    "exit_hl_ms": 32948606,
-    "exit_fill_ms": 1797267568911
-   },
-   "fees": {
-    "hl_entry": 0.04182,
-    "hl_exit": 0.012771000000000001,
-    "kr_entry": null,
-    "kr_exit": null,
-    "conv_in": null,
-    "conv_out": null,
-    "total": 0.054591,
-    "complete": true,
-    "unpriced_roles": []
-   },
-   "fees_source": "venue_fills",
-   "fee_drag_bps": 5.64,
-   "slippage": {
-    "per_leg": null,
-    "basis_level": {
-     "live_entry_basis_bps": null,
-     "twin_entry_basis_bps": -66.55,
-     "live_exit_basis_bps": null,
-     "twin_exit_basis_bps": null,
-     "note": "per-leg paper prices absent from this book's ledger row (FS14-F1); basis-level form used"
-    }
-   },
-   "slippage_ledger": {
-    "schema": "l1-9/v1",
-    "coin": "AZTEC",
-    "route": "hl_native",
-    "legs": {
-     "hl_entry": {
-      "venue_leg": "hl",
-      "side": "long",
-      "quoted_px": 0.008737,
-      "quoted_px_initial": 0.008737,
-      "quoted_source": "order_sent.mid_at_send",
-      "fill_px": 0.008734,
-      "fill_ts_ms": 1797234615029,
-      "size": 11084.0,
-      "slippage_bps_raw": -3.43,
-      "adverse_bps": -3.43,
-      "adverse_usd": -0.033205
-     },
-     "kr_entry": {
-      "venue_leg": "kr",
-      "side": null,
-      "quoted_px": null,
-      "quoted_px_initial": null,
-      "quoted_source": null,
-      "fill_px": null,
-      "fill_ts_ms": null,
-      "size": null,
-      "slippage_bps_raw": null,
-      "adverse_bps": null,
-      "adverse_usd": null
-     },
-     "exit_hl": {
-      "venue_leg": "exit_hl",
-      "side": "short",
-      "quoted_px": 0.00873,
-      "quoted_px_initial": 0.00873,
-      "quoted_source": "order_sent.mid_at_send",
-      "fill_px": null,
-      "fill_ts_ms": null,
-      "size": null,
-      "slippage_bps_raw": null,
-      "adverse_bps": null,
-      "adverse_usd": null
-     },
-     "exit_kr": {
-      "venue_leg": "exit_kr",
-      "side": null,
-      "quoted_px": null,
-      "quoted_px_initial": null,
-      "quoted_source": null,
-      "fill_px": null,
-      "fill_ts_ms": null,
-      "size": null,
-      "slippage_bps_raw": null,
-      "adverse_bps": null,
-      "adverse_usd": null
-     }
-    },
-    "pair": {
-     "entry_basis_gap_bps": null,
-     "exit_basis_gap_bps": null,
-     "entry_slippage_usd": null,
-     "exit_slippage_usd": null,
-     "total_slippage_usd": null,
-     "attribution_crosscheck_usd": null,
-     "notional_usd": 96.807656,
-     "twin_edge_bps": 43.17,
-     "twin_edge_usd": 0.418058,
-     "slippage_share_of_edge": null,
-     "eats_edge": null
-    },
-    "note": "positive = cost to the desk. Leg adverse_usd is the standalone leg view and does not sum to the pair total (hedged pair); pair.total_slippage_usd is the basis-gap cost vs the twin. Null fields were never recorded \u2014 absent, not zero."
-   },
-   "attribution": {
-    "fees": -0.054591,
-    "entry_lag": null,
-    "exit_lag": null,
-    "size_mismatch": null,
-    "price_drift_residual": -1.0001615110044662,
-    "sum": -1.0547525110044662,
-    "notes": "price_drift_residual = size-matched divergence minus the four measured buckets; it carries price movement while a leg was unfilled, which the basis prints cannot separate. A bucket is null when its inputs are absent; its value then sits inside the residual."
-   },
-   "slow_components": [
-    {
-     "component": "close_latency_s",
-     "seconds": 32909.18,
-     "threshold_s": 900.0
-    }
-   ]
-  },
   {
    "version": 1,
    "kind": "pair",
@@ -30623,6 +29522,258 @@
    },
    "attribution": null,
    "slow_components": []
+  },
+  {
+   "version": 1,
+   "kind": "pair",
+   "recorded_ms": 1797267907776,
+   "pair_key": "FR5-BOME-1M|BOMEUSDT|1797251340000",
+   "book": "FR5-BOME-1M",
+   "symbol": "BOMEUSDT",
+   "coin": "BOME",
+   "route": "hl_native",
+   "group_id": null,
+   "signal_ms": 1797251340000,
+   "exit_refusals": [],
+   "exit_refusal_recovered": false,
+   "sub_min_hold": null,
+   "sub_min_recovered": false,
+   "twin": {
+    "exit_ms": 1797251820000,
+    "exit_kind": null,
+    "perp_side": "long",
+    "capital_usd": 15.0,
+    "gross_usd": null,
+    "net_usd": 0.032445,
+    "net_full_usd": 0.032445,
+    "entry_fee_usd": null,
+    "exit_fee_usd": null,
+    "entry_basis_bps": -36.7,
+    "exit_basis_bps": null,
+    "perp_entry_px": 0.000408,
+    "spot_entry_px": null,
+    "perp_exit_px": 0.000409,
+    "spot_exit_px": null,
+    "hold_s": 480.0,
+    "px_source": "seating_ledger"
+   },
+   "live": {
+    "realised_usd": -0.290956,
+    "hl_pnl": -0.290956,
+    "kr_pnl": 0.0,
+    "capital_hl_leg_usd": 96.345617,
+    "kr_leg_usd": 0.0,
+    "unwound": false,
+    "closed_ms": 1797267906803
+   },
+   "capture": {
+    "live_return": -0.003019919421970176,
+    "twin_return": 0.002163,
+    "capture_rate": -1.3961717161212095,
+    "capture_case": "normal",
+    "excess_return": -0.005182919421970176,
+    "divergence_raw_usd": -0.323401,
+    "divergence_size_matched_usd": -0.499351569571
+   },
+   "hold": {
+    "twin_s": 480.0,
+    "live_signal_to_closed_s": 16566.803,
+    "live_open_to_closed_s": 39.582,
+    "hold_ratio": 34.5142
+   },
+   "stamps_ms": {
+    "signal": 1797251340000,
+    "hl_staged": 1797267635125,
+    "hl_filled": 1797267867221,
+    "conv_in_filled": null,
+    "kr_filled": null,
+    "pair_open": 1797267867221,
+    "paper_exit": 1797251820000,
+    "exit_act": 1797267872514,
+    "exit_kr_filled": null,
+    "exit_hl_filled": null,
+    "conv_out_filled": null,
+    "pair_closed": 1797267906803
+   },
+   "entry_lag": {
+    "signal_to_hl_staged_s": 16295.125,
+    "hl_staged_to_filled_s": 232.096,
+    "signal_to_conv_in_filled_s": null,
+    "conv_in_filled_to_kr_filled_s": null,
+    "hl_filled_to_pair_open_s": 0.0,
+    "signal_to_pair_open_s": 16527.221,
+    "kr_reprices": 1
+   },
+   "exit_lag": {
+    "exit_latency_s": 16052.514,
+    "executable_latency_s": 5.293,
+    "act_to_exit_kr_filled_s": null,
+    "act_to_exit_hl_filled_s": null,
+    "last_fill_to_closed_s": null,
+    "close_latency_s": 16086.803
+   },
+   "exit_stages": [
+    {
+     "stage": "signal->hl_staged",
+     "start_ms": 1797251340000,
+     "end_ms": 1797267635125,
+     "seconds": 16295.125
+    },
+    {
+     "stage": "hl_staged->hl_filled",
+     "start_ms": 1797267635125,
+     "end_ms": 1797267867221,
+     "seconds": 232.096
+    },
+    {
+     "stage": "hl_filled->pair_open",
+     "start_ms": 1797267867221,
+     "end_ms": 1797267867221,
+     "seconds": 0.0
+    },
+    {
+     "stage": "pair_open->paper_exit",
+     "start_ms": 1797267867221,
+     "end_ms": 1797251820000,
+     "seconds": -16047.221
+    },
+    {
+     "stage": "paper_exit->exit_act",
+     "start_ms": 1797251820000,
+     "end_ms": 1797267872514,
+     "seconds": 16052.514
+    },
+    {
+     "stage": "exit_act->pair_closed",
+     "start_ms": 1797267872514,
+     "end_ms": 1797267906803,
+     "seconds": 34.289
+    }
+   ],
+   "executor_exit_timeline_ms": {
+    "reaction_ms": 2380,
+    "open_to_closed_ms": 39582,
+    "capital_free_ms": 1797267906803,
+    "exit_hl_ms": 11271,
+    "exit_fill_ms": 1797267880872
+   },
+   "fees": {
+    "hl_entry": 0.013873,
+    "hl_exit": 0.041519,
+    "kr_entry": null,
+    "kr_exit": null,
+    "conv_in": null,
+    "conv_out": null,
+    "total": 0.055392,
+    "complete": true,
+    "unpriced_roles": []
+   },
+   "fees_source": "venue_fills",
+   "fee_drag_bps": 5.75,
+   "slippage": {
+    "per_leg": null,
+    "basis_level": {
+     "live_entry_basis_bps": null,
+     "twin_entry_basis_bps": -36.7,
+     "live_exit_basis_bps": null,
+     "twin_exit_basis_bps": null,
+     "note": "per-leg paper prices absent from this book's ledger row (FS14-F1); basis-level form used"
+    }
+   },
+   "slippage_ledger": {
+    "schema": "l1-9/v1",
+    "coin": "BOME",
+    "route": "hl_native",
+    "legs": {
+     "hl_entry": {
+      "venue_leg": "hl",
+      "side": "long",
+      "quoted_px": 0.000409,
+      "quoted_px_initial": 0.000407,
+      "quoted_source": "executor_reprice_final",
+      "fill_px": 0.0004090000000000001,
+      "fill_ts_ms": 1797267867221,
+      "size": 235564.0,
+      "slippage_bps_raw": 0.0,
+      "adverse_bps": 0.0,
+      "adverse_usd": 0.0
+     },
+     "kr_entry": {
+      "venue_leg": "kr",
+      "side": null,
+      "quoted_px": null,
+      "quoted_px_initial": null,
+      "quoted_source": null,
+      "fill_px": null,
+      "fill_ts_ms": null,
+      "size": null,
+      "slippage_bps_raw": null,
+      "adverse_bps": null,
+      "adverse_usd": null
+     },
+     "exit_hl": {
+      "venue_leg": "exit_hl",
+      "side": "short",
+      "quoted_px": 0.000408,
+      "quoted_px_initial": 0.000408,
+      "quoted_source": "order_sent.mid_at_send",
+      "fill_px": null,
+      "fill_ts_ms": null,
+      "size": null,
+      "slippage_bps_raw": null,
+      "adverse_bps": null,
+      "adverse_usd": null
+     },
+     "exit_kr": {
+      "venue_leg": "exit_kr",
+      "side": null,
+      "quoted_px": null,
+      "quoted_px_initial": null,
+      "quoted_source": null,
+      "fill_px": null,
+      "fill_ts_ms": null,
+      "size": null,
+      "slippage_bps_raw": null,
+      "adverse_bps": null,
+      "adverse_usd": null
+     }
+    },
+    "pair": {
+     "entry_basis_gap_bps": null,
+     "exit_basis_gap_bps": null,
+     "entry_slippage_usd": null,
+     "exit_slippage_usd": null,
+     "total_slippage_usd": null,
+     "attribution_crosscheck_usd": null,
+     "notional_usd": 96.345676,
+     "twin_edge_bps": 21.63,
+     "twin_edge_usd": 0.208396,
+     "slippage_share_of_edge": null,
+     "eats_edge": null
+    },
+    "note": "positive = cost to the desk. Leg adverse_usd is the standalone leg view and does not sum to the pair total (hedged pair); pair.total_slippage_usd is the basis-gap cost vs the twin. Null fields were never recorded \u2014 absent, not zero."
+   },
+   "attribution": {
+    "fees": -0.055392,
+    "entry_lag": null,
+    "exit_lag": null,
+    "size_mismatch": null,
+    "price_drift_residual": -0.443959569571,
+    "sum": -0.499351569571,
+    "notes": "price_drift_residual = size-matched divergence minus the four measured buckets; it carries price movement while a leg was unfilled, which the basis prints cannot separate. A bucket is null when its inputs are absent; its value then sits inside the residual."
+   },
+   "slow_components": [
+    {
+     "component": "entry_hl_fill_s",
+     "seconds": 232.096,
+     "threshold_s": 180.0
+    },
+    {
+     "component": "close_latency_s",
+     "seconds": 16086.803,
+     "threshold_s": 900.0
+    }
+   ]
   }
  ]
 }
