@@ -2,12 +2,12 @@
  "artefact": "why_ledger",
  "item": "EX35-31",
  "builder": "ex35-31-whyledger",
- "generated_ms": 1797286201588,
- "generated_utc": "2026-12-14T22:10:01Z",
+ "generated_ms": 1797286440169,
+ "generated_utc": "2026-12-14T22:14:00Z",
  "source": "fidelity_per_trade.jsonl money kinds only (pair + group_execution + residual_close + reconciliation_adjustment) \u2014 the fidelity_cum basis",
- "closes": 91,
- "sum_realised_usd": -22.50144801,
- "entry_reason_on_record": 49,
+ "closes": 92,
+ "sum_realised_usd": -22.78088901,
+ "entry_reason_on_record": 50,
  "exit_reason_on_record": 6,
  "honest_missing_entry": 39,
  "excluded_kinds": {
@@ -15,7 +15,7 @@
   "group_twin_measurement": 3,
   "exam_close": 10
  },
- "morning_line": "WHY LEDGER: 91 live closes, each carrying its one plain why-sentence (49 with the entry reading on the record, 6 with a named exit reason; the rest say plainly that their record does not carry one); latest: FR5-PONS-1M PONS lost $0.24",
+ "morning_line": "WHY LEDGER: 92 live closes, each carrying its one plain why-sentence (50 with the entry reading on the record, 6 with a named exit reason; the rest say plainly that their record does not carry one); latest: FR5-AZTEC-1M AZTEC lost $0.28",
  "rows": [
   {
    "pair_key": "BXEXITB|FILUSDT|1796826859142",
@@ -1381,6 +1381,21 @@
    "entry_reason_on_record": false,
    "exit_reason_on_record": false,
    "sentence": "FR5-PONS-1M entered PONS under its FR-5 cross-venue gap rule, but the record does not carry the gap reading at entry; the record carries no named exit reason for it; its exit was refused by the venue's rate limit 4 times before it filled; it was open for about 2 minutes in live trading, and it lost $0.24 after $0.09 in recorded fees."
+  },
+  {
+   "pair_key": "FR5-AZTEC-1M|AZTECUSDT|1797286140000",
+   "book": "FR5-AZTEC-1M",
+   "coin": "AZTEC",
+   "kind": "pair",
+   "route": "hl_native",
+   "closed_ms": 1797286391144,
+   "closed_utc": "2026-12-14T22:13:11Z",
+   "realised_usd": -0.279441,
+   "entry_basis_bps": -42.42,
+   "exit_kind": null,
+   "entry_reason_on_record": true,
+   "exit_reason_on_record": false,
+   "sentence": "FR5-AZTEC-1M went long the Hyperliquid perpetual on AZTEC because the FR-5 cross-venue gap trade fired with the gap at -42.4 basis points; the record carries no named exit reason, only that its paper twin's window ran about 60 seconds; its exit was refused by the venue's rate limit 3 times before it filled; it was open for about 4 minutes in live trading, and it lost $0.28 after $0.05 in recorded fees."
   }
  ],
  "note": "One sentence per live close, built only from fields on that close's own fidelity record. Where the record carries no entry reading or no named exit reason, the sentence says so \u2014 no reason is invented."
