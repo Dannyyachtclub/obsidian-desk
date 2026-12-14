@@ -2,12 +2,12 @@
  "artefact": "why_ledger",
  "item": "EX35-31",
  "builder": "ex35-31-whyledger",
- "generated_ms": 1797214440113,
- "generated_utc": "2026-12-14T02:14:00Z",
+ "generated_ms": 1797214560189,
+ "generated_utc": "2026-12-14T02:16:00Z",
  "source": "fidelity_per_trade.jsonl money kinds only (pair + group_execution + residual_close + reconciliation_adjustment) \u2014 the fidelity_cum basis",
- "closes": 40,
- "sum_realised_usd": -11.03529701,
- "entry_reason_on_record": 22,
+ "closes": 41,
+ "sum_realised_usd": -11.34019101,
+ "entry_reason_on_record": 23,
  "exit_reason_on_record": 6,
  "honest_missing_entry": 15,
  "excluded_kinds": {
@@ -15,7 +15,7 @@
   "group_twin_measurement": 3,
   "exam_close": 10
  },
- "morning_line": "WHY LEDGER: 40 live closes, each carrying its one plain why-sentence (22 with the entry reading on the record, 6 with a named exit reason; the rest say plainly that their record does not carry one); latest: FR5-PONS-1M PONS made $1.04",
+ "morning_line": "WHY LEDGER: 41 live closes, each carrying its one plain why-sentence (23 with the entry reading on the record, 6 with a named exit reason; the rest say plainly that their record does not carry one); latest: FR5-BOME-1M BOME lost $0.30",
  "rows": [
   {
    "pair_key": "BXEXITB|FILUSDT|1796826859142",
@@ -616,6 +616,21 @@
    "entry_reason_on_record": false,
    "exit_reason_on_record": false,
    "sentence": "FR5-PONS-1M entered PONS under its FR-5 cross-venue gap rule, but the record does not carry the gap reading at entry; the record carries no named exit reason for it; it was open for about 10 minutes in live trading, and it made $1.04 after $0.04 in recorded fees."
+  },
+  {
+   "pair_key": "FR5-BOME-1M|BOMEUSDT|1797213960000",
+   "book": "FR5-BOME-1M",
+   "coin": "BOME",
+   "kind": "pair",
+   "route": "hl_native",
+   "closed_ms": 1797214455971,
+   "closed_utc": "2026-12-14T02:14:15Z",
+   "realised_usd": -0.304894,
+   "entry_basis_bps": -34.42,
+   "exit_kind": null,
+   "entry_reason_on_record": true,
+   "exit_reason_on_record": false,
+   "sentence": "FR5-BOME-1M went long the Hyperliquid perpetual on BOME because the FR-5 cross-venue gap trade fired with the gap at -34.4 basis points; the record carries no named exit reason, only that its paper twin's window ran about 60 seconds; its exit was refused by the venue's rate limit 10 times before it filled; it was open for about 8 minutes in live trading, and it lost $0.30 after $0.06 in recorded fees."
   }
  ],
  "note": "One sentence per live close, built only from fields on that close's own fidelity record. Where the record carries no entry reading or no named exit reason, the sentence says so \u2014 no reason is invented."
