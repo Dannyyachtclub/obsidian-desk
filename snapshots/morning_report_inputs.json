@@ -1,6 +1,7 @@
 {
  "artefact": "morning_report_inputs",
  "items": [
+  "FOUR-DIALS",
   "SV-76",
   "SV-84",
   "SV-82",
@@ -24,6 +25,84 @@
   "LIVE-PAPER-GAP",
   "PROFIT-VELOCITY"
  ],
+ "four_dial": {
+  "morning_line": "FOUR DIALS (EX35W3-17) \u2014 BEFORE ANYTHING ELSE: ROI fleet -0.0023% / headline $3.9522/day (rung $8.0/day; no yesterday on record (first print \u2014 baseline day)) | WIN RATE 65.38% (next rung 68.0%; no yesterday on record (first print \u2014 baseline day)) | SUCCESS RATE 4.0% (31/767; rung 8.0%; no yesterday on record (first print \u2014 baseline day)) | MEDIAN TIME-TO-PROFIT 17.67 min (rung 8.83 min; no yesterday on record (first print \u2014 baseline day)). STANDING RULE (EX35W3-17): any queue item from this landing onward that cannot name the dial it moves does not get built.",
+  "rule_on_face": "STANDING RULE (EX35W3-17): any queue item from this landing onward that cannot name the dial it moves does not get built.",
+  "dials": {
+   "roi": {
+    "dial": "ROI",
+    "fleet_roi_pct": -0.0023,
+    "fleet_expectancy_usd_per_15": -0.0003,
+    "headline_net_usd_per_day": 3.9522,
+    "population_books": 767,
+    "population_closes": 42274,
+    "rung": {
+     "next_rung_headline_usd_per_day": 8.0,
+     "cleared": null,
+     "source": "net_scoreboard rungs (EX35-04)"
+    },
+    "source": "snapshots/verdicts.json + loop_artefacts/net_scoreboard.json",
+    "vs_yesterday": {
+     "date": null,
+     "fleet_roi_pct_delta": null,
+     "headline_usd_per_day_delta": null
+    }
+   },
+   "win_rate": {
+    "dial": "WIN RATE",
+    "win_rate_pct": 65.38,
+    "wins": 27632,
+    "losses": 14632,
+    "rung": {
+     "ladder_pct": [
+      47.0,
+      50.0,
+      56.0,
+      60.0
+     ],
+     "next_rung_pct": 68.0,
+     "source": "rolling-double ladder, GOAL.md standing target (baseline WR 44%; L1 halve the bleed 47%, L2 zero 50%, L3 56%, L4 60%)"
+    },
+    "source": "snapshots/verdicts.json",
+    "vs_yesterday": {
+     "date": null,
+     "win_rate_pct_delta": null
+    }
+   },
+   "success_rate": {
+    "dial": "SUCCESS RATE",
+    "success_rate_pct": 4.0,
+    "successes": 31,
+    "books_seated": 767,
+    "definition": "a book counts as a success only if it is profitable after real fees AND beats doing nothing ($0); success rate = successes / books seated",
+    "rung": {
+     "next_rung_pct": 8.0,
+     "source": "rolling-double law applied to the first-print baseline (this artefact's history); no pre-existing numeric rung stood for this dial"
+    },
+    "source": "loop_artefacts/success_rate.json (EX35W3-11)",
+    "vs_yesterday": {
+     "date": null,
+     "success_rate_pct_delta": null
+    }
+   },
+   "time_to_profit": {
+    "dial": "SPEED (median time-to-profit)",
+    "median_ttp_min": 17.67,
+    "books_with_ttp": 432,
+    "rung": {
+     "next_rung_min": 8.83,
+     "source": "half the first-print baseline (speed doubles as the other dials double, rolling-double law); no pre-existing numeric rung stood for this dial"
+    },
+    "source": "loop_artefacts/clock_grading.json (EX35W3-13)",
+    "vs_yesterday": {
+     "date": null,
+     "median_ttp_min_delta": null
+    }
+   }
+  },
+  "generated_ms": 1797210090568,
+  "source": "loop_artefacts/four_dial.json"
+ },
  "armed_live": {
   "morning_line": "ARMED LIVE BOOKS: FR5-AZTEC-1M ALARM (0 entries, silent \u2014 see armed-silence alarm); FR5-BOME-1M 19 entries / 19 closes; FR5-LINEA-1M 23 entries / 23 closes; FR5-PONS-1M ALARM (0 entries, silent \u2014 see armed-silence alarm)",
   "books": {
@@ -153,12 +232,12 @@
   "source": "loop_artefacts/reward_mechanisms.json"
  },
  "conversion": {
-  "morning_line": "CONVERSION (trailing 7d): 653 findings \u2014 303 acted, 148 refused, 202 dated. Measured effects: capture -32.0 -> 0.0 [CONV-20261212-03]; capture -32.0 -> 0.0 [CONV-20261212-04]; capture -400.0 -> 0.0 [CONV-20261212-05]; frequency 0.0 -> 8291.0 [ASE-G2-CLOSED]. 299 acted finding(s) carry no measured effect yet \u2014 effects print only when measured, never estimated.",
+  "morning_line": "CONVERSION (trailing 7d): 654 findings \u2014 303 acted, 148 refused, 203 dated. Measured effects: capture -32.0 -> 0.0 [CONV-20261212-03]; capture -32.0 -> 0.0 [CONV-20261212-04]; capture -400.0 -> 0.0 [CONV-20261212-05]; frequency 0.0 -> 8291.0 [ASE-G2-CLOSED]. 299 acted finding(s) carry no measured effect yet \u2014 effects print only when measured, never estimated.",
   "counts": {
-   "findings": 653,
+   "findings": 654,
    "acted": 303,
    "refused": 148,
-   "dated": 202
+   "dated": 203
   },
   "effects": [
    {
@@ -191,7 +270,7 @@
    }
   ],
   "unmeasured_acted": 299,
-  "generated_ms": 1797210073391,
+  "generated_ms": 1797210143074,
   "source": "loop_artefacts/conversion_summary.json"
  },
  "fee_budget": {
@@ -1336,7 +1415,7 @@
   "generated_utc": "2026-12-12T11:36:56Z",
   "source": "loop_artefacts/pessimist_regrade.json"
  },
- "generated_ms": 1797210117322,
+ "generated_ms": 1797210164961,
  "date_utc": "2026-12-14",
  "h403_headroom": {
   "measure": "H-403 desk-vs-nothing (frozen): sum of balances minus $100 starts over verdicts.json's live population, busted and voided excluded",
