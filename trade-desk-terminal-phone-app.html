@@ -34538,7 +34538,12 @@ details:not([open]) > :not(summary) { display: none !important; }
     var h = "";
     for (var i = 0; i < GROUPS.length; i++) h += groupHtml(GROUPS[i]);
     if (!h) h = '<div class="ns-line">Every new strategy has graduated or been ruled out — nothing is sitting in this section right now.</div>';
-    body.innerHTML = h;
+    /* __layoutsteady1 source fix: changed-block-only re-render --
+       render() runs on every fetch cycle (3 loads x every 60 s,
+       plus a 15 s ensureCard), and replacing the body whole
+       each time is the measured layout-shift source. When
+       the built HTML is unchanged, the DOM is not touched. */
+    if (body.__nsLastH !== h) { body.__nsLastH = h; body.innerHTML = h; }
   }
   function ensureCard() {
     var existing = document.getElementById("newstrat");
@@ -37942,4 +37947,296 @@ details:not([open]) > :not(summary) { display: none !important; }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
 
+</script>
+<!-- __liveopentrades1 - OPEN LIVE TRADES on the LIVE tab - owner order 2026-12-13 ~9:34 AM Calgary, expanded ~10:05 AM -->
+<style>
+/* __liveopentrades1 - additions only: one new panel appended to the LIVE
+   tab; nothing on the screen moves. Green LIVE theme (not the purple
+   REAL tab). Every figure on a card is read from the published bridge
+   record (snapshots/bridge_activity.json -> open_live_trades, marked
+   and priced by the publisher) -- nothing is estimated page-side. */
+#lotBlock .lot-card { border:1px solid var(--line); border-left:3px solid var(--green); border-radius:10px; padding:10px 12px; margin-top:8px; background:var(--panel2); }
+#lotBlock .lot-top { display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; }
+#lotBlock .lot-pnl { font-size:24px; font-weight:700; line-height:1.1; }
+#lotBlock .lot-pct { font-size:12.5px; font-weight:600; }
+#lotBlock .lot-up { color:var(--green); }
+#lotBlock .lot-down { color:var(--red); }
+#lotBlock .lot-exiting { margin-left:auto; font-size:10.5px; font-weight:700; letter-spacing:.08em; color:#0b0616; background:#e8c268; border-radius:6px; padding:2px 7px; }
+#lotBlock .lot-coin { font-size:15px; font-weight:700; margin-top:5px; }
+#lotBlock .lot-side { font-size:10.5px; font-weight:700; letter-spacing:.06em; border:1px solid var(--line); border-radius:6px; padding:1px 6px; margin-left:6px; color:var(--green); }
+#lotBlock .lot-strat { font-size:11px; color:var(--dim); margin-top:1px; }
+#lotBlock .lot-grid { display:grid; grid-template-columns:1fr 1fr; gap:4px 12px; margin-top:7px; font-size:12.5px; }
+#lotBlock .lot-grid .k { color:var(--dim); font-size:10.5px; letter-spacing:.05em; }
+#lotBlock .lot-meta { font-size:11.5px; color:var(--dim); margin-top:7px; }
+#lotBlock .lot-empty { font-size:14px; margin:10px 0 2px; }
+#lotBlock details { margin-top:6px; }
+#lotBlock summary { cursor:pointer; font-size:10.5px; color:#e8c268; }
+#lotBlock .lot-det { font-size:11px; color:var(--dim); margin-top:4px; line-height:1.5; }
+</style>
+<script>
+/* __liveopentrades1 - OPEN LIVE TRADES (owner order 2026-12-13: every
+   open real-money trade visible on the LIVE tab while it is open).
+   Headline per card: the live unrealised P&L -- the dollars the trade
+   would win or lose if it closed this moment, and that as a % of the
+   stake -- both computed by the publisher from the record (entry,
+   quantity, current mark) and read here from
+   snapshots/bridge_activity.json (window.__liveBA, kept fresh by the
+   page's own live-stream poller; no new fetch loop is added -- one
+   fallback fetch runs only if the stream has not delivered yet).
+   Detail is shown only where the published record carries it. */
+(function () {
+  var stats = { renders: 0, lastCount: -1 };
+  window.__liveopentrades1Stats = stats;
+  var HOST = '[data-tabblock="live"]';
+  var sec = null, body = null, countEl = null, lastSig = "";
+  function esc(s) {
+    return ("" + (s == null ? "" : s)).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function num(v) { var n = parseFloat(v); return isNaN(n) ? null : n; }
+  function pnl$(v) {
+    var n = num(v); if (n === null) return "—";
+    return (n > 0 ? "+$" : n < 0 ? "−$" : "$") + Math.abs(n).toFixed(2);
+  }
+  function usd(v) { var n = num(v); return n === null ? "—" : "$" + n.toFixed(2); }
+  function pct(v) {
+    var n = num(v); if (n === null) return "";
+    return (n > 0 ? "+" : n < 0 ? "−" : "") + Math.abs(n).toFixed(2) + "% of stake";
+  }
+  function px(v) {
+    var n = num(v); if (n === null) return "—";
+    var a = Math.abs(n);
+    if (a >= 100) return n.toFixed(2);
+    if (a >= 1) return n.toFixed(4);
+    if (a >= 0.01) return n.toFixed(5);
+    return n.toPrecision(4);
+  }
+  function qty(v) {
+    var n = num(v); if (n === null) return "—";
+    return n.toLocaleString("en-US", { maximumFractionDigits: 4 });
+  }
+  function fmtT(ms) {
+    try {
+      return new Intl.DateTimeFormat("en-US", { timeZone: "America/Edmonton", hour: "numeric", minute: "2-digit", hour12: true }).format(new Date(ms));
+    } catch (e) { return ""; }
+  }
+  function ago(ms) {
+    var s = Math.max(0, Math.floor((Date.now() - ms) / 1000));
+    if (s < 90) return s + " sec ago";
+    var m = Math.floor(s / 60);
+    if (m < 90) return m + " min ago";
+    var h = Math.floor(m / 60);
+    if (h < 48) return h + " h " + (m % 60) + " min ago";
+    return Math.floor(h / 24) + " d ago";
+  }
+  function build() {
+    var host = document.querySelector(HOST);
+    if (!host) return false;
+    if (document.getElementById("lotBlock")) { sec = document.getElementById("lotBlock"); body = document.getElementById("lotBody"); countEl = document.getElementById("lotCount"); return true; }
+    sec = document.createElement("section");
+    sec.className = "panel";
+    sec.id = "lotBlock";
+    sec.setAttribute("aria-label", "Open live trades — real-money trades open right now");
+    sec.style.cssText = "margin-top:10px; padding:12px;";
+    sec.innerHTML = '<div class="sec-head"><span class="sec-title" style="color:var(--green);">OPEN LIVE TRADES</span>' +
+      '<span class="dim" id="lotCount" style="font-size:11px;"></span></div><div id="lotBody"></div>';
+    host.appendChild(sec);
+    body = document.getElementById("lotBody");
+    countEl = document.getElementById("lotCount");
+    return true;
+  }
+  function card(t) {
+    var up = num(t.upnl_usd);
+    var cls = up === null ? "" : up >= 0 ? "lot-up" : "lot-down";
+    var side = (t.hl_side || "").toUpperCase();
+    var h = '<div class="lot-card">';
+    h += '<div class="lot-top"><span class="lot-pnl ' + cls + '">' + pnl$(t.upnl_usd) + '</span>';
+    if (t.upnl_pct != null) h += '<span class="lot-pct ' + cls + '">' + esc(pct(t.upnl_pct)) + '</span>';
+    if (t.exiting) h += '<span class="lot-exiting">EXITING</span>';
+    h += '</div>';
+    h += '<div class="lot-coin">' + esc(t.coin || "") + (side ? '<span class="lot-side">' + esc(side) + '</span>' : '') + '</div>';
+    h += '<div class="lot-strat">' + esc(t.book || "") + '</div>';
+    h += '<div class="lot-grid">';
+    h += '<div><span class="k">NOW</span><br>' + px(t.mark) + '</div>';
+    h += '<div><span class="k">IN AT</span><br>' + px(t.hl_entry_px != null ? t.hl_entry_px : t.kr_entry_px) + '</div>';
+    h += '<div><span class="k">SIZE</span><br>' + usd(t.size_usd) + '</div>';
+    if (t.hl_qty != null) h += '<div><span class="k">QUANTITY</span><br>' + qty(t.hl_qty) + ' ' + esc(t.coin || "") + '</div>';
+    else if (t.kr_qty != null) h += '<div><span class="k">QUANTITY</span><br>' + qty(t.kr_qty) + ' ' + esc(t.coin || "") + '</div>';
+    h += '</div>';
+    var meta = [];
+    var opened = t.opened_live_ms || t.opened_ms;
+    if (opened) meta.push('Opened ' + fmtT(opened) + ' · ' + ago(opened));
+    if (t.fees_usd != null) meta.push('fees so far ' + usd(t.fees_usd));
+    if (meta.length) h += '<div class="lot-meta">' + esc(meta.join(' · ')) + '</div>';
+    var det = [];
+    if (t.waiting_for && t.waiting_for.text) det.push('How this trade ends: ' + t.waiting_for.text + '.');
+    if (t.hl_entry_px != null && t.hl_qty != null) det.push('Perp leg on Hyperliquid: ' + (side ? side.toLowerCase() + ' ' : '') + qty(t.hl_qty) + ' ' + (t.coin || '') + ' at ' + px(t.hl_entry_px) + (t.hl_fee_usd != null ? ' · entry fee ' + usd(t.hl_fee_usd) : '') + '.');
+    if (t.kr_entry_px != null && t.kr_qty != null) det.push('Spot leg on Kraken (' + esc(t.kr_pair || t.coin || '') + '): ' + qty(t.kr_qty) + ' at ' + px(t.kr_entry_px) + (t.kr_fee_usd != null ? ' · entry fee ' + usd(t.kr_fee_usd) : '') + '.');
+    if (t.mark_src) det.push('Current price: ' + (t.mark_src === "hyperliquid" ? 'Hyperliquid' : t.mark_src === "last published" ? 'the last published price — the live price feed missed this update, so this is the most recent price the desk published' : 'the desk feed') + '.');
+    if (t.sub_min_hold) det.push('Part of this trade is under the venue minimum and is being held with the position until it can leave whole.');
+    if (det.length) h += '<details><summary>ABOUT THIS TRADE ▸</summary><div class="lot-det">' + esc(det.join(' ')) + '</div></details>';
+    h += '</div>';
+    return h;
+  }
+  function render(ba) {
+    if (!build()) return;
+    var trades = (ba && ba.open_live_trades) || [];
+    var sig = (ba && ba.generated_ms ? ba.generated_ms : 0) + "|" + JSON.stringify(trades);
+    if (sig === lastSig) return;
+    lastSig = sig;
+    stats.renders++;
+    stats.lastCount = trades.length;
+    if (!trades.length) {
+      body.innerHTML = '<p class="lot-empty">No live trades open right now</p>';
+      countEl.textContent = "";
+      return;
+    }
+    var exiting = 0;
+    for (var i = 0; i < trades.length; i++) if (trades[i].exiting) exiting++;
+    countEl.textContent = trades.length + (trades.length === 1 ? " trade open" : " trades open") + (exiting ? " · " + exiting + " exiting" : "");
+    body.innerHTML = trades.map(card).join("");
+  }
+  function tick() { render(window.__liveBA); }
+  function start() {
+    if (!build()) { setTimeout(start, 500); return; }
+    tick();
+    setInterval(tick, 4000);
+    setTimeout(function () {
+      if (!window.__liveBA) {
+        try {
+          fetch("snapshots/bridge_activity.json?v=" + Date.now(), { cache: "no-store" })
+            .then(function (r) { return r.json(); })
+            .then(function (d) { if (d && !window.__liveBA) { window.__liveBA = d; tick(); } })
+            .catch(function () {});
+        } catch (e) {}
+      }
+    }, 3000);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
+</script>
+<!-- __layoutsteady1 - STEADY PAGE: no jumpy reading - owner defect 2026-12-14 ~11:17 AM Calgary -->
+<script>
+/* __layoutsteady1 - STEADY PAGE (owner defect, 2026-12-14 ~11:17 AM
+   Calgary, from his phone: "I can't read anything consistently without
+   the page being jumpy throughout all the tabs, around the bottom
+   where most of the charts and stuff are.").
+   Measured on the published page (390x844, parked mid-tab across feed
+   cycles, layout-shift observer): the shift repeats at the feed cycle
+   and the sources are the wholesale-rebuilt blocks -- the NEW
+   STRATEGIES groups (render() replaces the card body's innerHTML
+   whole: the .ns-grp rows are new nodes every cycle), the PROOF WALL
+   card, the next-up strip. A rebuilt block passes through a shorter
+   state (or is recreated shorter and refills), and everything under
+   it jumps; cumulative shift over a 100 s reading park ran to ~3+
+   even after the load settled (a readable page sits under 0.1).
+   The cure is the one the owner named: RESERVE THE HEIGHT.
+   - Every settled block in the tab being read has its height reserved
+     (min-height set to the height it already occupies -- by
+     construction that reservation itself moves nothing). A rebuild
+     can fill the block or grow it, never shrink it mid-read.
+   - Blocks the page destroys and recreates (the rebuilt cards) get
+     their predecessor's reserved height stamped back on the moment
+     they reappear (MutationObserver, before their content fills), so
+     recreation cannot collapse the page either.
+   - A reservation is released when the block leaves the screen (tab
+     switch) or the reader taps inside it (his own folds and taps
+     re-measure freely), so no stale empty space is ever kept.
+   Display-layer only; no block's content, order or data is touched. */
+(function () {
+  var stats = { locked: 0, raised: 0, released: 0, stamped: 0, scans: 0 };
+  window.__layoutsteady1Stats = stats;
+  var SEL = "section.panel, .card, .ns-grp, .viz2-banner, #newstrat, #proof-wall, .v15-win";
+  var heights = {};   // identity key -> reserved px
+  var locked = (typeof WeakMap !== "undefined") ? new WeakMap() : null;
+  var lockedList = [];
+  function getLock(el) { return locked ? locked.get(el) : (function () { for (var i = 0; i < lockedList.length; i++) if (lockedList[i][0] === el) return lockedList[i][1]; return undefined; })(); }
+  function setLock(el, v) { if (locked) locked.set(el, v); else { for (var i = 0; i < lockedList.length; i++) if (lockedList[i][0] === el) { lockedList[i][1] = v; return; } lockedList.push([el, v]); } }
+  function clearLock(el) { if (locked) locked.delete(el); else { lockedList = lockedList.filter(function (p) { return p[0] !== el; }); } }
+  function keyOf(el) {
+    if (!el) return null;
+    if (el.id) return "id:" + el.id;
+    if (el.className && typeof el.className === "string" && el.className.indexOf("ns-grp") >= 0) {
+      return "nsg:" + (el.textContent || "").trim().slice(0, 40);
+    }
+    return null;
+  }
+  function visible(el) {
+    if (!el || el.hidden) return false;
+    var p = el;
+    while (p && p !== document.body) { if (p.hidden) return false; p = p.parentElement; }
+    var cs = null;
+    try { cs = window.getComputedStyle(el); } catch (e) {}
+    if (cs && (cs.display === "none" || cs.visibility === "hidden")) return false;
+    return el.getBoundingClientRect().height >= 40;
+  }
+  function release(el) {
+    if (getLock(el) !== undefined) { el.style.minHeight = ""; clearLock(el); stats.released++; }
+  }
+  function applyLock(el, h) {
+    el.style.minHeight = h + "px";
+    setLock(el, h);
+    var k = keyOf(el);
+    if (k && (!(k in heights) || h > heights[k])) heights[k] = h;
+  }
+  function scan() {
+    stats.scans++;
+    var els;
+    try { els = document.querySelectorAll(SEL); } catch (e) { return; }
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (!visible(el)) { release(el); continue; }
+      var h = el.getBoundingClientRect().height;
+      var cur = getLock(el);
+      if (cur === undefined) { applyLock(el, h); stats.locked++; }
+      else if (h > cur + 1) { applyLock(el, h); stats.raised++; }
+    }
+  }
+  // recreated blocks get their reserved height back at insertion time
+  function stamp(el) {
+    if (!el || el.nodeType !== 1) return;
+    var nodes = [el];
+    try { nodes = nodes.concat(Array.prototype.slice.call(el.querySelectorAll(SEL))); } catch (e) {}
+    if (el.matches && el.matches(SEL)) nodes[0] = el; else nodes.shift();
+    for (var i = 0; i < nodes.length; i++) {
+      var n = nodes[i];
+      var k = keyOf(n);
+      if (k && heights[k] && getLock(n) === undefined) {
+        n.style.minHeight = heights[k] + "px";
+        setLock(n, heights[k]);
+        stats.stamped++;
+      }
+    }
+  }
+  var mo = null;
+  function armObserver() {
+    if (typeof MutationObserver === "undefined" || !document.body) return;
+    mo = new MutationObserver(function (muts) {
+      for (var i = 0; i < muts.length; i++) {
+        var added = muts[i].addedNodes || [];
+        for (var j = 0; j < added.length; j++) stamp(added[j]);
+      }
+    });
+    mo.observe(document.body, { childList: true, subtree: true });
+  }
+  // a tap inside a locked block is the reader's own action (folds,
+  // details, buttons): release that block and let it re-measure.
+  document.addEventListener("pointerdown", function (ev) {
+    var el = ev.target;
+    while (el && el !== document.body) {
+      if (getLock(el) !== undefined) { release(el); setTimeout(scan, 700); break; }
+      el = el.parentElement;
+    }
+  }, true);
+  function start() {
+    if (!document.body) { setTimeout(start, 500); return; }
+    armObserver();
+    setTimeout(scan, 2500);
+    setInterval(scan, 2000);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
 </script>
