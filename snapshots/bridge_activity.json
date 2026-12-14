@@ -1,12 +1,12 @@
 {
  "artefact": "bridge_activity",
- "generated_ms": 1797243832026,
- "generated_at": "2026-12-14T10:23:52Z",
- "last_updated_calgary": "Dec 14, 2026 \u00b7 3:23 AM Calgary",
+ "generated_ms": 1797244028042,
+ "generated_at": "2026-12-14T10:27:08Z",
+ "last_updated_calgary": "Dec 14, 2026 \u00b7 3:27 AM Calgary",
  "cadence": "This feed updates every push cycle \u2014 about once a minute. The page refreshes itself; nothing here is faster than the last update stamp above.",
  "law": "Real and paper never share a figure. Paper activity is labelled paper; real-money entries are live venue activity through the bridge and the executor, and the bridge's one-off proof trade is labelled as a proof and never counted as a book trade. This artefact is read-only display: it places no trade and sends no order.",
  "any_connected": true,
- "total_real_usd": 1126.2755227796902,
+ "total_real_usd": 1041.050626853132,
  "stage": "START WORD GIVEN \u2014 AN ACCOUNT IS CONNECTED. The pilot's authority state is read from this ledger and real_money.json; stage movement still needs its registered stage-gate conditions, printed above.",
  "balances_per_venue": [
   {
@@ -14,7 +14,7 @@
    "name": "Kraken Canada",
    "state_label": "TRADING",
    "connected": true,
-   "balance_usd": 530.46447177969
+   "balance_usd": 530.464419853132
   },
   {
    "venue": "coinbase",
@@ -49,10 +49,34 @@
    "name": "Hyperliquid",
    "state_label": "TRADING",
    "connected": true,
-   "balance_usd": 595.811051
+   "balance_usd": 510.586207
   }
  ],
  "entries": [
+  {
+   "ts_ms": 1797243841733,
+   "calgary": "Dec 14, 2026 \u00b7 3:24 AM Calgary",
+   "kind": "fill",
+   "source": "pilot executor (live)",
+   "coin": null,
+   "symbol": null,
+   "leg": "exit_hl",
+   "px": 0.000412,
+   "sz": null,
+   "text": "Real order filled \u2014 FR5-BOME-1M exit_hl leg:  @ 0.000412.",
+   "line": "Real order filled \u2014 FR5-BOME-1M exit_hl leg:  @ 0.000412."
+  },
+  {
+   "ts_ms": 1797243841733,
+   "calgary": "Dec 14, 2026 \u00b7 3:24 AM Calgary",
+   "kind": "real_close",
+   "source": "pilot executor (live)",
+   "coin": "BOME",
+   "symbol": "BOMEUSDT",
+   "text": "Real trade closed \u2014 FR5-BOME-1M closed BOMEUSDT, -$0.76 (HL -$0.76 \u00b7 Kraken $0.00).",
+   "pnl": -0.759626,
+   "line": "Real trade closed \u2014 FR5-BOME-1M closed BOMEUSDT, -$0.76 (HL -$0.76 \u00b7 Kraken $0.00)."
+  },
   {
    "ts_ms": 1797243704317,
    "calgary": "Dec 14, 2026 \u00b7 3:21 AM Calgary",
@@ -579,29 +603,11 @@
    "source": "pilot bridge (live)",
    "text": "Order sent \u2014 BOME on hyperliquid.",
    "line": "Order sent \u2014 BOME on hyperliquid."
-  },
-  {
-   "ts_ms": 1797242483592,
-   "calgary": "Dec 14, 2026 \u00b7 3:01 AM Calgary",
-   "kind": "order_staged",
-   "source": "pilot executor (live)",
-   "text": "Pair leg staged \u2014 FR5-BOME-1M long BOME-PERP on hyperliquid for $97.11.",
-   "coin": "BOME-PERP",
-   "line": "Pair leg staged \u2014 FR5-BOME-1M long BOME-PERP on hyperliquid for $97.11."
-  },
-  {
-   "ts_ms": 1797242480774,
-   "calgary": "Dec 14, 2026 \u00b7 3:01 AM Calgary",
-   "kind": "order_staged",
-   "source": "pilot bridge (live)",
-   "text": "Order staged on the live bridge \u2014 FR5-BOME-1M, long BOME-PERP for $97.11. Staged by the executor; it sends on release.",
-   "coin": "BOME-PERP",
-   "line": "Order staged on the live bridge \u2014 FR5-BOME-1M, long BOME-PERP for $97.11. Staged by the executor; it sends on release."
   }
  ],
  "executor": {
-  "last_run_ms": 1797243814934,
-  "last_run_acts": 2409,
+  "last_run_ms": 1797244027800,
+  "last_run_acts": 2520,
   "halted": false,
   "halt_level": null,
   "carried": 42,
@@ -781,25 +787,25 @@
   ]
  },
  "real_stats": {
-  "closed_book_trades": 60,
+  "closed_book_trades": 61,
   "wins": 14,
-  "losses": 46,
+  "losses": 47,
   "flat": 0,
-  "realised_pnl_usd": -9.401411000000001,
+  "realised_pnl_usd": -10.161037000000002,
   "gross_profit_usd": 3.802273,
-  "gross_loss_usd": 13.203683999999999,
+  "gross_loss_usd": 13.96331,
   "era": 1,
   "era_started_ms": 1797208523000,
   "era_started_calgary": "Dec 13, 2026 \u00b7 5:35 PM Calgary",
   "capital_base_usd": 1051.80189742,
-  "win_rate_pct": 23.3,
-  "roi_pct": -0.894
+  "win_rate_pct": 23.0,
+  "roi_pct": -0.966
  },
  "period_pnl": {
-  "today": -1.78,
-  "week": -9.4,
-  "month": -9.4,
-  "all": -9.4,
+  "today": -2.54,
+  "week": -10.16,
+  "month": -10.16,
+  "all": -10.16,
   "basis": "Era-scoped realised trading profit from the executor's own closes. Deposits and withdrawals are capital flows, not earnings, and never enter these windows."
  },
  "era": {
@@ -2763,6 +2769,15 @@
    "book": "FR5-AZTEC-1M",
    "symbol": "AZTECUSDT",
    "coin": "AZTEC"
+  },
+  {
+   "ms": 1797243841733,
+   "kind": "close",
+   "pair_key": "FR5-BOME-1M|BOMEUSDT|1797242400000",
+   "book": "FR5-BOME-1M",
+   "symbol": "BOMEUSDT",
+   "coin": "BOME",
+   "pnl": -0.759626
   }
  ],
  "squad": {
@@ -3230,8 +3245,8 @@
     "open": null
    }
   ],
-  "working_capital_usd": 955.78457142,
-  "cum_realised_usd": -21.750208009999994
+  "working_capital_usd": 1041.00592342,
+  "cum_realised_usd": -22.509834009999995
  },
  "day_flow": {
   "day_calgary": "2026-12-14",
@@ -3435,45 +3450,33 @@
     "cheap": 27
    },
    {
-    "ms": 1797243832026,
+    "ms": 1797244028042,
     "rich": 12,
     "cheap": 27
    }
   ]
  },
  "last_trade": {
-  "book": "FR5-LINEA-1M",
-  "pair_key": "FR5-LINEA-1M|LINEAUSDT|1797241980000",
-  "coin": "LINEA",
-  "symbol": "LINEAUSDT",
-  "close_ms": 1797242222654,
-  "pnl": -0.10555500000000001,
-  "hl_pnl": -0.10555500000000001,
+  "book": "FR5-BOME-1M",
+  "pair_key": "FR5-BOME-1M|BOMEUSDT|1797242400000",
+  "coin": "BOME",
+  "symbol": "BOMEUSDT",
+  "close_ms": 1797243841733,
+  "pnl": -0.759626,
+  "hl_pnl": -0.759626,
   "kr_pnl": 0.0,
-  "open_ms": 1797242054224,
-  "hl_entry_px": 0.001768,
-  "hl_sz": 52294.0,
+  "open_ms": 1797242488530,
+  "hl_entry_px": 0.000415,
+  "hl_sz": 234554.0,
   "kr_entry_px": null,
   "kr_vol": null,
   "kr_exit_px": null,
-  "hl_exit_px": 0.0017689999999999997
+  "hl_exit_px": 0.000412
  },
  "pulse_series": {
   "bucket_ms": 120000,
   "window_min": 120,
   "points": [
-   {
-    "ms": 1797236640000,
-    "acts": 22,
-    "fences": 0,
-    "events": 0
-   },
-   {
-    "ms": 1797236760000,
-    "acts": 23,
-    "fences": 0,
-    "events": 0
-   },
    {
     "ms": 1797236880000,
     "acts": 23,
@@ -3821,6 +3824,18 @@
     "acts": 64,
     "fences": 0,
     "events": 0
+   },
+   {
+    "ms": 1797243840000,
+    "acts": 61,
+    "fences": 0,
+    "events": 2
+   },
+   {
+    "ms": 1797243960000,
+    "acts": 50,
+    "fences": 0,
+    "events": 0
    }
   ]
  },
@@ -3830,7 +3845,7 @@
   "attempted": 9,
   "legs_filled": 9,
   "opened": 9,
-  "closed": 6
+  "closed": 7
  },
  "fences_today": {
   "total": 29,
@@ -3869,7 +3884,7 @@
   "slots_used": 0,
   "slots_max": 14,
   "in_trades_usd": 0.0,
-  "idle_usd": 955.78457142,
+  "idle_usd": 1041.00592342,
   "reserve_usd": 25.0,
   "reserve_intact": true
  },
@@ -3888,11 +3903,11 @@
   ]
  },
  "scoreboard": {
-  "closes": 10,
+  "closes": 11,
   "wins": 1,
-  "losses": 9,
+  "losses": 10,
   "flat": 0,
-  "realised_usd": -1.78,
+  "realised_usd": -2.54,
   "fees_usd": null,
   "pace_rung_usd": 8.0,
   "pace_basis": "measured closes only",
