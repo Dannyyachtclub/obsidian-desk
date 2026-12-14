@@ -1,12 +1,12 @@
 {
  "artefact": "bridge_activity",
- "generated_ms": 1797225200104,
- "generated_at": "2026-12-14T05:13:20Z",
- "last_updated_calgary": "Dec 13, 2026 \u00b7 10:13 PM Calgary",
+ "generated_ms": 1797225260227,
+ "generated_at": "2026-12-14T05:14:20Z",
+ "last_updated_calgary": "Dec 13, 2026 \u00b7 10:14 PM Calgary",
  "cadence": "This feed updates every push cycle \u2014 about once a minute. The page refreshes itself; nothing here is faster than the last update stamp above.",
  "law": "Real and paper never share a figure. Paper activity is labelled paper; real-money entries are live venue activity through the bridge and the executor, and the bridge's one-off proof trade is labelled as a proof and never counted as a book trade. This artefact is read-only display: it places no trade and sends no order.",
  "any_connected": true,
- "total_real_usd": 1118.4476115381608,
+ "total_real_usd": 1048.0452256957178,
  "stage": "START WORD GIVEN \u2014 AN ACCOUNT IS CONNECTED. The pilot's authority state is read from this ledger and real_money.json; stage movement still needs its registered stage-gate conditions, printed above.",
  "balances_per_venue": [
   {
@@ -14,7 +14,7 @@
    "name": "Kraken Canada",
    "state_label": "TRADING",
    "connected": true,
-   "balance_usd": 530.464959538161
+   "balance_usd": 530.464933695718
   },
   {
    "venue": "coinbase",
@@ -49,10 +49,43 @@
    "name": "Hyperliquid",
    "state_label": "TRADING",
    "connected": true,
-   "balance_usd": 587.9826519999999
+   "balance_usd": 517.580292
   }
  ],
  "entries": [
+  {
+   "ts_ms": 1797225259606,
+   "calgary": "Dec 13, 2026 \u00b7 10:14 PM Calgary",
+   "kind": "order_staged",
+   "source": "pilot bridge (live)",
+   "text": "Order staged on the live bridge \u2014 FR5-LINEA-1M, long LINEA-PERP for $95.32. Staged by the executor; it sends on release.",
+   "coin": "LINEA-PERP",
+   "line": "Order staged on the live bridge \u2014 FR5-LINEA-1M, long LINEA-PERP for $95.32. Staged by the executor; it sends on release."
+  },
+  {
+   "ts_ms": 1797225258231,
+   "calgary": "Dec 13, 2026 \u00b7 10:14 PM Calgary",
+   "kind": "fill",
+   "source": "pilot executor (live)",
+   "coin": null,
+   "symbol": null,
+   "leg": "exit_hl",
+   "px": 0.001765,
+   "sz": null,
+   "text": "Real order filled \u2014 FR5-LINEA-1M exit_hl leg:  @ 0.001765.",
+   "line": "Real order filled \u2014 FR5-LINEA-1M exit_hl leg:  @ 0.001765."
+  },
+  {
+   "ts_ms": 1797225258231,
+   "calgary": "Dec 13, 2026 \u00b7 10:14 PM Calgary",
+   "kind": "real_close",
+   "source": "pilot executor (live)",
+   "coin": "LINEA",
+   "symbol": "LINEAUSDT",
+   "text": "Real trade closed \u2014 FR5-LINEA-1M closed LINEAUSDT, $0.05 (HL $0.05 \u00b7 Kraken $0.00).",
+   "pnl": 0.05321599999999999,
+   "line": "Real trade closed \u2014 FR5-LINEA-1M closed LINEAUSDT, $0.05 (HL $0.05 \u00b7 Kraken $0.00)."
+  },
   {
    "ts_ms": 1797225144970,
    "calgary": "Dec 13, 2026 \u00b7 10:12 PM Calgary",
@@ -604,37 +637,11 @@
    "source": "pilot bridge (live)",
    "text": "Order sent \u2014 LINEA on hyperliquid.",
    "line": "Order sent \u2014 LINEA on hyperliquid."
-  },
-  {
-   "ts_ms": 1797223147237,
-   "calgary": "Dec 13, 2026 \u00b7 9:39 PM Calgary",
-   "kind": "order_sent",
-   "source": "pilot bridge (live)",
-   "text": "Order sent \u2014 LINEA on hyperliquid.",
-   "line": "Order sent \u2014 LINEA on hyperliquid."
-  },
-  {
-   "ts_ms": 1797223147237,
-   "calgary": "Dec 13, 2026 \u00b7 9:39 PM Calgary",
-   "kind": "order_staged",
-   "source": "pilot executor (live)",
-   "text": "Pair leg staged \u2014 FR5-LINEA-1M long LINEA-PERP on hyperliquid for $95.57.",
-   "coin": "LINEA-PERP",
-   "line": "Pair leg staged \u2014 FR5-LINEA-1M long LINEA-PERP on hyperliquid for $95.57."
-  },
-  {
-   "ts_ms": 1797223145647,
-   "calgary": "Dec 13, 2026 \u00b7 9:39 PM Calgary",
-   "kind": "order_staged",
-   "source": "pilot bridge (live)",
-   "text": "Order staged on the live bridge \u2014 FR5-LINEA-1M, long LINEA-PERP for $95.57. Staged by the executor; it sends on release.",
-   "coin": "LINEA-PERP",
-   "line": "Order staged on the live bridge \u2014 FR5-LINEA-1M, long LINEA-PERP for $95.57. Staged by the executor; it sends on release."
   }
  ],
  "executor": {
-  "last_run_ms": 1797225200248,
-  "last_run_acts": 3568,
+  "last_run_ms": 1797225256960,
+  "last_run_acts": 3580,
   "halted": false,
   "halt_level": null,
   "carried": 42,
@@ -814,25 +821,25 @@
   ]
  },
  "real_stats": {
-  "closed_book_trades": 36,
-  "wins": 8,
+  "closed_book_trades": 37,
+  "wins": 9,
   "losses": 28,
   "flat": 0,
-  "realised_pnl_usd": -3.8563780000000007,
-  "gross_profit_usd": 2.802832,
+  "realised_pnl_usd": -3.803162000000001,
+  "gross_profit_usd": 2.856048,
   "gross_loss_usd": 6.65921,
   "era": 1,
   "era_started_ms": 1797208523000,
   "era_started_calgary": "Dec 13, 2026 \u00b7 5:35 PM Calgary",
   "capital_base_usd": 1051.80189742,
-  "win_rate_pct": 22.2,
-  "roi_pct": -0.367
+  "win_rate_pct": 24.3,
+  "roi_pct": -0.362
  },
  "period_pnl": {
-  "today": -3.86,
-  "week": -3.86,
-  "month": -3.86,
-  "all": -3.86,
+  "today": -3.8,
+  "week": -3.8,
+  "month": -3.8,
+  "all": -3.8,
   "basis": "Era-scoped realised trading profit from the executor's own closes. Deposits and withdrawals are capital flows, not earnings, and never enter these windows."
  },
  "era": {
@@ -2364,6 +2371,15 @@
    "book": "FR5-LINEA-1M",
    "symbol": "LINEAUSDT",
    "coin": "LINEA"
+  },
+  {
+   "ms": 1797225258231,
+   "kind": "close",
+   "pair_key": "FR5-LINEA-1M|LINEAUSDT|1797225060000",
+   "book": "FR5-LINEA-1M",
+   "symbol": "LINEAUSDT",
+   "coin": "LINEA",
+   "pnl": 0.05321599999999999
   }
  ],
  "squad": {
@@ -3151,39 +3167,33 @@
     "cheap": 321
    },
    {
-    "ms": 1797225200104,
+    "ms": 1797225260227,
     "rich": 44,
     "cheap": 321
    }
   ]
  },
  "last_trade": {
-  "book": "FR5-BOME-1M",
-  "pair_key": "FR5-BOME-1M|BOMEUSDT|1797224520000",
-  "coin": "BOME",
-  "symbol": "BOMEUSDT",
-  "close_ms": 1797225107719,
-  "pnl": -0.296309,
-  "hl_pnl": -0.296309,
+  "book": "FR5-LINEA-1M",
+  "pair_key": "FR5-LINEA-1M|LINEAUSDT|1797225060000",
+  "coin": "LINEA",
+  "symbol": "LINEAUSDT",
+  "close_ms": 1797225258231,
+  "pnl": 0.05321599999999999,
+  "hl_pnl": 0.05321599999999999,
   "kr_pnl": 0.0,
-  "open_ms": 1797225020316,
-  "hl_entry_px": 0.000418,
-  "hl_sz": 238784.0,
+  "open_ms": 1797225138098,
+  "hl_entry_px": 0.001763,
+  "hl_sz": 54068.0,
   "kr_entry_px": null,
   "kr_vol": null,
   "kr_exit_px": null,
-  "hl_exit_px": 0.000419
+  "hl_exit_px": 0.001765
  },
  "pulse_series": {
   "bucket_ms": 120000,
   "window_min": 120,
   "points": [
-   {
-    "ms": 1797218040000,
-    "acts": 46,
-    "fences": 0,
-    "events": 0
-   },
    {
     "ms": 1797218160000,
     "acts": 61,
@@ -3534,9 +3544,15 @@
    },
    {
     "ms": 1797225120000,
-    "acts": 34,
+    "acts": 40,
     "fences": 0,
     "events": 7
+   },
+   {
+    "ms": 1797225240000,
+    "acts": 6,
+    "fences": 0,
+    "events": 2
    }
   ]
  },
@@ -3546,7 +3562,7 @@
   "attempted": 35,
   "legs_filled": 34,
   "opened": 34,
-  "closed": 17
+  "closed": 18
  },
  "fences_today": {
   "total": 330,
@@ -3612,11 +3628,11 @@
   ]
  },
  "scoreboard": {
-  "closes": 36,
-  "wins": 8,
+  "closes": 37,
+  "wins": 9,
   "losses": 28,
   "flat": 0,
-  "realised_usd": -3.86,
+  "realised_usd": -3.8,
   "fees_usd": null,
   "pace_rung_usd": 8.0,
   "pace_basis": "measured closes only",
