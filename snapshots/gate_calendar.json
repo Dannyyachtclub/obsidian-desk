@@ -2,18 +2,18 @@
  "artefact": "gate_calendar",
  "item": "L1-28",
  "schema": 1,
- "generated_ms": 1797312949934,
- "generated_at": "2026-12-15T05:35:49Z",
- "horizon_end_ms": 1801200949934,
+ "generated_ms": 1797316550093,
+ "generated_at": "2026-12-15T06:35:50Z",
+ "horizon_end_ms": 1801204550093,
  "seed_artefact": "repo/snapshots/event_calendar.json (H-345)",
  "reader_api": "event_gate.py \u2014 GateCalendar (stdlib only)",
  "counts_by_kind": {
-  "DESK_CLOCK": 36,
   "FUNDING_RESET": 189,
   "OPTIONS_EXPIRY": 6,
+  "DESK_CLOCK": 37,
   "MACRO_PRINT": 2
  },
- "n_entries": 233,
+ "n_entries": 234,
  "funding_next_by_symbol": {
   "BTCUSDT": 1797321600000,
   "ETHUSDT": 1797321600000,
@@ -121,37 +121,13 @@
  },
  "notes": [
   "macro prints: 2 forward",
-  "seed carry-forward: 42 entries; etf_deadlines: 0 (note: No dated ETF decision deadline is carried on any desk artefact (checked 2026-12-04: etf_flows.py, unlocks, verdict_calen)",
+  "seed carry-forward: 43 entries; etf_deadlines: 0 (note: No dated ETF decision deadline is carried on any desk artefact (checked 2026-12-04: etf_flows.py, unlocks, verdict_calen)",
   "token unlocks: 0 in calendar; source_status: No free unlock calendar is reachable from this server: DefiLlama's emissions API now charges for it (it answers 'paid plan only'), and the other calendars sit b",
   "listings/delistings: 0 (board typed + radar hits; radar hits today: 0)",
   "funding resets: 189 forward entries (7d); per-symbol next Bybit reset read for 103 symbols"
  ],
  "gate_semantics": "ADVISORY ONLY in L1-28: gate windows are suggested pre/post minutes per kind. No book consumes this calendar until its own family registration wires consumption (e.g. L1-42).",
  "entries": [
-  {
-   "ts_ms": 1797238800000,
-   "utc": "2026-12-14T09:00:00Z",
-   "kind": "DESK_CLOCK",
-   "name": "Factory court sitting 2026-12-14 09:00 UTC",
-   "symbols": [],
-   "source": "seed event_calendar.json (H-345) <- obsidian-factorycourt.timer (weekly, Mondays 09:00 UTC)",
-   "gate": {
-    "pre_min": 0,
-    "post_min": 0
-   }
-  },
-  {
-   "ts_ms": 1797314400000,
-   "utc": "2026-12-15T06:00:00Z",
-   "kind": "FUNDING_RESET",
-   "name": "Hyperliquid funding reset 2026-12-15 06:00 UTC",
-   "symbols": [],
-   "source": "Hyperliquid hourly funding convention (on the hour)",
-   "gate": {
-    "pre_min": 15,
-    "post_min": 15
-   }
-  },
   {
    "ts_ms": 1797318000000,
    "utc": "2026-12-15T07:00:00Z",
@@ -2445,6 +2421,18 @@
    }
   },
   {
+   "ts_ms": 1797919200000,
+   "utc": "2026-12-22T06:00:00Z",
+   "kind": "FUNDING_RESET",
+   "name": "Hyperliquid funding reset 2026-12-22 06:00 UTC",
+   "symbols": [],
+   "source": "Hyperliquid hourly funding convention (on the hour)",
+   "gate": {
+    "pre_min": 15,
+    "post_min": 15
+   }
+  },
+  {
    "ts_ms": 1798185600000,
    "utc": "2026-12-25T08:00:00Z",
    "kind": "OPTIONS_EXPIRY",
@@ -2877,6 +2865,18 @@
    }
   },
   {
+   "ts_ms": 1799658000000,
+   "utc": "2027-01-11T09:00:00Z",
+   "kind": "DESK_CLOCK",
+   "name": "Factory court sitting 2027-01-11 09:00 UTC",
+   "symbols": [],
+   "source": "seed event_calendar.json (H-345) <- obsidian-factorycourt.timer (weekly, Mondays 09:00 UTC)",
+   "gate": {
+    "pre_min": 0,
+    "post_min": 0
+   }
+  },
+  {
    "ts_ms": 1799847000000,
    "utc": "2027-01-13T13:30:00Z",
    "kind": "MACRO_PRINT",
@@ -2925,6 +2925,18 @@
     "post_min": 30
    },
    "macro_kind": "FOMC"
+  },
+  {
+   "ts_ms": 1801200360000,
+   "utc": "2027-01-29T05:26:00Z",
+   "kind": "DESK_CLOCK",
+   "name": "Deployment promise due: H-242 THE PROOF SPRINT \u2014 doubt_index.py LIVE on obsidian-doubtindex.timer (Monda",
+   "symbols": [],
+   "source": "seed event_calendar.json (H-345) <- deployments.jsonl (H-196: deploy ms + expect_by_days)",
+   "gate": {
+    "pre_min": 0,
+    "post_min": 0
+   }
   }
  ]
 }
