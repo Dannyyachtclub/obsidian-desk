@@ -1,8 +1,8 @@
 {
  "artefact": "verdicts",
  "hypothesis": "H-351",
- "generated_at": "2026-12-15T08:45:01Z",
- "generated_at_ms": 1797324301518,
+ "generated_at": "2026-12-15T08:50:02Z",
+ "generated_at_ms": 1797324602320,
  "law": "Rank eligibility is computed here, at publication: BUSTED, REFUTED, retired, balance <= 0 and no-live-wallet books are rank_eligible=false with the reason in plain words. Verdicts come from each book's own stats/feed record; a book with no verdict on record is FORWARD/UNPROVEN, never upgraded by this service. A retired book whose record verdict is FORWARD is stamped RETIRED instead, never FORWARD. A book voided by owner directive publishes as VOID (see \"voids\") and is excluded from every total and ranking downstream of this file; a void corrects the published record, it never edits the book's own ledger.",
  "voids": [
   {
@@ -41,8 +41,8 @@
   "cap": 454,
   "definition": "Active fleet: books holding a live wallet with a verdict of PROVEN, UNPROVEN or FORWARD, excluding retired, busted and shadow-rotated books.",
   "ruling": "Owner ruling 2026-12-05: 'Yes -- fix the count to live books only.' The cap (267) and the one-in-one-out discipline are unchanged; books retired before the cap law existed are excluded from the count permanently, and every retirement now moves the count by one.",
-  "active_fleet": 454,
-  "free_slots": 0,
+  "active_fleet": 453,
+  "free_slots": 1,
   "excluded_retired": [
    "ADV",
    "ADVLATE",
@@ -331,6 +331,7 @@
    "XAU-VOLT"
   ],
   "excluded_shadow": [
+   "EXIT-BASIS-T0M1",
    "GEO4HTRAIL"
   ]
  },
@@ -444,16 +445,16 @@
  "sources": {
   "terminal_feed": {
    "path": "/opt/obsidian-engine/out/terminal_feed.json",
-   "mtime": 1797324298.205584,
-   "mtime_iso": "2026-12-15T08:44:58Z",
-   "live_wallets_updated_ms": 1797324297908,
+   "mtime": 1797324596.7555244,
+   "mtime_iso": "2026-12-15T08:49:56Z",
+   "live_wallets_updated_ms": 1797324596243,
    "live_wallets_count": 222
   },
   "book_tags": {
    "path": "/opt/obsidian-engine/repo/snapshots/book_tags.json",
-   "mtime": 1797320820.2131371,
-   "mtime_iso": "2026-12-15T07:47:00Z",
-   "updated_ms": 1797320820213
+   "mtime": 1797324420.2010493,
+   "mtime_iso": "2026-12-15T08:47:00Z",
+   "updated_ms": 1797324420200
   },
   "second_market_wallets": {
    "path": "/opt/obsidian-engine/repo/snapshots/second_market_wallets.json",
@@ -478,15 +479,15 @@
   },
   "fleet_wallets": {
    "path": "/opt/obsidian-engine/repo/snapshots/fleet_wallets.json",
-   "mtime": 1797324297.88858,
-   "mtime_iso": "2026-12-15T08:44:57Z",
-   "updated_ms": 1797324297825,
+   "mtime": 1797324598.8861957,
+   "mtime_iso": "2026-12-15T08:49:58Z",
+   "updated_ms": 1797324598821,
    "fleet_books_count": 163
   },
   "fleet_books_state": {
    "path": "/opt/obsidian-engine/fleet_books_state.json",
-   "mtime": 1797324299.7356024,
-   "mtime_iso": "2026-12-15T08:44:59Z",
+   "mtime": 1797324601.245224,
+   "mtime_iso": "2026-12-15T08:50:01Z",
    "busted_books": [
     "PFD-CRYPTO",
     "PMK-MM-SPORTS"
@@ -494,9 +495,9 @@
   },
   "seating_wallets": {
    "path": "/opt/obsidian-engine/repo/snapshots/seating_wallets.json",
-   "mtime": 1797324247.3809736,
-   "mtime_iso": "2026-12-15T08:44:07Z",
-   "updated_ms": 1797324247359,
+   "mtime": 1797324547.3805768,
+   "mtime_iso": "2026-12-15T08:49:07Z",
+   "updated_ms": 1797324547359,
    "seating_books_count": 501
   }
  },
@@ -5170,7 +5171,7 @@
    "name": "SEAT",
    "market": "crypto",
    "family": "basis pairs",
-   "balance": 122.76692476571881,
+   "balance": 122.73541512371881,
    "closes": 1739,
    "wins": 1130,
    "losses": 609,
@@ -8967,7 +8968,9 @@
    "live_real": false,
    "rank_eligible": true,
    "ineligibility_reason": null,
-   "source": "seating_wallets.books"
+   "source": "seating_wallets.books",
+   "shadow": true,
+   "shadow_since_ms": 1797320821520
   },
   {
    "name": "EXIT-BASIS-T0M2",
@@ -9981,11 +9984,11 @@
    "name": "FR5-DOT-1M",
    "market": "crypto",
    "family": "cross-venue dislocation",
-   "balance": 100.730363,
-   "closes": 20,
+   "balance": 100.705536,
+   "closes": 21,
    "wins": 18,
-   "losses": 2,
-   "expectancy": 0.03651814999999985,
+   "losses": 3,
+   "expectancy": 0.033596952380952144,
    "ci_lo": null,
    "ci_hi": null,
    "verdict": "FORWARD/UNPROVEN",
@@ -10590,11 +10593,11 @@
    "name": "FR5-HBAR-1M",
    "market": "crypto",
    "family": "cross-venue dislocation",
-   "balance": 100.65994,
-   "closes": 21,
-   "wins": 19,
+   "balance": 100.67646,
+   "closes": 22,
+   "wins": 20,
    "losses": 2,
-   "expectancy": 0.03142571428571457,
+   "expectancy": 0.030748181818182084,
    "ci_lo": null,
    "ci_hi": null,
    "verdict": "FORWARD/UNPROVEN",
@@ -10884,11 +10887,11 @@
    "name": "FR5-JTO-1M",
    "market": "crypto",
    "family": "cross-venue dislocation",
-   "balance": 100.822939,
-   "closes": 15,
-   "wins": 13,
+   "balance": 100.888293,
+   "closes": 16,
+   "wins": 14,
    "losses": 2,
-   "expectancy": 0.054862600000000344,
+   "expectancy": 0.05551831250000028,
    "ci_lo": null,
    "ci_hi": null,
    "verdict": "FORWARD/UNPROVEN",
@@ -10947,11 +10950,11 @@
    "name": "FR5-KAITO-1M",
    "market": "crypto",
    "family": "cross-venue dislocation",
-   "balance": 101.898352,
-   "closes": 68,
-   "wins": 58,
+   "balance": 101.9581,
+   "closes": 69,
+   "wins": 59,
    "losses": 10,
-   "expectancy": 0.027916941176470627,
+   "expectancy": 0.02837826086956524,
    "ci_lo": null,
    "ci_hi": null,
    "verdict": "FORWARD/UNPROVEN",
@@ -11451,11 +11454,11 @@
    "name": "FR5-MERL-1M",
    "market": "crypto",
    "family": "cross-venue dislocation",
-   "balance": 100.581915,
-   "closes": 19,
-   "wins": 17,
+   "balance": 100.7208,
+   "closes": 20,
+   "wins": 18,
    "losses": 2,
-   "expectancy": 0.030627105263157636,
+   "expectancy": 0.03603999999999985,
    "ci_lo": null,
    "ci_hi": null,
    "verdict": "FORWARD/UNPROVEN",
