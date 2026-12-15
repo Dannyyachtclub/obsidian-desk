@@ -1,8 +1,20 @@
 {
  "artefact": "recon_isolation",
- "cases_this_cycle": [],
- "cases_total": 225,
- "generated_ms": 1797325201952,
+ "cases_this_cycle": [
+  {
+   "case_key": "sweep|1797315002123|FR5-KAITO-1M",
+   "cased_ms": 1797326101876,
+   "check": "sweep.ledger-vs-history",
+   "detail": "history delta 1.0606 vs ledger sum None (residual None)",
+   "evidence": "trailing-24h ledger-vs-history walk with normalised book names (H-885)",
+   "hypothesis": "H-885",
+   "trades": [],
+   "verdict": "LEDGER-MISSING",
+   "wallet": "FR5-KAITO-1M"
+  }
+ ],
+ "cases_total": 226,
+ "generated_ms": 1797326101885,
  "hypothesis": "H-885",
  "known_cases": [
   {
@@ -17,14 +29,6 @@
  "sweep": {
   "books_walked": 494,
   "flagged": [
-   {
-    "book": "FUNDTERM",
-    "history_delta": 0.6154,
-    "ledger_sum": 1.9307,
-    "residual": -1.3153,
-    "trades": [],
-    "verdict": "UNISOLABLE"
-   },
    {
     "book": "FR5-0G-1M",
     "history_delta": 1.0651,
@@ -56,8 +60,14 @@
     "verdict": "LEDGER-MISSING"
    },
    {
+    "book": "FR5-KAITO-1M",
+    "history_delta": 1.0606,
+    "ledger": null,
+    "verdict": "LEDGER-MISSING"
+   },
+   {
     "book": "FR5-ME-1M",
-    "history_delta": 1.5449,
+    "history_delta": 1.4515,
     "ledger": null,
     "verdict": "LEDGER-MISSING"
    },
@@ -69,13 +79,13 @@
    },
    {
     "book": "FR5-PONS-1M",
-    "history_delta": 1.4248,
+    "history_delta": 1.4952,
     "ledger": null,
     "verdict": "LEDGER-MISSING"
    },
    {
     "book": "FR5-PROVE-1M",
-    "history_delta": 1.3687,
+    "history_delta": 1.3657,
     "ledger": null,
     "verdict": "LEDGER-MISSING"
    }
@@ -83,23 +93,23 @@
   "largest_residuals": [
    {
     "book": "FUNDTERM",
-    "residual": -1.3153
+    "residual": 0.2552
    },
    {
-    "book": "WGRID-F60-H24",
-    "residual": -0.1816
+    "book": "T2411-6",
+    "residual": -0.2284
    },
    {
-    "book": "WGRID-F60-H12",
-    "residual": -0.1816
+    "book": "T2412-2",
+    "residual": 0.1854
    },
    {
-    "book": "WGRID-F55-H24",
-    "residual": -0.1656
+    "book": "T2411-3",
+    "residual": 0.1473
    },
    {
-    "book": "WGRID-F55-H12",
-    "residual": -0.1656
+    "book": "T2411-1",
+    "residual": 0.1394
    }
   ],
   "mtm_excluded": [
@@ -111,8 +121,8 @@
   ],
   "status": "ok",
   "window": [
-   1797238800544,
-   1797325200544
+   1797239700374,
+   1797326100374
   ]
  },
  "verdict": "CLEAN"
