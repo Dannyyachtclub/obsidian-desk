@@ -2,11 +2,11 @@
  "artefact": "why_ledger",
  "item": "EX35-31",
  "builder": "ex35-31-whyledger",
- "generated_ms": 1797387001919,
- "generated_utc": "2026-12-16T02:10:01Z",
+ "generated_ms": 1797388200227,
+ "generated_utc": "2026-12-16T02:30:00Z",
  "source": "fidelity_per_trade.jsonl money kinds only (pair + group_execution + residual_close + reconciliation_adjustment) \u2014 the fidelity_cum basis",
- "closes": 94,
- "sum_realised_usd": -24.04259201,
+ "closes": 95,
+ "sum_realised_usd": -29.68208001,
  "entry_reason_on_record": 80,
  "exit_reason_on_record": 6,
  "honest_missing_entry": 11,
@@ -15,7 +15,7 @@
   "group_twin_measurement": 3,
   "exam_close": 10
  },
- "morning_line": "WHY LEDGER: 94 live closes, each carrying its one plain why-sentence (80 with the entry reading on the record, 6 with a named exit reason; the rest say plainly that their record does not carry one); latest: FR5-ZETA-1M ZETA lost $0.58",
+ "morning_line": "WHY LEDGER: 95 live closes, each carrying its one plain why-sentence (80 with the entry reading on the record, 6 with a named exit reason; the rest say plainly that their record does not carry one); latest: FR5-ZETA-1M ZETA lost $0.58",
  "rows": [
   {
    "pair_key": "BXEXITB|FILUSDT|1796826859142",
@@ -976,6 +976,21 @@
    "entry_reason_on_record": true,
    "exit_reason_on_record": false,
    "sentence": "FR5-BOME-1M went long the Hyperliquid perpetual on BOME because the FR-5 cross-venue gap trade fired with the gap at -69.6 basis points; the record carries no named exit reason, only that its paper twin's window ran about 4 minutes; it was open for about 3 minutes in live trading, and it lost $0.06 after $0.06 in recorded fees."
+  },
+  {
+   "pair_key": "REDCLEAR2|FR5-DUPKEY-CLOSES|1797209340000-1797234540000",
+   "book": "FR5-DUPKEY",
+   "coin": "MULTI",
+   "kind": "reconciliation_adjustment",
+   "route": "hyperliquid",
+   "closed_ms": 1797234540000,
+   "closed_utc": "2026-12-14T07:49:00Z",
+   "realised_usd": -5.639488,
+   "entry_basis_bps": null,
+   "exit_kind": null,
+   "entry_reason_on_record": false,
+   "exit_reason_on_record": false,
+   "sentence": "This was not a trade but a bookkeeping correction on the FR5-DUPKEY MULTI position, put on the record to make the books match the venue exactly, and it lost $5.64 \u2014 the record's own note says: reconciling entry, not a trade: 31 real executor closes across 21 FR5 pair_keys were booked into executor cum_realised but never entered the fidelity store, because the store dedups on (pair_key, kind) and each of these pair_keys was reused by 2-3 distinct pairs (distinct HL open oids, distinct executor_pair_closed bridge events, all verified 2026-12-16). The store captured only the first close per pair_key. This adjustment carries the sum of the missing closes only."
   },
   {
    "pair_key": "FR5-LINEA-1M|LINEAUSDT|1797234540000",
