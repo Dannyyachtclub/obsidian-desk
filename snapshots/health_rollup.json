@@ -3,9 +3,9 @@
  "jobs": {
   "feed": {
    "job": "feed",
-   "ts_ms": 1797417062281,
+   "ts_ms": 1797417122374,
    "ok": true,
-   "produced": "terminal_feed.json (heartbeat age 16.5s, source bybit, 102 prices)"
+   "produced": "terminal_feed.json (heartbeat age 4.2s, source bybit, 101 prices)"
   },
   "desk_number": {
    "job": "desk_number",
@@ -21,7 +21,7 @@
   },
   "champions": {
    "job": "champions",
-   "ts_ms": 1797417084189,
+   "ts_ms": 1797417144101,
    "ok": true,
    "produced": "snapshots/champions.json"
   },
@@ -45,9 +45,9 @@
   },
   "heartbeat_content": {
    "job": "heartbeat_content",
-   "ts_ms": 1797417062337,
+   "ts_ms": 1797417122464,
    "ok": false,
-   "produced": "risk net $-1050.48 gross $4740.48 pairs 41 | feed age 16.6s src bybit n=102 | BROKEN FOUND (26): health_rollup.staleness; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed"
+   "produced": "risk net $-1050.48 gross $4740.48 pairs 41 | feed age 4.2s src bybit n=101 | BROKEN FOUND (26): health_rollup.staleness; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed_"
   },
   "data_banks": {
    "job": "data_banks",
@@ -57,24 +57,6 @@
   }
  },
  "history": [
-  {
-   "job": "champions",
-   "ts_ms": 1797414499220,
-   "ok": true,
-   "produced": "snapshots/champions.json"
-  },
-  {
-   "job": "bbo_recorder",
-   "ts_ms": 1797414522967,
-   "ok": true,
-   "produced": "BBO recorder live: last-msg ages s={'coinbase': 0.0, 'bybit': 0.0, 'okx': 0.0} trips={'bybit': 0, 'okx': 0, 'coinbase': 0}"
-  },
-  {
-   "job": "feed",
-   "ts_ms": 1797414537014,
-   "ok": true,
-   "produced": "terminal_feed.json (heartbeat age 9.8s, source bybit, 102 prices)"
-  },
   {
    "job": "heartbeat_content",
    "ts_ms": 1797414537107,
@@ -1256,21 +1238,39 @@
    "ts_ms": 1797417103328,
    "ok": true,
    "produced": "BBO recorder live: last-msg ages s={'coinbase': 0.5, 'bybit': 0.0, 'okx': 0.1} trips={'bybit': 0, 'okx': 0, 'coinbase': 0}"
+  },
+  {
+   "job": "feed",
+   "ts_ms": 1797417122374,
+   "ok": true,
+   "produced": "terminal_feed.json (heartbeat age 4.2s, source bybit, 101 prices)"
+  },
+  {
+   "job": "heartbeat_content",
+   "ts_ms": 1797417122464,
+   "ok": false,
+   "produced": "risk net $-1050.48 gross $4740.48 pairs 41 | feed age 4.2s src bybit n=101 | BROKEN FOUND (26): health_rollup.staleness; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed_"
+  },
+  {
+   "job": "champions",
+   "ts_ms": 1797417144101,
+   "ok": true,
+   "produced": "snapshots/champions.json"
   }
  ],
  "definition": "One heartbeat line per artefact-producing job: the job's last successful run, what it produced, and when. A job with no line, or a line older than its cadence, is a named gap (Wave 27 F10).",
- "updated_ms": 1797417103328,
+ "updated_ms": 1797417144101,
  "memory": {
-  "ts_ms": 1797417103328,
+  "ts_ms": 1797417144101,
   "total_mb": 15603,
-  "available_mb": 7469,
-  "used_pct": 52.1,
+  "available_mb": 4596,
+  "used_pct": 70.5,
   "swap_total_mb": 6144,
-  "swap_used_mb": 5380
+  "swap_used_mb": 5384
  },
  "heartbeat_content": {
   "artefact": "heartbeat_content",
-  "generated_ms": 1797417062304,
+  "generated_ms": 1797417122422,
   "item": "L1-101",
   "open_risk": {
    "source": "desk_exposure.json",
@@ -1316,15 +1316,15 @@
    "count_check_ok": true,
    "combined_risk": {
     "source": "combined_risk.json",
-    "age_s": 246.7,
+    "age_s": 6.4,
     "shock_pct": -5,
-    "shock_usd": 47.31,
+    "shock_usd": 47.28,
     "positions_counted": 246,
     "positions_unpriced": 35
    },
    "real_money": {
     "source": "real_money.json",
-    "age_s": 32.1,
+    "age_s": 40.0,
     "total_real_usd": 1034.66,
     "positions_value_usd": 0.0427,
     "venues_connected": [
@@ -1336,14 +1336,14 @@
   },
   "feed_health": {
    "source": "terminal_feed.json",
-   "heartbeat_age_s": 16.6,
+   "heartbeat_age_s": 4.2,
    "feed_connected": true,
    "price_source": "bybit",
-   "prices_count": 102,
+   "prices_count": 101,
    "engine_tag": "rebuilt-v1.45",
    "venue_health": {
     "source": "venue_health.json",
-    "age_s": 248.1,
+    "age_s": 8.3,
     "status": "GREEN",
     "problems": []
    },
@@ -1351,45 +1351,45 @@
     "feed": {
      "age_s": 0.0,
      "ok": true,
-     "produced": "terminal_feed.json (heartbeat age 16.5s, source bybit, 102 prices)"
+     "produced": "terminal_feed.json (heartbeat age 4.2s, source bybit, 101 prices)"
     },
     "desk_number": {
-     "age_s": 15961.2,
+     "age_s": 16021.3,
      "ok": true,
      "produced": "snapshots/desk_number.json"
     },
     "proof_rate": {
-     "age_s": 15540.9,
+     "age_s": 15601.0,
      "ok": true,
      "produced": "snapshots/proof_rate.json"
     },
     "champions": {
-     "age_s": 38.3,
+     "age_s": 38.2,
      "ok": true,
      "produced": "snapshots/champions.json"
     },
     "verdicts": {
-     "age_s": 58.9,
+     "age_s": 119.0,
      "ok": true,
      "produced": "snapshots/verdicts.json"
     },
     "bbo": {
-     "age_s": 33.7,
+     "age_s": 93.8,
      "ok": true,
      "produced": "xvenue_tick tape (newest event age 42719.5s, LTCUSDT, 0 events today)"
     },
     "bbo_recorder": {
-     "age_s": 19.0,
+     "age_s": 19.1,
      "ok": true,
-     "produced": "BBO recorder live: last-msg ages s={'coinbase': 0.0, 'bybit': 0.0, 'okx': 0.1} trips={'bybit': 0, 'okx': 0, 'coinbase': 0}"
+     "produced": "BBO recorder live: last-msg ages s={'coinbase': 0.5, 'bybit': 0.0, 'okx': 0.1} trips={'bybit': 0, 'okx': 0, 'coinbase': 0}"
     },
     "heartbeat_content": {
-     "age_s": 59.9,
+     "age_s": 60.1,
      "ok": false,
-     "produced": "risk net $-1050.48 gross $4740.48 pairs 41 | feed age 1.3s src bybit n=102 | BROKEN FOUND (26): health_rollup.staleness; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed_"
+     "produced": "risk net $-1050.48 gross $4740.48 pairs 41 | feed age 16.6s src bybit n=102 | BROKEN FOUND (26): health_rollup.staleness; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed"
     },
     "data_banks": {
-     "age_s": 177.2,
+     "age_s": 237.3,
      "ok": true,
      "produced": "data_timer_freshness.json (gaps: 0 of 21 banks)"
     }
@@ -1406,7 +1406,7 @@
   "broken": [
    {
     "check": "health_rollup.staleness",
-    "evidence": "health_rollup.json job=heartbeat_content age_s=59.9 limit_s=3600 ok=False produced=risk net $-1050.48 gross $4740.48 pairs 41 | feed age 1.3s src bybit n=102 | BROKEN FOUND (26): health_rollup.staleness; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed_"
+    "evidence": "health_rollup.json job=heartbeat_content age_s=60.1 limit_s=3600 ok=False produced=risk net $-1050.48 gross $4740.48 pairs 41 | feed age 16.6s src bybit n=102 | BROKEN FOUND (26): health_rollup.staleness; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed_units; systemd.failed"
    },
    {
     "check": "systemd.failed_units",
