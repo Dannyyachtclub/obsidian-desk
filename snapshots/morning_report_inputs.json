@@ -107,7 +107,7 @@
  "armed_live": {
   "morning_line": "ARMED LIVE BOOKS: none armed",
   "books": {},
-  "generated_utc": "2026-12-15T11:54:55Z",
+  "generated_utc": "2026-12-16T01:45:03Z",
   "source": "loop_artefacts/armed_live_status.json"
  },
  "redteam_proven": {
@@ -1901,8 +1901,9 @@
   "source": "loop_artefacts/fee_budget.json"
  },
  "kill_fast": {
-  "morning_line": "KILL-FAST: no new benches; standing benched: EXIT-BASIS-T0M2, GEO4HTRAIL | meeting both legs but protected/deferred by standing bars: COIN (PROTECTED-CONTROL), RAW (PROTECTED-CONTROL), T3386-1 (DEFERRED-OPEN), T3387-1 (DEFERRED-OPEN), T3390-1 (DEFERRED-OPEN)",
+  "morning_line": "KILL-FAST: no new benches; standing benched: EXIT-BASIS-T0M1, EXIT-BASIS-T0M2, GEO4HTRAIL | meeting both legs but protected/deferred by standing bars: COIN (PROTECTED-CONTROL), RAW (PROTECTED-CONTROL), SEAT (PROTECTED-CONTROL)",
   "benched_now": [
+   "EXIT-BASIS-T0M1",
    "EXIT-BASIS-T0M2",
    "GEO4HTRAIL"
   ],
@@ -1910,11 +1911,9 @@
   "protected_or_deferred": {
    "COIN": "PROTECTED-CONTROL",
    "RAW": "PROTECTED-CONTROL",
-   "T3386-1": "DEFERRED-OPEN",
-   "T3387-1": "DEFERRED-OPEN",
-   "T3390-1": "DEFERRED-OPEN"
+   "SEAT": "PROTECTED-CONTROL"
   },
-  "generated_ms": 1797335222567,
+  "generated_ms": 1797385622907,
   "source": "loop_artefacts/kill_fast.json"
  },
  "surge": {
@@ -1945,7 +1944,7 @@
   "source": "loop_artefacts/coverage_grid.json"
  },
  "adaptation": {
-  "morning_line": "ADAPTATION: mix 7d CHOP 41.5% \u00b7 CALM 47.5% \u00b7 TRENDING 11.0% \u00b7 VIOLENT 0.0% | fit FIT 44 \u00b7 WAITING 0 \u00b7 WEATHER-ABSENT 353 (of 397 books) | auto-arm: 0 joined \u00b7 0 child-bar crossings \u00b7 0 join-due | rotation: 0 due \u00b7 next sweep 2026-12-19 \u00b7 2 in shadow register \u00b7 restore queued: 2 (EXIT-BASIS-T0M1, EXIT-BASIS-T0M2) | steering: target cross-venue dislocation \u2014 0 to go \u00b7 341 books protected | drift alarms open: 4 (BXEXITB, WIDEFENCE50, JOIN-POLITICS, PMK-JOIN)",
+  "morning_line": "ADAPTATION: mix 7d CHOP 43.3% \u00b7 CALM 46.2% \u00b7 TRENDING 10.5% \u00b7 VIOLENT 0.0% | fit FIT 44 \u00b7 WAITING 0 \u00b7 WEATHER-ABSENT 353 (of 397 books) | auto-arm: 0 joined \u00b7 0 child-bar crossings \u00b7 0 join-due | rotation: 0 due \u00b7 next sweep 2026-12-19 \u00b7 3 in shadow register \u00b7 restore queued: 2 (EXIT-BASIS-T0M1, EXIT-BASIS-T0M2) | steering: target cross-venue dislocation \u2014 0 to go \u00b7 341 books protected | drift alarms open: 3 (WIDEFENCE50, SEAT, JOIN-POLITICS)",
   "label_counts": {
    "FIT": 44,
    "WAITING-ON-WEATHER": 0,
@@ -1968,18 +1967,32 @@
       "realfee_expectancy": -0.197873
      }
     },
-    "EXIT-BASIS-T0M2": {
-     "rotated_ms": 1797328022233,
+    "EXIT-BASIS-T0M1": {
+     "rotated_ms": 1797382021504,
      "dominant": null,
      "rule": "EX35-23 kill-fast bench",
      "status": "BENCHED (EX35-23) - seat released via the shadow register; runner keeps paper-proving; record kept; re-earns on a trailing-30 recovery read",
      "mechanical": true,
-     "seat_released_ms": 1797328022233,
+     "seat_released_ms": 1797382021504,
      "evidence": {
-      "paper_expectancy": -0.00637,
+      "paper_expectancy": -0.04915,
       "fee_spend": 5.5296,
-      "gross": 0.7989,
-      "realfee_expectancy": -0.15769
+      "gross": -0.4845,
+      "realfee_expectancy": -0.20047
+     }
+    },
+    "EXIT-BASIS-T0M2": {
+     "rotated_ms": 1797382021504,
+     "dominant": null,
+     "rule": "EX35-23 kill-fast bench",
+     "status": "BENCHED (EX35-23) - seat released via the shadow register; runner keeps paper-proving; record kept; re-earns on a trailing-30 recovery read",
+     "mechanical": true,
+     "seat_released_ms": 1797382021504,
+     "evidence": {
+      "paper_expectancy": -0.015274,
+      "fee_spend": 5.5296,
+      "gross": 0.5318,
+      "realfee_expectancy": -0.166594
      }
     }
    },
@@ -1987,12 +2000,12 @@
    "orders_this_run": [],
    "returns_this_run": [],
    "restore_queue": {
-    "EXIT-BASIS-T0M1": {
-     "queued_ms": 1797324421248,
+    "EXIT-BASIS-T0M2": {
+     "queued_ms": 1797346021662,
      "dominant": "ALL"
     },
-    "EXIT-BASIS-T0M2": {
-     "queued_ms": 1797331621136,
+    "EXIT-BASIS-T0M1": {
+     "queued_ms": 1797385621453,
      "dominant": "ALL"
     }
    },
@@ -2000,67 +2013,52 @@
   },
   "drift_alarms": [
    {
-    "book": "BXEXITB",
+    "book": "WIDEFENCE50",
     "kind": "DRIFT-MATERIAL (recent expectancy fell more than one proof-CI width)",
-    "proof_exp": 0.0392,
+    "proof_exp": 0.0573,
     "proof_ci": [
-     0.0321,
-     0.0463
+     0.051,
+     0.0635
     ],
     "recent_n": 60,
-    "recent_exp": 0.020905,
+    "recent_exp": 0.037155,
     "recent_ci": [
-     -0.003478,
-     0.045288
+     0.027934,
+     0.046376
     ]
    },
    {
-    "book": "WIDEFENCE50",
+    "book": "SEAT",
     "kind": "DRIFT-MATERIAL (recent expectancy fell more than one proof-CI width)",
-    "proof_exp": 0.0583,
+    "proof_exp": 0.0155,
     "proof_ci": [
-     0.0517,
-     0.0649
+     0.0126,
+     0.0183
     ],
     "recent_n": 60,
-    "recent_exp": 0.03524,
+    "recent_exp": 0.007646,
     "recent_ci": [
-     0.02484,
-     0.04564
+     -0.006156,
+     0.021449
     ]
    },
    {
     "book": "JOIN-POLITICS",
     "kind": "DRIFT-MATERIAL (recent expectancy fell more than one proof-CI width)",
-    "proof_exp": 0.488103,
+    "proof_exp": 0.482646,
     "proof_ci": [
-     0.339644,
-     0.636561
+     0.335775,
+     0.629517
     ],
     "recent_n": 60,
-    "recent_exp": 0.13863,
+    "recent_exp": 0.126383,
     "recent_ci": [
-     -0.426129,
-     0.703389
-    ]
-   },
-   {
-    "book": "PMK-JOIN",
-    "kind": "DRIFT-MATERIAL (recent expectancy fell more than one proof-CI width)",
-    "proof_exp": 0.341489,
-    "proof_ci": [
-     0.199165,
-     0.483813
-    ],
-    "recent_n": 60,
-    "recent_exp": -0.006503,
-    "recent_ci": [
-     -0.556899,
-     0.543894
+     -0.438023,
+     0.690789
     ]
    }
   ],
-  "generated_ms": 1797335221453,
+  "generated_ms": 1797385621460,
   "source": "loop_artefacts/adaptation_orchestrator.json"
  },
  "coverage_clock": {
@@ -2365,7 +2363,7 @@
   "era_closed_book_trades": 2,
   "era_win_rate_pct": 0.0,
   "all_time_realised_usd": -29.68208000999999,
-  "all_time_working_capital_usd": 1034.60211142,
+  "all_time_working_capital_usd": 1034.61848073,
   "source": "real_era.json + snapshots/bridge_activity.json real_stats + pilot_executor_state.json (all-time, read-only)"
  },
  "net_scoreboard": {
@@ -2438,21 +2436,21 @@
   "morning_line": "LIVE-VS-PAPER GAP: ",
   "demotion_reviews": [],
   "books": {},
-  "generated_utc": "2026-12-15T11:35:00Z",
+  "generated_utc": "2026-12-16T01:35:00Z",
   "source": "loop_artefacts/live_paper_gap.json"
  },
  "shrinkage_grading": {
-  "morning_line": "SHRINKAGE GRADING: podium on shrunk expectancy (K=90 toward family mean) \u2014 #1 JOIN-POLITICS shrunk +0.3442 (raw +0.4881, n=257); #2 PRL-ALL shrunk +0.2488 (raw +0.2938, n=163); #3 PMK-JOIN shrunk +0.2397 (raw +0.3415, n=271); raw #1 demoted to shrunk #7 (FR5E99-MEME, n=2)",
+  "morning_line": "SHRINKAGE GRADING: podium on shrunk expectancy (K=90 toward family mean) \u2014 #1 JOIN-POLITICS shrunk +0.3421 (raw +0.4826, n=260); #2 PRL-ALL shrunk +0.2488 (raw +0.2938, n=163); #3 PMK-JOIN shrunk +0.2414 (raw +0.3418, n=274); raw #1 demoted to shrunk #10 (FR5E99-MEME, n=2)",
   "shrunk_podium": [
    {
     "name": "JOIN-POLITICS",
     "family": "maker",
-    "closes": 257,
-    "raw_expectancy": 0.488103,
-    "raw_roi_pct": 3.254,
-    "shrunk_expectancy": 0.344191,
-    "shrunk_roi_pct": 2.2946,
-    "raw_rank": 7,
+    "closes": 260,
+    "raw_expectancy": 0.482646,
+    "raw_roi_pct": 3.2176,
+    "shrunk_expectancy": 0.342079,
+    "shrunk_roi_pct": 2.2805,
+    "raw_rank": 9,
     "shrunk_rank": 1,
     "verdict": "PROVEN"
    },
@@ -2464,19 +2462,19 @@
     "raw_roi_pct": 1.9587,
     "shrunk_expectancy": 0.248814,
     "shrunk_roi_pct": 1.6588,
-    "raw_rank": 13,
+    "raw_rank": 18,
     "shrunk_rank": 2,
     "verdict": "UNPROVEN"
    },
    {
     "name": "PMK-JOIN",
     "family": "maker",
-    "closes": 271,
-    "raw_expectancy": 0.341489,
-    "raw_roi_pct": 2.2766,
-    "shrunk_expectancy": 0.23971,
-    "shrunk_roi_pct": 1.5981,
-    "raw_rank": 12,
+    "closes": 274,
+    "raw_expectancy": 0.341772,
+    "raw_roi_pct": 2.2785,
+    "shrunk_expectancy": 0.241443,
+    "shrunk_roi_pct": 1.6096,
+    "raw_rank": 16,
     "shrunk_rank": 3,
     "verdict": "PROVEN"
    },
@@ -2488,7 +2486,7 @@
     "raw_roi_pct": -0.319,
     "shrunk_expectancy": 0.138356,
     "shrunk_roi_pct": 0.9224,
-    "raw_rank": 532,
+    "raw_rank": 543,
     "shrunk_rank": 4,
     "verdict": "FORWARD"
    },
@@ -2500,20 +2498,56 @@
     "raw_roi_pct": 0.3819,
     "shrunk_expectancy": 0.0969,
     "shrunk_roi_pct": 0.646,
-    "raw_rank": 150,
+    "raw_rank": 165,
     "shrunk_rank": 5,
     "verdict": "UNPROVEN"
    },
    {
+    "name": "FR5-HMSTR-1M",
+    "family": "cross-venue dislocation",
+    "closes": 41,
+    "raw_expectancy": 0.169865,
+    "raw_roi_pct": 1.1324,
+    "shrunk_expectancy": 0.088166,
+    "shrunk_roi_pct": 0.5878,
+    "raw_rank": 33,
+    "shrunk_rank": 6,
+    "verdict": "FORWARD/UNPROVEN"
+   },
+   {
     "name": "FR5-TNSR-5M",
     "family": "cross-venue dislocation",
-    "closes": 12,
-    "raw_expectancy": 0.370161,
-    "raw_roi_pct": 2.4677,
-    "shrunk_expectancy": 0.088154,
-    "shrunk_roi_pct": 0.5877,
-    "raw_rank": 9,
-    "shrunk_rank": 6,
+    "closes": 26,
+    "raw_expectancy": 0.205688,
+    "raw_roi_pct": 1.3713,
+    "shrunk_expectancy": 0.08563,
+    "shrunk_roi_pct": 0.5709,
+    "raw_rank": 26,
+    "shrunk_rank": 7,
+    "verdict": "FORWARD/UNPROVEN"
+   },
+   {
+    "name": "FR5X40-MEME",
+    "family": "cross-venue dislocation",
+    "closes": 3,
+    "raw_expectancy": 1.023952,
+    "raw_roi_pct": 6.8263,
+    "shrunk_expectancy": 0.082334,
+    "shrunk_roi_pct": 0.5489,
+    "raw_rank": 2,
+    "shrunk_rank": 8,
+    "verdict": "FORWARD/UNPROVEN"
+   },
+   {
+    "name": "FR5X60-MEME",
+    "family": "cross-venue dislocation",
+    "closes": 3,
+    "raw_expectancy": 0.94031,
+    "raw_roi_pct": 6.2687,
+    "shrunk_expectancy": 0.079636,
+    "shrunk_roi_pct": 0.5309,
+    "raw_rank": 4,
+    "shrunk_rank": 9,
     "verdict": "FORWARD/UNPROVEN"
    },
    {
@@ -2522,45 +2556,9 @@
     "closes": 2,
     "raw_expectancy": 1.281067,
     "raw_roi_pct": 8.5404,
-    "shrunk_expectancy": 0.077303,
-    "shrunk_roi_pct": 0.5154,
+    "shrunk_expectancy": 0.077689,
+    "shrunk_roi_pct": 0.5179,
     "raw_rank": 1,
-    "shrunk_rank": 7,
-    "verdict": "FORWARD/UNPROVEN"
-   },
-   {
-    "name": "FR5X40-MEME",
-    "family": "cross-venue dislocation",
-    "closes": 2,
-    "raw_expectancy": 1.281067,
-    "raw_roi_pct": 8.5404,
-    "shrunk_expectancy": 0.077303,
-    "shrunk_roi_pct": 0.5154,
-    "raw_rank": 2,
-    "shrunk_rank": 8,
-    "verdict": "FORWARD/UNPROVEN"
-   },
-   {
-    "name": "FR5C8-MEME",
-    "family": "cross-venue dislocation",
-    "closes": 2,
-    "raw_expectancy": 1.242008,
-    "raw_roi_pct": 8.2801,
-    "shrunk_expectancy": 0.076454,
-    "shrunk_roi_pct": 0.5097,
-    "raw_rank": 3,
-    "shrunk_rank": 9,
-    "verdict": "FORWARD/UNPROVEN"
-   },
-   {
-    "name": "FR5X60-MEME",
-    "family": "cross-venue dislocation",
-    "closes": 2,
-    "raw_expectancy": 1.217686,
-    "raw_roi_pct": 8.1179,
-    "shrunk_expectancy": 0.075925,
-    "shrunk_roi_pct": 0.5062,
-    "raw_rank": 4,
     "shrunk_rank": 10,
     "verdict": "FORWARD/UNPROVEN"
    }
@@ -2571,69 +2569,89 @@
     "closes": 2,
     "raw_expectancy": 1.281067,
     "raw_roi_pct": 8.5404,
-    "shrunk_expectancy": 0.077303,
-    "shrunk_roi_pct": 0.5154,
+    "shrunk_expectancy": 0.077689,
+    "shrunk_roi_pct": 0.5179,
     "raw_rank": 1,
-    "shrunk_rank": 7
+    "shrunk_rank": 10
    },
    {
     "name": "FR5X40-MEME",
-    "closes": 2,
-    "raw_expectancy": 1.281067,
-    "raw_roi_pct": 8.5404,
-    "shrunk_expectancy": 0.077303,
-    "shrunk_roi_pct": 0.5154,
+    "closes": 3,
+    "raw_expectancy": 1.023952,
+    "raw_roi_pct": 6.8263,
+    "shrunk_expectancy": 0.082334,
+    "shrunk_roi_pct": 0.5489,
     "raw_rank": 2,
     "shrunk_rank": 8
    },
    {
-    "name": "FR5C8-MEME",
-    "closes": 2,
-    "raw_expectancy": 1.242008,
-    "raw_roi_pct": 8.2801,
-    "shrunk_expectancy": 0.076454,
-    "shrunk_roi_pct": 0.5097,
+    "name": "RMD-WLD",
+    "closes": 1,
+    "raw_expectancy": 1.013097,
+    "raw_roi_pct": 6.754,
+    "shrunk_expectancy": 0.013364,
+    "shrunk_roi_pct": 0.0891,
     "raw_rank": 3,
-    "shrunk_rank": 9
+    "shrunk_rank": 394
    },
    {
     "name": "FR5X60-MEME",
-    "closes": 2,
-    "raw_expectancy": 1.217686,
-    "raw_roi_pct": 8.1179,
-    "shrunk_expectancy": 0.075925,
-    "shrunk_roi_pct": 0.5062,
+    "closes": 3,
+    "raw_expectancy": 0.94031,
+    "raw_roi_pct": 6.2687,
+    "shrunk_expectancy": 0.079636,
+    "shrunk_roi_pct": 0.5309,
     "raw_rank": 4,
-    "shrunk_rank": 10
+    "shrunk_rank": 9
    },
    {
-    "name": "LIQMAG-WLD",
-    "closes": 3,
-    "raw_expectancy": 0.6823,
-    "raw_roi_pct": 4.5487,
-    "shrunk_expectancy": 0.021323,
-    "shrunk_roi_pct": 0.1422,
+    "name": "FR5-SUPER-5M",
+    "closes": 1,
+    "raw_expectancy": 0.802456,
+    "raw_roi_pct": 5.3497,
+    "shrunk_expectancy": 0.059205,
+    "shrunk_roi_pct": 0.3947,
     "raw_rank": 5,
-    "shrunk_rank": 347
+    "shrunk_rank": 21
+   },
+   {
+    "name": "RANGEEXPRATIO-XRP",
+    "closes": 1,
+    "raw_expectancy": 0.681383,
+    "raw_roi_pct": 4.5426,
+    "shrunk_expectancy": 0.009719,
+    "shrunk_roi_pct": 0.0648,
+    "raw_rank": 6,
+    "shrunk_rank": 399
+   },
+   {
+    "name": "FR5C8-MEME",
+    "closes": 4,
+    "raw_expectancy": 0.67285,
+    "raw_roi_pct": 4.4857,
+    "shrunk_expectancy": 0.077411,
+    "shrunk_roi_pct": 0.5161,
+    "raw_rank": 7,
+    "shrunk_rank": 11
    },
    {
     "name": "POLYSHORT",
     "closes": 3,
     "raw_expectancy": 0.5798,
     "raw_roi_pct": 3.8653,
-    "shrunk_expectancy": 0.036998,
-    "shrunk_roi_pct": 0.2467,
-    "raw_rank": 6,
-    "shrunk_rank": 313
+    "shrunk_expectancy": 0.037123,
+    "shrunk_roi_pct": 0.2475,
+    "raw_rank": 8,
+    "shrunk_rank": 319
    },
    {
     "name": "JOIN-POLITICS",
-    "closes": 257,
-    "raw_expectancy": 0.488103,
-    "raw_roi_pct": 3.254,
-    "shrunk_expectancy": 0.344191,
-    "shrunk_roi_pct": 2.2946,
-    "raw_rank": 7,
+    "closes": 260,
+    "raw_expectancy": 0.482646,
+    "raw_roi_pct": 3.2176,
+    "shrunk_expectancy": 0.342079,
+    "shrunk_roi_pct": 2.2805,
+    "raw_rank": 9,
     "shrunk_rank": 1
    },
    {
@@ -2641,37 +2659,17 @@
     "closes": 2,
     "raw_expectancy": 0.4173,
     "raw_roi_pct": 2.782,
-    "shrunk_expectancy": 0.027566,
-    "shrunk_roi_pct": 0.1838,
-    "raw_rank": 8,
-    "shrunk_rank": 333
-   },
-   {
-    "name": "FR5-TNSR-5M",
-    "closes": 12,
-    "raw_expectancy": 0.370161,
-    "raw_roi_pct": 2.4677,
-    "shrunk_expectancy": 0.088154,
-    "shrunk_roi_pct": 0.5877,
-    "raw_rank": 9,
-    "shrunk_rank": 6
-   },
-   {
-    "name": "FR5-AZTEC-5M",
-    "closes": 1,
-    "raw_expectancy": 0.353033,
-    "raw_roi_pct": 2.3536,
-    "shrunk_expectancy": 0.053877,
-    "shrunk_roi_pct": 0.3592,
+    "shrunk_expectancy": 0.027692,
+    "shrunk_roi_pct": 0.1846,
     "raw_rank": 10,
-    "shrunk_rank": 46
+    "shrunk_rank": 340
    }
   ],
-  "books_ranked": 603,
+  "books_ranked": 613,
   "source": "loop_artefacts/shrinkage_grading.json"
  },
  "compound_ladder": {
-  "morning_line": "COMPOUND LADDER (paper only): 15 active PROVEN books, 12 above base rung; top paper stake $30; pool stress PASS ($330 of $981.3 usable); live application gated to allocator Phase 2 (2026-12-23) / EX35-30-R1",
+  "morning_line": "COMPOUND LADDER (paper only): 15 active PROVEN books, 12 above base rung; top paper stake $30; pool stress PASS ($335 of $981.3 usable); live application gated to allocator Phase 2 (2026-12-23) / EX35-30-R1",
   "active_proven_books": 15,
   "active_above_base": 12,
   "source": "loop_artefacts/compound_ladder.json"
@@ -2690,41 +2688,41 @@
   "generated_utc": "2026-12-14T07:50:00Z",
   "source": "loop_artefacts/pessimist_regrade.json"
  },
- "generated_ms": 1797336000798,
- "date_utc": "2026-12-15",
+ "generated_ms": 1797386056969,
+ "date_utc": "2026-12-16",
  "h403_headroom": {
   "measure": "H-403 desk-vs-nothing (frozen): sum of balances minus $100 starts over verdicts.json's live population, busted and voided excluded",
   "population_count": 793,
-  "current_usd": 192.3265,
+  "current_usd": 346.5818,
   "line1": {
    "bar_usd": -325.75,
-   "current_measure_usd": 192.3265,
-   "distance_usd": 518.0765,
+   "current_measure_usd": 346.5818,
+   "distance_usd": 672.3318,
    "ahead": true,
    "days_at_current_pace": {
     "trailing_7d_mean_usd_per_day": -15.4977,
-    "days_to_bar_at_7d_pace": 33.4,
+    "days_to_bar_at_7d_pace": 43.4,
     "trailing_30d_mean_usd_per_day": -7.3004,
-    "days_to_bar_at_30d_pace": 71.0,
+    "days_to_bar_at_30d_pace": 92.1,
     "reading": "days until the measure reaches the bar if that pace persisted"
    },
    "date": "2027-03-02",
-   "days_to_review": 77
+   "days_to_review": 76
   },
   "line2": {
    "bar_usd": 0.0,
-   "current_measure_usd": 192.3265,
-   "distance_usd": 192.3265,
+   "current_measure_usd": 346.5818,
+   "distance_usd": 346.5818,
    "ahead": true,
    "days_at_current_pace": {
     "trailing_7d_mean_usd_per_day": -15.4977,
-    "days_to_bar_at_7d_pace": 12.4,
+    "days_to_bar_at_7d_pace": 22.4,
     "trailing_30d_mean_usd_per_day": -7.3004,
-    "days_to_bar_at_30d_pace": 26.3,
+    "days_to_bar_at_30d_pace": 47.5,
     "reading": "days until the measure reaches the bar if that pace persisted"
    },
    "date": "2027-06-01",
-   "days_to_review": 168,
+   "days_to_review": 167,
    "mechanisms": {
     "required": 2,
     "current": 2,
@@ -2747,17 +2745,17 @@
   "rule": "Operating cost is printed beside trade earnings and always SEPARATE from them (owner's standing rule). It is never netted into any trade figure here.",
   "note": "rent_accounting.json's $180/month is a broader overhead (server + subscription); this block is the server-only truth line and the two are not the same figure.",
   "trade_earnings_beside_not_netted": {
-   "paper_pace_usd_per_day": 14.1439,
-   "real_fee_pace_usd_per_day": 7.9462,
+   "paper_pace_usd_per_day": 14.6253,
+   "real_fee_pace_usd_per_day": 7.9843,
    "live_pilot_realised_usd": -29.68208000999999,
-   "live_pilot_working_capital_usd": 1034.60211142,
+   "live_pilot_working_capital_usd": 1034.61848073,
    "source": "gap_ledger.json + pilot_executor_state.json"
   }
  },
  "fleet": {
-  "active_fleet": 455,
+  "active_fleet": 452,
   "cap": 454,
-  "free_slots": -1,
+  "free_slots": 2,
   "source": "snapshots/fleet_count.json (SV-82 single source)"
  },
  "seat_reserve": {
