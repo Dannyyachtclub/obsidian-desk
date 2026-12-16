@@ -1,12 +1,12 @@
 {
  "artefact": "bridge_activity",
- "generated_ms": 1797411199273,
- "generated_at": "2026-12-16T08:53:19Z",
- "last_updated_calgary": "Dec 16, 2026 \u00b7 2:53 AM Calgary",
+ "generated_ms": 1797411274616,
+ "generated_at": "2026-12-16T08:54:34Z",
+ "last_updated_calgary": "Dec 16, 2026 \u00b7 2:54 AM Calgary",
  "cadence": "This feed updates every push cycle \u2014 about once a minute. The page refreshes itself; nothing here is faster than the last update stamp above.",
  "law": "Real and paper never share a figure. Paper activity is labelled paper; real-money entries are live venue activity through the bridge and the executor, and the bridge's one-off proof trade is labelled as a proof and never counted as a book trade. This artefact is read-only display: it places no trade and sends no order.",
  "any_connected": true,
- "total_real_usd": 1034.661316429431,
+ "total_real_usd": 1034.6613171440576,
  "stage": "START WORD GIVEN \u2014 AN ACCOUNT IS CONNECTED. The pilot's authority state is read from this ledger and real_money.json; stage movement still needs its registered stage-gate conditions, printed above.",
  "balances_per_venue": [
   {
@@ -14,7 +14,7 @@
    "name": "Kraken Canada",
    "state_label": "TRADING",
    "connected": true,
-   "balance_usd": 530.478921429431
+   "balance_usd": 530.4789221440576
   },
   {
    "venue": "coinbase",
@@ -53,6 +53,28 @@
   }
  ],
  "entries": [
+  {
+   "ts_ms": 1797411242290,
+   "calgary": "Dec 16, 2026 \u00b7 2:54 AM Calgary",
+   "kind": "executor_fenced",
+   "source": "pilot executor (live)",
+   "coin": "GALA",
+   "symbol": "GALAUSDT",
+   "reason": "cheap_side_no_short_spot",
+   "text": "Fenced \u2014 WGRID-F60-H24 held off GALAUSDT: the cheap side needs a short spot leg \u2014 Kraken Canada has no margin, so this half sits out.",
+   "line": "WGRID-F60-H24 held off GALAUSDT \u2014 the cheap side needs a short spot leg \u2014 Kraken Canada has no margin, so this half sits out."
+  },
+  {
+   "ts_ms": 1797411242290,
+   "calgary": "Dec 16, 2026 \u00b7 2:54 AM Calgary",
+   "kind": "executor_fenced",
+   "source": "pilot executor (live)",
+   "coin": "GALA",
+   "symbol": "GALAUSDT",
+   "reason": "cheap_side_no_short_spot",
+   "text": "Fenced \u2014 WGRID-F60-H12 held off GALAUSDT: the cheap side needs a short spot leg \u2014 Kraken Canada has no margin, so this half sits out.",
+   "line": "WGRID-F60-H12 held off GALAUSDT \u2014 the cheap side needs a short spot leg \u2014 Kraken Canada has no margin, so this half sits out."
+  },
   {
    "ts_ms": 1797411182004,
    "calgary": "Dec 16, 2026 \u00b7 2:53 AM Calgary",
@@ -618,34 +640,18 @@
    "source": "pilot executor (live)",
    "text": "Executor paused \u2014 cross check unreadable for 543s: venue reads keep failing (cross check read failed: RuntimeError(\"kraken /0/private/Balance: ['EAPI:Invalid nonce']\"))   halting until venue truth is readable; this is a read outage, not a books disagreement.",
    "line": "Executor paused \u2014 cross check unreadable for 543s: venue reads keep failing (cross check read failed: RuntimeError(\"kraken /0/private/Balance: ['EAPI:Invalid nonce']\"))   halting until venue truth is readable; this is a read outage, not a books disagreement."
-  },
-  {
-   "ts_ms": 1797403662929,
-   "calgary": "Dec 16, 2026 \u00b7 12:47 AM Calgary",
-   "kind": "executor_halt",
-   "source": "pilot executor (live)",
-   "text": "Executor running again \u2014 the halt cleared.",
-   "line": "Executor running again \u2014 the halt cleared."
-  },
-  {
-   "ts_ms": 1797403661441,
-   "calgary": "Dec 16, 2026 \u00b7 12:47 AM Calgary",
-   "kind": "executor_halt",
-   "source": "pilot executor (live)",
-   "text": "Executor paused \u2014 cross check unreadable for 523s: venue reads keep failing (cross check read failed: RuntimeError(\"kraken /0/private/Balance: ['EAPI:Invalid nonce']\"))   halting until venue truth is readable; this is a read outage, not a books disagreement.",
-   "line": "Executor paused \u2014 cross check unreadable for 523s: venue reads keep failing (cross check read failed: RuntimeError(\"kraken /0/private/Balance: ['EAPI:Invalid nonce']\"))   halting until venue truth is readable; this is a read outage, not a books disagreement."
   }
  ],
  "executor": {
-  "last_run_ms": 1797411182005,
-  "last_run_acts": 715,
+  "last_run_ms": 1797411269128,
+  "last_run_acts": 731,
   "halted": false,
   "halt_level": null,
   "carried": 42,
   "queued": 0,
   "committed_usd": 1062.18512842,
-  "fences_total": 7602,
-  "last_fence_ms": 1797411182004,
+  "fences_total": 7604,
+  "last_fence_ms": 1797411242290,
   "roster_carried": [
    {
     "book": "WGRID-F60-H24",
@@ -3481,7 +3487,7 @@
     "closes": 0,
     "state": "fenced",
     "fence_reason": "cheap_side_no_short_spot",
-    "last_ms": 1797409622556,
+    "last_ms": 1797411242290,
     "open": null
    },
    {
@@ -3492,7 +3498,7 @@
     "closes": 0,
     "state": "fenced",
     "fence_reason": "cheap_side_no_short_spot",
-    "last_ms": 1797409622557,
+    "last_ms": 1797411242290,
     "open": null
    },
    {
@@ -3943,7 +3949,7 @@
  "day_flow": {
   "day_calgary": "2026-12-16",
   "rich": 2,
-  "cheap": 48,
+  "cheap": 50,
   "basis": "executor ledger (bridge_events.jsonl), distinct pairs, Calgary day",
   "history": [
    {
@@ -4197,9 +4203,19 @@
     "cheap": 48
    },
    {
-    "ms": 1797411199273,
+    "ms": 1797411242290,
     "rich": 2,
-    "cheap": 48
+    "cheap": 49
+   },
+   {
+    "ms": 1797411242290,
+    "rich": 2,
+    "cheap": 50
+   },
+   {
+    "ms": 1797411274616,
+    "rich": 2,
+    "cheap": 50
    }
   ]
  },
@@ -4224,12 +4240,6 @@
   "bucket_ms": 120000,
   "window_min": 120,
   "points": [
-   {
-    "ms": 1797404040000,
-    "acts": 15,
-    "fences": 0,
-    "events": 0
-   },
    {
     "ms": 1797404160000,
     "acts": 9,
@@ -4580,14 +4590,20 @@
    },
    {
     "ms": 1797411120000,
-    "acts": 13,
+    "acts": 18,
     "fences": 8,
     "events": 8
+   },
+   {
+    "ms": 1797411240000,
+    "acts": 11,
+    "fences": 2,
+    "events": 2
    }
   ]
  },
  "funnel": {
-  "judged": 50,
+  "judged": 52,
   "rich": 2,
   "attempted": 0,
   "legs_filled": 0,
@@ -4595,15 +4611,15 @@
   "closed": 0
  },
  "fences_today": {
-  "total": 50,
+  "total": 52,
   "by_reason": [
    {
     "reason": "cheap_side_no_short_spot",
-    "count": 48,
+    "count": 50,
     "top_coins": [
      {
       "coin": "GALA",
-      "count": 18
+      "count": 20
      },
      {
       "coin": "SAND",
