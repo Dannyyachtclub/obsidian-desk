@@ -1,21 +1,27 @@
 {
  "artefact": "court_docket",
  "hypothesis": "H-606",
- "generated_ms": 1797401401206,
- "runtime_s": 0.14,
+ "generated_ms": 1797487800476,
+ "runtime_s": 0.43,
  "items": [
   {
    "question": "verdict crossings since previous docket",
    "rule": "90-close law (engine _proof_stats)",
    "status": "JUDGED",
-   "outcome": "1 crossing(s)",
+   "outcome": "2 crossing(s)",
    "evidence": {
     "crossings": [
      {
-      "book": "JOIN-BTC",
+      "book": "JOIN-CRYPTO",
       "from": "FORWARD",
       "to": "UNPROVEN",
-      "closes": 90
+      "closes": 94
+     },
+     {
+      "book": "JOIN-OTHER",
+      "from": "PROVEN",
+      "to": "UNPROVEN",
+      "closes": 106
      }
     ],
     "first_docket": false
@@ -45,11 +51,11 @@
    "question": "slot state under the fleet cap",
    "rule": "H-455 one-in-one-out",
    "status": "JUDGED",
-   "outcome": "verdict service: 454 active / 0 free; slot_queue snapshot: 16 entries queued",
+   "outcome": "verdict service: 329 active / 125 free; slot_queue snapshot: 16 entries queued",
    "evidence": {
     "cap": 454,
-    "active_fleet": 454,
-    "free_slots": 0,
+    "active_fleet": 329,
+    "free_slots": 125,
     "queue_head": [
      "{'book': 'ANTI-WIDEFENCE50', 'registration': 'H-557', 'paren",
      "{'book': 'ANTI-WIDE-FLOOR45', 'registration': 'H-557', 'pare",
@@ -78,32 +84,32 @@
      {
       "child": "LIT-BASISXWIDE-FP5",
       "pregate": "PASS \u2014 H-456 grid cell at the child's floor (identity-verified feature-store harness)",
-      "blocker": "no free slot"
+      "blocker": "slot queue order binds: 16 entries ahead of the litter (H-455)"
      },
      {
       "child": "LIT-WIDE-FLOOR35-FP5",
       "pregate": "PASS \u2014 H-456 grid cell at the child's floor (identity-verified feature-store harness)",
-      "blocker": "no free slot"
+      "blocker": "slot queue order binds: 16 entries ahead of the litter (H-455)"
      },
      {
       "child": "LIT-WIDE-FLOOR45-FP5",
       "pregate": "PASS \u2014 H-456 grid cell at the child's floor (identity-verified feature-store harness)",
-      "blocker": "no free slot"
+      "blocker": "slot queue order binds: 16 entries ahead of the litter (H-455)"
      },
      {
       "child": "LIT-WIDEFENCE50-FP5",
       "pregate": "PASS \u2014 H-456 grid cell at the child's floor (identity-verified feature-store harness)",
-      "blocker": "no free slot"
+      "blocker": "slot queue order binds: 16 entries ahead of the litter (H-455)"
      },
      {
       "child": "LIT-WIDESMALL-FP5",
       "pregate": "PASS \u2014 H-456 grid cell at the child's floor (identity-verified feature-store harness)",
-      "blocker": "no free slot"
+      "blocker": "slot queue order binds: 16 entries ahead of the litter (H-455)"
      },
      {
       "child": "LIT-WIDESTAGED-FP5",
       "pregate": "PASS \u2014 H-456 grid cell at the child's floor (identity-verified feature-store harness)",
-      "blocker": "no free slot"
+      "blocker": "slot queue order binds: 16 entries ahead of the litter (H-455)"
      }
     ]
    }
@@ -3093,12 +3099,12 @@
     "lines": [
      {
       "line": "Line 1",
-      "days_remaining": 75.7,
+      "days_remaining": 74.7,
       "reached": false
      },
      {
       "line": "Line 2",
-      "days_remaining": 166.7,
+      "days_remaining": 165.7,
       "reached": false
      }
     ]
@@ -3108,9 +3114,9 @@
    "question": "burst-compute threshold",
    "rule": "H-599 (threshold 25 ungated)",
    "status": "JUDGED",
-   "outcome": "ungated 158 \u2014 threshold MET (last filed artefact read: {\"artefact\": \"burst_compute_rule\", \"hypothesis\": \"H-599\", \"built_ms\": 1796557865278, \"rule_file\": \"files/BURST_COMPUTE_RULE.md\", \"threshold_ungated\": 25, \"measu)",
+   "outcome": "ungated 162 \u2014 threshold MET (last filed artefact read: {\"artefact\": \"burst_compute_rule\", \"hypothesis\": \"H-599\", \"built_ms\": 1796557865278, \"rule_file\": \"files/BURST_COMPUTE_RULE.md\", \"threshold_ungated\": 25, \"measu)",
    "evidence": {
-    "ungated_now": 158,
+    "ungated_now": 162,
     "threshold": 25
    }
   }
@@ -3266,6 +3272,15 @@
    "T20-2": "UNPROVEN",
    "T2406-3": "UNPROVEN",
    "T3386-1": "UNPROVEN",
+   "T5218-1": "UNPROVEN",
+   "T5218-2": "UNPROVEN",
+   "T5218-3": "UNPROVEN",
+   "T5218-4": "UNPROVEN",
+   "T5218-5": "UNPROVEN",
+   "T5218-6": "UNPROVEN",
+   "T5219-1": "UNPROVEN",
+   "T5219-2": "UNPROVEN",
+   "T5219-3": "UNPROVEN",
    "TEMPSIZE": "REFUTED",
    "TERMSLOPE": "UNPROVEN",
    "TGM4H": "REFUTED",
@@ -3459,12 +3474,12 @@
    "FXVT-USDCHF": "RETIRED",
    "FXVT-USDJPY": "RETIRED",
    "JOIN-BTC": "UNPROVEN",
-   "JOIN-CRYPTO": "FORWARD",
+   "JOIN-CRYPTO": "UNPROVEN",
    "JOIN-DOGE": "RETIRED",
    "JOIN-ETH": "RETIRED",
    "JOIN-FINALS": "FORWARD",
    "JOIN-MILESTONE": "RETIRED",
-   "JOIN-OTHER": "PROVEN",
+   "JOIN-OTHER": "UNPROVEN",
    "JOIN-POLITICS": "PROVEN",
    "JOIN-SOL": "RETIRED",
    "JOIN-SPORTS": "FORWARD",
@@ -3898,6 +3913,7 @@
    "FUNDXDEC-INTC": "FORWARD/UNPROVEN",
    "GAPFILL-AVAX": "FORWARD/UNPROVEN",
    "GEOCHOP": "FORWARD/UNPROVEN",
+   "HFCALM-CC-5M": "FORWARD/UNPROVEN",
    "HLBASIS-AZTEC": "FORWARD/UNPROVEN",
    "HLBASIS-ENA": "FORWARD/UNPROVEN",
    "HLBASIS-MON": "FORWARD/UNPROVEN",
@@ -3976,6 +3992,8 @@
    "RMD-RESOLV": "FORWARD/UNPROVEN",
    "RMD-WLD": "FORWARD/UNPROVEN",
    "SEVENDAYREV-LTC": "FORWARD/UNPROVEN",
+   "SPL-05": "FORWARD/UNPROVEN",
+   "SPL-06": "FORWARD/UNPROVEN",
    "SRQAUTO-COMP": "FORWARD/UNPROVEN",
    "SRQAUTO-SOL": "FORWARD/UNPROVEN",
    "STREAK-OP": "FORWARD/UNPROVEN",
