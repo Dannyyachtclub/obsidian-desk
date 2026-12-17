@@ -1,8 +1,31 @@
 {
  "artefact": "recon_isolation",
- "cases_this_cycle": [],
- "cases_total": 357,
- "generated_ms": 1797478202267,
+ "cases_this_cycle": [
+  {
+   "case_key": "sweep|1797401404999|PMK-T2",
+   "cased_ms": 1797479102275,
+   "check": "sweep.ledger-vs-history",
+   "detail": "history delta 0.0 vs ledger sum -7.1239 (residual 7.1239)",
+   "evidence": "trailing-24h ledger-vs-history walk with normalised book names (H-885)",
+   "hypothesis": "H-885",
+   "trades": [],
+   "verdict": "UNISOLABLE",
+   "wallet": "PMK-T2"
+  },
+  {
+   "case_key": "sweep|1797401404999|FR5-NOT",
+   "cased_ms": 1797479102277,
+   "check": "sweep.ledger-vs-history",
+   "detail": "history delta 1.3893 vs ledger sum None (residual None)",
+   "evidence": "trailing-24h ledger-vs-history walk with normalised book names (H-885)",
+   "hypothesis": "H-885",
+   "trades": [],
+   "verdict": "LEDGER-MISSING",
+   "wallet": "FR5-NOT"
+  }
+ ],
+ "cases_total": 359,
+ "generated_ms": 1797479102278,
  "hypothesis": "H-885",
  "known_cases": [
   {
@@ -24,6 +47,14 @@
     "verdict": "LEDGER-MISSING"
    },
    {
+    "book": "PMK-T2",
+    "history_delta": 0.0,
+    "ledger_sum": -7.1239,
+    "residual": 7.1239,
+    "trades": [],
+    "verdict": "UNISOLABLE"
+   },
+   {
     "book": "FR5-AIXBT-1M",
     "history_delta": 1.0022,
     "ledger": null,
@@ -31,7 +62,7 @@
    },
    {
     "book": "FR5-AVNT-1M",
-    "history_delta": 1.1924,
+    "history_delta": 1.1491,
     "ledger": null,
     "verdict": "LEDGER-MISSING"
    },
@@ -49,7 +80,7 @@
    },
    {
     "book": "FR5-BOME-1M",
-    "history_delta": 1.435,
+    "history_delta": 1.4019,
     "ledger": null,
     "verdict": "LEDGER-MISSING"
    },
@@ -67,7 +98,7 @@
    },
    {
     "book": "FR5-DYM-1M",
-    "history_delta": 1.455,
+    "history_delta": 1.4221,
     "ledger": null,
     "verdict": "LEDGER-MISSING"
    },
@@ -85,7 +116,7 @@
    },
    {
     "book": "FR5-HMSTR-1M",
-    "history_delta": 3.1182,
+    "history_delta": 3.4139,
     "ledger": null,
     "verdict": "LEDGER-MISSING"
    },
@@ -97,13 +128,13 @@
    },
    {
     "book": "FR5-KAITO-1M",
-    "history_delta": 1.4485,
+    "history_delta": 1.4016,
     "ledger": null,
     "verdict": "LEDGER-MISSING"
    },
    {
     "book": "FR5-LAYER-1M",
-    "history_delta": 1.0807,
+    "history_delta": 1.0503,
     "ledger": null,
     "verdict": "LEDGER-MISSING"
    },
@@ -115,13 +146,19 @@
    },
    {
     "book": "FR5-MON-1M",
-    "history_delta": 1.297,
+    "history_delta": 1.247,
     "ledger": null,
     "verdict": "LEDGER-MISSING"
    },
    {
     "book": "FR5-MOODENG-1M",
     "history_delta": 1.0493,
+    "ledger": null,
+    "verdict": "LEDGER-MISSING"
+   },
+   {
+    "book": "FR5-NOT",
+    "history_delta": 1.3893,
     "ledger": null,
     "verdict": "LEDGER-MISSING"
    },
@@ -139,13 +176,13 @@
    },
    {
     "book": "FR5-PONS-1M",
-    "history_delta": 1.4836,
+    "history_delta": 1.4879,
     "ledger": null,
     "verdict": "LEDGER-MISSING"
    },
    {
     "book": "FR5-PYTH-1M",
-    "history_delta": 1.0553,
+    "history_delta": 1.0169,
     "ledger": null,
     "verdict": "LEDGER-MISSING"
    },
@@ -169,7 +206,7 @@
    },
    {
     "book": "FR5-XAI-1M",
-    "history_delta": 1.1782,
+    "history_delta": 1.1103,
     "ledger": null,
     "verdict": "LEDGER-MISSING"
    },
@@ -181,7 +218,7 @@
    },
    {
     "book": "FR5-ZETA95-1M",
-    "history_delta": 1.7359,
+    "history_delta": 1.7815,
     "ledger": null,
     "verdict": "LEDGER-MISSING"
    },
@@ -230,24 +267,24 @@
   ],
   "largest_residuals": [
    {
+    "book": "PMK-T2",
+    "residual": 7.1239
+   },
+   {
     "book": "WGRID-F60-H12",
-    "residual": 0.8302
+    "residual": 0.8547
    },
    {
     "book": "WGRID-F55-H12",
-    "residual": 0.8216
+    "residual": 0.8461
    },
    {
     "book": "WGRID-F50-H12",
-    "residual": 0.7901
-   },
-   {
-    "book": "WGRID-F45-H36",
-    "residual": 0.6889
+    "residual": 0.7992
    },
    {
     "book": "WGRID-F50-H36",
-    "residual": 0.6798
+    "residual": 0.6889
    }
   ],
   "mtm_excluded": [
@@ -259,8 +296,8 @@
   ],
   "status": "ok",
   "window": [
-   1797391800460,
-   1797478200460
+   1797392700908,
+   1797479100908
   ]
  },
  "verdict": "CLEAN"
