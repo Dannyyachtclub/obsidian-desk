@@ -1,12 +1,12 @@
 {
  "artefact": "bridge_activity",
- "generated_ms": 1797549984263,
- "generated_at": "2026-12-17T23:26:24Z",
- "last_updated_calgary": "Dec 17, 2026 \u00b7 5:26 PM Calgary",
+ "generated_ms": 1797550029523,
+ "generated_at": "2026-12-17T23:27:09Z",
+ "last_updated_calgary": "Dec 17, 2026 \u00b7 5:27 PM Calgary",
  "cadence": "This feed updates every push cycle \u2014 about once a minute. The page refreshes itself; nothing here is faster than the last update stamp above.",
  "law": "Real and paper never share a figure. Paper activity is labelled paper; real-money entries are live venue activity through the bridge and the executor, and the bridge's one-off proof trade is labelled as a proof and never counted as a book trade. This artefact is read-only display: it places no trade and sends no order.",
  "any_connected": true,
- "total_real_usd": 1023.367938123655,
+ "total_real_usd": 1023.3450570453772,
  "stage": "START WORD GIVEN \u2014 AN ACCOUNT IS CONNECTED. The pilot's authority state is read from this ledger and real_money.json; stage movement still needs its registered stage-gate conditions, printed above.",
  "balances_per_venue": [
   {
@@ -14,7 +14,7 @@
    "name": "Kraken Canada",
    "state_label": "TRADING",
    "connected": true,
-   "balance_usd": 530.479905123655
+   "balance_usd": 530.4798590453771
   },
   {
    "venue": "coinbase",
@@ -49,10 +49,34 @@
    "name": "Hyperliquid",
    "state_label": "TRADING",
    "connected": true,
-   "balance_usd": 492.888033
+   "balance_usd": 492.865198
   }
  ],
  "entries": [
+  {
+   "ts_ms": 1797549985045,
+   "calgary": "Dec 17, 2026 \u00b7 5:26 PM Calgary",
+   "kind": "fill",
+   "source": "pilot executor (live)",
+   "coin": null,
+   "symbol": null,
+   "leg": "exit_hl",
+   "px": 0.024018000000000005,
+   "sz": null,
+   "text": "Real order filled \u2014 EXAM-FR5-POPCAT exit_hl leg:  @ 0.024018000000000005.",
+   "line": "Real order filled \u2014 EXAM-FR5-POPCAT exit_hl leg:  @ 0.024018000000000005."
+  },
+  {
+   "ts_ms": 1797549985045,
+   "calgary": "Dec 17, 2026 \u00b7 5:26 PM Calgary",
+   "kind": "real_close",
+   "source": "pilot executor (live)",
+   "coin": "POPCAT",
+   "symbol": "POPCATUSDT",
+   "text": "Test trade closed \u2014 EXAM-FR5-POPCAT closed POPCATUSDT, -$0.04 (HL -$0.04 \u00b7 Kraken $0.00). A manufactured exam trade (a test of the pipes), not a strategy trade.",
+   "pnl": -0.036991,
+   "line": "Test trade closed \u2014 EXAM-FR5-POPCAT closed POPCATUSDT, -$0.04 (HL -$0.04 \u00b7 Kraken $0.00). A manufactured exam trade (a test of the pipes), not a strategy trade."
+  },
   {
    "ts_ms": 1797549982459,
    "calgary": "Dec 17, 2026 \u00b7 5:26 PM Calgary",
@@ -634,34 +658,11 @@
    "reason": "hl_spot_thin",
    "text": "Fenced \u2014 HLBASIS-MON held off : hl spot thin.",
    "line": "HLBASIS-MON held off  \u2014 hl spot thin."
-  },
-  {
-   "ts_ms": 1797494552165,
-   "calgary": "Dec 17, 2026 \u00b7 2:02 AM Calgary",
-   "kind": "executor_fenced",
-   "source": "pilot executor (live)",
-   "coin": null,
-   "symbol": null,
-   "reason": "hl_spot_thin",
-   "text": "Fenced \u2014 HLBASIS-MON held off : hl spot thin.",
-   "line": "HLBASIS-MON held off  \u2014 hl spot thin."
-  },
-  {
-   "ts_ms": 1797493759076,
-   "calgary": "Dec 17, 2026 \u00b7 1:49 AM Calgary",
-   "kind": "pair_open",
-   "source": "pilot executor (live)",
-   "coin": "NOT",
-   "symbol": "NOTUSDT",
-   "hl_leg_usd": 101.389323,
-   "kr_leg_usd": 0.0,
-   "text": "Real pair opened \u2014 FR5-NOT NOTUSDT: HL leg $101.39 \u00b7 Kraken leg $0.00.",
-   "line": "Real pair opened \u2014 FR5-NOT NOTUSDT: HL leg $101.39 \u00b7 Kraken leg $0.00."
   }
  ],
  "executor": {
-  "last_run_ms": 1797549983077,
-  "last_run_acts": 19122,
+  "last_run_ms": 1797550028892,
+  "last_run_acts": 19152,
   "halted": false,
   "halt_level": null,
   "carried": 42,
@@ -4016,39 +4017,9 @@
    }
   ],
   "working_capital_usd": 1012.83547073,
-  "cum_realised_usd": -41.27198100999999
+  "cum_realised_usd": -41.30897200999999
  },
- "open_live_trades": [
-  {
-   "book": "EXAM-FR5-POPCAT",
-   "pair_key": "EXAM-FR5-POPCAT|POPCATUSDT|1797549798570",
-   "symbol": "POPCATUSDT",
-   "coin": "POPCAT",
-   "state": "EXITING",
-   "exiting": true,
-   "opened_ms": 1797549798570,
-   "opened_live_ms": 1797549972715,
-   "hl_side": "long",
-   "route": "FR5",
-   "hl_leg_usd": 10.5,
-   "kr_leg_usd": 0.0,
-   "size_usd": 10.5,
-   "hl_entry_px": 0.024089,
-   "hl_qty": 436.0,
-   "hl_fee_usd": 0.001512,
-   "fees_usd": 0.001512,
-   "mark": 0.024041,
-   "mark_src": "hyperliquid",
-   "mark_ms": 1797549985605,
-   "hl_upnl_usd": -0.020928,
-   "upnl_usd": -0.020928,
-   "upnl_pct": -0.1993,
-   "waiting_for": {
-    "rule": "paper_twin_close",
-    "text": "the paper version of this trade to close \u2014 this real pair exits when it does"
-   }
-  }
- ],
+ "open_live_trades": [],
  "day_flow": {
   "day_calgary": "2026-12-17",
   "rich": 5,
@@ -4171,7 +4142,7 @@
     "cheap": 18
    },
    {
-    "ms": 1797549984263,
+    "ms": 1797550029523,
     "rich": 5,
     "cheap": 18
    }
@@ -4554,9 +4525,9 @@
    },
    {
     "ms": 1797549960000,
-    "acts": 357,
+    "acts": 387,
     "fences": 0,
-    "events": 7
+    "events": 9
    }
   ]
  },
