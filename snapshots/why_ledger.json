@@ -2,11 +2,11 @@
  "artefact": "why_ledger",
  "item": "EX35-31",
  "builder": "ex35-31-whyledger",
- "generated_ms": 1797583201974,
- "generated_utc": "2026-12-18T08:40:01Z",
+ "generated_ms": 1797583320288,
+ "generated_utc": "2026-12-18T08:42:00Z",
  "source": "fidelity_per_trade.jsonl money kinds only (pair + group_execution + residual_close + reconciliation_adjustment) \u2014 the fidelity_cum basis",
- "closes": 99,
- "sum_realised_usd": -41.43091701,
+ "closes": 100,
+ "sum_realised_usd": -41.57374101,
  "entry_reason_on_record": 82,
  "exit_reason_on_record": 7,
  "honest_missing_entry": 11,
@@ -15,7 +15,7 @@
   "group_twin_measurement": 3,
   "exam_close": 10
  },
- "morning_line": "WHY LEDGER: 99 live closes, each carrying its one plain why-sentence (82 with the entry reading on the record, 7 with a named exit reason; the rest say plainly that their record does not carry one); latest: DRAGPROBE-B1 MULTI lost $0.16",
+ "morning_line": "WHY LEDGER: 100 live closes, each carrying its one plain why-sentence (82 with the entry reading on the record, 7 with a named exit reason; the rest say plainly that their record does not carry one); latest: DRAGPROBE-B2 MULTI lost $0.14",
  "rows": [
   {
    "pair_key": "BXEXITB|FILUSDT|1796826859142",
@@ -1501,6 +1501,21 @@
    "entry_reason_on_record": false,
    "exit_reason_on_record": false,
    "sentence": "This was not a trade but a bookkeeping correction on the DRAGPROBE-B1 MULTI position, put on the record to make the books match the venue exactly, and it lost $0.16 \u2014 the record's own note says: reconciling entry, not a trade: the Drag Probe batch-1 exam closes (six booked closes across six EXAM-FR5 pair_keys, 2026-12-17/18) were booked into executor cum_realised through the exam path, but the probe's pre-registered isolation design wrote zero fidelity-store rows, so the store's money basis missed money the executor booked (fidelity_cum diff +0.158936 from the probe's first close until this act). This adjustment carries the sum of those six closes only; the closes remain excluded from per-trade fidelity grading exactly as the probe designed. Per-close values are the executor's own booked realised (bridge_events executor_pair_closed), cross-verified to the digit against the venue's own fills ledger (userFillsByTime: closedPnl - fee per close, exact on all six)."
+  },
+  {
+   "pair_key": "DRAGPROBE-B2|EXAM-CLOSES|1797574682883-1797582842056",
+   "book": "DRAGPROBE-B2",
+   "coin": "MULTI",
+   "kind": "reconciliation_adjustment",
+   "route": "hyperliquid",
+   "closed_ms": 1797582842056,
+   "closed_utc": "2026-12-18T08:34:02Z",
+   "realised_usd": -0.142824,
+   "entry_basis_bps": null,
+   "exit_kind": null,
+   "entry_reason_on_record": false,
+   "exit_reason_on_record": false,
+   "sentence": "This was not a trade but a bookkeeping correction on the DRAGPROBE-B2 MULTI position, put on the record to make the books match the venue exactly, and it lost $0.14 \u2014 the record's own note says: reconciling entry, not a trade: the Drag Probe batch-2 exam closes (four booked closes across four EXAM-FR5 pair_keys, 2026-12-18) were booked into executor cum_realised through the exam path, but the probe's pre-registered isolation design wrote zero fidelity-store rows, so the store's money basis missed money the executor booked (fidelity_cum diff grew +0.042873 / +0.073324 / +0.026627 across the 06:43 / 07:43 / 08:37 SL-15 prints to +0.142824). This adjustment carries the sum of those four closes only; the closes remain excluded from per-trade fidelity grading exactly as the probe designed. Per-close values are the executor's own booked realised (pilot_executor_state.closed_recent, hl_pnl == realised_usd, kr_pnl 0.0 on all four) \u2014 the same figures cum_realised_usd is built from, so the tie is exact by construction. Zero-realised closes in the same window (EXAM-FR5 zero scratches, HLBASIS-MON scratch closes) write no rows and move no money; they are not carried here."
   }
  ],
  "note": "One sentence per live close, built only from fields on that close's own fidelity record. Where the record carries no entry reading or no named exit reason, the sentence says so \u2014 no reason is invented."
