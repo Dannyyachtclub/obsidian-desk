@@ -1,8 +1,8 @@
 {
  "artefact": "verdicts",
  "hypothesis": "H-351",
- "generated_at": "2026-12-18T23:20:10Z",
- "generated_at_ms": 1797636010862,
+ "generated_at": "2026-12-18T23:25:13Z",
+ "generated_at_ms": 1797636313098,
  "law": "Rank eligibility is computed here, at publication: BUSTED, REFUTED, retired, balance <= 0 and no-live-wallet books are rank_eligible=false with the reason in plain words. Verdicts come from each book's own stats/feed record; a book with no verdict on record is FORWARD/UNPROVEN, never upgraded by this service. A retired book whose record verdict is FORWARD is stamped RETIRED instead, never FORWARD. A book voided by owner directive publishes as VOID (see \"voids\") and is excluded from every total and ranking downstream of this file; a void corrects the published record, it never edits the book's own ledger.",
  "voids": [
   {
@@ -41,8 +41,8 @@
   "cap": 454,
   "definition": "Active fleet: books holding a live wallet with a verdict of PROVEN, UNPROVEN or FORWARD, excluding retired, busted and shadow-rotated books.",
   "ruling": "Owner ruling 2026-12-05: 'Yes -- fix the count to live books only.' The cap (267) and the one-in-one-out discipline are unchanged; books retired before the cap law existed are excluded from the count permanently, and every retirement now moves the count by one.",
-  "active_fleet": 282,
-  "free_slots": 172,
+  "active_fleet": 280,
+  "free_slots": 174,
   "excluded_retired": [
    "ADV",
    "ADVLATE",
@@ -258,6 +258,8 @@
    "PREDMAKER",
    "PRINTFADE",
    "PRINTRIDE",
+   "PRL-ALL",
+   "PRL-SPORTS",
    "REGIME",
    "RVIV",
    "SEAT-FF",
@@ -494,9 +496,9 @@
  "sources": {
   "terminal_feed": {
    "path": "/opt/obsidian-engine/out/terminal_feed.json",
-   "mtime": 1797636008.2326865,
-   "mtime_iso": "2026-12-18T23:20:08Z",
-   "live_wallets_updated_ms": 1797635999454,
+   "mtime": 1797636305.5172925,
+   "mtime_iso": "2026-12-18T23:25:05Z",
+   "live_wallets_updated_ms": 1797636296515,
    "live_wallets_count": 232
   },
   "book_tags": {
@@ -528,15 +530,15 @@
   },
   "fleet_wallets": {
    "path": "/opt/obsidian-engine/repo/snapshots/fleet_wallets.json",
-   "mtime": 1797636010.3577125,
-   "mtime_iso": "2026-12-18T23:20:10Z",
-   "updated_ms": 1797636001000,
+   "mtime": 1797636310.4703526,
+   "mtime_iso": "2026-12-18T23:25:10Z",
+   "updated_ms": 1797636301885,
    "fleet_books_count": 163
   },
   "fleet_books_state": {
    "path": "/opt/obsidian-engine/fleet_books_state.json",
-   "mtime": 1797636005.24165,
-   "mtime_iso": "2026-12-18T23:20:05Z",
+   "mtime": 1797636305.2672896,
+   "mtime_iso": "2026-12-18T23:25:05Z",
    "busted_books": [
     "PFD-CRYPTO",
     "PMK-MM-SPORTS"
@@ -544,9 +546,9 @@
   },
   "seating_wallets": {
    "path": "/opt/obsidian-engine/repo/snapshots/seating_wallets.json",
-   "mtime": 1797635952.4030058,
-   "mtime_iso": "2026-12-18T23:19:12Z",
-   "updated_ms": 1797635952362,
+   "mtime": 1797636251.9846435,
+   "mtime_iso": "2026-12-18T23:24:11Z",
+   "updated_ms": 1797636251952,
    "seating_books_count": 533
   }
  },
@@ -563,8 +565,8 @@
    "metals": 14,
    "prediction": 44
   },
-  "rank_eligible": 282,
-  "rank_ineligible": 655,
+  "rank_eligible": 280,
+  "rank_ineligible": 657,
   "busted": 3,
   "voided": 2,
   "proven": 62,
@@ -11835,11 +11837,11 @@
    "verdict": "UNPROVEN",
    "proof_state": "UNPROVEN",
    "busted": false,
-   "retired": false,
+   "retired": true,
    "live": true,
    "live_real": false,
-   "rank_eligible": true,
-   "ineligibility_reason": null,
+   "rank_eligible": false,
+   "ineligibility_reason": "Retired: this book has been retired and no longer trades, so it cannot hold a rank.",
    "source": "fleet_wallets.books",
    "shrunk_expectancy": 0.012789406504721641,
    "shrunk_ci_lo": -0.17562154171980102,
@@ -11893,11 +11895,11 @@
    "verdict": "UNPROVEN",
    "proof_state": "UNPROVEN",
    "busted": false,
-   "retired": false,
+   "retired": true,
    "live": true,
    "live_real": false,
-   "rank_eligible": true,
-   "ineligibility_reason": null,
+   "rank_eligible": false,
+   "ineligibility_reason": "Retired: this book has been retired and no longer trades, so it cannot hold a rank.",
    "source": "fleet_wallets.books",
    "shrunk_expectancy": -0.002684235048671538,
    "shrunk_ci_lo": -0.1929574974738844,
