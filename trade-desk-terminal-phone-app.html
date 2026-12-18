@@ -35061,6 +35061,73 @@ details:not([open]) > :not(summary) { display: none !important; }
 })();
 </script>
 
+<!-- __doublingladder1: THE DOUBLING LADDER board (owner order
+     2026-12-18). Display-only; every figure comes from
+     snapshots/doubling_ladder.json, published from the ladder registry
+     (loop_artefacts/doubling_ladder.json, kept hourly by
+     doubling_ladder.py). Append-only; sits before the LAST </body>. -->
+<style>
+.dl2-card{background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);padding:10px 12px;margin:0 0 8px}
+.dl2-h{font-size:15px;font-weight:700;letter-spacing:.06em;color:var(--bone);margin:2px 0 4px}
+.dl2-sub{font-size:12px;color:var(--bone-dim);margin:0 0 8px;line-height:1.45}
+.dl2-row{margin:9px 0}
+.dl2-top{display:flex;align-items:baseline;gap:8px}
+.dl2-nm{flex:1;font-size:12px;font-weight:700;letter-spacing:.05em;color:var(--bone)}
+.dl2-val{font-size:17px;font-weight:800;color:var(--bone);white-space:nowrap}
+.dl2-track{height:10px;border-radius:5px;background:rgba(255,255,255,.06);margin:4px 0 3px;position:relative}
+.dl2-fill{height:100%;border-radius:5px;background:#35d07f}
+.dl2-meta{display:flex;gap:10px;font-size:11px;color:var(--bone-dim)}
+.dl2-next{opacity:.45}
+.dl2-chip{font-size:9.5px;font-weight:800;letter-spacing:.06em;padding:2px 7px;border-radius:999px;border:1px solid var(--line);color:var(--bone-dim);white-space:nowrap}
+.dl2-chip.go{color:#35d07f;border-color:rgba(53,208,127,.5)}
+.dl2-chip.back{color:#ff5470;border-color:rgba(255,84,112,.5)}
+</style>
+<script>
+(function () {
+  "use strict";
+  if (window.__doublingladder1) return; window.__doublingladder1 = true;
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function when(ms) {
+    if (!ms) return "";
+    try { return new Intl.DateTimeFormat("en-CA", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit", hour12: true, timeZone: "America/Edmonton" }).format(new Date(ms)); }
+    catch (e) { return ""; }
+  }
+  var card = document.createElement("div");
+  card.className = "dl2-card"; card.id = "dl2Ladder";
+  card.innerHTML = '<div class="dl2-h">THE DOUBLING LADDER</div>' +
+    '<p class="dl2-sub">Every part of this system has a number, a target twice as good, and the next double already waiting behind it. A target only counts as cleared when a measured record, checked twice, says so.</p>' +
+    '<div class="dl2-body"><p class="dl2-sub">Still building - the ladder file has not landed yet.</p></div>';
+  function place() {
+    var h = document.querySelector('[data-tabblock="system"]');
+    if (!h) return false;
+    if (h.firstChild) h.insertBefore(card, h.firstChild); else h.appendChild(card);
+    return true;
+  }
+  if (!place()) { var t = setInterval(function () { if (place()) clearInterval(t); }, 800); setTimeout(function () { clearInterval(t); }, 20000); }
+  fetch("snapshots/doubling_ladder.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (d) {
+    var body = card.querySelector(".dl2-body");
+    if (!d || !d.rows || !d.rows.length) return;
+    var html = "";
+    d.rows.forEach(function (r) {
+      var chipCls = r.status === "RUNG CLEARED" ? " go" : r.status === "SLIPPED BACK" ? " back" : "";
+      html += '<div class="dl2-row"><div class="dl2-top"><span class="dl2-nm">' + esc(r.name) + '</span>' +
+        '<span class="dl2-chip' + chipCls + '">' + esc(r.status) + '</span>' +
+        '<span class="dl2-val">' + esc(r.value_text) + '</span></div>';
+      if (typeof r.progress_pct === "number") {
+        html += '<div class="dl2-track"><div class="dl2-fill" style="width:' + Math.max(0, Math.min(100, r.progress_pct)) + '%"></div></div>';
+      }
+      if (r.rung_text) {
+        html += '<div class="dl2-meta"><span>TARGET ' + esc(r.rung_text) + '</span>' +
+          (r.next_text ? '<span class="dl2-next">THEN ' + esc(r.next_text) + '</span>' : "") + '</div>';
+      }
+      html += '</div>';
+    });
+    html += '<p class="dl2-sub">Board updated ' + esc(when(d.generated_ms)) + ' Calgary.</p>';
+    body.innerHTML = html;
+  });
+})();
+</script>
+
 </body></html>
 
 <script>
