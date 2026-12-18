@@ -2,12 +2,12 @@
  "artefact": "why_ledger",
  "item": "EX35-31",
  "builder": "ex35-31-whyledger",
- "generated_ms": 1797606000567,
- "generated_utc": "2026-12-18T15:00:00Z",
+ "generated_ms": 1797606120141,
+ "generated_utc": "2026-12-18T15:02:00Z",
  "source": "fidelity_per_trade.jsonl money kinds only (pair + group_execution + residual_close + reconciliation_adjustment) \u2014 the fidelity_cum basis",
- "closes": 100,
- "sum_realised_usd": -41.57374101,
- "entry_reason_on_record": 82,
+ "closes": 102,
+ "sum_realised_usd": -41.93579401,
+ "entry_reason_on_record": 84,
  "exit_reason_on_record": 7,
  "honest_missing_entry": 11,
  "excluded_kinds": {
@@ -15,7 +15,7 @@
   "group_twin_measurement": 3,
   "exam_close": 10
  },
- "morning_line": "WHY LEDGER: 100 live closes, each carrying its one plain why-sentence (82 with the entry reading on the record, 7 with a named exit reason; the rest say plainly that their record does not carry one); latest: DRAGPROBE-B2 MULTI lost $0.14",
+ "morning_line": "WHY LEDGER: 102 live closes, each carrying its one plain why-sentence (84 with the entry reading on the record, 7 with a named exit reason; the rest say plainly that their record does not carry one); latest: FR5-POPCAT POPCAT lost $0.30",
  "rows": [
   {
    "pair_key": "BXEXITB|FILUSDT|1796826859142",
@@ -1516,6 +1516,36 @@
    "entry_reason_on_record": false,
    "exit_reason_on_record": false,
    "sentence": "This was not a trade but a bookkeeping correction on the DRAGPROBE-B2 MULTI position, put on the record to make the books match the venue exactly, and it lost $0.14 \u2014 the record's own note says: reconciling entry, not a trade: the Drag Probe batch-2 exam closes (four booked closes across four EXAM-FR5 pair_keys, 2026-12-18) were booked into executor cum_realised through the exam path, but the probe's pre-registered isolation design wrote zero fidelity-store rows, so the store's money basis missed money the executor booked (fidelity_cum diff grew +0.042873 / +0.073324 / +0.026627 across the 06:43 / 07:43 / 08:37 SL-15 prints to +0.142824). This adjustment carries the sum of those four closes only; the closes remain excluded from per-trade fidelity grading exactly as the probe designed. Per-close values are the executor's own booked realised (pilot_executor_state.closed_recent, hl_pnl == realised_usd, kr_pnl 0.0 on all four) \u2014 the same figures cum_realised_usd is built from, so the tie is exact by construction. Zero-realised closes in the same window (EXAM-FR5 zero scratches, HLBASIS-MON scratch closes) write no rows and move no money; they are not carried here."
+  },
+  {
+   "pair_key": "FR5-SUPER-5M|SUPERUSDT|1797604800000",
+   "book": "FR5-SUPER-5M",
+   "coin": "SUPER",
+   "kind": "pair",
+   "route": "hl_native",
+   "closed_ms": 1797606024574,
+   "closed_utc": "2026-12-18T15:00:24Z",
+   "realised_usd": -0.058933,
+   "entry_basis_bps": -78.09,
+   "exit_kind": null,
+   "entry_reason_on_record": true,
+   "exit_reason_on_record": false,
+   "sentence": "FR5-SUPER-5M went long the Hyperliquid perpetual on SUPER because the FR-5 cross-venue gap trade fired with the gap at -78.1 basis points; the record carries no named exit reason, only that its paper twin's window ran about 15 minutes; it was open for about 20 minutes in live trading, and it lost $0.06 after $0.01 in recorded fees."
+  },
+  {
+   "pair_key": "FR5-POPCAT|POPCATUSDT|1797604200000",
+   "book": "FR5-POPCAT",
+   "coin": "POPCAT",
+   "kind": "pair",
+   "route": "hl_native",
+   "closed_ms": 1797606076741,
+   "closed_utc": "2026-12-18T15:01:16Z",
+   "realised_usd": -0.30312,
+   "entry_basis_bps": -39.68,
+   "exit_kind": null,
+   "entry_reason_on_record": true,
+   "exit_reason_on_record": false,
+   "sentence": "FR5-POPCAT went long the Hyperliquid perpetual on POPCAT because the FR-5 cross-venue gap trade fired with the gap at -39.7 basis points; the record carries no named exit reason, only that its paper twin's window ran about 15 minutes; it was open for about 31 minutes in live trading, and it lost $0.30 after $0.00 in recorded fees."
   }
  ],
  "note": "One sentence per live close, built only from fields on that close's own fidelity record. Where the record carries no entry reading or no named exit reason, the sentence says so \u2014 no reason is invented."
