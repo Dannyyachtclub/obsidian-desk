@@ -1,14 +1,14 @@
 {
  "artefact": "reconciliation",
  "hypothesis": "H-397",
- "generated_ms": 1797583045002,
+ "generated_ms": 1797583434321,
  "sources_ms": {
-  "feed_heartbeat_ms": 1797583042423,
-  "champions_generated_ms": 1797583033020,
-  "verdicts_generated_ms": 1797582909139,
+  "feed_heartbeat_ms": 1797583414230,
+  "champions_generated_ms": 1797583393041,
+  "verdicts_generated_ms": 1797583212058,
   "second_market_wallets_updated_ms": 1796873580025,
-  "fleet_wallets_updated_ms": 1797583039307,
-  "stats_era_generated_ms": 1797583032998
+  "fleet_wallets_updated_ms": 1797583426969,
+  "stats_era_generated_ms": 1797583393038
  },
  "checks_total": 110,
  "checks_clean": 95,
@@ -36,7 +36,7 @@
   {
    "name": "seat.drift case #1: explained size holds",
    "status": "DIFFERENCE",
-   "detail": "in-flight-corrected drift -27.1945 vs explained +0.2840 (raw -27.1000, in-flight fees 0.0945)"
+   "detail": "in-flight-corrected drift -27.1945 vs explained +0.2840 (raw -27.0685, in-flight fees 0.1260)"
   },
   {
    "name": "champions.FOREX.identity: balance == 100 + realised",
@@ -96,11 +96,11 @@
    "status": "DIFFERENCE \u2014 corrected drift moved off its explained size",
    "definition": "(pre-ledger baseline realised -4.25743162020 + sum of trade_ledger net_full) - state realised_pnl, corrected for in-flight entry fees (open pairs / open directional positions have paid fees out of realised_pnl with no close row yet). Cause, per the H-397 forensic (2026-12-05): a pre-split (2026-12-01 to 2026-12-03) realised-accumulator discrepancy from a since-changed code path; the permanent item is +0.2840345544, frozen ever since, with both live close paths proven exact to the digit. The +0.3170 first pinned for this case was the same item plus two in-flight pair fees, unseparated. The ledger is the record and is never edited. Any movement off +0.2840 in this corrected figure is a new, unexplained difference.",
    "size": -27.1945,
-   "raw_size": -27.1,
-   "inflight_correction": 0.0945,
+   "raw_size": -27.0685,
+   "inflight_correction": 0.126,
    "explained_size": 0.284,
-   "previous_size": 0.284,
-   "moved_since_last_run": -27.4785,
+   "previous_size": -27.1945,
+   "moved_since_last_run": 0.0,
    "ledger_closes": 106
   }
  ],
@@ -108,22 +108,22 @@
   {
    "name": "seat.balance: state vs feed desk",
    "status": "clean",
-   "detail": "published 99.9912 vs recomputed 99.9912 (diff +0.0000)"
+   "detail": "published 99.9597 vs recomputed 99.9597 (diff +0.0000)"
   },
   {
    "name": "seat.balance: state vs feed top-level",
    "status": "clean",
-   "detail": "published 99.9912 vs recomputed 99.9912 (diff +0.0000)"
+   "detail": "published 99.9597 vs recomputed 99.9597 (diff +0.0000)"
   },
   {
    "name": "seat.realised: state vs feed desk",
    "status": "clean",
-   "detail": "published 22.2674 vs recomputed 22.2674 (diff +0.0000)"
+   "detail": "published 22.2359 vs recomputed 22.2359 (diff +0.0000)"
   },
   {
    "name": "seat.fees: state vs feed desk",
    "status": "clean",
-   "detail": "published 78.6533 vs recomputed 78.6533 (diff +0.0000)"
+   "detail": "published 78.6848 vs recomputed 78.6848 (diff +0.0000)"
   },
   {
    "name": "seat.all_time_wins: feed desk vs ledger recount",
@@ -148,7 +148,7 @@
   {
    "name": "seat.drift case #1: explained size holds",
    "status": "DIFFERENCE",
-   "detail": "in-flight-corrected drift -27.1945 vs explained +0.2840 (raw -27.1000, in-flight fees 0.0945)"
+   "detail": "in-flight-corrected drift -27.1945 vs explained +0.2840 (raw -27.0685, in-flight fees 0.1260)"
   },
   {
    "name": "champions.FOREX.balance: artefact vs daemon state",
@@ -548,12 +548,12 @@
   {
    "name": "era.seat.realised: feed desk era_realised vs era net - era in-flight fees",
    "status": "clean",
-   "detail": "published -0.1033 vs recomputed -0.1033 (diff +0.0000)"
+   "detail": "published -0.1348 vs recomputed -0.1348 (diff +0.0000)"
   },
   {
    "name": "era.seat.inflight: feed desk era_inflight_fees vs recomputed",
    "status": "clean",
-   "detail": "published 0.0630 vs recomputed 0.0630 (diff +0.0000)"
+   "detail": "published 0.0945 vs recomputed 0.0945 (diff +0.0000)"
   },
   {
    "name": "era.lw.seat.closes: feed row vs era ledger slice as-of heartbeat",
