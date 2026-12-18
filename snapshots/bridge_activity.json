@@ -1,12 +1,12 @@
 {
  "artefact": "bridge_activity",
- "generated_ms": 1797552861225,
- "generated_at": "2026-12-18T00:14:21Z",
- "last_updated_calgary": "Dec 17, 2026 \u00b7 6:14 PM Calgary",
+ "generated_ms": 1797552906315,
+ "generated_at": "2026-12-18T00:15:06Z",
+ "last_updated_calgary": "Dec 17, 2026 \u00b7 6:15 PM Calgary",
  "cadence": "This feed updates every push cycle \u2014 about once a minute. The page refreshes itself; nothing here is faster than the last update stamp above.",
  "law": "Real and paper never share a figure. Paper activity is labelled paper; real-money entries are live venue activity through the bridge and the executor, and the bridge's one-off proof trade is labelled as a proof and never counted as a book trade. This artefact is read-only display: it places no trade and sends no order.",
  "any_connected": true,
- "total_real_usd": 1023.223130066645,
+ "total_real_usd": 1023.223111507409,
  "stage": "START WORD GIVEN \u2014 AN ACCOUNT IS CONNECTED. The pilot's authority state is read from this ledger and real_money.json; stage movement still needs its registered stage-gate conditions, printed above.",
  "balances_per_venue": [
   {
@@ -14,7 +14,7 @@
    "name": "Kraken Canada",
    "state_label": "TRADING",
    "connected": true,
-   "balance_usd": 530.479877066645
+   "balance_usd": 530.4798585074091
   },
   {
    "venue": "coinbase",
@@ -53,6 +53,28 @@
   }
  ],
  "entries": [
+  {
+   "ts_ms": 1797552894517,
+   "calgary": "Dec 17, 2026 \u00b7 6:14 PM Calgary",
+   "kind": "executor_fenced",
+   "source": "pilot executor (live)",
+   "coin": "SAHARA",
+   "symbol": "SAHARAUSDT",
+   "reason": "no_hyperliquid_perp",
+   "text": "Fenced \u2014 WGRID-F60-H24 held off SAHARAUSDT: there is no Hyperliquid market for this coin.",
+   "line": "WGRID-F60-H24 held off SAHARAUSDT \u2014 there is no Hyperliquid market for this coin."
+  },
+  {
+   "ts_ms": 1797552894517,
+   "calgary": "Dec 17, 2026 \u00b7 6:14 PM Calgary",
+   "kind": "executor_fenced",
+   "source": "pilot executor (live)",
+   "coin": "SAHARA",
+   "symbol": "SAHARAUSDT",
+   "reason": "no_hyperliquid_perp",
+   "text": "Fenced \u2014 WGRID-F60-H12 held off SAHARAUSDT: there is no Hyperliquid market for this coin.",
+   "line": "WGRID-F60-H12 held off SAHARAUSDT \u2014 there is no Hyperliquid market for this coin."
+  },
   {
    "ts_ms": 1797552562366,
    "calgary": "Dec 17, 2026 \u00b7 6:09 PM Calgary",
@@ -582,40 +604,18 @@
    "text": "Order staged on the live bridge \u2014 EXAM-FR5-NOT, short NOT-PERP for $10.50. Staged by the executor; it sends on release.",
    "coin": "NOT-PERP",
    "line": "Order staged on the live bridge \u2014 EXAM-FR5-NOT, short NOT-PERP for $10.50. Staged by the executor; it sends on release."
-  },
-  {
-   "ts_ms": 1797551143165,
-   "calgary": "Dec 17, 2026 \u00b7 5:45 PM Calgary",
-   "kind": "order_staged",
-   "source": "pilot executor (live)",
-   "text": "Pair close staged \u2014 EXAM-FR5-NOT NOTUSDT.",
-   "coin": "NOT",
-   "line": "Pair close staged \u2014 EXAM-FR5-NOT NOTUSDT."
-  },
-  {
-   "ts_ms": 1797551142320,
-   "calgary": "Dec 17, 2026 \u00b7 5:45 PM Calgary",
-   "kind": "fill",
-   "source": "pilot executor (live)",
-   "coin": null,
-   "symbol": null,
-   "leg": "hl",
-   "px": 0.000305,
-   "sz": 34426.0,
-   "text": "Real order filled \u2014 EXAM-FR5-NOT hl leg: 34426.0 @ 0.000305.",
-   "line": "Real order filled \u2014 EXAM-FR5-NOT hl leg: 34426.0 @ 0.000305."
   }
  ],
  "executor": {
-  "last_run_ms": 1797552860938,
-  "last_run_acts": 20569,
+  "last_run_ms": 1797552905077,
+  "last_run_acts": 20591,
   "halted": false,
   "halt_level": null,
   "carried": 42,
   "queued": 0,
   "committed_usd": 1062.18512842,
-  "fences_total": 8071,
-  "last_fence_ms": 1797550714751,
+  "fences_total": 8073,
+  "last_fence_ms": 1797552894517,
   "roster_carried": [
    {
     "book": "WGRID-F60-H24",
@@ -3506,8 +3506,8 @@
     "realised_usd": 0.0,
     "closes": 0,
     "state": "fenced",
-    "fence_reason": "cheap_side_no_short_spot",
-    "last_ms": 1797550714750,
+    "fence_reason": "no_hyperliquid_perp",
+    "last_ms": 1797552894517,
     "open": null
    },
    {
@@ -3517,8 +3517,8 @@
     "realised_usd": 0.0,
     "closes": 0,
     "state": "fenced",
-    "fence_reason": "cheap_side_no_short_spot",
-    "last_ms": 1797550714751,
+    "fence_reason": "no_hyperliquid_perp",
+    "last_ms": 1797552894517,
     "open": null
    },
    {
@@ -3968,7 +3968,7 @@
  "open_live_trades": [],
  "day_flow": {
   "day_calgary": "2026-12-17",
-  "rich": 12,
+  "rich": 14,
   "cheap": 22,
   "basis": "executor ledger (bridge_events.jsonl), distinct pairs, Calgary day",
   "history": [
@@ -4143,8 +4143,18 @@
     "cheap": 22
    },
    {
-    "ms": 1797552861225,
-    "rich": 12,
+    "ms": 1797552894517,
+    "rich": 13,
+    "cheap": 22
+   },
+   {
+    "ms": 1797552894517,
+    "rich": 14,
+    "cheap": 22
+   },
+   {
+    "ms": 1797552906315,
+    "rich": 14,
     "cheap": 22
    }
   ]
@@ -4526,22 +4536,22 @@
    },
    {
     "ms": 1797552840000,
-    "acts": 8,
-    "fences": 0,
-    "events": 0
+    "acts": 30,
+    "fences": 2,
+    "events": 2
    }
   ]
  },
  "funnel": {
-  "judged": 34,
-  "rich": 12,
+  "judged": 36,
+  "rich": 14,
   "attempted": 1,
   "legs_filled": 1,
   "opened": 1,
   "closed": 1
  },
  "fences_today": {
-  "total": 34,
+  "total": 36,
   "by_reason": [
    {
     "reason": "cheap_side_no_short_spot",
@@ -4568,10 +4578,14 @@
    },
    {
     "reason": "no_hyperliquid_perp",
-    "count": 2,
+    "count": 4,
     "top_coins": [
      {
       "coin": "WAXP",
+      "count": 2
+     },
+     {
+      "coin": "SAHARA",
       "count": 2
      }
     ]
@@ -4622,7 +4636,7 @@
   ]
  },
  "live_fleet": {
-  "generated_ms": 1797551984764,
+  "generated_ms": 1797552884746,
   "watch_generated_ms": 1797552347197,
   "books": [
    {
