@@ -2,11 +2,11 @@
  "artefact": "why_ledger",
  "item": "EX35-31",
  "builder": "ex35-31-whyledger",
- "generated_ms": 1797573120450,
- "generated_utc": "2026-12-18T05:52:00Z",
+ "generated_ms": 1797573240791,
+ "generated_utc": "2026-12-18T05:54:00Z",
  "source": "fidelity_per_trade.jsonl money kinds only (pair + group_execution + residual_close + reconciliation_adjustment) \u2014 the fidelity_cum basis",
- "closes": 98,
- "sum_realised_usd": -41.27198101,
+ "closes": 99,
+ "sum_realised_usd": -41.43091701,
  "entry_reason_on_record": 82,
  "exit_reason_on_record": 7,
  "honest_missing_entry": 11,
@@ -15,7 +15,7 @@
   "group_twin_measurement": 3,
   "exam_close": 10
  },
- "morning_line": "WHY LEDGER: 98 live closes, each carrying its one plain why-sentence (82 with the entry reading on the record, 7 with a named exit reason; the rest say plainly that their record does not carry one); latest: FR5-HMSTR-1M HMSTR lost $2.39",
+ "morning_line": "WHY LEDGER: 99 live closes, each carrying its one plain why-sentence (82 with the entry reading on the record, 7 with a named exit reason; the rest say plainly that their record does not carry one); latest: DRAGPROBE-B1 MULTI lost $0.16",
  "rows": [
   {
    "pair_key": "BXEXITB|FILUSDT|1796826859142",
@@ -1486,6 +1486,21 @@
    "entry_reason_on_record": false,
    "exit_reason_on_record": true,
    "sentence": "This close was the leftover piece of a FR5-HMSTR-1M HMSTR trade that had already closed, sold off so nothing was left sitting at the venue, and it lost $2.39 \u2014 the record says it was closed under owner order 2026-12-17 07:57 CST."
+  },
+  {
+   "pair_key": "DRAGPROBE-B1|EXAM-CLOSES|1797549798570-1797551380937",
+   "book": "DRAGPROBE-B1",
+   "coin": "MULTI",
+   "kind": "reconciliation_adjustment",
+   "route": "hyperliquid",
+   "closed_ms": 1797551380937,
+   "closed_utc": "2026-12-17T23:49:40Z",
+   "realised_usd": -0.158936,
+   "entry_basis_bps": null,
+   "exit_kind": null,
+   "entry_reason_on_record": false,
+   "exit_reason_on_record": false,
+   "sentence": "This was not a trade but a bookkeeping correction on the DRAGPROBE-B1 MULTI position, put on the record to make the books match the venue exactly, and it lost $0.16 \u2014 the record's own note says: reconciling entry, not a trade: the Drag Probe batch-1 exam closes (six booked closes across six EXAM-FR5 pair_keys, 2026-12-17/18) were booked into executor cum_realised through the exam path, but the probe's pre-registered isolation design wrote zero fidelity-store rows, so the store's money basis missed money the executor booked (fidelity_cum diff +0.158936 from the probe's first close until this act). This adjustment carries the sum of those six closes only; the closes remain excluded from per-trade fidelity grading exactly as the probe designed. Per-close values are the executor's own booked realised (bridge_events executor_pair_closed), cross-verified to the digit against the venue's own fills ledger (userFillsByTime: closedPnl - fee per close, exact on all six)."
   }
  ],
  "note": "One sentence per live close, built only from fields on that close's own fidelity record. Where the record carries no entry reading or no named exit reason, the sentence says so \u2014 no reason is invented."
