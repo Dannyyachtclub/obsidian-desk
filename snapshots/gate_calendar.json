@@ -2,18 +2,18 @@
  "artefact": "gate_calendar",
  "item": "L1-28",
  "schema": 1,
- "generated_ms": 1797658561697,
- "generated_at": "2026-12-19T05:36:01Z",
- "horizon_end_ms": 1801546561697,
+ "generated_ms": 1797662161750,
+ "generated_at": "2026-12-19T06:36:01Z",
+ "horizon_end_ms": 1801550161750,
  "seed_artefact": "repo/snapshots/event_calendar.json (H-345)",
  "reader_api": "event_gate.py \u2014 GateCalendar (stdlib only)",
  "counts_by_kind": {
-  "OPTIONS_EXPIRY": 7,
   "FUNDING_RESET": 189,
   "DESK_CLOCK": 37,
+  "OPTIONS_EXPIRY": 6,
   "MACRO_PRINT": 2
  },
- "n_entries": 235,
+ "n_entries": 234,
  "funding_next_by_symbol": {
   "BTCUSDT": 1797667200000,
   "ETHUSDT": 1797667200000,
@@ -121,37 +121,13 @@
  },
  "notes": [
   "macro prints: 2 forward",
-  "seed carry-forward: 44 entries; etf_deadlines: 0 (note: No dated ETF decision deadline is carried on any desk artefact (checked 2026-12-04: etf_flows.py, unlocks, verdict_calen)",
+  "seed carry-forward: 43 entries; etf_deadlines: 0 (note: No dated ETF decision deadline is carried on any desk artefact (checked 2026-12-04: etf_flows.py, unlocks, verdict_calen)",
   "token unlocks: 0 in calendar; source_status: No free unlock calendar is reachable from this server: DefiLlama's emissions API now charges for it (it answers 'paid plan only'), and the other calendars sit b",
   "listings/delistings: 0 (board typed + radar hits; radar hits today: 0)",
   "funding resets: 189 forward entries (7d); per-symbol next Bybit reset read for 103 symbols"
  ],
  "gate_semantics": "ADVISORY ONLY in L1-28: gate windows are suggested pre/post minutes per kind. No book consumes this calendar until its own family registration wires consumption (e.g. L1-42).",
  "entries": [
-  {
-   "ts_ms": 1797580800000,
-   "utc": "2026-12-18T08:00:00Z",
-   "kind": "OPTIONS_EXPIRY",
-   "name": "Deribit weekly expiry 2026-12-18 08:00 UTC",
-   "symbols": [],
-   "source": "seed event_calendar.json (H-345) <- Deribit weekly options expiry convention, Fridays 08:00 UTC; cross-checked vs tape/chain-*.jsonl recorded expiries",
-   "gate": {
-    "pre_min": 60,
-    "post_min": 60
-   }
-  },
-  {
-   "ts_ms": 1797660000000,
-   "utc": "2026-12-19T06:00:00Z",
-   "kind": "FUNDING_RESET",
-   "name": "Hyperliquid funding reset 2026-12-19 06:00 UTC",
-   "symbols": [],
-   "source": "Hyperliquid hourly funding convention (on the hour)",
-   "gate": {
-    "pre_min": 15,
-    "post_min": 15
-   }
-  },
   {
    "ts_ms": 1797663600000,
    "utc": "2026-12-19T07:00:00Z",
@@ -2160,7 +2136,7 @@
    "ts_ms": 1798185600000,
    "utc": "2026-12-25T08:00:00Z",
    "kind": "OPTIONS_EXPIRY",
-   "name": "Deribit weekly expiry 2026-12-25 08:00 UTC (recorded in chain tape)",
+   "name": "Deribit weekly expiry 2026-12-25 08:00 UTC",
    "symbols": [],
    "source": "seed event_calendar.json (H-345) <- Deribit weekly options expiry convention, Fridays 08:00 UTC; cross-checked vs tape/chain-*.jsonl recorded expiries",
    "gate": {
@@ -2445,6 +2421,18 @@
    }
   },
   {
+   "ts_ms": 1798264800000,
+   "utc": "2026-12-26T06:00:00Z",
+   "kind": "FUNDING_RESET",
+   "name": "Hyperliquid funding reset 2026-12-26 06:00 UTC",
+   "symbols": [],
+   "source": "Hyperliquid hourly funding convention (on the hour)",
+   "gate": {
+    "pre_min": 15,
+    "post_min": 15
+   }
+  },
+  {
    "ts_ms": 1798448400000,
    "utc": "2026-12-28T09:00:00Z",
    "kind": "DESK_CLOCK",
@@ -2460,7 +2448,7 @@
    "ts_ms": 1798790400000,
    "utc": "2027-01-01T08:00:00Z",
    "kind": "OPTIONS_EXPIRY",
-   "name": "Deribit weekly expiry 2027-01-01 08:00 UTC",
+   "name": "Deribit weekly expiry 2027-01-01 08:00 UTC (recorded in chain tape)",
    "symbols": [],
    "source": "seed event_calendar.json (H-345) <- Deribit weekly options expiry convention, Fridays 08:00 UTC; cross-checked vs tape/chain-*.jsonl recorded expiries",
    "gate": {
