@@ -1,0 +1,141 @@
+{
+ "artefact": "regime_forecast (W23-13) \u2014 P(>=1 VIOLENT window, next 24h)",
+ "generated_ms": 1797713260495,
+ "generated_iso": "2026-12-19T20:47:40Z",
+ "cadence": "every 6h (00/06/12/18 UTC, timer :13 past) + daily grade roll",
+ "law": "ATTENTION + PAPER STORM POSTURE ONLY. Changes no gate, no arming, no sizing, no live behaviour.",
+ "violent_definition": "H-187 weather_stamp panic: basket r1h <= -2.0% or r4h <= -3.5% (storm twins' VIOLENT)",
+ "latest_forecast": {
+  "p_violent_next_24h": 0.332274,
+  "origin_ms": 1797713260495,
+  "origin_iso": "2026-12-19T20:47:40Z",
+  "window": [
+   "2026-12-19T20:47:40Z",
+   "2026-12-20T20:47:40Z"
+  ],
+  "features": {
+   "iv_btc": 64.44,
+   "skew_btc": 8.55,
+   "term_slope_btc": 1.02,
+   "iv_chg24": 3.0700000000000003,
+   "fund_meanabs": 6.129135922330097e-05,
+   "fund_maxabs": 0.00169363,
+   "event24": 0.0,
+   "trail_vol24": null,
+   "trail_panic24": 0.0
+  },
+  "inputs": {
+   "deribit_btc": {
+    "atm_iv": 64.44,
+    "call_iv25": 62.08,
+    "days_to_expiry": 12.5,
+    "iv_30d": 64.22,
+    "iv_7d": 65.24,
+    "options_regime": "fear_elevated",
+    "put_iv25": 70.64,
+    "skew25": 8.55,
+    "skew_direction": "puts_bid",
+    "skew_expiry": "2027-01-01T08:00:00+00:00",
+    "skew_strength": "strong",
+    "term_regime": "flat",
+    "term_slope": 1.02,
+    "vol_regime": "elevated"
+   },
+   "deribit_eth": {
+    "atm_iv": 68.91,
+    "call_iv25": 69.49,
+    "days_to_expiry": 12.5,
+    "iv_30d": 67.83,
+    "iv_7d": 71.05,
+    "options_regime": "neutral",
+    "put_iv25": 75.0,
+    "skew25": 5.51,
+    "skew_direction": "puts_bid",
+    "skew_expiry": "2027-01-01T08:00:00+00:00",
+    "skew_strength": "mild",
+    "term_regime": "inverted",
+    "term_slope": 3.22,
+    "vol_regime": "elevated"
+   },
+   "deribit_built_ms": 1797710160257,
+   "funding_print": {
+    "mean_abs": 6.129135922330097e-05,
+    "max_abs": 0.00169363,
+    "n_symbols": 103
+   },
+   "event_in_next_24h": false,
+   "trail_panic_hours_24h_tape": 0,
+   "trail_label_hours_present_24h": 24,
+   "trail_vol24": null,
+   "trail_vol24_note": "not carried on the live tape path in v1; feature imputed at training mean"
+  },
+  "model_version": "w23-13-logit-v2-parsimonious",
+  "train_n": 23,
+  "train_base_rate": 0.30434782608695654
+ },
+ "grading_backfill_walk_forward": {
+  "n": 10,
+  "brier_model": 0.23329594997249486,
+  "brier_climatology_same_origins": 0.2348391652956791,
+  "base_rate": 0.3,
+  "calibration": [
+   {
+    "bin": "[0.0,0.2)",
+    "n": 9,
+    "mean_forecast": 0.025062653883344454,
+    "observed_freq": 0.2222222222222222
+   },
+   {
+    "bin": "[0.2,0.4)",
+    "n": 1,
+    "mean_forecast": 0.20821658116084799,
+    "observed_freq": 1.0
+   },
+   {
+    "bin": "[0.4,0.6)",
+    "n": 0,
+    "mean_forecast": null,
+    "observed_freq": null
+   },
+   {
+    "bin": "[0.6,0.8)",
+    "n": 0,
+    "mean_forecast": null,
+    "observed_freq": null
+   },
+   {
+    "bin": "[0.8,1.0)",
+    "n": 0,
+    "mean_forecast": null,
+    "observed_freq": null
+   }
+  ],
+  "verdict": "STATISTICAL TIE with climatology on the graded sample (Brier 0.2333 vs base-rate 0.2348, n=10). No measured skill over the base rate at this n; the forecast prints as an attention input only and forward live grades are the true test.",
+  "origins_total": 23,
+  "origin_cadence": "6h, overlapping 24h windows (correlated)",
+  "label_source": "H-187 thresholds (r1h<=-2% or r4h<=-3.5%) on hourly candle-close basket, 10 coins"
+ },
+ "grading_live": {
+  "n": 0,
+  "brier_model": null,
+  "brier_climatology_same_origins": null,
+  "base_rate": null,
+  "calibration": [],
+  "verdict": "no live forecasts matured yet"
+ },
+ "live_label_banking": {
+  "banked": 0
+ },
+ "consumers": {
+  "storm_twins_W20-28": "read path: loop_artefacts/regime_forecast.json + repo/snapshots/regime_forecast.json (runner not modified; adoption is that lane's act)",
+  "overseer_morning_surface": "repo/snapshots/regime_forecast.json (morning_report_inputs snapshot dir; allowlisted in export_display.py)"
+ },
+ "model_version": "w23-13-logit-v2-parsimonious",
+ "features": [
+  "iv_btc",
+  "fund_meanabs",
+  "event24",
+  "trail_panic24"
+ ],
+ "design_note": "Feature set revised BEFORE first live print, on parsimony grounds (training n is ~10-23 origins; events-per-variable forbids a wide model). The rehearsal 9-feature v1 scored Brier 0.3955 vs climatology 0.2348 walk-forward \u2014 rejected as overfit. The shipped 4 features are the task's named inputs (Deribit IV level, funding state, scheduled-event axis) plus regime persistence (trailing panic hours). The set was chosen on mechanism, not on its backfill Brier; its backfill is labelled FITTED-adjacent and the forward live grades are the true test. All computed features still print in the snapshot inputs for the record."
+}
