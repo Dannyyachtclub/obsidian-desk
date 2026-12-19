@@ -1,49 +1,51 @@
 {
  "artefact": "liq_distance",
  "item": "L1-88 LIQUIDATION-DISTANCE MONITOR",
- "generated_ms": 1797640516126,
+ "generated_ms": 1797640576295,
  "law": "Observe and alarm ONLY \u2014 never closes, flattens, resizes, halts or places. No venue calls of its own; reads the executor/bridge's published real_money.json Hyperliquid assetPositions (liquidationPx).",
  "thresholds": "Distance-to-liquidation bands: OK >=40%; WATCH <40% (artefact only); ALARM <25% (warning threshold \u2014 bridge_alerts line + emergency_alerts incident); CRITICAL <10% (grave). Alt perps move 10-20% intraday, so 25% is >1 ordinary adverse day away from liquidation \u2014 time to act \u2014 while inside 10% one ordinary hour can reach it. Observe/alarm only: never closes, flattens or resizes (keeper's mandate).",
  "warning_threshold_pct": 25.0,
  "critical_threshold_pct": 10.0,
  "watch_threshold_pct": 40.0,
  "source": {
-  "real_money_generated_ms": 1797640507705,
-  "real_money_age_s": 8.4,
+  "real_money_generated_ms": 1797640556059,
+  "real_money_age_s": 20.2,
   "stale": false
  },
  "venue": "hyperliquid",
  "margin_isolation_l189": {
-  "attributed_total_usd": -0.011031,
-  "unallocated_reserve_usd": 493.627418,
+  "attributed_total_usd": -0.021832,
+  "unallocated_reserve_usd": 493.382502,
   "cross_positions": [],
   "isolated_positions": [
-   "kPEPE"
+   "kPEPE",
+   "SUPER"
   ],
   "breached_positions": [
-   "kPEPE"
+   "kPEPE",
+   "SUPER"
   ],
   "limitation": "VENUE LIMITATION (plain): Hyperliquid margin mode is PER COIN, not per order, per book or per pair \u2014 books aggregated into one coin position share one mode and one margin pool, so per-book isolation does not exist on this venue (account-level isolation is OP-63's sub-account design). Under the desk's UNIFIED account, isolated margin is carved out of the same single USDC balance that backs everything else; isolation ring-fences a position's LIQUIDATION, it does not create a separate balance. Positions opened before this item, and any position whose coin setting could not be switched while it was open, remain CROSS at the venue: for those, the venue can still reach the whole account value, and only the desk-side ring-fence in this artefact contains them. Kraken spot legs carry no margin and are out of scope by construction."
  },
- "account_value_usd": 493.616387,
+ "account_value_usd": 493.36067,
  "positions": [
   {
    "coin": "kPEPE",
    "side": "long",
    "szi": 9224.0,
    "entry_px": 0.003972,
-   "mark_px": 0.004146,
-   "position_value_usd": 38.242704,
-   "unrealised_pnl_usd": 1.601627,
-   "margin_used_usd": 38.231673,
-   "maintenance_margin_usd": 1.9121352000000003,
+   "mark_px": 0.0041199999999999995,
+   "position_value_usd": 38.00288,
+   "unrealised_pnl_usd": 1.361803,
+   "margin_used_usd": 37.991849,
+   "maintenance_margin_usd": 1.9001439999999998,
    "maintenance_basis": "modelled: positionValue/(2 x maxLeverage)",
    "leverage": 1,
    "max_leverage": 10.0,
    "liquidation_px": 1.2588e-06,
    "liquidation_px_basis": "published",
    "distance_to_liquidation_pct": 99.97,
-   "distance_to_liquidation_usd": 38.2311,
+   "distance_to_liquidation_usd": 37.9913,
    "distance_basis": "published liquidationPx",
    "level": "OK",
    "alarm": false,
@@ -53,10 +55,37 @@
    "ring_fence_breached": true,
    "desk_max_loss_usd": -0.011031,
    "venue_max_loss_usd": -0.011031
+  },
+  {
+   "coin": "SUPER",
+   "side": "long",
+   "szi": 268.0,
+   "entry_px": 0.0933,
+   "mark_px": 0.093281,
+   "position_value_usd": 24.999308,
+   "unrealised_pnl_usd": -0.005092,
+   "margin_used_usd": 24.988507,
+   "maintenance_margin_usd": 4.1665513333333335,
+   "maintenance_basis": "modelled: positionValue/(2 x maxLeverage)",
+   "leverage": 1,
+   "max_leverage": 3.0,
+   "liquidation_px": 4.83627e-05,
+   "liquidation_px_basis": "published",
+   "distance_to_liquidation_pct": 99.95,
+   "distance_to_liquidation_usd": 24.9863,
+   "distance_basis": "published liquidationPx",
+   "level": "OK",
+   "alarm": false,
+   "venue_margin_mode": "isolated",
+   "attributed_margin_usd": -0.010801,
+   "ring_fenced_distance_pct": 0.0,
+   "ring_fence_breached": true,
+   "desk_max_loss_usd": -0.010801,
+   "venue_max_loss_usd": -0.010801
   }
  ],
- "position_count": 1,
- "closest_distance_pct": 99.97,
+ "position_count": 2,
+ "closest_distance_pct": 99.95,
  "alarm_count": 0,
  "state": "OK"
 }
