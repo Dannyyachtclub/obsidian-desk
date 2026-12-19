@@ -1,8 +1,20 @@
 {
  "artefact": "recon_isolation",
- "cases_this_cycle": [],
- "cases_total": 1676,
- "generated_ms": 1797721202294,
+ "cases_this_cycle": [
+  {
+   "case_key": "sweep|1797660622019|PREDCOIN",
+   "cased_ms": 1797722103066,
+   "check": "sweep.ledger-vs-history",
+   "detail": "history delta -0.7697 vs ledger sum 9.702 (residual -10.4717)",
+   "evidence": "trailing-24h ledger-vs-history walk with normalised book names (H-885)",
+   "hypothesis": "H-885",
+   "trades": [],
+   "verdict": "UNISOLABLE",
+   "wallet": "PREDCOIN"
+  }
+ ],
+ "cases_total": 1677,
+ "generated_ms": 1797722103072,
  "hypothesis": "H-885",
  "known_cases": [
   {
@@ -18,6 +30,14 @@
   "books_walked": 529,
   "flagged": [
    {
+    "book": "PREDCOIN",
+    "history_delta": -0.7697,
+    "ledger_sum": 9.702,
+    "residual": -10.4717,
+    "trades": [],
+    "verdict": "UNISOLABLE"
+   },
+   {
     "book": "FR5-HMSTR-1M",
     "history_delta": 1.4613,
     "ledger": null,
@@ -26,12 +46,16 @@
   ],
   "largest_residuals": [
    {
+    "book": "PREDCOIN",
+    "residual": -10.4717
+   },
+   {
     "book": "WGRID-F60-H24",
-    "residual": -0.1507
+    "residual": 0.2004
    },
    {
     "book": "WGRID-F60-H12",
-    "residual": -0.1507
+    "residual": 0.2004
    },
    {
     "book": "ORACLEANTFND",
@@ -39,11 +63,7 @@
    },
    {
     "book": "SEAT",
-    "residual": 0.0329
-   },
-   {
-    "book": "TRENDUNIVERSE",
-    "residual": -0.0
+    "residual": 0.0945
    }
   ],
   "mtm_excluded": [
@@ -55,8 +75,8 @@
   ],
   "status": "ok",
   "window": [
-   1797634800947,
-   1797721200947
+   1797635701096,
+   1797722101096
   ]
  },
  "verdict": "CLEAN"
