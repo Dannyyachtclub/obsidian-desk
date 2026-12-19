@@ -1,12 +1,12 @@
 {
  "artefact": "bridge_activity",
- "generated_ms": 1797638455240,
- "generated_at": "2026-12-19T00:00:55Z",
- "last_updated_calgary": "Dec 18, 2026 \u00b7 6:00 PM Calgary",
+ "generated_ms": 1797638500362,
+ "generated_at": "2026-12-19T00:01:40Z",
+ "last_updated_calgary": "Dec 18, 2026 \u00b7 6:01 PM Calgary",
  "cadence": "This feed updates every push cycle \u2014 about once a minute. The page refreshes itself; nothing here is faster than the last update stamp above.",
  "law": "Real and paper never share a figure. Paper activity is labelled paper; real-money entries are live venue activity through the bridge and the executor, and the bridge's one-off proof trade is labelled as a proof and never counted as a book trade. This artefact is read-only display: it places no trade and sends no order.",
  "any_connected": true,
- "total_real_usd": 1022.5074034244611,
+ "total_real_usd": 1022.456252011906,
  "stage": "START WORD GIVEN \u2014 AN ACCOUNT IS CONNECTED. The pilot's authority state is read from this ledger and real_money.json; stage movement still needs its registered stage-gate conditions, printed above.",
  "balances_per_venue": [
   {
@@ -14,7 +14,7 @@
    "name": "Kraken Canada",
    "state_label": "TRADING",
    "connected": true,
-   "balance_usd": 530.4816124244611
+   "balance_usd": 530.481737011906
   },
   {
    "venue": "coinbase",
@@ -49,10 +49,35 @@
    "name": "Hyperliquid",
    "state_label": "TRADING",
    "connected": true,
-   "balance_usd": 492.025791
+   "balance_usd": 491.974515
   }
  ],
  "entries": [
+  {
+   "ts_ms": 1797638462206,
+   "calgary": "Dec 18, 2026 \u00b7 6:01 PM Calgary",
+   "kind": "fill",
+   "source": "pilot executor (live)",
+   "coin": null,
+   "symbol": null,
+   "leg": "hl",
+   "px": 0.003974,
+   "sz": 4191.0,
+   "text": "Real order filled \u2014 SPL-06 hl leg: 4191.0 @ 0.003974.",
+   "line": "Real order filled \u2014 SPL-06 hl leg: 4191.0 @ 0.003974."
+  },
+  {
+   "ts_ms": 1797638462206,
+   "calgary": "Dec 18, 2026 \u00b7 6:01 PM Calgary",
+   "kind": "pair_open",
+   "source": "pilot executor (live)",
+   "coin": "kPEPE",
+   "symbol": "kPEPEUSDT",
+   "hl_leg_usd": 16.666666666666668,
+   "kr_leg_usd": 0.0,
+   "text": "Real pair opened \u2014 SPL-06 kPEPEUSDT: HL leg $16.67 \u00b7 Kraken leg $0.00.",
+   "line": "Real pair opened \u2014 SPL-06 kPEPEUSDT: HL leg $16.67 \u00b7 Kraken leg $0.00."
+  },
   {
    "ts_ms": 1797638455540,
    "calgary": "Dec 18, 2026 \u00b7 6:00 PM Calgary",
@@ -606,33 +631,11 @@
    "reason": "hl_spot_thin",
    "text": "Fenced \u2014 HLBASIS-MON held off : hl spot thin.",
    "line": "HLBASIS-MON held off  \u2014 hl spot thin."
-  },
-  {
-   "ts_ms": 1797615310620,
-   "calgary": "Dec 18, 2026 \u00b7 11:35 AM Calgary",
-   "kind": "executor_fenced",
-   "source": "pilot executor (live)",
-   "coin": null,
-   "symbol": null,
-   "reason": "hl_spot_thin",
-   "text": "Fenced \u2014 HLBASIS-MON held off : hl spot thin.",
-   "line": "HLBASIS-MON held off  \u2014 hl spot thin."
-  },
-  {
-   "ts_ms": 1797615250269,
-   "calgary": "Dec 18, 2026 \u00b7 11:34 AM Calgary",
-   "kind": "executor_fenced",
-   "source": "pilot executor (live)",
-   "coin": null,
-   "symbol": null,
-   "reason": "hl_spot_thin",
-   "text": "Fenced \u2014 HLBASIS-MON held off : hl spot thin.",
-   "line": "HLBASIS-MON held off  \u2014 hl spot thin."
   }
  ],
  "executor": {
-  "last_run_ms": 1797638451128,
-  "last_run_acts": 10977,
+  "last_run_ms": 1797638499058,
+  "last_run_acts": 10994,
   "halted": false,
   "halt_level": null,
   "carried": 42,
@@ -3610,6 +3613,14 @@
    "book": "SPL-05",
    "symbol": "kPEPEUSDT",
    "coin": "kPEPE"
+  },
+  {
+   "ms": 1797638462206,
+   "kind": "open",
+   "pair_key": "SPL-06|kPEPEUSDT|1797638400000",
+   "book": "SPL-06",
+   "symbol": "kPEPEUSDT",
+   "coin": "kPEPE"
   }
  ],
  "squad": {
@@ -4077,7 +4088,7 @@
     "open": null
    }
   ],
-  "working_capital_usd": 1022.4618767300001,
+  "working_capital_usd": 985.82079973,
   "cum_realised_usd": -42.14713400999999
  },
  "open_live_trades": [
@@ -4099,6 +4110,41 @@
    "hl_qty": 5033.0,
    "hl_fee_usd": 0.008633,
    "fees_usd": 0.008633,
+   "mark": 0.0039675000000000005,
+   "mark_src": "hyperliquid",
+   "mark_ms": 1797638501996,
+   "hl_upnl_usd": -0.017615,
+   "upnl_usd": -0.017615,
+   "upnl_pct": -0.0881,
+   "waiting_for": {
+    "rule": "paper_twin_close",
+    "text": "the paper version of this trade to close \u2014 this real pair exits when it does"
+   }
+  },
+  {
+   "book": "SPL-06",
+   "pair_key": "SPL-06|kPEPEUSDT|1797638400000",
+   "symbol": "kPEPEUSDT",
+   "coin": "kPEPE",
+   "state": "OPEN",
+   "exiting": false,
+   "opened_ms": 1797638400000,
+   "opened_live_ms": 1797638462206,
+   "hl_side": "long",
+   "route": "SPLICE",
+   "hl_leg_usd": 16.666666666666668,
+   "kr_leg_usd": 0.0,
+   "size_usd": 16.666667,
+   "hl_entry_px": 0.003974,
+   "hl_qty": 4191.0,
+   "hl_fee_usd": 0.002398,
+   "fees_usd": 0.002398,
+   "mark": 0.0039675000000000005,
+   "mark_src": "hyperliquid",
+   "mark_ms": 1797638501996,
+   "hl_upnl_usd": -0.027241,
+   "upnl_usd": -0.027241,
+   "upnl_pct": -0.1634,
    "waiting_for": {
     "rule": "paper_twin_close",
     "text": "the paper version of this trade to close \u2014 this real pair exits when it does"
@@ -4337,7 +4383,7 @@
     "cheap": 18
    },
    {
-    "ms": 1797638455240,
+    "ms": 1797638500362,
     "rich": 27,
     "cheap": 18
    }
@@ -4720,9 +4766,9 @@
    },
    {
     "ms": 1797638400000,
-    "acts": 27,
+    "acts": 44,
     "fences": 0,
-    "events": 7
+    "events": 9
    }
   ]
  },
@@ -4730,8 +4776,8 @@
   "judged": 45,
   "rich": 27,
   "attempted": 6,
-  "legs_filled": 5,
-  "opened": 5,
+  "legs_filled": 6,
+  "opened": 6,
   "closed": 4
  },
  "fences_today": {
@@ -4790,17 +4836,17 @@
   "slots_used": 0,
   "slots_max": 14,
   "in_trades_usd": 0.0,
-  "idle_usd": 1022.4618767300001,
+  "idle_usd": 985.82079973,
   "reserve_usd": 25.0,
   "reserve_intact": true
  },
  "speed": {
-  "book": "SPL-05",
+  "book": "SPL-06",
   "coin": null,
   "symbol": "kPEPEUSDT",
   "signal_ms": 1797638400000,
-  "open_ms": 1797638455540,
-  "seconds": 55.5,
+  "open_ms": 1797638462206,
+  "seconds": 62.2,
   "ladder_s": [
    397,
    200,
