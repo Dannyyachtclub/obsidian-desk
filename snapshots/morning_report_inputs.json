@@ -1,6 +1,7 @@
 {
  "artefact": "morning_report_inputs",
  "items": [
+  "RUNG-ZERO",
   "ONE-NUMBER",
   "FOUR-DIALS",
   "SV-76",
@@ -33,6 +34,25 @@
   "FORCED-FLOW",
   "DUE-VERIFICATIONS"
  ],
+ "rung_zero": {
+  "morning_line": "RUNG ZERO (W35-1): overhead $6.00/day ($180.00/mo: server $82.49/mo verified + subscription residual $97.51/mo ESTIMATE) vs measured real $0.87/day (one_number hero, 12 counted closes) -- NOT COVERED. The desk's first profit is its own rent, before the $8/day rung.",
+  "overhead_monthly_usd": 180.0,
+  "overhead_daily_usd": 6.0,
+  "overhead_components": {
+   "hetzner_cpx42_monthly_usd": 69.49,
+   "hetzner_storage_box_monthly_usd": 13.0,
+   "server_subtotal_monthly_usd": 82.49,
+   "subscription_residual_monthly_usd": 97.51,
+   "subscription_residual_basis": "ESTIMATE -- derived residual: $180.00 registered total (rent_accounting.py, EXT F24) minus $82.49 verified server lines; no itemised subscription record"
+  },
+  "measured_real_usd_per_day": 0.8741,
+  "measured_real_source": "repo/snapshots/one_number.json (W19-34 counted record)",
+  "counted_closes": 12,
+  "counted_net_usd": 1.133038,
+  "covered": false,
+  "verdict": "NOT COVERED",
+  "source": "RUNG_ZERO_OUTCOMES.md (W35-1)"
+ },
  "one_number": {
   "morning_line": "ONE NUMBER (W19-34 HERO): measured real $0.87/day vs $8/day rung (10.9%) \u2014 12 counted closes, +$1.13 over 1.30 days since the gauntlet stamp; source snapshots/one_number.json.",
   "hero_usd_per_day": 0.8741,
@@ -120,7 +140,7 @@
   "source": "loop_artefacts/four_dial.json"
  },
  "armed_live": {
-  "morning_line": "ARMED LIVE BOOKS: FL-LIQ-FLUSH-V2 0 entries / 1 closes; FR5-HMSTR ALARM (0 entries, silent \u2014 see armed-silence alarm); FR5-HMSTR-1M 9 entries / 9 closes; FR5-HMSTR-5M 3 entries / 2 closes; FR5-NOT ALARM (0 entries, silent \u2014 see armed-silence alarm); FR5-POPCAT ALARM (0 entries, silent \u2014 see armed-silence alarm); FR5-SUPER-5M ALARM (0 entries, silent \u2014 see armed-silence alarm); FR5-TNSR-5M ALARM (0 entries, silent \u2014 see armed-silence alarm); FR5L90-HMSTR 0 entries / 0 closes; GEO4HTRAIL 0 entries / 0 closes; SPL-05 0 entries / 0 closes; SPL-06 0 entries / 0 closes",
+  "morning_line": "ARMED LIVE BOOKS: FL-LIQ-FLUSH-V2 0 entries / 1 closes; FR5-HMSTR 1 entries / 0 closes; FR5-HMSTR-1M 9 entries / 8 closes; FR5-HMSTR-5M 3 entries / 3 closes; FR5-NOT ALARM (0 entries, silent \u2014 see armed-silence alarm); FR5-POPCAT ALARM (0 entries, silent \u2014 see armed-silence alarm); FR5-SUPER-5M ALARM (0 entries, silent \u2014 see armed-silence alarm); FR5-TNSR-5M ALARM (0 entries, silent \u2014 see armed-silence alarm); FR5L90-HMSTR 1 entries / 0 closes; GEO4HTRAIL 0 entries / 0 closes; SPL-05 0 entries / 0 closes; SPL-06 0 entries / 0 closes",
   "books": {
    "FL-LIQ-FLUSH-V2": {
     "armed_since_utc": "2026-12-18T18:06:01Z",
@@ -128,23 +148,23 @@
     "closes_24h": 1,
     "last_entry_utc": null,
     "family_closes_trailing_2h": 0,
-    "silent_hours": 35.87,
+    "silent_hours": 37.21,
     "state": "OK"
    },
    "FR5-HMSTR": {
     "armed_since_utc": "2026-12-11T18:57:00Z",
-    "entries_24h": 0,
+    "entries_24h": 1,
     "closes_24h": 0,
-    "last_entry_utc": "2026-12-17T15:30:00Z",
-    "family_closes_trailing_2h": 8,
-    "silent_hours": 62.47,
-    "state": "ALARM"
+    "last_entry_utc": "2026-12-20T07:00:00Z",
+    "family_closes_trailing_2h": 6,
+    "silent_hours": 0.31,
+    "state": "OK"
    },
    "FR5-HMSTR-1M": {
     "armed_since_utc": "2026-12-16T23:45:21Z",
     "entries_24h": 9,
-    "closes_24h": 9,
-    "last_entry_utc": "2026-12-20T05:54:00Z",
+    "closes_24h": 8,
+    "last_entry_utc": "2026-12-20T07:14:00Z",
     "family_closes_trailing_2h": 5,
     "silent_hours": 0.07,
     "state": "OK"
@@ -152,10 +172,10 @@
    "FR5-HMSTR-5M": {
     "armed_since_utc": "2026-12-17T02:55:26Z",
     "entries_24h": 3,
-    "closes_24h": 2,
+    "closes_24h": 3,
     "last_entry_utc": "2026-12-20T05:50:00Z",
-    "family_closes_trailing_2h": 8,
-    "silent_hours": 0.14,
+    "family_closes_trailing_2h": 5,
+    "silent_hours": 1.47,
     "state": "OK"
    },
    "FR5-NOT": {
@@ -163,8 +183,8 @@
     "entries_24h": 1,
     "closes_24h": 0,
     "last_entry_utc": "2026-12-19T15:15:00Z",
-    "family_closes_trailing_2h": 8,
-    "silent_hours": 14.72,
+    "family_closes_trailing_2h": 6,
+    "silent_hours": 16.06,
     "state": "ALARM"
    },
    "FR5-POPCAT": {
@@ -172,8 +192,8 @@
     "entries_24h": 1,
     "closes_24h": 1,
     "last_entry_utc": "2026-12-19T14:45:00Z",
-    "family_closes_trailing_2h": 8,
-    "silent_hours": 15.22,
+    "family_closes_trailing_2h": 6,
+    "silent_hours": 16.56,
     "state": "ALARM"
    },
    "FR5-SUPER-5M": {
@@ -181,8 +201,8 @@
     "entries_24h": 3,
     "closes_24h": 3,
     "last_entry_utc": "2026-12-20T03:20:00Z",
-    "family_closes_trailing_2h": 8,
-    "silent_hours": 2.64,
+    "family_closes_trailing_2h": 6,
+    "silent_hours": 3.97,
     "state": "ALARM"
    },
    "FR5-TNSR-5M": {
@@ -190,17 +210,17 @@
     "entries_24h": 0,
     "closes_24h": 0,
     "last_entry_utc": "2026-12-18T21:50:00Z",
-    "family_closes_trailing_2h": 8,
-    "silent_hours": 32.14,
+    "family_closes_trailing_2h": 6,
+    "silent_hours": 33.47,
     "state": "ALARM"
    },
    "FR5L90-HMSTR": {
     "armed_since_utc": "2026-12-17T16:35:39Z",
-    "entries_24h": 0,
+    "entries_24h": 1,
     "closes_24h": 0,
-    "last_entry_utc": "2026-12-17T15:30:00Z",
+    "last_entry_utc": "2026-12-20T07:00:00Z",
     "family_closes_trailing_2h": 0,
-    "silent_hours": 62.47,
+    "silent_hours": 0.31,
     "state": "OK"
    },
    "GEO4HTRAIL": {
@@ -209,7 +229,7 @@
     "closes_24h": 0,
     "last_entry_utc": null,
     "family_closes_trailing_2h": 0,
-    "silent_hours": 70.71,
+    "silent_hours": 72.05,
     "state": "OK"
    },
    "SPL-05": {
@@ -218,7 +238,7 @@
     "closes_24h": 0,
     "last_entry_utc": "2026-12-19T00:00:00Z",
     "family_closes_trailing_2h": 0,
-    "silent_hours": 29.97,
+    "silent_hours": 31.31,
     "state": "OK"
    },
    "SPL-06": {
@@ -227,11 +247,11 @@
     "closes_24h": 0,
     "last_entry_utc": "2026-12-19T00:00:00Z",
     "family_closes_trailing_2h": 0,
-    "silent_hours": 29.97,
+    "silent_hours": 31.31,
     "state": "OK"
    }
   },
-  "generated_utc": "2026-12-20T05:58:24Z",
+  "generated_utc": "2026-12-20T07:18:24Z",
   "source": "loop_artefacts/armed_live_status.json"
  },
  "redteam_proven": {
@@ -320,12 +340,12 @@
   "source": "loop_artefacts/reward_mechanisms.json"
  },
  "conversion": {
-  "morning_line": "CONVERSION (trailing 7d): 11465 findings \u2014 1277 acted, 1213 refused, 8975 dated. Measured effects: roi 6.315 -> 6.319 [SCOREBOARD-FUNDING-20261214]; capture 1665.0 -> 1666.0 [EXITWELD-SUBMIN-GONE-LOOP]; roi 0.41876 -> 0.340579 [FAB-FR5-ZETA-1M]; roi 0.061524 -> -0.016051 [FAB-FR5-RESOLV-1M]; roi 0.047944 -> -0.029631 [FAB-FR5-MON-1M]; roi 0.033113 -> -0.044656 [FAB-FR5-FOGO-1M]; roi 0.031404 -> -0.046491 [FAB-FR5-XAI-1M]; roi 0.029632 -> -0.048202 [FAB-FR5-IOTA-1M]; roi 0.029576 -> -0.047934 [FAB-FR5-POPCAT-1M]; roi 0.028717 -> -0.048884 [FAB-FR5-JTO-1M]; roi 0.028255 -> -0.049496 [FAB-FR5-NXPC-1M]; roi 0.027748 -> -0.050021 [FAB-FR5-CELO-1M]; roi 0.02766 -> -0.049899 [FAB-FR5-MERL-1M]; roi 0.027023 -> -0.050711 [FAB-FR5-GMX-1M]; roi 0.026362 -> -0.051325 [FAB-FR5-AR-1M]; roi 0.026336 -> -0.051281 [FAB-FR5-TRB-1M]; roi 0.026011 -> -0.051355 [FAB-FR5-SUSHI-1M]; roi 0.025457 -> -0.052135 [FAB-FR5-DYDX-1M]; roi 0.024592 -> -0.053052 [FAB-FR5-VIRTUAL-1M]; roi 0.023916 -> -0.053556 [FAB-FR5-MEGA-1M]; roi 0.02359 -> -0.054016 [FAB-FR5-YGG-1M]; roi 0.022783 -> -0.054816 [FAB-FR5-AVNT-1M]; roi 0.022735 -> -0.055088 [FAB-FR5-S-1M]; roi 0.022653 -> -0.054813 [FAB-FR5-PYTH-1M]; roi 0.022457 -> -0.055096 [FAB-FR5-WCT-1M]; roi 0.022186 -> -0.05541 [FAB-FR5-INJ-1M]; roi 0.022131 -> -0.055486 [FAB-FR5-ZORA-1M]; roi 0.02185 -> -0.055774 [FAB-FR5-PENDLE-1M]; roi 0.021815 -> -0.055841 [FAB-FR5-SNX-1M]; roi 0.021385 -> -0.056298 [FAB-FR5-ETC-1M]; roi 0.02099 -> -0.056561 [FAB-FR5-GOAT-1M]; roi 0.020604 -> -0.056906 [FAB-FR5-MANTA-1M]; roi 0.0205 -> -0.057212 [FAB-FR5-BANANA-1M]; roi 0.019948 -> -0.057771 [FAB-FR5-TURBO-1M]; roi 0.019803 -> -0.05768 [FAB-FR5-kLUNC-1M]; roi 0.019352 -> -0.058263 [FAB-FR5-LAYER-1M]; roi 0.018431 -> -0.059159 [FAB-FR5-SAND-1M]; roi 0.017739 -> -0.060006 [FAB-FR5-HYPER-1M]; roi 0.016907 -> -0.060511 [FAB-FR5-MELANIA-1M]; roi 0.016674 -> -0.061139 [FAB-FR5-ORDI-1M]; roi 0.016561 -> -0.061 [FAB-FR5-XLM-1M]; roi 0.016481 -> -0.061205 [FAB-FR5-POLYX-1M]; roi 0.016242 -> -0.061509 [FAB-FR5-SUPER-1M]; roi 0.016146 -> -0.061516 [FAB-FR5-PEOPLE-1M]; roi 0.016012 -> -0.061551 [FAB-FR5-DOT-1M]; roi 0.015826 -> -0.061726 [FAB-FR5-HBAR-1M]; roi 0.01581 -> -0.061737 [FAB-FR5-AIXBT-1M]; roi 0.015796 -> -0.061922 [FAB-FR5-MOODENG-1M]; roi 0.015676 -> -0.062146 [FAB-FR5-RENDER-1M]; roi 0.015474 -> -0.062049 [FAB-FR5-USUAL-1M]; roi 0.015297 -> -0.062296 [FAB-FR5-kBONK-1M]; roi 0.014757 -> -0.062998 [FAB-FR5-ENS-1M]; roi 0.014347 -> -0.063145 [FAB-FR5-GMT-1M]; roi 0.013375 -> -0.06414 [FAB-FR5-DASH-1M]; roi 0.013069 -> -0.064512 [FAB-FR5-CAKE-1M]; roi 0.012947 -> -0.064426 [FAB-FR5-kNEIRO-1M]; roi 0.011204 -> -0.066566 [FAB-FR5-GAS-1M]; roi 0.011076 -> -0.066563 [FAB-FR5-IMX-1M]; roi 0.010264 -> -0.067197 [FAB-FR5-GALA-1M]; roi 0.007497 -> -0.070152 [FAB-FR5-POL-1M]; roi 0.148429 -> 0.072585 [FAB-MASXD29-LINK]; roi 0.085994 -> 0.008322 [FAB-CONTROL-FR5-AZTEC-1M]; roi 0.045315 -> -0.032286 [FAB-CONTROL-FR5-BOME-1M]; roi 0.047896 -> -0.02954 [FAB-CONTROL-FR5-LINEA-1M]; roi 0.050972 -> -0.026408 [FAB-CONTROL-FR5-PONS-1M]; roi 0.018635 -> -0.057914 [FAB-RETRO-BASISX]; roi 0.015903 -> -0.060601 [FAB-RETRO-BASISX-QD4]; roi 0.044143 -> -0.032076 [FAB-RETRO-BASISXMAKER]; roi 0.021706 -> -0.054682 [FAB-RETRO-BASISXSMALL]; roi 0.017594 -> -0.058898 [FAB-RETRO-BASISXSMALL-QD4]; roi 0.031745 -> -0.044668 [FAB-RETRO-BASISXWIDE]; roi 0.020555 -> -0.055857 [FAB-RETRO-BASISXWIDE-QD4]; roi 0.015222 -> -0.061148 [FAB-RETRO-BASISXWIDE-TOX]; roi 0.039849 -> -0.036533 [FAB-RETRO-BXEXITB]; roi 0.020555 -> -0.055949 [FAB-RETRO-SEAT-QD4]; roi 0.015222 -> -0.061137 [FAB-RETRO-SEAT-TOX]; roi 0.018309 -> -0.058208 [FAB-RETRO-WGRID-F30-H12]; roi 0.018055 -> -0.058416 [FAB-RETRO-WGRID-F30-H24]; roi 0.025867 -> -0.050588 [FAB-RETRO-WGRID-F30-H36]; roi 0.020555 -> -0.055899 [FAB-RETRO-WGRID-F30-H36-QD4]; roi 0.039311 -> -0.036857 [FAB-RETRO-WGRID-F30-H48]; roi 0.020555 -> -0.056012 [FAB-RETRO-WGRID-F30-H48-QD4]; roi 0.036777 -> -0.039712 [FAB-RETRO-WGRID-F35-H12]; roi 0.029045 -> -0.047379 [FAB-RETRO-WGRID-F35-H12-QD4]; roi 0.025891 -> -0.050374 [FAB-RETRO-WGRID-F35-H24]; roi 0.037041 -> -0.039543 [FAB-RETRO-WGRID-F35-H36]; roi 0.029045 -> -0.047322 [FAB-RETRO-WGRID-F35-H36-QD4]; roi 0.049327 -> -0.027199 [FAB-RETRO-WGRID-F35-H48]; roi 0.029045 -> -0.047343 [FAB-RETRO-WGRID-F35-H48-QD4]; roi 0.043273 -> -0.033237 [FAB-RETRO-WGRID-F40-H12]; roi 0.034612 -> -0.041757 [FAB-RETRO-WGRID-F40-H12-QD4]; roi 0.043574 -> -0.032863 [FAB-RETRO-WGRID-F40-H24]; roi 0.034612 -> -0.042145 [FAB-RETRO-WGRID-F40-H24-QD4]; roi 0.051826 -> -0.024373 [FAB-RETRO-WGRID-F40-H36]; roi 0.034612 -> -0.041768 [FAB-RETRO-WGRID-F40-H36-QD4]; roi 0.051826 -> -0.024864 [FAB-RETRO-WGRID-F40-H48]; roi 0.034612 -> -0.041643 [FAB-RETRO-WGRID-F40-H48-QD4]; roi 0.052657 -> -0.023692 [FAB-RETRO-WGRID-F45-H12]; roi 0.041144 -> -0.035441 [FAB-RETRO-WGRID-F45-H24]; roi 0.04399 -> -0.032472 [FAB-RETRO-WGRID-F45-H36]; roi 0.059468 -> -0.016819 [FAB-RETRO-WGRID-F45-H48]; roi 0.05584 -> -0.020443 [FAB-RETRO-WGRID-F50-H12]; roi 0.051379 -> -0.025053 [FAB-RETRO-WGRID-F50-H24]; roi 0.056337 -> -0.020281 [FAB-RETRO-WGRID-F50-H36]; roi 0.071991 -> -0.004747 [FAB-RETRO-WGRID-F50-H48]; roi 0.068736 -> -0.007715 [FAB-RETRO-WGRID-F55-H12]; roi 0.069362 -> -0.007213 [FAB-RETRO-WGRID-F55-H24]; roi 0.079721 -> 0.003248 [FAB-RETRO-WGRID-F60-H12]; roi 0.080838 -> 0.004441 [FAB-RETRO-WGRID-F60-H24]; roi 0.038591 -> -0.037739 [FAB-RETRO-WIDE-FLOOR35]; roi 0.029045 -> -0.047409 [FAB-RETRO-WIDE-FLOOR35-QD4]; roi 0.045089 -> -0.031251 [FAB-RETRO-WIDE-FLOOR45]; roi 0.030701 -> -0.04602 [FAB-RETRO-WIDE-RACE-A]; roi 0.026235 -> -0.050049 [FAB-RETRO-WIDE-RACE-A-QD4]; roi 0.026381 -> -0.050001 [FAB-RETRO-WIDE-RACE-B]; roi 0.019299 -> -0.057036 [FAB-RETRO-WIDE-RACE-B-QD4]; roi 0.060086 -> -0.016295 [FAB-RETRO-WIDEFENCE50]; roi 0.072648 -> -0.00379 [FAB-RETRO-WIDEFENCE50-OVX]; roi 0.031096 -> -0.045399 [FAB-RETRO-WIDESMALL]; roi 0.020555 -> -0.05578 [FAB-RETRO-WIDESMALL-QD4]; roi 0.015222 -> -0.061092 [FAB-RETRO-WIDESMALL-TOX]; roi 0.030918 -> -0.045519 [FAB-RETRO-WIDESTAGED]; roi 0.020555 -> -0.055918 [FAB-RETRO-WIDESTAGED-QD4]; roi 0.015222 -> -0.061167 [FAB-RETRO-WIDESTAGED-TOX]; roi 0.01575 -> -0.060711 [FAB-RETRO-SEAT]; roi 0.194094 -> 0.115716 [FAB-RETRO-JOIN-OTHER]; roi 0.486926 -> 0.409976 [FAB-RETRO-JOIN-POLITICS]; roi 0.343161 -> 0.267051 [FAB-RETRO-PMK-JOIN]; roi 0.01575 -> -0.060711 [FIDELITY-PUBLISH-20261214]; roi 0.074892 -> -0.002032 [BIGMOVE-0G-5M-20261214]; roi 0.04634 -> -0.031159 [BIGMOVE-ALT-5M-20261214]; roi 0.042605 -> -0.034757 [BIGMOVE-AVNT-5M-20261214]; roi 0.123953 -> 0.046033 [BIGMOVE-AZTEC-5M-20261214]; roi 0.062075 -> -0.015338 [BIGMOVE-BANANA-5M-20261214]; roi 0.121086 -> 0.043507 [BIGMOVE-BOME-5M-20261214]; roi 0.063246 -> -0.014243 [BIGMOVE-BSV-5M-20261214]; roi 0.110808 -> 0.033494 [BIGMOVE-CELO-5M-20261214]; roi 0.08445 -> 0.007028 [BIGMOVE-DYM-5M-20261214]; roi 0.038683 -> -0.038906 [BIGMOVE-ENS-5M-20261214]; roi 0.029432 -> -0.047851 [BIGMOVE-ETC-5M-20261214]; roi 0.036579 -> -0.041343 [BIGMOVE-GMX-5M-20261214]; roi 0.074726 -> -0.002847 [BIGMOVE-GOAT-5M-20261214]; roi 0.072442 -> -0.005279 [BIGMOVE-GRIFFAIN-5M-20261214]; roi 0.21161 -> 0.134414 [BIGMOVE-HMSTR-5M-20261214]; roi 0.125968 -> 0.047663 [BIGMOVE-IMX-5M-20261214]; roi 0.030089 -> -0.047158 [BIGMOVE-IOTA-5M-20261214]; roi 0.038572 -> -0.038738 [BIGMOVE-JTO-5M-20261214]; roi 0.035534 -> -0.042523 [BIGMOVE-KAITO-5M-20261214]; roi 0.082157 -> 0.004723 [BIGMOVE-LAYER-5M-20261214]; roi 0.119806 -> 0.04152 [BIGMOVE-LINEA-5M-20261214]; roi 0.066229 -> -0.011098 [BIGMOVE-MANTA-5M-20261214]; roi 0.142171 -> 0.064193 [BIGMOVE-ME-5M-20261214]; roi 0.056662 -> -0.02036 [BIGMOVE-MELANIA-5M-20261214]; roi 0.144385 -> 0.06721 [BIGMOVE-MEME-5M-20261214]; roi 0.070364 -> -0.007564 [BIGMOVE-MERL-5M-20261214]; roi 0.040761 -> -0.036514 [BIGMOVE-MOODENG-5M-20261214]; roi 0.124579 -> 0.047003 [BIGMOVE-NOT-5M-20261214]; roi 0.051925 -> -0.025718 [BIGMOVE-NXPC-5M-20261214]; roi 0.069308 -> -0.007817 [BIGMOVE-ORDI-5M-20261214]; roi 0.026999 -> -0.050255 [BIGMOVE-PENDLE-5M-20261214]; roi 0.037744 -> -0.039843 [BIGMOVE-POL-5M-20261214]; roi 0.061227 -> -0.01605 [BIGMOVE-POLYX-5M-20261214]; roi 0.083133 -> 0.005541 [BIGMOVE-PROVE-5M-20261214]; roi 0.059123 -> -0.018918 [BIGMOVE-S-5M-20261214]; roi 0.206912 -> 0.128492 [BIGMOVE-SAGA-5M-20261214]; roi 0.039338 -> -0.038703 [BIGMOVE-SAND-5M-20261214]; roi 0.059484 -> -0.018301 [BIGMOVE-SUPER-5M-20261214]; roi 0.038671 -> -0.038779 [BIGMOVE-SUSHI-5M-20261214]; roi 0.192373 -> 0.114713 [BIGMOVE-TNSR-5M-20261214]; roi 0.085632 -> 0.007553 [BIGMOVE-TRB-5M-20261214]; roi 0.092428 -> 0.015349 [BIGMOVE-TURBO-5M-20261214]; roi 0.045512 -> -0.032045 [BIGMOVE-UMA-5M-20261214]; roi 0.049643 -> -0.027702 [BIGMOVE-VIRTUAL-5M-20261214]; roi 0.098711 -> 0.021354 [BIGMOVE-WCT-5M-20261214]; roi 0.140179 -> 0.062872 [BIGMOVE-XAI-5M-20261214]; roi 0.03169 -> -0.045551 [BIGMOVE-ZETA-5M-20261214]; roi 0.038386 -> -0.039342 [BIGMOVE-ZORA-5M-20261214]; roi 0.026012 -> -0.051873 [BIGMOVE-ADA-15M-20261214]; roi 0.049965 -> -0.027743 [BIGMOVE-AIXBT-15M-20261214]; roi 0.064826 -> -0.012767 [BIGMOVE-AZTEC-15M-20261214]; roi 0.078077 -> 0.000509 [BIGMOVE-BANANA-15M-20261214]; roi 0.100506 -> 0.022783 [BIGMOVE-BOME-15M-20261214]; roi 0.073862 -> -0.003182 [BIGMOVE-DASH-15M-20261214]; roi 0.049352 -> -0.028198 [BIGMOVE-DYDX-15M-20261214]; roi 0.055926 -> -0.020914 [BIGMOVE-DYM-15M-20261214]; roi 0.075222 -> -0.002397 [BIGMOVE-FOGO-15M-20261214]; roi 0.047572 -> -0.030284 [BIGMOVE-GALA-15M-20261214]; roi 0.032388 -> -0.04542 [BIGMOVE-GMT-15M-20261214]; roi 0.038888 -> -0.038509 [BIGMOVE-GMX-15M-20261214]; roi 0.028818 -> -0.049381 [BIGMOVE-HBAR-15M-20261214]; roi 0.20071 -> 0.122854 [BIGMOVE-HMSTR-15M-20261214]; roi 0.085167 -> 0.007458 [BIGMOVE-IMX-15M-20261214]; roi 0.054484 -> -0.023452 [BIGMOVE-INJ-15M-20261214]; roi 0.03103 -> -0.046122 [BIGMOVE-IOTA-15M-20261214]; roi 0.051602 -> -0.025596 [BIGMOVE-KAITO-15M-20261214]; roi 0.035391 -> -0.042213 [BIGMOVE-LAYER-15M-20261214]; roi 0.06018 -> -0.017001 [BIGMOVE-LINEA-15M-20261214]; roi 0.074125 -> -0.003619 [BIGMOVE-ME-15M-20261214]; roi 0.065671 -> -0.011117 [BIGMOVE-MELANIA-15M-20261214]; roi 0.097257 -> 0.019318 [BIGMOVE-MEME-15M-20261214]; roi 0.077818 -> 0.001091 [BIGMOVE-MERL-15M-20261214]; roi 0.065947 -> -0.012123 [BIGMOVE-MON-15M-20261214]; roi 0.116509 -> 0.038585 [BIGMOVE-MOODENG-15M-20261214]; roi 0.15848 -> 0.08125 [BIGMOVE-NOT-15M-20261214]; roi 0.065925 -> -0.011124 [BIGMOVE-NXPC-15M-20261214]; roi 0.107594 -> 0.02982 [BIGMOVE-POLYX-15M-20261214]; roi 0.056118 -> -0.021638 [BIGMOVE-PONS-15M-20261214]; roi 0.070435 -> -0.006807 [BIGMOVE-POPCAT-15M-20261214]; roi 0.05651 -> -0.021207 [BIGMOVE-PROVE-15M-20261214]; roi 0.044384 -> -0.033413 [BIGMOVE-PYTH-15M-20261214]; roi 0.034527 -> -0.043046 [BIGMOVE-RENDER-15M-20261214]; roi 0.153101 -> 0.075562 [BIGMOVE-RESOLV-15M-20261214]; roi 0.042517 -> -0.034908 [BIGMOVE-S-15M-20261214]; roi 0.143909 -> 0.066451 [BIGMOVE-SAGA-15M-20261214]; roi 0.042305 -> -0.035012 [BIGMOVE-SAND-15M-20261214]; roi 0.043864 -> -0.034394 [BIGMOVE-SNX-15M-20261214]; roi 0.03585 -> -0.041802 [BIGMOVE-SUSHI-15M-20261214]; roi 0.141586 -> 0.063912 [BIGMOVE-TNSR-15M-20261214]; roi 0.047213 -> -0.030633 [BIGMOVE-TRB-15M-20261214]; roi 0.063757 -> -0.013778 [BIGMOVE-TURBO-15M-20261214]; roi 0.062568 -> -0.015121 [BIGMOVE-UMA-15M-20261214]; roi 0.058198 -> -0.018727 [BIGMOVE-WCT-15M-20261214]; roi 0.077897 -> 0.000413 [BIGMOVE-XAI-15M-20261214]; frequency 17371.0 -> 6612.0 [W2-2-STORMTHROTTLE-20261214]; capture 135.0 -> 0.0 [W2-7-R1C-WIRING-20261216]; roi 1450 of 1871 paper wallet records off the $100.00 start, balances accumulated under pre-improvement calculations -> 0 resettable records off the $100.00 start at baseline 1797573634798; 7 replay-derived and 4 busted/voided records excluded by name in the act record [PAPER-REBASE-20261217]; capture 20.0 -> 0.0 [VERDICTS-OOM-CURE-20261218]. 1052 acted finding(s) carry no measured effect yet \u2014 effects print only when measured, never estimated.",
+  "morning_line": "CONVERSION (trailing 7d): 11419 findings \u2014 1262 acted, 1209 refused, 8948 dated. Measured effects: roi 6.315 -> 6.319 [SCOREBOARD-FUNDING-20261214]; capture 1665.0 -> 1666.0 [EXITWELD-SUBMIN-GONE-LOOP]; roi 0.41876 -> 0.340579 [FAB-FR5-ZETA-1M]; roi 0.061524 -> -0.016051 [FAB-FR5-RESOLV-1M]; roi 0.047944 -> -0.029631 [FAB-FR5-MON-1M]; roi 0.033113 -> -0.044656 [FAB-FR5-FOGO-1M]; roi 0.031404 -> -0.046491 [FAB-FR5-XAI-1M]; roi 0.029632 -> -0.048202 [FAB-FR5-IOTA-1M]; roi 0.029576 -> -0.047934 [FAB-FR5-POPCAT-1M]; roi 0.028717 -> -0.048884 [FAB-FR5-JTO-1M]; roi 0.028255 -> -0.049496 [FAB-FR5-NXPC-1M]; roi 0.027748 -> -0.050021 [FAB-FR5-CELO-1M]; roi 0.02766 -> -0.049899 [FAB-FR5-MERL-1M]; roi 0.027023 -> -0.050711 [FAB-FR5-GMX-1M]; roi 0.026362 -> -0.051325 [FAB-FR5-AR-1M]; roi 0.026336 -> -0.051281 [FAB-FR5-TRB-1M]; roi 0.026011 -> -0.051355 [FAB-FR5-SUSHI-1M]; roi 0.025457 -> -0.052135 [FAB-FR5-DYDX-1M]; roi 0.024592 -> -0.053052 [FAB-FR5-VIRTUAL-1M]; roi 0.023916 -> -0.053556 [FAB-FR5-MEGA-1M]; roi 0.02359 -> -0.054016 [FAB-FR5-YGG-1M]; roi 0.022783 -> -0.054816 [FAB-FR5-AVNT-1M]; roi 0.022735 -> -0.055088 [FAB-FR5-S-1M]; roi 0.022653 -> -0.054813 [FAB-FR5-PYTH-1M]; roi 0.022457 -> -0.055096 [FAB-FR5-WCT-1M]; roi 0.022186 -> -0.05541 [FAB-FR5-INJ-1M]; roi 0.022131 -> -0.055486 [FAB-FR5-ZORA-1M]; roi 0.02185 -> -0.055774 [FAB-FR5-PENDLE-1M]; roi 0.021815 -> -0.055841 [FAB-FR5-SNX-1M]; roi 0.021385 -> -0.056298 [FAB-FR5-ETC-1M]; roi 0.02099 -> -0.056561 [FAB-FR5-GOAT-1M]; roi 0.020604 -> -0.056906 [FAB-FR5-MANTA-1M]; roi 0.0205 -> -0.057212 [FAB-FR5-BANANA-1M]; roi 0.019948 -> -0.057771 [FAB-FR5-TURBO-1M]; roi 0.019803 -> -0.05768 [FAB-FR5-kLUNC-1M]; roi 0.019352 -> -0.058263 [FAB-FR5-LAYER-1M]; roi 0.018431 -> -0.059159 [FAB-FR5-SAND-1M]; roi 0.017739 -> -0.060006 [FAB-FR5-HYPER-1M]; roi 0.016907 -> -0.060511 [FAB-FR5-MELANIA-1M]; roi 0.016674 -> -0.061139 [FAB-FR5-ORDI-1M]; roi 0.016561 -> -0.061 [FAB-FR5-XLM-1M]; roi 0.016481 -> -0.061205 [FAB-FR5-POLYX-1M]; roi 0.016242 -> -0.061509 [FAB-FR5-SUPER-1M]; roi 0.016146 -> -0.061516 [FAB-FR5-PEOPLE-1M]; roi 0.016012 -> -0.061551 [FAB-FR5-DOT-1M]; roi 0.015826 -> -0.061726 [FAB-FR5-HBAR-1M]; roi 0.01581 -> -0.061737 [FAB-FR5-AIXBT-1M]; roi 0.015796 -> -0.061922 [FAB-FR5-MOODENG-1M]; roi 0.015676 -> -0.062146 [FAB-FR5-RENDER-1M]; roi 0.015474 -> -0.062049 [FAB-FR5-USUAL-1M]; roi 0.015297 -> -0.062296 [FAB-FR5-kBONK-1M]; roi 0.014757 -> -0.062998 [FAB-FR5-ENS-1M]; roi 0.014347 -> -0.063145 [FAB-FR5-GMT-1M]; roi 0.013375 -> -0.06414 [FAB-FR5-DASH-1M]; roi 0.013069 -> -0.064512 [FAB-FR5-CAKE-1M]; roi 0.012947 -> -0.064426 [FAB-FR5-kNEIRO-1M]; roi 0.011204 -> -0.066566 [FAB-FR5-GAS-1M]; roi 0.011076 -> -0.066563 [FAB-FR5-IMX-1M]; roi 0.010264 -> -0.067197 [FAB-FR5-GALA-1M]; roi 0.007497 -> -0.070152 [FAB-FR5-POL-1M]; roi 0.148429 -> 0.072585 [FAB-MASXD29-LINK]; roi 0.085994 -> 0.008322 [FAB-CONTROL-FR5-AZTEC-1M]; roi 0.045315 -> -0.032286 [FAB-CONTROL-FR5-BOME-1M]; roi 0.047896 -> -0.02954 [FAB-CONTROL-FR5-LINEA-1M]; roi 0.050972 -> -0.026408 [FAB-CONTROL-FR5-PONS-1M]; roi 0.018635 -> -0.057914 [FAB-RETRO-BASISX]; roi 0.015903 -> -0.060601 [FAB-RETRO-BASISX-QD4]; roi 0.044143 -> -0.032076 [FAB-RETRO-BASISXMAKER]; roi 0.021706 -> -0.054682 [FAB-RETRO-BASISXSMALL]; roi 0.017594 -> -0.058898 [FAB-RETRO-BASISXSMALL-QD4]; roi 0.031745 -> -0.044668 [FAB-RETRO-BASISXWIDE]; roi 0.020555 -> -0.055857 [FAB-RETRO-BASISXWIDE-QD4]; roi 0.015222 -> -0.061148 [FAB-RETRO-BASISXWIDE-TOX]; roi 0.039849 -> -0.036533 [FAB-RETRO-BXEXITB]; roi 0.020555 -> -0.055949 [FAB-RETRO-SEAT-QD4]; roi 0.015222 -> -0.061137 [FAB-RETRO-SEAT-TOX]; roi 0.018309 -> -0.058208 [FAB-RETRO-WGRID-F30-H12]; roi 0.018055 -> -0.058416 [FAB-RETRO-WGRID-F30-H24]; roi 0.025867 -> -0.050588 [FAB-RETRO-WGRID-F30-H36]; roi 0.020555 -> -0.055899 [FAB-RETRO-WGRID-F30-H36-QD4]; roi 0.039311 -> -0.036857 [FAB-RETRO-WGRID-F30-H48]; roi 0.020555 -> -0.056012 [FAB-RETRO-WGRID-F30-H48-QD4]; roi 0.036777 -> -0.039712 [FAB-RETRO-WGRID-F35-H12]; roi 0.029045 -> -0.047379 [FAB-RETRO-WGRID-F35-H12-QD4]; roi 0.025891 -> -0.050374 [FAB-RETRO-WGRID-F35-H24]; roi 0.037041 -> -0.039543 [FAB-RETRO-WGRID-F35-H36]; roi 0.029045 -> -0.047322 [FAB-RETRO-WGRID-F35-H36-QD4]; roi 0.049327 -> -0.027199 [FAB-RETRO-WGRID-F35-H48]; roi 0.029045 -> -0.047343 [FAB-RETRO-WGRID-F35-H48-QD4]; roi 0.043273 -> -0.033237 [FAB-RETRO-WGRID-F40-H12]; roi 0.034612 -> -0.041757 [FAB-RETRO-WGRID-F40-H12-QD4]; roi 0.043574 -> -0.032863 [FAB-RETRO-WGRID-F40-H24]; roi 0.034612 -> -0.042145 [FAB-RETRO-WGRID-F40-H24-QD4]; roi 0.051826 -> -0.024373 [FAB-RETRO-WGRID-F40-H36]; roi 0.034612 -> -0.041768 [FAB-RETRO-WGRID-F40-H36-QD4]; roi 0.051826 -> -0.024864 [FAB-RETRO-WGRID-F40-H48]; roi 0.034612 -> -0.041643 [FAB-RETRO-WGRID-F40-H48-QD4]; roi 0.052657 -> -0.023692 [FAB-RETRO-WGRID-F45-H12]; roi 0.041144 -> -0.035441 [FAB-RETRO-WGRID-F45-H24]; roi 0.04399 -> -0.032472 [FAB-RETRO-WGRID-F45-H36]; roi 0.059468 -> -0.016819 [FAB-RETRO-WGRID-F45-H48]; roi 0.05584 -> -0.020443 [FAB-RETRO-WGRID-F50-H12]; roi 0.051379 -> -0.025053 [FAB-RETRO-WGRID-F50-H24]; roi 0.056337 -> -0.020281 [FAB-RETRO-WGRID-F50-H36]; roi 0.071991 -> -0.004747 [FAB-RETRO-WGRID-F50-H48]; roi 0.068736 -> -0.007715 [FAB-RETRO-WGRID-F55-H12]; roi 0.069362 -> -0.007213 [FAB-RETRO-WGRID-F55-H24]; roi 0.079721 -> 0.003248 [FAB-RETRO-WGRID-F60-H12]; roi 0.080838 -> 0.004441 [FAB-RETRO-WGRID-F60-H24]; roi 0.038591 -> -0.037739 [FAB-RETRO-WIDE-FLOOR35]; roi 0.029045 -> -0.047409 [FAB-RETRO-WIDE-FLOOR35-QD4]; roi 0.045089 -> -0.031251 [FAB-RETRO-WIDE-FLOOR45]; roi 0.030701 -> -0.04602 [FAB-RETRO-WIDE-RACE-A]; roi 0.026235 -> -0.050049 [FAB-RETRO-WIDE-RACE-A-QD4]; roi 0.026381 -> -0.050001 [FAB-RETRO-WIDE-RACE-B]; roi 0.019299 -> -0.057036 [FAB-RETRO-WIDE-RACE-B-QD4]; roi 0.060086 -> -0.016295 [FAB-RETRO-WIDEFENCE50]; roi 0.072648 -> -0.00379 [FAB-RETRO-WIDEFENCE50-OVX]; roi 0.031096 -> -0.045399 [FAB-RETRO-WIDESMALL]; roi 0.020555 -> -0.05578 [FAB-RETRO-WIDESMALL-QD4]; roi 0.015222 -> -0.061092 [FAB-RETRO-WIDESMALL-TOX]; roi 0.030918 -> -0.045519 [FAB-RETRO-WIDESTAGED]; roi 0.020555 -> -0.055918 [FAB-RETRO-WIDESTAGED-QD4]; roi 0.015222 -> -0.061167 [FAB-RETRO-WIDESTAGED-TOX]; roi 0.01575 -> -0.060711 [FAB-RETRO-SEAT]; roi 0.194094 -> 0.115716 [FAB-RETRO-JOIN-OTHER]; roi 0.486926 -> 0.409976 [FAB-RETRO-JOIN-POLITICS]; roi 0.343161 -> 0.267051 [FAB-RETRO-PMK-JOIN]; roi 0.01575 -> -0.060711 [FIDELITY-PUBLISH-20261214]; roi 0.074892 -> -0.002032 [BIGMOVE-0G-5M-20261214]; roi 0.04634 -> -0.031159 [BIGMOVE-ALT-5M-20261214]; roi 0.042605 -> -0.034757 [BIGMOVE-AVNT-5M-20261214]; roi 0.123953 -> 0.046033 [BIGMOVE-AZTEC-5M-20261214]; roi 0.062075 -> -0.015338 [BIGMOVE-BANANA-5M-20261214]; roi 0.121086 -> 0.043507 [BIGMOVE-BOME-5M-20261214]; roi 0.063246 -> -0.014243 [BIGMOVE-BSV-5M-20261214]; roi 0.110808 -> 0.033494 [BIGMOVE-CELO-5M-20261214]; roi 0.08445 -> 0.007028 [BIGMOVE-DYM-5M-20261214]; roi 0.038683 -> -0.038906 [BIGMOVE-ENS-5M-20261214]; roi 0.029432 -> -0.047851 [BIGMOVE-ETC-5M-20261214]; roi 0.036579 -> -0.041343 [BIGMOVE-GMX-5M-20261214]; roi 0.074726 -> -0.002847 [BIGMOVE-GOAT-5M-20261214]; roi 0.072442 -> -0.005279 [BIGMOVE-GRIFFAIN-5M-20261214]; roi 0.21161 -> 0.134414 [BIGMOVE-HMSTR-5M-20261214]; roi 0.125968 -> 0.047663 [BIGMOVE-IMX-5M-20261214]; roi 0.030089 -> -0.047158 [BIGMOVE-IOTA-5M-20261214]; roi 0.038572 -> -0.038738 [BIGMOVE-JTO-5M-20261214]; roi 0.035534 -> -0.042523 [BIGMOVE-KAITO-5M-20261214]; roi 0.082157 -> 0.004723 [BIGMOVE-LAYER-5M-20261214]; roi 0.119806 -> 0.04152 [BIGMOVE-LINEA-5M-20261214]; roi 0.066229 -> -0.011098 [BIGMOVE-MANTA-5M-20261214]; roi 0.142171 -> 0.064193 [BIGMOVE-ME-5M-20261214]; roi 0.056662 -> -0.02036 [BIGMOVE-MELANIA-5M-20261214]; roi 0.144385 -> 0.06721 [BIGMOVE-MEME-5M-20261214]; roi 0.070364 -> -0.007564 [BIGMOVE-MERL-5M-20261214]; roi 0.040761 -> -0.036514 [BIGMOVE-MOODENG-5M-20261214]; roi 0.124579 -> 0.047003 [BIGMOVE-NOT-5M-20261214]; roi 0.051925 -> -0.025718 [BIGMOVE-NXPC-5M-20261214]; roi 0.069308 -> -0.007817 [BIGMOVE-ORDI-5M-20261214]; roi 0.026999 -> -0.050255 [BIGMOVE-PENDLE-5M-20261214]; roi 0.037744 -> -0.039843 [BIGMOVE-POL-5M-20261214]; roi 0.061227 -> -0.01605 [BIGMOVE-POLYX-5M-20261214]; roi 0.083133 -> 0.005541 [BIGMOVE-PROVE-5M-20261214]; roi 0.059123 -> -0.018918 [BIGMOVE-S-5M-20261214]; roi 0.206912 -> 0.128492 [BIGMOVE-SAGA-5M-20261214]; roi 0.039338 -> -0.038703 [BIGMOVE-SAND-5M-20261214]; roi 0.059484 -> -0.018301 [BIGMOVE-SUPER-5M-20261214]; roi 0.038671 -> -0.038779 [BIGMOVE-SUSHI-5M-20261214]; roi 0.192373 -> 0.114713 [BIGMOVE-TNSR-5M-20261214]; roi 0.085632 -> 0.007553 [BIGMOVE-TRB-5M-20261214]; roi 0.092428 -> 0.015349 [BIGMOVE-TURBO-5M-20261214]; roi 0.045512 -> -0.032045 [BIGMOVE-UMA-5M-20261214]; roi 0.049643 -> -0.027702 [BIGMOVE-VIRTUAL-5M-20261214]; roi 0.098711 -> 0.021354 [BIGMOVE-WCT-5M-20261214]; roi 0.140179 -> 0.062872 [BIGMOVE-XAI-5M-20261214]; roi 0.03169 -> -0.045551 [BIGMOVE-ZETA-5M-20261214]; roi 0.038386 -> -0.039342 [BIGMOVE-ZORA-5M-20261214]; roi 0.026012 -> -0.051873 [BIGMOVE-ADA-15M-20261214]; roi 0.049965 -> -0.027743 [BIGMOVE-AIXBT-15M-20261214]; roi 0.064826 -> -0.012767 [BIGMOVE-AZTEC-15M-20261214]; roi 0.078077 -> 0.000509 [BIGMOVE-BANANA-15M-20261214]; roi 0.100506 -> 0.022783 [BIGMOVE-BOME-15M-20261214]; roi 0.073862 -> -0.003182 [BIGMOVE-DASH-15M-20261214]; roi 0.049352 -> -0.028198 [BIGMOVE-DYDX-15M-20261214]; roi 0.055926 -> -0.020914 [BIGMOVE-DYM-15M-20261214]; roi 0.075222 -> -0.002397 [BIGMOVE-FOGO-15M-20261214]; roi 0.047572 -> -0.030284 [BIGMOVE-GALA-15M-20261214]; roi 0.032388 -> -0.04542 [BIGMOVE-GMT-15M-20261214]; roi 0.038888 -> -0.038509 [BIGMOVE-GMX-15M-20261214]; roi 0.028818 -> -0.049381 [BIGMOVE-HBAR-15M-20261214]; roi 0.20071 -> 0.122854 [BIGMOVE-HMSTR-15M-20261214]; roi 0.085167 -> 0.007458 [BIGMOVE-IMX-15M-20261214]; roi 0.054484 -> -0.023452 [BIGMOVE-INJ-15M-20261214]; roi 0.03103 -> -0.046122 [BIGMOVE-IOTA-15M-20261214]; roi 0.051602 -> -0.025596 [BIGMOVE-KAITO-15M-20261214]; roi 0.035391 -> -0.042213 [BIGMOVE-LAYER-15M-20261214]; roi 0.06018 -> -0.017001 [BIGMOVE-LINEA-15M-20261214]; roi 0.074125 -> -0.003619 [BIGMOVE-ME-15M-20261214]; roi 0.065671 -> -0.011117 [BIGMOVE-MELANIA-15M-20261214]; roi 0.097257 -> 0.019318 [BIGMOVE-MEME-15M-20261214]; roi 0.077818 -> 0.001091 [BIGMOVE-MERL-15M-20261214]; roi 0.065947 -> -0.012123 [BIGMOVE-MON-15M-20261214]; roi 0.116509 -> 0.038585 [BIGMOVE-MOODENG-15M-20261214]; roi 0.15848 -> 0.08125 [BIGMOVE-NOT-15M-20261214]; roi 0.065925 -> -0.011124 [BIGMOVE-NXPC-15M-20261214]; roi 0.107594 -> 0.02982 [BIGMOVE-POLYX-15M-20261214]; roi 0.056118 -> -0.021638 [BIGMOVE-PONS-15M-20261214]; roi 0.070435 -> -0.006807 [BIGMOVE-POPCAT-15M-20261214]; roi 0.05651 -> -0.021207 [BIGMOVE-PROVE-15M-20261214]; roi 0.044384 -> -0.033413 [BIGMOVE-PYTH-15M-20261214]; roi 0.034527 -> -0.043046 [BIGMOVE-RENDER-15M-20261214]; roi 0.153101 -> 0.075562 [BIGMOVE-RESOLV-15M-20261214]; roi 0.042517 -> -0.034908 [BIGMOVE-S-15M-20261214]; roi 0.143909 -> 0.066451 [BIGMOVE-SAGA-15M-20261214]; roi 0.042305 -> -0.035012 [BIGMOVE-SAND-15M-20261214]; roi 0.043864 -> -0.034394 [BIGMOVE-SNX-15M-20261214]; roi 0.03585 -> -0.041802 [BIGMOVE-SUSHI-15M-20261214]; roi 0.141586 -> 0.063912 [BIGMOVE-TNSR-15M-20261214]; roi 0.047213 -> -0.030633 [BIGMOVE-TRB-15M-20261214]; roi 0.063757 -> -0.013778 [BIGMOVE-TURBO-15M-20261214]; roi 0.062568 -> -0.015121 [BIGMOVE-UMA-15M-20261214]; roi 0.058198 -> -0.018727 [BIGMOVE-WCT-15M-20261214]; roi 0.077897 -> 0.000413 [BIGMOVE-XAI-15M-20261214]; frequency 17371.0 -> 6612.0 [W2-2-STORMTHROTTLE-20261214]; capture 135.0 -> 0.0 [W2-7-R1C-WIRING-20261216]; roi 1450 of 1871 paper wallet records off the $100.00 start, balances accumulated under pre-improvement calculations -> 0 resettable records off the $100.00 start at baseline 1797573634798; 7 replay-derived and 4 busted/voided records excluded by name in the act record [PAPER-REBASE-20261217]; capture 20.0 -> 0.0 [VERDICTS-OOM-CURE-20261218]; capture 115 living wallet records off $100 (aggregate $11,504.4301); a further 87 records restored to pre-seam balances by in-memory daemons on the first restart -> every living paper wallet at $100.00 at seam 1797745336013 plus post-seam accrual only; 87 daemon-restored records cured to 100 + post-seam accrual and verified holding [PAPER-REBASE-20261219]. 1036 acted finding(s) carry no measured effect yet \u2014 effects print only when measured, never estimated.",
   "counts": {
-   "findings": 11465,
-   "acted": 1277,
-   "refused": 1213,
-   "dated": 8975
+   "findings": 11419,
+   "acted": 1262,
+   "refused": 1209,
+   "dated": 8948
   },
   "effects": [
    {
@@ -1916,41 +1936,53 @@
     "before": 20.0,
     "after": 0.0,
     "measured_ms": 1797577381371
+   },
+   {
+    "finding_id": "PAPER-REBASE-20261219",
+    "metric": "capture",
+    "before": "115 living wallet records off $100 (aggregate $11,504.4301); a further 87 records restored to pre-seam balances by in-memory daemons on the first restart",
+    "after": "every living paper wallet at $100.00 at seam 1797745336013 plus post-seam accrual only; 87 daemon-restored records cured to 100 + post-seam accrual and verified holding",
+    "measured_ms": 1797745336013
    }
   ],
-  "unmeasured_acted": 1052,
-  "generated_ms": 1797746311664,
+  "unmeasured_acted": 1036,
+  "generated_ms": 1797751305728,
   "source": "loop_artefacts/conversion_summary.json"
  },
  "fee_budget": {
-  "morning_line": "FEE BUDGET: THROTTLE-CANDIDATES (non-live, named for review): EXIT-BASIS-T0M1-CAPX, EXIT-BASIS-T0M2-CAPX, SEAT | fleet fee spend 24h $85.34 over 28 measured books",
-  "active_books": 68,
-  "measured_books": 28,
+  "morning_line": "FEE BUDGET: THROTTLE-CANDIDATES (non-live, named for review): EXIT-BASIS-T0M1-CAPX, EXIT-BASIS-T0M2-CAPX, SEAT, T5224-3, T5224-5, T5224-6 | fleet fee spend 24h $107.83 over 37 measured books",
+  "active_books": 77,
+  "measured_books": 37,
   "no_ledger_books": 40,
-  "fleet_fee_spend_24h": 85.34,
+  "fleet_fee_spend_24h": 107.8274,
   "throttle_candidates": [
    "EXIT-BASIS-T0M1-CAPX",
    "EXIT-BASIS-T0M2-CAPX",
-   "SEAT"
+   "SEAT",
+   "T5224-3",
+   "T5224-5",
+   "T5224-6"
   ],
-  "generated_ms": 1797743878721,
+  "generated_ms": 1797751078900,
   "source": "loop_artefacts/fee_budget.json"
  },
  "kill_fast": {
-  "morning_line": "KILL-FAST: no new benches; standing benched: CANARY-HMSTR-1M, FR5-MEME-1M, SEAT-NOCALM | meeting both legs but protected/deferred by standing bars: COIN (PROTECTED-CONTROL), GEO4HTRAIL (PROTECTED-ARMED), RAW (PROTECTED-CONTROL), SEAT (PROTECTED-CONTROL)",
+  "morning_line": "KILL-FAST: BENCHED CANARY-HMSTR-1M - CANARY-HMSTR-1M: trailing-30 paper expectancy -0.162369 < 0 AND fee spend $5.5296 > gross $-3.8811 (GROSS-NONPOSITIVE); real-fee trailing-30 expectancy -0.313689 | meeting both legs but protected/deferred by standing bars: COIN (PROTECTED-CONTROL), GEO4HTRAIL (PROTECTED-ARMED), RAW (PROTECTED-CONTROL), SEAT (PROTECTED-CONTROL)",
   "benched_now": [
    "CANARY-HMSTR-1M",
    "FR5-MEME-1M",
    "SEAT-NOCALM"
   ],
-  "new_benches": [],
+  "new_benches": [
+   "CANARY-HMSTR-1M"
+  ],
   "protected_or_deferred": {
    "COIN": "PROTECTED-CONTROL",
    "GEO4HTRAIL": "PROTECTED-ARMED",
    "RAW": "PROTECTED-CONTROL",
    "SEAT": "PROTECTED-CONTROL"
   },
-  "generated_ms": 1797745747385,
+  "generated_ms": 1797749223136,
   "source": "loop_artefacts/kill_fast.json"
  },
  "surge": {
@@ -1981,7 +2013,7 @@
   "source": "loop_artefacts/coverage_grid.json"
  },
  "adaptation": {
-  "morning_line": "ADAPTATION: mix 7d CHOP 33.1% \u00b7 CALM 50.6% \u00b7 TRENDING 16.2% \u00b7 VIOLENT 0.0% | fit FIT 82 \u00b7 WAITING 0 \u00b7 WEATHER-ABSENT 47 (of 129 books) | auto-arm: 0 joined \u00b7 0 child-bar crossings \u00b7 0 join-due | rotation: 21 due \u00b7 next sweep 2026-12-26 \u00b7 129 in shadow register | steering: target basis clan (pooled) \u2014 0 to go \u00b7 4 books protected | drift alarms open: 3 (SEAT, JOIN-POLITICS, PMK-JOIN)",
+  "morning_line": "ADAPTATION: mix 7d CHOP 33.3% \u00b7 CALM 50.4% \u00b7 TRENDING 16.3% \u00b7 VIOLENT 0.0% | fit FIT 82 \u00b7 WAITING 0 \u00b7 WEATHER-ABSENT 47 (of 129 books) | auto-arm: 0 joined \u00b7 0 child-bar crossings \u00b7 0 join-due | rotation: 21 due \u00b7 next sweep 2026-12-26 \u00b7 129 in shadow register | steering: target basis clan (pooled) \u2014 0 to go \u00b7 4 books protected | drift alarms open: 3 (SEAT, JOIN-POLITICS, PMK-JOIN)",
   "label_counts": {
    "FIT": 82,
    "WAITING-ON-WEATHER": 0,
@@ -3143,9 +3175,7 @@
    },
    "next_sweep_ms": 1798304400000,
    "orders_this_run": [],
-   "returns_this_run": [
-    "CANARY-HMSTR-1M"
-   ],
+   "returns_this_run": [],
    "restore_queue": {},
    "execution_note": "Rotation is mechanical (ROTATION MECHANICS, 2026-12-12): the publisher marks shadow books in the seating snapshot, verdict_service excludes them from the fleet-cap count, runners keep paper-proving, and the rotation executor restores the seat on a FIT read when a seat is free (queued + printed when the cap is full)."
   },
@@ -3159,10 +3189,10 @@
      0.0151
     ],
     "recent_n": 60,
-    "recent_exp": -0.010245,
+    "recent_exp": -0.0094,
     "recent_ci": [
-     -0.015546,
-     -0.004944
+     -0.014922,
+     -0.003879
     ]
    },
    {
@@ -3196,7 +3226,7 @@
     ]
    }
   ],
-  "generated_ms": 1797745751952,
+  "generated_ms": 1797749221739,
   "source": "loop_artefacts/adaptation_orchestrator.json"
  },
  "coverage_clock": {
@@ -3848,15 +3878,15 @@
   "source": "real_era.json + snapshots/bridge_activity.json real_stats + pilot_executor_state.json (all-time, read-only)"
  },
  "net_scoreboard": {
-  "morning_line": "NET SCOREBOARD (EX35-04): headline $2.8099/day net of measured deductions (paper basis, H-1378 not active) \u2014 paper pace $11.7745/day, real-fee adjustment -$4.8071/day, slippage $-1.4391/day (70.5% coverage), server -$2.7497/day; funding $0.0313/day (measured: $0.321662 over 44 payments, live account); measured-real Era 1 pace $0.3309/day (12 closes); next rung $8.0/day",
-  "headline_net_usd_per_day": 2.8099,
-  "measured_real_pace_usd_per_day": 0.3309,
+  "morning_line": "NET SCOREBOARD (EX35-04): headline $2.7659/day net of measured deductions (paper basis, H-1378 not active) \u2014 paper pace $11.7745/day, real-fee adjustment -$4.8071/day, slippage $-1.4829/day (71.0% coverage), server -$2.7497/day; funding $0.0311/day (measured: $0.32146 over 45 payments, live account); measured-real Era 1 pace $0.323/day (12 closes); next rung $8.0/day",
+  "headline_net_usd_per_day": 2.7659,
+  "measured_real_pace_usd_per_day": 0.323,
   "rung_state_headline": {
    "cleared": null,
    "next": 8.0
   },
   "gaps": [],
-  "generated_ms": 1797743877098,
+  "generated_ms": 1797751077287,
   "source": "loop_artefacts/net_scoreboard.json"
  },
  "desk_proof": {
@@ -3929,7 +3959,7 @@
   "source": "loop_artefacts/maker_ladder.json"
  },
  "live_paper_gap": {
-  "morning_line": "LIVE-VS-PAPER GAP: FL-LIQ-FLUSH-V2 NO LIVE CLOSES (gap read carried, none to grade); FR5-HMSTR NO PAIRED GAP READ (1 live closes, 1 abort-cost, 0 ungradeable) [ARMED SILENCE ALARM \u2014 silent 62.03h]; FR5-HMSTR-1M gap -0.3312/trade per $25 (twin +0.2560 -> live -0.0753, n=1, THIN) DEMOTION-REVIEW [legacy per $15: gap -0.1987]; FR5-HMSTR-5M NO PAIRED GAP READ (2 live closes, 2 abort-cost, 0 ungradeable) [ARMED SILENCE ALARM \u2014 silent 2.03h]; FR5-NOT gap -0.5111/trade per $25 (twin -1.6744 -> live -2.1855, n=1, THIN) [legacy per $15: gap -0.3067] [ARMED SILENCE ALARM \u2014 silent 14.28h]; FR5-POPCAT gap -0.1433/trade per $25 (twin +0.0318 -> live -0.1115, n=2, THIN) DEMOTION-REVIEW [legacy per $15: gap -0.0860] [ARMED SILENCE ALARM \u2014 silent 14.78h]; FR5-SUPER-5M gap -0.1653/trade per $25 (twin +0.1225 -> live -0.0427, n=4, THIN) DEMOTION-REVIEW [legacy per $15: gap -0.0992] [ARMED SILENCE ALARM \u2014 silent 2.2h]; FR5-TNSR-5M gap -0.2025/trade per $25 (twin +0.0615 -> live -0.1410, n=1, THIN) DEMOTION-REVIEW [legacy per $15: gap -0.1215] [ARMED SILENCE ALARM \u2014 silent 31.7h]; FR5L90-HMSTR NO LIVE CLOSES (gap read carried, none to grade); GEO4HTRAIL NO LIVE CLOSES (gap read carried, none to grade); SPL-05 NO PAIRED GAP READ (1 live closes, 0 abort-cost, 1 ungradeable); SPL-06 NO PAIRED GAP READ (1 live closes, 0 abort-cost, 1 ungradeable)",
+  "morning_line": "LIVE-VS-PAPER GAP: FL-LIQ-FLUSH-V2 NO LIVE CLOSES (gap read carried, none to grade); FR5-HMSTR NO PAIRED GAP READ (1 live closes, 1 abort-cost, 0 ungradeable) [ARMED SILENCE ALARM \u2014 silent 62.97h]; FR5-HMSTR-1M gap -0.3312/trade per $25 (twin +0.2560 -> live -0.0753, n=1, THIN) DEMOTION-REVIEW [legacy per $15: gap -0.1987]; FR5-HMSTR-5M NO PAIRED GAP READ (2 live closes, 2 abort-cost, 0 ungradeable); FR5-NOT gap -0.5111/trade per $25 (twin -1.6744 -> live -2.1855, n=1, THIN) [legacy per $15: gap -0.3067] [ARMED SILENCE ALARM \u2014 silent 15.22h]; FR5-POPCAT gap -0.1433/trade per $25 (twin +0.0318 -> live -0.1115, n=2, THIN) DEMOTION-REVIEW [legacy per $15: gap -0.0860] [ARMED SILENCE ALARM \u2014 silent 15.72h]; FR5-SUPER-5M gap -0.1653/trade per $25 (twin +0.1225 -> live -0.0427, n=4, THIN) DEMOTION-REVIEW [legacy per $15: gap -0.0992] [ARMED SILENCE ALARM \u2014 silent 3.14h]; FR5-TNSR-5M gap -0.2025/trade per $25 (twin +0.0615 -> live -0.1410, n=1, THIN) DEMOTION-REVIEW [legacy per $15: gap -0.1215] [ARMED SILENCE ALARM \u2014 silent 32.64h]; FR5L90-HMSTR NO LIVE CLOSES (gap read carried, none to grade); GEO4HTRAIL NO LIVE CLOSES (gap read carried, none to grade); SPL-05 NO PAIRED GAP READ (1 live closes, 0 abort-cost, 1 ungradeable); SPL-06 NO PAIRED GAP READ (1 live closes, 0 abort-cost, 1 ungradeable)",
   "demotion_reviews": [
    "FR5-HMSTR-1M",
    "FR5-POPCAT",
@@ -3939,7 +3969,7 @@
   "books": {
    "FL-LIQ-FLUSH-V2": {
     "armed_state": "OK",
-    "silent_hours": 35.43,
+    "silent_hours": 36.37,
     "entries_24h": 0,
     "paper_closes_24h": 1,
     "live_closes_graded_window": 0,
@@ -3964,7 +3994,7 @@
    },
    "FR5-HMSTR": {
     "armed_state": "ALARM",
-    "silent_hours": 62.03,
+    "silent_hours": 62.97,
     "entries_24h": 0,
     "paper_closes_24h": 0,
     "live_closes_graded_window": 1,
@@ -3999,9 +4029,9 @@
    },
    "FR5-HMSTR-1M": {
     "armed_state": "OK",
-    "silent_hours": 0.48,
-    "entries_24h": 9,
-    "paper_closes_24h": 9,
+    "silent_hours": 0.57,
+    "entries_24h": 8,
+    "paper_closes_24h": 8,
     "live_closes_graded_window": 8,
     "n_paired": 1,
     "n_abort_cost": 4,
@@ -4097,8 +4127,8 @@
     ]
    },
    "FR5-HMSTR-5M": {
-    "armed_state": "ALARM",
-    "silent_hours": 2.03,
+    "armed_state": "OK",
+    "silent_hours": 0.64,
     "entries_24h": 3,
     "paper_closes_24h": 3,
     "live_closes_graded_window": 2,
@@ -4142,7 +4172,7 @@
    },
    "FR5-NOT": {
     "armed_state": "ALARM",
-    "silent_hours": 14.28,
+    "silent_hours": 15.22,
     "entries_24h": 1,
     "paper_closes_24h": 0,
     "live_closes_graded_window": 1,
@@ -4185,7 +4215,7 @@
    },
    "FR5-POPCAT": {
     "armed_state": "ALARM",
-    "silent_hours": 14.78,
+    "silent_hours": 15.72,
     "entries_24h": 1,
     "paper_closes_24h": 1,
     "live_closes_graded_window": 2,
@@ -4251,7 +4281,7 @@
    },
    "FR5-SUPER-5M": {
     "armed_state": "ALARM",
-    "silent_hours": 2.2,
+    "silent_hours": 3.14,
     "entries_24h": 3,
     "paper_closes_24h": 3,
     "live_closes_graded_window": 4,
@@ -4351,7 +4381,7 @@
    },
    "FR5-TNSR-5M": {
     "armed_state": "ALARM",
-    "silent_hours": 31.7,
+    "silent_hours": 32.64,
     "entries_24h": 0,
     "paper_closes_24h": 0,
     "live_closes_graded_window": 1,
@@ -4394,7 +4424,7 @@
    },
    "FR5L90-HMSTR": {
     "armed_state": "OK",
-    "silent_hours": 62.03,
+    "silent_hours": 62.97,
     "entries_24h": 0,
     "paper_closes_24h": 0,
     "live_closes_graded_window": 0,
@@ -4419,7 +4449,7 @@
    },
    "GEO4HTRAIL": {
     "armed_state": "OK",
-    "silent_hours": 70.27,
+    "silent_hours": 71.21,
     "entries_24h": 0,
     "paper_closes_24h": 0,
     "live_closes_graded_window": 0,
@@ -4444,7 +4474,7 @@
    },
    "SPL-05": {
     "armed_state": "OK",
-    "silent_hours": 29.53,
+    "silent_hours": 30.47,
     "entries_24h": 0,
     "paper_closes_24h": 0,
     "live_closes_graded_window": 1,
@@ -4476,7 +4506,7 @@
    },
    "SPL-06": {
     "armed_state": "OK",
-    "silent_hours": 29.53,
+    "silent_hours": 30.47,
     "entries_24h": 0,
     "paper_closes_24h": 0,
     "live_closes_graded_window": 1,
@@ -4507,11 +4537,11 @@
     ]
    }
   },
-  "generated_utc": "2026-12-20T05:35:00Z",
+  "generated_utc": "2026-12-20T06:35:00Z",
   "source": "loop_artefacts/live_paper_gap.json"
  },
  "shrinkage_grading": {
-  "morning_line": "SHRINKAGE GRADING: podium on shrunk expectancy (K=90 toward family mean) \u2014 #1 JOIN-POLITICS shrunk +0.3378 (raw +0.4806, n=261); #2 LIQMAG-WLD shrunk +0.2062 (raw +0.3334, n=37); #3 PMK-JOIN shrunk +0.1981 (raw +0.2814, n=297); raw #1 demoted to shrunk #139 (RMD-WLD, n=1)",
+  "morning_line": "SHRINKAGE GRADING: podium on shrunk expectancy (K=90 toward family mean) \u2014 #1 JOIN-POLITICS shrunk +0.3378 (raw +0.4806, n=261); #2 LIQMAG-WLD shrunk +0.2062 (raw +0.3334, n=37); #3 PMK-JOIN shrunk +0.1981 (raw +0.2814, n=297); raw #1 demoted to shrunk #146 (RMD-WLD, n=1)",
   "shrunk_podium": [
    {
     "name": "JOIN-POLITICS",
@@ -4591,7 +4621,7 @@
     "closes": 84,
     "raw_expectancy": 0.1029,
     "raw_roi_pct": 0.686,
-    "shrunk_expectancy": 0.06227,
+    "shrunk_expectancy": 0.062267,
     "shrunk_roi_pct": 0.4151,
     "raw_rank": 35,
     "shrunk_rank": 7,
@@ -4603,8 +4633,8 @@
     "closes": 9,
     "raw_expectancy": 0.738563,
     "raw_roi_pct": 4.9238,
-    "shrunk_expectancy": 0.061883,
-    "shrunk_roi_pct": 0.4126,
+    "shrunk_expectancy": 0.061956,
+    "shrunk_roi_pct": 0.413,
     "raw_rank": 3,
     "shrunk_rank": 8,
     "verdict": "FORWARD/UNPROVEN"
@@ -4615,8 +4645,8 @@
     "closes": 385,
     "raw_expectancy": 0.0677,
     "raw_roi_pct": 0.4513,
-    "shrunk_expectancy": 0.058503,
-    "shrunk_roi_pct": 0.39,
+    "shrunk_expectancy": 0.058648,
+    "shrunk_roi_pct": 0.391,
     "raw_rank": 49,
     "shrunk_rank": 9,
     "verdict": "PROVEN"
@@ -4624,11 +4654,11 @@
    {
     "name": "WGRID-F60-H12",
     "family": "other",
-    "closes": 397,
-    "raw_expectancy": 0.0672,
-    "raw_roi_pct": 0.448,
-    "shrunk_expectancy": 0.058322,
-    "shrunk_roi_pct": 0.3888,
+    "closes": 398,
+    "raw_expectancy": 0.0671,
+    "raw_roi_pct": 0.4473,
+    "shrunk_expectancy": 0.058399,
+    "shrunk_roi_pct": 0.3893,
     "raw_rank": 50,
     "shrunk_rank": 10,
     "verdict": "PROVEN"
@@ -4640,28 +4670,28 @@
     "closes": 1,
     "raw_expectancy": 1.013097,
     "raw_roi_pct": 6.754,
-    "shrunk_expectancy": 0.005411,
-    "shrunk_roi_pct": 0.0361,
+    "shrunk_expectancy": 0.00549,
+    "shrunk_roi_pct": 0.0366,
     "raw_rank": 1,
-    "shrunk_rank": 139
+    "shrunk_rank": 146
    },
    {
     "name": "FR5E99-MEME",
     "closes": 2,
     "raw_expectancy": 1.003767,
     "raw_roi_pct": 6.6918,
-    "shrunk_expectancy": 0.014311,
-    "shrunk_roi_pct": 0.0954,
+    "shrunk_expectancy": 0.014341,
+    "shrunk_roi_pct": 0.0956,
     "raw_rank": 2,
-    "shrunk_rank": 118
+    "shrunk_rank": 126
    },
    {
     "name": "TRENDRIDE-POOL",
     "closes": 9,
     "raw_expectancy": 0.738563,
     "raw_roi_pct": 4.9238,
-    "shrunk_expectancy": 0.061883,
-    "shrunk_roi_pct": 0.4126,
+    "shrunk_expectancy": 0.061956,
+    "shrunk_roi_pct": 0.413,
     "raw_rank": 3,
     "shrunk_rank": 8
    },
@@ -4670,18 +4700,18 @@
     "closes": 4,
     "raw_expectancy": 0.60489,
     "raw_roi_pct": 4.0326,
-    "shrunk_expectancy": 0.01839,
-    "shrunk_roi_pct": 0.1226,
+    "shrunk_expectancy": 0.018419,
+    "shrunk_roi_pct": 0.1228,
     "raw_rank": 4,
-    "shrunk_rank": 94
+    "shrunk_rank": 101
    },
    {
     "name": "POLYSHORT",
     "closes": 3,
     "raw_expectancy": 0.5798,
     "raw_roi_pct": 3.8653,
-    "shrunk_expectancy": 0.037246,
-    "shrunk_roi_pct": 0.2483,
+    "shrunk_expectancy": 0.037984,
+    "shrunk_roi_pct": 0.2532,
     "raw_rank": 5,
     "shrunk_rank": 42
    },
@@ -4690,10 +4720,10 @@
     "closes": 4,
     "raw_expectancy": 0.531475,
     "raw_roi_pct": 3.5432,
-    "shrunk_expectancy": 0.015266,
-    "shrunk_roi_pct": 0.1018,
+    "shrunk_expectancy": 0.015295,
+    "shrunk_roi_pct": 0.102,
     "raw_rank": 6,
-    "shrunk_rank": 112
+    "shrunk_rank": 120
    },
    {
     "name": "JOIN-POLITICS",
@@ -4710,20 +4740,20 @@
     "closes": 2,
     "raw_expectancy": 0.4173,
     "raw_roi_pct": 2.782,
-    "shrunk_expectancy": 0.027816,
-    "shrunk_roi_pct": 0.1854,
+    "shrunk_expectancy": 0.028562,
+    "shrunk_roi_pct": 0.1904,
     "raw_rank": 8,
-    "shrunk_rank": 65
+    "shrunk_rank": 64
    },
    {
     "name": "FR5C8-MEME",
     "closes": 5,
     "raw_expectancy": 0.373924,
     "raw_roi_pct": 2.4928,
-    "shrunk_expectancy": 0.012407,
-    "shrunk_roi_pct": 0.0827,
+    "shrunk_expectancy": 0.012437,
+    "shrunk_roi_pct": 0.0829,
     "raw_rank": 9,
-    "shrunk_rank": 124
+    "shrunk_rank": 132
    },
    {
     "name": "LIQMAG-WLD",
@@ -4876,24 +4906,24 @@
    }
   },
   "dv110_events_pending": [],
-  "generated_ms": 1797746306776,
+  "generated_ms": 1797750122472,
   "source": "loop_artefacts/forward_farm_surface.json"
  },
- "generated_ms": 1797746551626,
+ "generated_ms": 1797751621473,
  "date_utc": "2026-12-20",
  "h403_headroom": {
   "measure": "H-403 desk-vs-nothing (frozen): sum of balances minus $100 starts over verdicts.json's live population, busted and voided excluded",
   "population_count": 456,
-  "current_usd": -30.5447,
+  "current_usd": -23.8908,
   "line1": {
    "bar_usd": -325.75,
-   "current_measure_usd": -30.5447,
-   "distance_usd": 295.2053,
+   "current_measure_usd": -23.8908,
+   "distance_usd": 301.8592,
    "ahead": true,
    "days_at_current_pace": {
-    "trailing_7d_mean_usd_per_day": 56.9936,
+    "trailing_7d_mean_usd_per_day": 80.713,
     "days_to_bar_at_7d_pace": null,
-    "trailing_30d_mean_usd_per_day": 9.3506,
+    "trailing_30d_mean_usd_per_day": 9.9823,
     "days_to_bar_at_30d_pace": null,
     "reading": "no crossing at this pace \u2014 the pace moves away from the bar"
    },
@@ -4902,13 +4932,13 @@
   },
   "line2": {
    "bar_usd": 0.0,
-   "current_measure_usd": -30.5447,
-   "distance_usd": -30.5447,
+   "current_measure_usd": -23.8908,
+   "distance_usd": -23.8908,
    "ahead": false,
    "days_at_current_pace": {
-    "trailing_7d_mean_usd_per_day": 56.9936,
+    "trailing_7d_mean_usd_per_day": 80.713,
     "days_to_bar_at_7d_pace": 0.0,
-    "trailing_30d_mean_usd_per_day": 9.3506,
+    "trailing_30d_mean_usd_per_day": 9.9823,
     "days_to_bar_at_30d_pace": 0.0,
     "reading": "no crossing at this pace \u2014 the pace moves away from the bar"
    },
@@ -4943,9 +4973,9 @@
   }
  },
  "fleet": {
-  "active_fleet": 52,
+  "active_fleet": 61,
   "cap": 454,
-  "free_slots": 402,
+  "free_slots": 393,
   "source": "snapshots/fleet_count.json (SV-82 single source)"
  },
  "seat_reserve": {
@@ -4993,16 +5023,16 @@
   "source": "loop_artefacts/overseer_journal.json"
  },
  "antidesk": {
-  "morning_line": "ANTI-DESK (EX-2, control): 5295 mirrored closes since 2026-12-17 \u2014 desk gross exp 0.014539/close vs anti-desk net exp -0.032395/close (mirror balance $-71.53); alarm off.",
+  "morning_line": "ANTI-DESK (EX-2, control): 5438 mirrored closes since 2026-12-17 \u2014 desk gross exp 0.014234/close vs anti-desk net exp -0.032048/close (mirror balance $-74.28); alarm off.",
   "wallet": {
    "start": 100.0,
-   "balance": -71.5333,
-   "closes": 5295,
-   "wins": 1172,
-   "losses": 4123
+   "balance": -74.2754,
+   "closes": 5438,
+   "wins": 1238,
+   "losses": 4200
   },
   "alarm": false,
-  "generated_utc": "2026-12-20T06:00:00Z",
+  "generated_utc": "2026-12-20T07:20:00Z",
   "source": "loop_artefacts/antidesk.json"
  },
  "antidesk_seating": {
@@ -5012,7 +5042,7 @@
   "source": "loop_artefacts/antidesk_seating.json"
  },
  "forced_flow": {
-  "morning_line": "FORCED-FLOW CALENDAR (EX-3): 569 events unified - 414 liquidation clusters ranked by measured USD (top BTCUSDT $5,738,730, 19246 prints banked, >=$10,000/hour floor, top 300 carried); gate+seed calendar 269 events all size-unknown; NAMED GAPS (0 banked): unlocks, listings, delistings, upgrades/governance, rebalances, ETF deadlines - re-entries on the artefact; first falsifier grade at >=30 graded events in a class",
+  "morning_line": "FORCED-FLOW CALENDAR (EX-3): 569 events unified - 418 liquidation clusters ranked by measured USD (top BTCUSDT $5,738,730, 19382 prints banked, >=$10,000/hour floor, top 300 carried); gate+seed calendar 269 events all size-unknown; NAMED GAPS (0 banked): unlocks, listings, delistings, upgrades/governance, rebalances, ETF deadlines - re-entries on the artefact; first falsifier grade at >=30 graded events in a class",
   "counts_by_class": {
    "DESK_CLOCK": 47,
    "FUNDING_RESET": 189,
@@ -5020,7 +5050,7 @@
    "MACRO_PRINT": 21,
    "LIQUIDATION_CLUSTER": 300
   },
-  "generated_utc": "2026-12-20T05:17:00Z",
+  "generated_utc": "2026-12-20T07:17:00Z",
   "source": "loop_artefacts/forced_flow_calendar.json"
  },
  "due_verifications": {
@@ -5045,7 +5075,7 @@
    }
   ],
   "open_count": 120,
-  "generated_ms": 1797746400315,
+  "generated_ms": 1797750000219,
   "source": "loop_artefacts/dated_verifications_status.json"
  }
 }
