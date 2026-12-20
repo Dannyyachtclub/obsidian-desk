@@ -38,7 +38,10 @@
   "DUE-VERIFICATIONS",
   "EXIT-AUTOPSY",
   "INDEX-BOOK",
-  "TOLL-GAUGE"
+  "INDEX-BENCHMARK",
+  "TOLL-GAUGE",
+  "LIVE-TOLL-REGRADE",
+  "CAPACITY-FLOOR"
  ],
  "rung_zero": {
   "morning_line": "RUNG ZERO (W35-1): overhead $6.00/day ($180.00/mo: server $82.49/mo verified + subscription residual $97.51/mo ESTIMATE) vs measured real $0.87/day (one_number hero, 12 counted closes) -- NOT COVERED. The desk's first profit is its own rent, before the $8/day rung. TRUE SUCCESS (W40-32, owner-approved 2026-12-20): the GO TARGET is $14.00/day -- rent $6.00/day covered PLUS $8.00/day clear profit. The $8/day rung stands on the ladder; $14/day is the line the desk is aimed at (target line, not a measured pace).",
@@ -254,6 +257,7 @@
  },
  "armed_live": {
   "morning_line": "ARMED LIVE BOOKS: FL-LIQ-FLUSH-V2 0 entries / 0 closes; FR5-HMSTR ALARM (0 entries, silent \u2014 see armed-silence alarm); FR5-HMSTR-1M 11 entries / 11 closes; FR5-HMSTR-5M ALARM (0 entries, silent \u2014 see armed-silence alarm); FR5-NOT ALARM (0 entries, silent \u2014 see armed-silence alarm); FR5-POPCAT ALARM (0 entries, silent \u2014 see armed-silence alarm); FR5-SUPER-5M ALARM (0 entries, silent \u2014 see armed-silence alarm); FR5-TNSR-5M ALARM (0 entries, silent \u2014 see armed-silence alarm); FR5L90-HMSTR 1 entries / 1 closes; GEO4HTRAIL 0 entries / 0 closes; SPL-05 0 entries / 0 closes; SPL-06 0 entries / 0 closes",
+  "book_watchers_morning_line": "BOOK WATCHERS (W41-14): 12 armed books watched individually; silent: FL-LIQ-FLUSH-V2, FR5-HMSTR, FR5-HMSTR-5M, FR5-NOT, FR5-POPCAT, FR5-SUPER-5M, FR5-TNSR-5M, FR5L90-HMSTR, GEO4HTRAIL, SPL-05, SPL-06",
   "books": {
    "FL-LIQ-FLUSH-V2": {
     "armed_since_utc": "2026-12-18T18:06:01Z",
@@ -2062,6 +2066,265 @@
   "generated_ms": 1797781622522,
   "source": "loop_artefacts/conversion_summary.json"
  },
+ "confession": {
+  "morning_line": "CONFESSIONS (W41-28 weekly pass): 64 confessions \u2014 16 acted, 38 dated, 8 refused-with-reason, 0 NO-DISPOSITION (the standing 37 all dispositioned 2026-12-20; 3 new W41 defects filed and acted). Weekly confession act stands.",
+  "source": "loop_artefacts/confession_summary.json",
+  "artefact": {
+   "artefact": "confession_summary",
+   "generated_date": "2026-12-20",
+   "counts": {
+    "confessions": 64,
+    "acted": 16,
+    "acted-in-flight": 2,
+    "refused-with-reason": 8,
+    "dated": 38,
+    "no-disposition": 0
+   },
+   "source": "loop_artefacts/confession_ledger.jsonl + confession_ledger_w41_updates.jsonl",
+   "no_disposition_ids": [],
+   "morning_line": "CONFESSIONS (W41-28 weekly pass): 64 confessions \u2014 16 acted, 38 dated, 8 refused-with-reason, 0 NO-DISPOSITION (the standing 37 all dispositioned 2026-12-20; 3 new W41 defects filed and acted). Weekly confession act stands."
+  }
+ },
+ "clean_room_audit": {
+  "morning_line": "CLEAN-ROOM AUDIT (W41-26): 10 claims checked, 6 unsupported/refuted as stated \u2014 Era-1 pace has no single proving artefact; desk-level profitability unsupported until the Jan stamp window grades; 62 PROVEN stamps stand administratively not evidentially. Full table: clean_room_audit.json.",
+  "source": "loop_artefacts/clean_room_audit.json",
+  "artefact": {
+   "artefact": "clean_room_audit",
+   "item": "W41-26",
+   "generated_ms": 1797782279572,
+   "generated_utc": "2026-12-20T15:57:59Z",
+   "method": "Fresh-eyes, artefacts only. The auditor changed nothing. Each material claim checked against the artefact named; unsupported claims named with the refuting or missing artefact.",
+   "claims": [
+    {
+     "claim": "Era 1 live roster = 12 armed books",
+     "artefact": "loop_artefacts/armed_live_status.json",
+     "check": "12 books in artefact",
+     "verdict": "SUPPORTED"
+    },
+    {
+     "claim": "Headline pace +$0.87/day Era 1 (12 counted closes, +$1.133038 banked at 2026-12-20)",
+     "artefact": "health-watch reports / MEMORY narrative",
+     "check": "No single artefact in loop_artefacts recomputes the Era-1 counted-close ledger from primary closes in one place",
+     "verdict": "UNSUPPORTED-AS-STATED \u2014 narrative-sourced; the number may be right but no artefact on the tree proves it end-to-end. Named as audit finding AUD-1."
+    },
+    {
+     "claim": "Overhead $180/mo = $6/day NOT COVERED",
+     "artefact": "loop_artefacts/desk_proof_stamp.json (server_monthly_usd 82.49) vs W24 exit-autopsy overhead recompute ($180/mo)",
+     "check": "Two artefacts price 'overhead' differently ($82.49/mo server-only in the pre-registered stamp vs $180/mo all-in in the autopsy); both are labelled, neither is wrong on its own face, but any headline quoting one without its basis is unsupported",
+     "verdict": "PARTIALLY SUPPORTED \u2014 basis must travel with the number. Finding AUD-2."
+    },
+    {
+     "claim": "Desk proof: desk is provably positive net of all costs",
+     "artefact": "loop_artefacts/desk_proof_stamp.json",
+     "check": "Stamp status PRE-REGISTERED, window 2027-01-01..31 not yet open, verdict null, 0 snapshotted days",
+     "verdict": "UNSUPPORTED today \u2014 by the stamp's own design; any present-tense profitability claim for the desk as a whole is refuted by this artefact. Finding AUD-3."
+    },
+    {
+     "claim": "62 PROVEN stamps stand",
+     "artefact": "W22 stamp audit + Rolling Re-Proof forecast (artefacts on record)",
+     "check": "Only 2/62 positive forward at real fees/reachable; frozen forecast 1/62 re-qualifies at the CI bar; no stamp revoked yet",
+     "verdict": "UNSUPPORTED as a standing claim \u2014 stamps stand administratively, not evidentially. Finding AUD-4."
+    },
+    {
+     "claim": "+$6.97/day proven board (W20-4)",
+     "artefact": "W20-4 correction on record",
+     "check": "99.99% from 2 prediction makers on a clan fee mirage basis",
+     "verdict": "REFUTED by its own correction \u2014 must never be quoted as a perp plateau. Finding AUD-5."
+    },
+    {
+     "claim": "Senses board / one-number hero are live",
+     "artefact": "Connection-law retroactive census 2026-12-20 (231 units: 102 connected / 65 dead / 64 orphaned)",
+     "check": "Census names senses board dead since Dec-14 republished as fresh; one-number hero static Dec-19 install",
+     "verdict": "REFUTED for those surfaces until their CL-D dispositions land. Finding AUD-6."
+    },
+    {
+     "claim": "FR5-HMSTR-1M is a proven live earner",
+     "artefact": "W19 reachable grade (paper) + W22 canary record (live)",
+     "check": "Paper reachable exp +$0.0751 CI>0; live canary ledger (seating_ledgers/CANARY-HMSTR-1M.jsonl, read in W41-1 this act) is negative - see standing_adversary.json live_canary leg",
+     "verdict": "UNSUPPORTED live; supported only as a paper grade. Cross-ref W41-1 kill. Finding AUD-7."
+    },
+    {
+     "claim": "Confession ledger: 37 NO-DISPOSITION overseer defects",
+     "artefact": "loop_artefacts/confession_summary.json",
+     "check": "summary counts no-disposition=0",
+     "verdict": "SUPPORTED at audit open; dispositioned by W41-28 in this same act (see confession updates artefact)."
+    },
+    {
+     "claim": "Velocity >=10,908 closes/day by 2026-12-25 (Proof Velocity Programme)",
+     "artefact": "programme registration (baseline 5,454/day, 2026-12-11)",
+     "check": "No artefact in loop_artefacts at audit time prints the current trailing-7d closes/day against the 10,908 line",
+     "verdict": "UNVERIFIED \u2014 target is registered, current position is not printed on any artefact the auditor could read. Finding AUD-8."
+    }
+   ],
+   "unsupported": [
+    "Headline pace +$0.87/day Era 1 (12 counted closes, +$1.133038 banked at 2026-12-20)",
+    "Desk proof: desk is provably positive net of all costs",
+    "62 PROVEN stamps stand",
+    "+$6.97/day proven board (W20-4)",
+    "Senses board / one-number hero are live",
+    "FR5-HMSTR-1M is a proven live earner"
+   ],
+   "morning_line": "CLEAN-ROOM AUDIT (W41-26): 10 claims checked, 6 unsupported/refuted as stated \u2014 Era-1 pace has no single proving artefact; desk-level profitability unsupported until the Jan stamp window grades; 62 PROVEN stamps stand administratively not evidentially. Full table: clean_room_audit.json."
+  }
+ },
+ "standing_adversary": {
+  "morning_line": "STANDING ADVERSARY (W41-1): first kill vs favourite FR5-HMSTR-1M - paper SURVIVES (n=246, exp 0.170681, halves 0.176343/0.165018), live-favourite KILLED (taker-adj exp -0.080315/close at HMSTR spread 103.6269 bps; live canary n=70 exp -0.173929 wins 0). Lane earns next week's first dispatch slot.",
+  "source": "loop_artefacts/standing_adversary.json",
+  "artefact": {
+   "artefact": "standing_adversary",
+   "item": "W41-1",
+   "generated_ms": 1797782279572,
+   "generated_utc": "2026-12-20T15:57:59Z",
+   "lane": "WEEKLY - every week the lane's only job is one kill attempt on the desk's current favourite, under the standing bars (reachable prices, real tolls, split halves, mirror). A landed kill earns the lane next week's first dispatch slot (rule in this artefact; dispatch machinery reads loop_artefacts/standing_adversary.json).",
+   "first_slot_rule": "IF last_attempt.verdict startswith KILLED THEN next weekly dispatch order puts W41-1 first. This attempt KILLED, so the rule is ARMED for next week.",
+   "target": {
+    "book": "FR5-HMSTR-1M",
+    "why_favourite": "Armed live (roster of 12); highest closes_24h of any armed book on armed_live_status.json 2026-12-20 (11 entries/11 closes, the only armed book both active and not ALARM-silent); W19 reachable grade n=203 exp +$0.0751/close CI [+$0.0602,+$0.0901] - the strongest reachable-positive armed book on record; HMSTR family is the desk flagship (4 of 12 armed books)."
+   },
+   "ledger_source": "seating_ledgers/FR5-HMSTR-1M.jsonl (close rows, net_full)",
+   "booked_full": {
+    "n": 246,
+    "exp": 0.170681,
+    "ci_lo": 0.161982,
+    "ci_hi": 0.17938,
+    "total": 41.9875
+   },
+   "kill_legs": {
+    "split_halves_booked": {
+     "half1": {
+      "n": 123,
+      "exp": 0.176343,
+      "ci_lo": 0.164519,
+      "ci_hi": 0.188168,
+      "total": 21.6902
+     },
+     "half2": {
+      "n": 123,
+      "exp": 0.165018,
+      "ci_lo": 0.152335,
+      "ci_hi": 0.177701,
+      "total": 20.2972
+     },
+     "verdict": "SURVIVES"
+    },
+    "mirror_booked": {
+     "mirror": {
+      "n": 246,
+      "exp": -0.170681,
+      "ci_lo": -0.17938,
+      "ci_hi": -0.161982,
+      "total": -41.9875
+     },
+     "verdict": "SURVIVES - mirror is negative, direction is not inverted"
+    },
+    "reachable_W19": {
+     "n": 203,
+     "exp": 0.075125,
+     "total": 15.250426,
+     "win_rate": 0.5567,
+     "ci_lo": 0.060192,
+     "ci_hi": 0.090059
+    },
+    "taker_toll_leg": {
+     "hmstr_spread_bps_median_10m": 103.6269,
+     "toll_gauge_bps": 112.2669,
+     "leg_usd": 15.0,
+     "reachable_exp_per_close": 0.075125,
+     "taker_crossing_cost_per_close": 0.15544,
+     "taker_adjusted_exp_per_close": -0.080315,
+     "verdict": "KILLED on the taker-executable basis"
+    },
+    "concentration": {
+     "top5_close_share_of_total": 0.0564
+    },
+    "live_canary": {
+     "stats": {
+      "n": 70,
+      "exp": -0.173929,
+      "ci_lo": -0.194898,
+      "ci_hi": -0.15296,
+      "total": -12.175
+     },
+     "wins": 0,
+     "source": "seating_ledgers/CANARY-HMSTR-1M.jsonl read this act",
+     "verdict": "KILLED on live evidence"
+    }
+   },
+   "verdict": "KILLED (live-favourite basis)",
+   "verdict_plain": "FR5-HMSTR-1M SURVIVES as a paper book (booked + reachable + split halves + mirror) and is KILLED as the desk's live favourite: at HMSTR's measured live spread the taker-executable expectancy is negative, and its live canary twin's own ledger (read this act) is negative. Recommendation filed as a graded verdict to the gauntlet + a conversion-ledger disposition; NO arming/disarming/sizing change is made by this lane (standing law).",
+   "morning_line": "STANDING ADVERSARY (W41-1): first kill vs favourite FR5-HMSTR-1M - paper SURVIVES (n=246, exp 0.170681, halves 0.176343/0.165018), live-favourite KILLED (taker-adj exp -0.080315/close at HMSTR spread 103.6269 bps; live canary n=70 exp -0.173929 wins 0). Lane earns next week's first dispatch slot."
+  }
+ },
+ "screen_weights": {
+  "morning_line": "GRADE THE GRADERS (W41-12): booked screen forward hit rate 5.0% (8/160 PASSes keep CI>0 at reachable prices); legacy PROVEN stamps 3.2% (2/62, 0 at CI bar); reachable-twin screen weight 1.00, booked 0.35, legacy stamps 0.05 \u2014 ranking input only, no bar moved.",
+  "source": "loop_artefacts/screen_weights.json",
+  "artefact": {
+   "artefact": "screen_weights",
+   "item": "W41-12",
+   "generated_ms": 1797782279572,
+   "generated_utc": "2026-12-20T15:57:59Z",
+   "law": "Ranking input ONLY for gauntlet design / sorter order. Never a bar change: the standing bars (n>=90, after-cost exp>0, 95% CI wholly above zero; 60 for children) are untouched.",
+   "consumer": "gauntlet design \u2014 reads loop_artefacts/screen_weights.json when ordering screens and weighting their PASSes in the sorter",
+   "screens": [
+    {
+     "screen": "booked/paper grade (pre-reachable basis)",
+     "passes": 160,
+     "forward_made_money_exp>0": 76,
+     "forward_ci_wholly>0": 8,
+     "forward_hit_rate": 0.05,
+     "refuses": 105,
+     "refuses_that_would_have_won_ci>0": 0,
+     "weight": 0.35,
+     "verdict": "DEMOTED \u2014 most booked PASSes do not survive reachable pricing; 264/937 fleet books flagged EXECUTION-MIRAGE by the same re-grade (W17/W19 record)."
+    },
+    {
+     "screen": "reachable-twin grade (W19-7, THE grade since W19)",
+     "passes": 9,
+     "forward_made_money_exp>0": 9,
+     "forward_ci_wholly>0": 9,
+     "forward_hit_rate": 1.0,
+     "refuses": 369,
+     "refuses_that_would_have_won_ci>0": 0,
+     "weight": 1.0,
+     "verdict": "TOP WEIGHT \u2014 it is the forward basis itself; every other screen is ranked against it. Caveat on its face: it cannot grade its own live-execution gap (see W41-1 canary kill)."
+    },
+    {
+     "screen": "pre-gauntlet PROVEN stamp screen (legacy)",
+     "passes": 62,
+     "forward_made_money_exp>0": 2,
+     "forward_ci_wholly>0": 0,
+     "forward_hit_rate": 0.0323,
+     "refuses": null,
+     "refuses_that_would_have_won_ci>0": null,
+     "weight": 0.05,
+     "verdict": "NEAR-ZERO WEIGHT \u2014 W22 stamp audit: only 2 of 62 stamps positive forward at real fees/reachable prices (both Alberta-blocked prediction makers); under the standing 95% CI bar the frozen Rolling Re-Proof forecast is 1 of 62 re-qualifying (JOIN-POLITICS)."
+    },
+    {
+     "screen": "honest gauntlet \u2014 antiques sweep (2026-12-19)",
+     "passes": 0,
+     "forward_made_money_exp>0": 0,
+     "forward_ci_wholly>0": 0,
+     "forward_hit_rate": null,
+     "refuses": 549,
+     "refuses_that_would_have_won_ci>0": 0,
+     "weight": 0.9,
+     "verdict": "HIGH WEIGHT on the REFUSE side \u2014 431 gradeable, 0 cleared the toll leg, nearest miss failed by 0.86c/trade; no refused antique later proved a winner on record."
+    },
+    {
+     "screen": "steam batch fitted screen (2026-12-18)",
+     "passes": 23,
+     "forward_made_money_exp>0": null,
+     "forward_ci_wholly>0": null,
+     "forward_hit_rate": null,
+     "refuses": 92,
+     "refuses_that_would_have_won_ci>0": null,
+     "weight": 0.5,
+     "verdict": "UNSETTLED \u2014 23 PASS of 115 born (~4 correlated clusters, all long fades); earliest forward proof 2027-02-28 or 30 fires/direction. Weight held at neutral until settlement; correlation caveat printed, never pooled as 23 independent hits."
+    }
+   ],
+   "morning_line": "GRADE THE GRADERS (W41-12): booked screen forward hit rate 5.0% (8/160 PASSes keep CI>0 at reachable prices); legacy PROVEN stamps 3.2% (2/62, 0 at CI bar); reachable-twin screen weight 1.00, booked 0.35, legacy stamps 0.05 \u2014 ranking input only, no bar moved."
+  }
+ },
  "fee_budget": {
   "morning_line": "FEE BUDGET: THROTTLE-CANDIDATES (non-live, named for review): EXIT-BASIS-T0M1-CAPX, EXIT-BASIS-T0M2-CAPX, SEAT, T5224-2, T5224-3 | fleet fee spend 24h $124.42 over 33 measured books",
   "active_books": 70,
@@ -3790,11 +4053,11 @@
   "source": "loop_artefacts/redteam_of_one.json"
  },
  "velocity": {
-  "morning_line": "VELOCITY: 9724.0 fresh closes/day (trailing 24h) / 1495.14/day (trailing-7d mean) on the official frozen-anchor series vs target >=10,908/day sustained by 2026-12-25 \u2014 accrued 10466 closes in the trailing 7d vs 76,356 required across the final 7 days; shortfall 9412.86/day on the graded mean, 5 days out. Rolling production (newest-generation anchors): 1120.0/day (24h) / 2666.0/day (7d mean) \u2014 the frozen 24h window predates the 2026-12-11 board reset; both series are carried in the artefact. CONCENTRATION TARGET: family basis clan (pooled) \u2014 pooled 5632/1000 fresh closes, 0 to go at 804.57/day (~0 days); nearest books: EXIT-BASIS-T0M1 2516/90 (0 to go), EXIT-BASIS-T0M2 2514/90 (0 to go), EXIT-BASIS-T0M1-CAPX 302/90 (0 to go). Steering filed (conversion ledger + orchestrator input); bars unchanged, this controller seats nothing.",
+  "morning_line": "VELOCITY: 9758.0 fresh closes/day (trailing 24h) / 1497.86/day (trailing-7d mean) on the official frozen-anchor series vs target >=10,908/day sustained by 2026-12-25 \u2014 accrued 10485 closes in the trailing 7d vs 76,356 required across the final 7 days; shortfall 9410.14/day on the graded mean, 5 days out. Rolling production (newest-generation anchors): 1161.0/day (24h) / 2669.0/day (7d mean) \u2014 the frozen 24h window predates the 2026-12-11 board reset; both series are carried in the artefact. CONCENTRATION TARGET: family basis clan (pooled) \u2014 pooled 5756/1000 fresh closes, 0 to go at 822.29/day (~0 days); nearest books: EXIT-BASIS-T0M1 2547/90 (0 to go), EXIT-BASIS-T0M2 2545/90 (0 to go), EXIT-BASIS-T0M1-CAPX 333/90 (0 to go). Steering filed (conversion ledger + orchestrator input); bars unchanged, this controller seats nothing.",
   "fleet": {
    "official_24h": {
-    "closes": 9724,
-    "per_day": 9724.0,
+    "closes": 9758,
+    "per_day": 9758.0,
     "continuing_books": 451,
     "positive_delta_books": 133,
     "negative_delta_total": 0,
@@ -3803,8 +4066,8 @@
     "note": "continuing books only, positive deltas only, new books excluded (frozen verdicts-delta method)"
    },
    "official_7d": {
-    "closes": 10466,
-    "per_day": 1495.14,
+    "closes": 10485,
+    "per_day": 1497.86,
     "continuing_books": 296,
     "positive_delta_books": 155,
     "negative_delta_total": 0,
@@ -3813,30 +4076,30 @@
     "note": "continuing books only, positive deltas only, new books excluded (frozen verdicts-delta method)"
    },
    "rolling_24h": {
-    "closes": 1120,
-    "per_day": 1120.0,
+    "closes": 1161,
+    "per_day": 1161.0,
     "continuing_books": 928,
-    "positive_delta_books": 95,
-    "negative_delta_total": -92,
-    "anchor": "git anchor a78a40ee0390",
+    "positive_delta_books": 70,
+    "negative_delta_total": -99,
+    "anchor": "git anchor 264c614a7fa5",
     "birth_aware": true,
     "new_books": 9,
     "new_book_positive_books": 9,
-    "new_book_closes": 369,
+    "new_book_closes": 418,
     "counted_books": 937,
     "note": "birth-aware (FS42-01-F2): continuing books positive deltas only; books absent from the anchor count from zero"
    },
    "rolling_7d": {
-    "closes": 18662,
-    "per_day": 2666.0,
+    "closes": 18683,
+    "per_day": 2669.0,
     "continuing_books": 815,
-    "positive_delta_books": 389,
-    "negative_delta_total": -21,
-    "anchor": "git anchor c79f6133d4bb",
+    "positive_delta_books": 386,
+    "negative_delta_total": -24,
+    "anchor": "git anchor 4072bb679cfb",
     "birth_aware": true,
     "new_books": 122,
     "new_book_positive_books": 111,
-    "new_book_closes": 11099,
+    "new_book_closes": 11297,
     "counted_books": 937,
     "note": "birth-aware (FS42-01-F2): continuing books positive deltas only; books absent from the anchor count from zero"
    },
@@ -3848,28 +4111,28 @@
    "deadline": "2026-12-25",
    "days_to_deadline": 5,
    "graded_on": "trailing-7-day mean >= 10,908 sustained",
-   "accrued_trailing_7d_total": 10466,
-   "accrued_trailing_7d_mean": 1495.14,
+   "accrued_trailing_7d_total": 10485,
+   "accrued_trailing_7d_mean": 1497.86,
    "required_final_window_total": 76356,
    "required_final_window": "the 7 days ending 2026-12-25 must total >= 76356 closes",
-   "shortfall_per_day_on_graded_mean": 9412.86,
-   "shortfall_per_day_on_24h": 1184.0,
-   "multiple_of_current_mean": 7.3,
-   "projected_final_window_total_at_current_mean": 10466,
+   "shortfall_per_day_on_graded_mean": 9410.14,
+   "shortfall_per_day_on_24h": 1150.0,
+   "multiple_of_current_mean": 7.28,
+   "projected_final_window_total_at_current_mean": 10485,
    "series": "OFFICIAL (frozen registration anchors)",
    "rolling_series_for_comparison": {
-    "closes_24h_per_day": 1120.0,
-    "trailing_7d_mean": 2666.0,
+    "closes_24h_per_day": 1161.0,
+    "trailing_7d_mean": 2669.0,
     "note": "production-truth series; the gap to the official series is the frozen anchors' age and the 2026-12-11 board reset, named on the fleet block"
    }
   },
   "concentration_target": {
    "family": "basis clan (pooled)",
-   "pooled_closes": 5632,
+   "pooled_closes": 5756,
    "distance": 0,
    "days_to_stamp": 0
   },
-  "generated_ms": 1797767100236,
+  "generated_ms": 1797782101937,
   "source": "loop_artefacts/proof_velocity.json"
  },
  "profit_velocity_rank": {
@@ -4932,8 +5195,8 @@
   "source": "loop_artefacts/pessimist_regrade.json"
  },
  "forward_farm": {
-  "morning_line": "FORWARD FARM (W19-8): 32 books confirming | closes: steam-23 0, upside-cascade 0, forward-25 0 | DV-110 events pending: 0 | FARM THROUGHPUT (W39-1): closes 0 | fires 11 (11 open) | books firing 10 of 32 seated | measured 4.155 fires/day over 2.65 d | priority lane fitted pace 16.499 fires/day (FITTED) | slate DESIGN pace 8.36 fires/day (DESIGN, not a promise)",
-  "throughput_line": "FARM THROUGHPUT (W39-1): closes 0 | fires 11 (11 open) | books firing 10 of 32 seated | measured 4.155 fires/day over 2.65 d | priority lane fitted pace 16.499 fires/day (FITTED) | slate DESIGN pace 8.36 fires/day (DESIGN, not a promise)",
+  "morning_line": "FORWARD FARM (W19-8): 32 books confirming | closes: steam-23 0, upside-cascade 0, forward-25 0 | DV-110 events pending: 0 | FARM THROUGHPUT (W39-1): closes 0 | fires 10 (10 open) | books firing 10 of 34 seated | measured 3.752 fires/day over 2.67 d | priority lane fitted pace 16.499 fires/day (FITTED) | slate DESIGN pace 8.36 fires/day (DESIGN, not a promise)",
+  "throughput_line": "FARM THROUGHPUT (W39-1): closes 0 | fires 10 (10 open) | books firing 10 of 34 seated | measured 3.752 fires/day over 2.67 d | priority lane fitted pace 16.499 fires/day (FITTED) | slate DESIGN pace 8.36 fires/day (DESIGN, not a promise)",
   "populations": {
    "steam23_pass": {
     "description": "Steam-23 PASS books (DV-041..DV-065 steam reads) \u2014 the 23 ST-* entries of the forward registry",
@@ -4987,12 +5250,12 @@
     "description": "W18-10 UPSIDE CASCADE (DV-096) \u2014 registry entry FB-W18-10-UPCASCADE",
     "books": 1,
     "total_closes": 0,
-    "total_open": 2,
+    "total_open": 1,
     "nearest": [
      {
       "book": "W18-10-UPCASCADE-FADE",
       "closes": 0,
-      "fires_open": 2,
+      "fires_open": 1,
       "mean_net": null,
       "next_stamp": 15,
       "closes_to_next_stamp": 15
@@ -5049,10 +5312,10 @@
    }
   },
   "dv110_events_pending": [],
-  "generated_ms": 1797780736959,
+  "generated_ms": 1797782268419,
   "source": "loop_artefacts/forward_farm_surface.json"
  },
- "generated_ms": 1797782003280,
+ "generated_ms": 1797782300179,
  "date_utc": "2026-12-20",
  "h403_headroom": {
   "measure": "H-403 desk-vs-nothing (frozen): sum of balances minus $100 starts over verdicts.json's live population, busted and voided excluded",
@@ -5185,6 +5448,7 @@
   "source": "loop_artefacts/antidesk_seating.json"
  },
  "anti_desk_w37": {
+  "portfolio_morning_line": "ANTI-DESK PORTFOLIO (W41-2, full-size paper control): 509 live-accruing closes \u2014 desk +0.0096/tr vs anti -0.0700/tr trailing 7d (16579 closes); anti net $-37.1913 vs desk net $2.7808 live-accruing. Control only \u2014 never a candidate.",
   "morning_line": "ANTI-DESK (W37-4, shadow): 41487 closes (40978 backfilled / 509 live-accruing) \u2014 desk exp -1.077213/trade (win 0.5341) vs anti exp 1.037322/trade (win 0.364); anti net sum $43035.3758 vs desk net sum $-44690.3234; inverted-information alarm ON. Trailing-7d (current fleet): desk exp 0.009643/trade vs anti exp -0.069986/trade on 16579 closes \u2014 all-history alarm is PREDMOM-concentrated (see top_books_by_abs_desk_net).",
   "morning_line_trailing_7d": "ANTI-DESK TRIPWIRE (W40-23, trailing 7d, same closes): desk exp +0.0096/trade vs anti exp -0.0700/trade on 16579 closes - desk leads; tripwire 0/2 consecutive anti wins (not tripped)",
   "tripwire": {
@@ -5228,7 +5492,7 @@
   "source": "loop_artefacts/anti_desk.json"
  },
  "early_evidence": {
-  "morning_line": "EARLY EVIDENCE (MCD-13/WS3): 87 SEQ-PROVEN / 4 SEQ-REFUTED early candidates (grader source 2026-12-18T03:30:07Z, age 60.0h, one-off bench \u2014 no standing timer) | leaders: FR5-PONS-1M 193 closes, FR5-KAITO-1M 138 closes, FR5-HMSTR-1M 124 closes | non-binding: orders the farm queue only, standing bar unchanged",
+  "morning_line": "EARLY EVIDENCE (MCD-13/WS3): 87 SEQ-PROVEN / 4 SEQ-REFUTED early candidates (grader source 2026-12-18T03:30:07Z, age 60.4h, one-off bench \u2014 no standing timer) | leaders: FR5-PONS-1M 193 closes, FR5-KAITO-1M 138 closes, FR5-HMSTR-1M 124 closes | non-binding: orders the farm queue only, standing bar unchanged",
   "counts": {
    "seq_proven": 87,
    "seq_refuted": 4,
@@ -5287,8 +5551,8 @@
    }
   ],
   "source_generated_at": "2026-12-18T03:30:07Z",
-  "source_age_hours": 60.0,
-  "board_generated_ms": 1797780736977,
+  "source_age_hours": 60.4,
+  "board_generated_ms": 1797782268459,
   "source": "loop_artefacts/early_evidence_board.json"
  },
  "forced_flow": {
@@ -5334,7 +5598,7 @@
    }
   ],
   "open_count": 120,
-  "generated_ms": 1797778800285,
+  "generated_ms": 1797782278722,
   "source": "loop_artefacts/dated_verifications_status.json"
  },
  "exit_autopsy": {
@@ -5373,17 +5637,51 @@
   "quarterly_verdict_contract": "QUARTERLY VERDICT CONTRACT (W37-21): Each calendar quarter, the fleet's clever books' pooled after-cost expectancy (per counted close, MCD basis, same window) is printed beside the Index Book's return over the same window (wallet value vs its $100 start, net of toll paid). The verdict line reads exactly: 'INDEX VERDICT: BEAT' if the fleet's pooled after-cost expectancy over the quarter is positive AND the fleet's pooled return exceeds the Index Book's return over the same window; otherwise it reads 'INDEX VERDICT: NOT-BEAT'. Both numbers are always printed with the verdict. If the fleet cannot beat doing almost nothing, the fleet's cleverness is a cost centre, and this book exists to say so in one number nobody can argue with.",
   "source": "loop_artefacts/index_book.json"
  },
+ "index_benchmark": {
+  "morning_line": "INDEX BENCHMARK (W40-31, weekly print 2026-12-20T15:54:38Z): Index -0.0053% ($-0.0053 on USD 100 start, window 2026-12-20T07:35:14Z to 2026-12-20T15:54:38Z) vs fleet counted 0 closes net $0, expectancy n/a (0 closes)/close -- weekly read NOT-BEAT (quarterly verdict due end of Q1 2027: BEAT only if fleet expectancy positive AND fleet return exceeds Index return); source loop_artefacts/index_benchmark_weekly.jsonl.",
+  "cadence": "weekly: one print per 7 days anchored at the Index seating; carried daily here as the latest printed pair",
+  "latest_print": {
+   "print_ms": 1797782078191,
+   "print_utc": "2026-12-20T15:54:38Z",
+   "window_start_ms": 1797752114543,
+   "window_start_utc": "2026-12-20T07:35:14Z",
+   "window_end_ms": 1797782078191,
+   "index_return_usd": -0.0053,
+   "index_return_pct": -0.0053,
+   "index_wallet_value_usd": 99.9947,
+   "index_toll_paid_usd": 0.005266,
+   "index_fills": 2,
+   "fleet_counted_closes": 0,
+   "fleet_net_usd": 0,
+   "fleet_expectancy_usd_per_close": null,
+   "fleet_expectancy_positive": false,
+   "fleet_return_exceeds_index": true,
+   "weekly_read": "NOT-BEAT",
+   "quarterly_verdict": null,
+   "quarterly_first_verdict_due": "end of Q1 2027 (2027-03-31)"
+  },
+  "prints_count": 1,
+  "next_print_due_ms": 1798386878191,
+  "fleet_context_all_counted": {
+   "counted_closes": 12,
+   "counted_net_usd": 1.133038,
+   "window": "since the gauntlet stamp (different window; context only, not the pair)"
+  },
+  "quarterly_verdict_contract": "QUARTERLY VERDICT CONTRACT (W37-21): Each calendar quarter, the fleet's clever books' pooled after-cost expectancy (per counted close, MCD basis, same window) is printed beside the Index Book's return over the same window (wallet value vs its $100 start, net of toll paid). The verdict line reads exactly: 'INDEX VERDICT: BEAT' if the fleet's pooled after-cost expectancy over the quarter is positive AND the fleet's pooled return exceeds the Index Book's return over the same window; otherwise it reads 'INDEX VERDICT: NOT-BEAT'. Both numbers are always printed with the verdict. If the fleet cannot beat doing almost nothing, the fleet's cleverness is a cost centre, and this book exists to say so in one number nobody can argue with.",
+  "quarterly_first_verdict_due": "end of Q1 2027 (2027-03-31)",
+  "source": "loop_artefacts/index_benchmark_weekly.jsonl + loop_artefacts/index_book.json + repo/snapshots/one_number.json counted_close_list"
+ },
  "toll_gauge": {
-  "morning_line": "LIVE TOLL GAUGE (W37-28): live pooled 49.01 bps vs MCD-2 pooled 26.3322 bps \u2014 HMSTR 112.27 bps (4.26x pooled); NOT 44.42 bps (1.69x pooled); POPCAT 22.56 bps (0.86x pooled); SUPER 43.15 bps (1.64x pooled); TNSR 22.68 bps (0.86x pooled); uncovered books: FL-LIQ-FLUSH-V2, GEO4HTRAIL; source loop_artefacts/toll_gauge.json.",
-  "gauge_pooled_bps": 49.013,
+  "morning_line": "LIVE TOLL GAUGE (W37-28): live pooled 48.68 bps vs MCD-2 pooled 26.3322 bps \u2014 HMSTR 112.27 bps (4.26x pooled); NOT 44.68 bps (1.70x pooled); POPCAT 24.17 bps (0.92x pooled); SUPER 39.64 bps (1.50x pooled); TNSR 22.66 bps (0.86x pooled); uncovered books: FL-LIQ-FLUSH-V2, GEO4HTRAIL; source loop_artefacts/toll_gauge.json.",
+  "gauge_pooled_bps": 48.6807,
   "mcd2_pooled_taker_bps": 26.3322,
   "per_coin": {
    "HMSTR": {
     "source": "bbo_bank:subminute",
     "bank_day": "2026-12-20",
-    "last_row_ts": 1797781977790,
-    "last_row_age_s": 2.0,
-    "window_rows": 95,
+    "last_row_ts": 1797782272225,
+    "last_row_age_s": 8.6,
+    "window_rows": 102,
     "spread_bps_median_10m": 103.6269,
     "toll_bps": 112.2669,
     "half_spread_bps": 51.8135,
@@ -5403,18 +5701,18 @@
    "NOT": {
     "source": "bbo_bank:subminute",
     "bank_day": "2026-12-20",
-    "last_row_ts": 1797781974971,
-    "last_row_age_s": 4.9,
-    "window_rows": 167,
-    "spread_bps_median_10m": 35.7782,
-    "toll_bps": 44.4182,
-    "half_spread_bps": 17.8891,
+    "last_row_ts": 1797782280675,
+    "last_row_age_s": 0.1,
+    "window_rows": 240,
+    "spread_bps_median_10m": 36.036,
+    "toll_bps": 44.676,
+    "half_spread_bps": 18.018,
     "fee_rt_bps": 8.64,
-    "last_row_toll_bps": 44.4182,
-    "last_row_mid": 0.0002795,
-    "vs_pooled_bps": 18.086,
-    "x_pooled": 1.687,
-    "bar_3x_toll_bps": 133.2546,
+    "last_row_toll_bps": 44.8064,
+    "last_row_mid": 0.0002765,
+    "vs_pooled_bps": 18.3438,
+    "x_pooled": 1.697,
+    "bar_3x_toll_bps": 134.028,
     "books": [
      "FR5-NOT"
     ]
@@ -5422,18 +5720,18 @@
    "POPCAT": {
     "source": "bbo_bank:subminute",
     "bank_day": "2026-12-20",
-    "last_row_ts": 1797781979198,
-    "last_row_age_s": 0.6,
-    "window_rows": 352,
-    "spread_bps_median_10m": 13.9173,
-    "toll_bps": 22.5573,
-    "half_spread_bps": 6.9587,
+    "last_row_ts": 1797782278970,
+    "last_row_age_s": 1.8,
+    "window_rows": 362,
+    "spread_bps_median_10m": 15.5292,
+    "toll_bps": 24.1692,
+    "half_spread_bps": 7.7646,
     "fee_rt_bps": 8.64,
-    "last_row_toll_bps": 21.7082,
-    "last_row_mid": 0.024487000000000002,
-    "vs_pooled_bps": -3.7749,
-    "x_pooled": 0.857,
-    "bar_3x_toll_bps": 67.6719,
+    "last_row_toll_bps": 27.4909,
+    "last_row_mid": 0.024402,
+    "vs_pooled_bps": -2.163,
+    "x_pooled": 0.918,
+    "bar_3x_toll_bps": 72.5076,
     "books": [
      "FR5-POPCAT"
     ]
@@ -5441,18 +5739,18 @@
    "SUPER": {
     "source": "bbo_bank:subminute",
     "bank_day": "2026-12-20",
-    "last_row_ts": 1797781961866,
-    "last_row_age_s": 18.0,
-    "window_rows": 284,
-    "spread_bps_median_10m": 34.5074,
-    "toll_bps": 43.1474,
-    "half_spread_bps": 17.2537,
+    "last_row_ts": 1797782278970,
+    "last_row_age_s": 1.8,
+    "window_rows": 155,
+    "spread_bps_median_10m": 30.9962,
+    "toll_bps": 39.6362,
+    "half_spread_bps": 15.4981,
     "fee_rt_bps": 8.64,
-    "last_row_toll_bps": 44.1347,
-    "last_row_mid": 0.09099950000000001,
-    "vs_pooled_bps": 16.8152,
-    "x_pooled": 1.639,
-    "bar_3x_toll_bps": 129.4422,
+    "last_row_toll_bps": 31.9505,
+    "last_row_mid": 0.090946,
+    "vs_pooled_bps": 13.304,
+    "x_pooled": 1.505,
+    "bar_3x_toll_bps": 118.9086,
     "books": [
      "FR5-SUPER-5M"
     ]
@@ -5460,18 +5758,18 @@
    "TNSR": {
     "source": "bbo_bank:subminute",
     "bank_day": "2026-12-20",
-    "last_row_ts": 1797781980425,
-    "last_row_age_s": -0.6,
-    "window_rows": 81,
-    "spread_bps_median_10m": 14.0351,
-    "toll_bps": 22.6751,
-    "half_spread_bps": 7.0175,
+    "last_row_ts": 1797782257432,
+    "last_row_age_s": 23.4,
+    "window_rows": 55,
+    "spread_bps_median_10m": 14.0154,
+    "toll_bps": 22.6554,
+    "half_spread_bps": 7.0077,
     "fee_rt_bps": 8.64,
-    "last_row_toll_bps": 22.6554,
-    "last_row_mid": 0.01427,
-    "vs_pooled_bps": -3.6571,
-    "x_pooled": 0.861,
-    "bar_3x_toll_bps": 68.0253,
+    "last_row_toll_bps": 22.6652,
+    "last_row_mid": 0.01426,
+    "vs_pooled_bps": -3.6768,
+    "x_pooled": 0.86,
+    "bar_3x_toll_bps": 67.9662,
     "books": [
      "FR5-TNSR-5M"
     ]
@@ -5489,7 +5787,53 @@
    "FL-LIQ-FLUSH-V2": "multi-coin book \u2014 no single BBO; gauge prints no per-coin toll rather than inventing one",
    "GEO4HTRAIL": "multi-coin book \u2014 no single BBO; gauge prints no per-coin toll rather than inventing one"
   },
-  "generated_ms": 1797781979832,
+  "generated_ms": 1797782280799,
   "source": "loop_artefacts/toll_gauge.json"
+ },
+ "live_toll_regrade": {
+  "morning_line": "LIVE-TOLL RE-GRADE (W40-2): 74 books re-graded at per-coin live tolls (gauge stamp 2026-12-20T07:40:43Z) -- 9 graded, 65 DATA-GAP, 4 verdict changes (FR5-HMSTR, FR5-HMSTR-1M, FR5-HMSTR-5M, FR5L90-HMSTR); HMSTR family inverts at 212.72 bps; per-coin table in loop_artefacts/drag_table.json live_toll section; source loop_artefacts/live_toll_regrade.json.",
+  "population": 74,
+  "graded": 9,
+  "data_gap": 65,
+  "changed": [
+   "FR5-HMSTR",
+   "FR5-HMSTR-1M",
+   "FR5-HMSTR-5M",
+   "FR5L90-HMSTR"
+  ],
+  "inverted_from_positive_ci": [
+   "FR5-HMSTR-1M",
+   "FR5-HMSTR-5M"
+  ],
+  "source": "loop_artefacts/live_toll_regrade.json"
+ },
+ "capacity_floor": {
+  "morning_line": "CAPACITY FLOOR (W40-27): overhead $180.00/mo flat ($6.00/day) -- FLOOR HOLDS. Tape local 23.14 GB (hot 18.02 GB within 14d horizon, 0.007 GB eligible beyond), growth 16.555 GB last 7d by embedded date, disk 55.7% used, 71.37 GB free. Offload: complete (last run 2026-12-20T15:55:15.124431+00:00, retired 1 files); retention manifest 1 rows / 0.000 GB stored on the Box. Tape is permanent (H-346): growth is answered with Storage Box offload, never deletion.",
+  "capacity_floor": {
+   "artefact": "capacity_floor",
+   "act": "W40-27 COST FLOOR (2026-12-20)",
+   "generated_utc": "2026-12-20T15:55:25.247032+00:00",
+   "overhead_monthly_usd": 180.0,
+   "overhead_daily_usd": 6.0,
+   "overhead_basis": "flat registered Rung Zero $180.00/mo \u2014 tape growth does not raise it; growth is answered with Storage Box offload (H-346), never deletion, never a server upgrade by this act",
+   "hot_horizon_days": 14,
+   "disk_pct_used": 55.7,
+   "disk_avail_gb": 71.37,
+   "disk_total_gb": 160.92,
+   "tape_local_gb": 23.142,
+   "tape_hot_gb_within_horizon": 18.015,
+   "tape_eligible_gb_beyond_horizon": 0.007,
+   "tape_eligible_files_beyond_horizon": 26,
+   "tape_growth_gb_last_7d_by_embedded_date": 16.555,
+   "tape_growth_gb_prior_7d_by_embedded_date": 1.461,
+   "offload_status": "complete",
+   "offload_last_run": "2026-12-20T15:55:15.124431+00:00",
+   "offload_last_files_retired": 1,
+   "offload_last_bytes_freed": 122,
+   "manifest_rows": 1,
+   "manifest_stored_gb_total": 0.0,
+   "verdict": "FLOOR HOLDS"
+  },
+  "source": "loop_artefacts/capacity_floor.json (W40-27)"
  }
 }
