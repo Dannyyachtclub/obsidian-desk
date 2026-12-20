@@ -32,10 +32,12 @@
   "OVERSEER-JOURNAL",
   "ANTI-DESK",
   "ANTI-DESK-SEATING",
+  "ANTI-DESK-W37",
   "FORCED-FLOW",
   "DUE-VERIFICATIONS",
   "EXIT-AUTOPSY",
-  "INDEX-BOOK"
+  "INDEX-BOOK",
+  "TOLL-GAUGE"
  ],
  "rung_zero": {
   "morning_line": "RUNG ZERO (W35-1): overhead $6.00/day ($180.00/mo: server $82.49/mo verified + subscription residual $97.51/mo ESTIMATE) vs measured real $0.87/day (one_number hero, 12 counted closes) -- NOT COVERED. The desk's first profit is its own rent, before the $8/day rung.",
@@ -5012,16 +5014,16 @@
   "generated_ms": 1797751707460,
   "source": "loop_artefacts/forward_farm_surface.json"
  },
- "generated_ms": 1797752135958,
+ "generated_ms": 1797752303703,
  "date_utc": "2026-12-20",
  "h403_headroom": {
   "measure": "H-403 desk-vs-nothing (frozen): sum of balances minus $100 starts over verdicts.json's live population, busted and voided excluded",
   "population_count": 456,
-  "current_usd": -24.1028,
+  "current_usd": -23.136,
   "line1": {
    "bar_usd": -325.75,
-   "current_measure_usd": -24.1028,
-   "distance_usd": 301.6472,
+   "current_measure_usd": -23.136,
+   "distance_usd": 302.614,
    "ahead": true,
    "days_at_current_pace": {
     "trailing_7d_mean_usd_per_day": 80.713,
@@ -5035,8 +5037,8 @@
   },
   "line2": {
    "bar_usd": 0.0,
-   "current_measure_usd": -24.1028,
-   "distance_usd": -24.1028,
+   "current_measure_usd": -23.136,
+   "distance_usd": -23.136,
    "ahead": false,
    "days_at_current_pace": {
     "trailing_7d_mean_usd_per_day": 80.713,
@@ -5144,6 +5146,39 @@
   "generated_utc": "2026-12-20T06:00:01Z",
   "source": "loop_artefacts/antidesk_seating.json"
  },
+ "anti_desk_w37": {
+  "morning_line": "ANTI-DESK (W37-4, shadow): 40949 closes (40948 backfilled / 1 live-accruing) \u2014 desk exp -1.091443/trade (win 0.5347) vs anti exp 1.0519/trade (win 0.3644); anti net sum $43074.2447 vs desk net sum $-44693.5002; inverted-information alarm ON. Trailing-7d (current fleet): desk exp 0.009968/trade vs anti exp -0.069334/trade on 16657 closes \u2014 all-history alarm is PREDMOM-concentrated (see top_books_by_abs_desk_net).",
+  "comparison_all": {
+   "closes": 40949,
+   "desk_net_sum": -44693.5002,
+   "anti_net_sum": 43074.2447,
+   "desk_exp_per_trade": -1.091443,
+   "anti_exp_per_trade": 1.0519,
+   "desk_win_rate": 0.5347,
+   "anti_win_rate": 0.3644
+  },
+  "comparison_live_accruing": {
+   "closes": 1,
+   "desk_net_sum": -0.0636,
+   "anti_net_sum": 0.0306,
+   "desk_exp_per_trade": -0.063556,
+   "anti_exp_per_trade": 0.030556,
+   "desk_win_rate": 0.0,
+   "anti_win_rate": 1.0
+  },
+  "comparison_trailing_7d": {
+   "closes": 16657,
+   "desk_net_sum": 166.0384,
+   "anti_net_sum": -1154.8988,
+   "desk_exp_per_trade": 0.009968,
+   "anti_exp_per_trade": -0.069334,
+   "desk_win_rate": 0.7088,
+   "anti_win_rate": 0.1479
+  },
+  "alarm": true,
+  "generated_utc": "2026-12-20T07:37:53Z",
+  "source": "loop_artefacts/anti_desk.json"
+ },
  "forced_flow": {
   "morning_line": "FORCED-FLOW CALENDAR (EX-3): 569 events unified - 418 liquidation clusters ranked by measured USD (top BTCUSDT $5,738,730, 19382 prints banked, >=$10,000/hour floor, top 300 carried); gate+seed calendar 269 events all size-unknown; NAMED GAPS (0 banked): unlocks, listings, delistings, upgrades/governance, rebalances, ETF deadlines - re-entries on the artefact; first falsifier grade at >=30 graded events in a class",
   "counts_by_class": {
@@ -5225,5 +5260,124 @@
   },
   "quarterly_verdict_contract": "QUARTERLY VERDICT CONTRACT (W37-21): Each calendar quarter, the fleet's clever books' pooled after-cost expectancy (per counted close, MCD basis, same window) is printed beside the Index Book's return over the same window (wallet value vs its $100 start, net of toll paid). The verdict line reads exactly: 'INDEX VERDICT: BEAT' if the fleet's pooled after-cost expectancy over the quarter is positive AND the fleet's pooled return exceeds the Index Book's return over the same window; otherwise it reads 'INDEX VERDICT: NOT-BEAT'. Both numbers are always printed with the verdict. If the fleet cannot beat doing almost nothing, the fleet's cleverness is a cost centre, and this book exists to say so in one number nobody can argue with.",
   "source": "loop_artefacts/index_book.json"
+ },
+ "toll_gauge": {
+  "morning_line": "LIVE TOLL GAUGE (W37-28): live pooled 63.68 bps vs MCD-2 pooled 26.3322 bps \u2014 HMSTR 212.72 bps (8.08x pooled); NOT 42.48 bps (1.61x pooled); POPCAT 21.57 bps (0.82x pooled); SUPER 19.16 bps (0.73x pooled); TNSR 22.48 bps (0.85x pooled); uncovered books: FL-LIQ-FLUSH-V2, GEO4HTRAIL; source loop_artefacts/toll_gauge.json.",
+  "gauge_pooled_bps": 63.6819,
+  "mcd2_pooled_taker_bps": 26.3322,
+  "per_coin": {
+   "HMSTR": {
+    "source": "bbo_bank:subminute",
+    "bank_day": "2026-12-20",
+    "last_row_ts": 1797752257576,
+    "last_row_age_s": 5.4,
+    "window_rows": 139,
+    "spread_bps_median_10m": 204.0816,
+    "toll_bps": 212.7216,
+    "half_spread_bps": 102.0408,
+    "fee_rt_bps": 8.64,
+    "last_row_toll_bps": 212.7216,
+    "last_row_mid": 9.8e-05,
+    "vs_pooled_bps": 186.3894,
+    "x_pooled": 8.078,
+    "bar_3x_toll_bps": 638.1648,
+    "books": [
+     "FR5-HMSTR",
+     "FR5-HMSTR-1M",
+     "FR5-HMSTR-5M",
+     "FR5L90-HMSTR"
+    ]
+   },
+   "NOT": {
+    "source": "bbo_bank:subminute",
+    "bank_day": "2026-12-20",
+    "last_row_ts": 1797752258384,
+    "last_row_age_s": 4.6,
+    "window_rows": 409,
+    "spread_bps_median_10m": 33.8409,
+    "toll_bps": 42.4809,
+    "half_spread_bps": 16.9205,
+    "fee_rt_bps": 8.64,
+    "last_row_toll_bps": 42.5959,
+    "last_row_mid": 0.0002945,
+    "vs_pooled_bps": 16.1487,
+    "x_pooled": 1.613,
+    "bar_3x_toll_bps": 127.4427,
+    "books": [
+     "FR5-NOT"
+    ]
+   },
+   "POPCAT": {
+    "source": "bbo_bank:subminute",
+    "bank_day": "2026-12-20",
+    "last_row_ts": 1797752258786,
+    "last_row_age_s": 4.2,
+    "window_rows": 85,
+    "spread_bps_median_10m": 12.9298,
+    "toll_bps": 21.5698,
+    "half_spread_bps": 6.4649,
+    "fee_rt_bps": 8.64,
+    "last_row_toll_bps": 22.379,
+    "last_row_mid": 0.024746999999999998,
+    "vs_pooled_bps": -4.7624,
+    "x_pooled": 0.819,
+    "bar_3x_toll_bps": 64.7094,
+    "books": [
+     "FR5-POPCAT"
+    ]
+   },
+   "SUPER": {
+    "source": "bbo_bank:subminute",
+    "bank_day": "2026-12-20",
+    "last_row_ts": 1797752244517,
+    "last_row_age_s": 18.4,
+    "window_rows": 469,
+    "spread_bps_median_10m": 10.5165,
+    "toll_bps": 19.1565,
+    "half_spread_bps": 5.2582,
+    "fee_rt_bps": 8.64,
+    "last_row_toll_bps": 17.5736,
+    "last_row_mid": 0.0929075,
+    "vs_pooled_bps": -7.1757,
+    "x_pooled": 0.727,
+    "bar_3x_toll_bps": 57.4695,
+    "books": [
+     "FR5-SUPER-5M"
+    ]
+   },
+   "TNSR": {
+    "source": "bbo_bank:subminute",
+    "bank_day": "2026-12-20",
+    "last_row_ts": 1797752244719,
+    "last_row_age_s": 18.2,
+    "window_rows": 122,
+    "spread_bps_median_10m": 13.8408,
+    "toll_bps": 22.4808,
+    "half_spread_bps": 6.9204,
+    "fee_rt_bps": 8.64,
+    "last_row_toll_bps": 22.5,
+    "last_row_mid": 0.01443,
+    "vs_pooled_bps": -3.8514,
+    "x_pooled": 0.854,
+    "bar_3x_toll_bps": 67.4424,
+    "books": [
+     "FR5-TNSR-5M"
+    ]
+   },
+   "kPEPE": {
+    "source": "hl_api:l2Book FAILED: HTTP Error 429: Too Many Requests",
+    "toll_bps": null,
+    "books": [
+     "SPL-05",
+     "SPL-06"
+    ]
+   }
+  },
+  "uncovered_books": {
+   "FL-LIQ-FLUSH-V2": "multi-coin book \u2014 no single BBO; gauge prints no per-coin toll rather than inventing one",
+   "GEO4HTRAIL": "multi-coin book \u2014 no single BBO; gauge prints no per-coin toll rather than inventing one"
+  },
+  "generated_ms": 1797752262964,
+  "source": "loop_artefacts/toll_gauge.json"
  }
 }
