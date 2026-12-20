@@ -1,8 +1,8 @@
 {
  "artefact": "verdicts",
  "hypothesis": "H-351",
- "generated_at": "2026-12-20T00:20:49Z",
- "generated_at_ms": 1797726049090,
+ "generated_at": "2026-12-20T00:25:45Z",
+ "generated_at_ms": 1797726345094,
  "law": "Rank eligibility is computed here, at publication: BUSTED, REFUTED, retired, balance <= 0 and no-live-wallet books are rank_eligible=false with the reason in plain words. Verdicts come from each book's own stats/feed record; a book with no verdict on record is FORWARD/UNPROVEN, never upgraded by this service. A retired book whose record verdict is FORWARD is stamped RETIRED instead, never FORWARD. A book voided by owner directive publishes as VOID (see \"voids\") and is excluded from every total and ranking downstream of this file; a void corrects the published record, it never edits the book's own ledger.",
  "voids": [
   {
@@ -41,8 +41,8 @@
   "cap": 454,
   "definition": "Active fleet: books holding a live wallet with a verdict of PROVEN, UNPROVEN or FORWARD, excluding retired, busted and shadow-rotated books.",
   "ruling": "Owner ruling 2026-12-05: 'Yes -- fix the count to live books only.' The cap (267) and the one-in-one-out discipline are unchanged; books retired before the cap law existed are excluded from the count permanently, and every retirement now moves the count by one.",
-  "active_fleet": 56,
-  "free_slots": 398,
+  "active_fleet": 52,
+  "free_slots": 402,
   "excluded_retired": [
    "ADV",
    "ADVLATE",
@@ -604,9 +604,9 @@
  "sources": {
   "terminal_feed": {
    "path": "/opt/obsidian-engine/out/terminal_feed.json",
-   "mtime": 1797726047.126475,
-   "mtime_iso": "2026-12-20T00:20:47Z",
-   "live_wallets_updated_ms": 1797725990401,
+   "mtime": 1797726339.4260032,
+   "mtime_iso": "2026-12-20T00:25:39Z",
+   "live_wallets_updated_ms": 1797726296527,
    "live_wallets_count": 232
   },
   "book_tags": {
@@ -617,14 +617,14 @@
   },
   "second_market_wallets": {
    "path": "/opt/obsidian-engine/repo/snapshots/second_market_wallets.json",
-   "mtime": 1797726048.8054955,
-   "mtime_iso": "2026-12-20T00:20:48Z",
-   "updated_ms": 1797726000798
+   "mtime": 1797726343.561344,
+   "mtime_iso": "2026-12-20T00:25:43Z",
+   "updated_ms": 1797726300647
   },
   "second_books_state": {
    "path": "/opt/obsidian-engine/second_books_state.json",
-   "mtime": 1797726046.7774708,
-   "mtime_iso": "2026-12-20T00:20:46Z",
+   "mtime": 1797726341.5420287,
+   "mtime_iso": "2026-12-20T00:25:41Z",
    "busted_books": [
     "PREDMOM"
    ],
@@ -638,15 +638,15 @@
   },
   "fleet_wallets": {
    "path": "/opt/obsidian-engine/repo/snapshots/fleet_wallets.json",
-   "mtime": 1797726048.026486,
-   "mtime_iso": "2026-12-20T00:20:48Z",
-   "updated_ms": 1797726001467,
+   "mtime": 1797726342.311038,
+   "mtime_iso": "2026-12-20T00:25:42Z",
+   "updated_ms": 1797726304628,
    "fleet_books_count": 163
   },
   "fleet_books_state": {
    "path": "/opt/obsidian-engine/fleet_books_state.json",
-   "mtime": 1797726042.9644248,
-   "mtime_iso": "2026-12-20T00:20:42Z",
+   "mtime": 1797726344.6510663,
+   "mtime_iso": "2026-12-20T00:25:44Z",
    "busted_books": [
     "PFD-CRYPTO",
     "PMK-MM-SPORTS"
@@ -654,9 +654,9 @@
   },
   "seating_wallets": {
    "path": "/opt/obsidian-engine/repo/snapshots/seating_wallets.json",
-   "mtime": 1797725988.9617722,
-   "mtime_iso": "2026-12-20T00:19:48Z",
-   "updated_ms": 1797725988933,
+   "mtime": 1797726291.3284225,
+   "mtime_iso": "2026-12-20T00:24:51Z",
+   "updated_ms": 1797726291298,
    "seating_books_count": 533
   }
  },
@@ -673,8 +673,8 @@
    "metals": 14,
    "prediction": 44
   },
-  "rank_eligible": 34,
-  "rank_ineligible": 903,
+  "rank_eligible": 30,
+  "rank_ineligible": 907,
   "busted": 3,
   "voided": 2,
   "proven": 62,
@@ -14549,7 +14549,7 @@
    "name": "SEAT",
    "market": "crypto",
    "family": "basis pairs",
-   "balance": 98.50906605348361,
+   "balance": 98.44604676948362,
    "closes": 2029,
    "wins": 1231,
    "losses": 798,
@@ -57824,11 +57824,11 @@
    "verdict": "FORWARD/UNPROVEN",
    "proof_state": "UNPROVEN",
    "busted": false,
-   "retired": false,
-   "live": true,
+   "retired": true,
+   "live": false,
    "live_real": false,
-   "rank_eligible": true,
-   "ineligibility_reason": null,
+   "rank_eligible": false,
+   "ineligibility_reason": "Retired: this book has been retired and no longer trades, so it cannot hold a rank. No live wallet: this book holds no live wallet and is not fielded, so it cannot hold a rank.",
    "source": "seating_wallets.books",
    "shrunk_expectancy": null,
    "shrunk_ci_lo": null,
@@ -57884,11 +57884,11 @@
    "verdict": "FORWARD/UNPROVEN",
    "proof_state": "UNPROVEN",
    "busted": false,
-   "retired": false,
-   "live": true,
+   "retired": true,
+   "live": false,
    "live_real": false,
-   "rank_eligible": true,
-   "ineligibility_reason": null,
+   "rank_eligible": false,
+   "ineligibility_reason": "Retired: this book has been retired and no longer trades, so it cannot hold a rank. No live wallet: this book holds no live wallet and is not fielded, so it cannot hold a rank.",
    "source": "seating_wallets.books",
    "shrunk_expectancy": null,
    "shrunk_ci_lo": null,
@@ -57944,11 +57944,11 @@
    "verdict": "FORWARD/UNPROVEN",
    "proof_state": "UNPROVEN",
    "busted": false,
-   "retired": false,
-   "live": true,
+   "retired": true,
+   "live": false,
    "live_real": false,
-   "rank_eligible": true,
-   "ineligibility_reason": null,
+   "rank_eligible": false,
+   "ineligibility_reason": "Retired: this book has been retired and no longer trades, so it cannot hold a rank. No live wallet: this book holds no live wallet and is not fielded, so it cannot hold a rank.",
    "source": "seating_wallets.books",
    "shrunk_expectancy": null,
    "shrunk_ci_lo": null,
@@ -58004,11 +58004,11 @@
    "verdict": "FORWARD/UNPROVEN",
    "proof_state": "UNPROVEN",
    "busted": false,
-   "retired": false,
-   "live": true,
+   "retired": true,
+   "live": false,
    "live_real": false,
-   "rank_eligible": true,
-   "ineligibility_reason": null,
+   "rank_eligible": false,
+   "ineligibility_reason": "Retired: this book has been retired and no longer trades, so it cannot hold a rank. No live wallet: this book holds no live wallet and is not fielded, so it cannot hold a rank.",
    "source": "seating_wallets.books",
    "shrunk_expectancy": null,
    "shrunk_ci_lo": null,
