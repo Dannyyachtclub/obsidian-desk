@@ -2,18 +2,18 @@
  "artefact": "gate_calendar",
  "item": "L1-28",
  "schema": 1,
- "generated_ms": 1797748563022,
- "generated_at": "2026-12-20T06:36:03Z",
- "horizon_end_ms": 1801636563022,
+ "generated_ms": 1797752163036,
+ "generated_at": "2026-12-20T07:36:03Z",
+ "horizon_end_ms": 1801640163036,
  "seed_artefact": "repo/snapshots/event_calendar.json (H-345)",
  "reader_api": "event_gate.py \u2014 GateCalendar (stdlib only)",
  "counts_by_kind": {
-  "DESK_CLOCK": 37,
   "FUNDING_RESET": 189,
+  "DESK_CLOCK": 36,
   "OPTIONS_EXPIRY": 6,
   "MACRO_PRINT": 2
  },
- "n_entries": 234,
+ "n_entries": 233,
  "funding_next_by_symbol": {
   "BTCUSDT": 1797753600000,
   "ETHUSDT": 1797753600000,
@@ -121,37 +121,13 @@
  },
  "notes": [
   "macro prints: 2 forward",
-  "seed carry-forward: 43 entries; etf_deadlines: 0 (note: No dated ETF decision deadline is carried on any desk artefact (checked 2026-12-04: etf_flows.py, unlocks, verdict_calen)",
+  "seed carry-forward: 42 entries; etf_deadlines: 0 (note: No dated ETF decision deadline is carried on any desk artefact (checked 2026-12-04: etf_flows.py, unlocks, verdict_calen)",
   "token unlocks: 0 in calendar; source_status: No free unlock calendar is reachable from this server: DefiLlama's emissions API now charges for it (it answers 'paid plan only'), and the other calendars sit b",
   "listings/delistings: 0 (board typed + radar hits; radar hits today: 0)",
   "funding resets: 189 forward entries (7d); per-symbol next Bybit reset read for 103 symbols"
  ],
  "gate_semantics": "ADVISORY ONLY in L1-28: gate windows are suggested pre/post minutes per kind. No book consumes this calendar until its own family registration wires consumption (e.g. L1-42).",
  "entries": [
-  {
-   "ts_ms": 1797664080000,
-   "utc": "2026-12-19T07:08:00Z",
-   "kind": "DESK_CLOCK",
-   "name": "Deployment promise due: WAVE 21 (H-417) item 3 \u2014 H-428..H-432 REPLICATION SWEEP: H-432 DEPLOYED \u2014 JOIN-S",
-   "symbols": [],
-   "source": "seed event_calendar.json (H-345) <- deployments.jsonl (H-196: deploy ms + expect_by_days)",
-   "gate": {
-    "pre_min": 0,
-    "post_min": 0
-   }
-  },
-  {
-   "ts_ms": 1797750000000,
-   "utc": "2026-12-20T07:00:00Z",
-   "kind": "FUNDING_RESET",
-   "name": "Hyperliquid funding reset 2026-12-20 07:00 UTC",
-   "symbols": [],
-   "source": "Hyperliquid hourly funding convention (on the hour)",
-   "gate": {
-    "pre_min": 15,
-    "post_min": 15
-   }
-  },
   {
    "ts_ms": 1797753600000,
    "utc": "2026-12-20T08:00:00Z",
@@ -2425,6 +2401,18 @@
    "utc": "2026-12-27T06:00:00Z",
    "kind": "FUNDING_RESET",
    "name": "Hyperliquid funding reset 2026-12-27 06:00 UTC",
+   "symbols": [],
+   "source": "Hyperliquid hourly funding convention (on the hour)",
+   "gate": {
+    "pre_min": 15,
+    "post_min": 15
+   }
+  },
+  {
+   "ts_ms": 1798354800000,
+   "utc": "2026-12-27T07:00:00Z",
+   "kind": "FUNDING_RESET",
+   "name": "Hyperliquid funding reset 2026-12-27 07:00 UTC",
    "symbols": [],
    "source": "Hyperliquid hourly funding convention (on the hour)",
    "gate": {
