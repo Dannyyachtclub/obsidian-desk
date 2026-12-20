@@ -33,6 +33,7 @@
   "ANTI-DESK",
   "ANTI-DESK-SEATING",
   "ANTI-DESK-W37",
+  "ANTI-DESK-TRIPWIRE",
   "FORCED-FLOW",
   "DUE-VERIFICATIONS",
   "EXIT-AUTOPSY",
@@ -5051,16 +5052,16 @@
   "generated_ms": 1797780736959,
   "source": "loop_artefacts/forward_farm_surface.json"
  },
- "generated_ms": 1797781796320,
+ "generated_ms": 1797782003280,
  "date_utc": "2026-12-20",
  "h403_headroom": {
   "measure": "H-403 desk-vs-nothing (frozen): sum of balances minus $100 starts over verdicts.json's live population, busted and voided excluded",
   "population_count": 456,
-  "current_usd": -17.4444,
+  "current_usd": -17.453,
   "line1": {
    "bar_usd": -325.75,
-   "current_measure_usd": -17.4444,
-   "distance_usd": 308.3056,
+   "current_measure_usd": -17.453,
+   "distance_usd": 308.297,
    "ahead": true,
    "days_at_current_pace": {
     "trailing_7d_mean_usd_per_day": 80.713,
@@ -5074,8 +5075,8 @@
   },
   "line2": {
    "bar_usd": 0.0,
-   "current_measure_usd": -17.4444,
-   "distance_usd": -17.4444,
+   "current_measure_usd": -17.453,
+   "distance_usd": -17.453,
    "ahead": false,
    "days_at_current_pace": {
     "trailing_7d_mean_usd_per_day": 80.713,
@@ -5165,16 +5166,16 @@
   "source": "loop_artefacts/overseer_journal.json"
  },
  "antidesk": {
-  "morning_line": "ANTI-DESK (EX-2, control): 6091 mirrored closes since 2026-12-17 \u2014 desk gross exp 0.017948/close vs anti-desk net exp -0.035607/close (mirror balance $-116.88); alarm off.",
+  "morning_line": "ANTI-DESK (EX-2, control): 6094 mirrored closes since 2026-12-17 \u2014 desk gross exp 0.017989/close vs anti-desk net exp -0.035649/close (mirror balance $-117.25); alarm off.",
   "wallet": {
    "start": 100.0,
-   "balance": -116.8847,
-   "closes": 6091,
-   "wins": 1430,
-   "losses": 4661
+   "balance": -117.2476,
+   "closes": 6094,
+   "wins": 1431,
+   "losses": 4663
   },
   "alarm": false,
-  "generated_utc": "2026-12-20T15:40:00Z",
+  "generated_utc": "2026-12-20T15:50:01Z",
   "source": "loop_artefacts/antidesk.json"
  },
  "antidesk_seating": {
@@ -5184,36 +5185,46 @@
   "source": "loop_artefacts/antidesk_seating.json"
  },
  "anti_desk_w37": {
-  "morning_line": "ANTI-DESK (W37-4, shadow): 41484 closes (40978 backfilled / 506 live-accruing) \u2014 desk exp -1.077296/trade (win 0.5341) vs anti exp 1.037407/trade (win 0.364); anti net sum $43035.7784 vs desk net sum $-44690.5653; inverted-information alarm ON. Trailing-7d (current fleet): desk exp 0.009642/trade vs anti exp -0.069979/trade on 16583 closes \u2014 all-history alarm is PREDMOM-concentrated (see top_books_by_abs_desk_net).",
+  "morning_line": "ANTI-DESK (W37-4, shadow): 41487 closes (40978 backfilled / 509 live-accruing) \u2014 desk exp -1.077213/trade (win 0.5341) vs anti exp 1.037322/trade (win 0.364); anti net sum $43035.3758 vs desk net sum $-44690.3234; inverted-information alarm ON. Trailing-7d (current fleet): desk exp 0.009643/trade vs anti exp -0.069986/trade on 16579 closes \u2014 all-history alarm is PREDMOM-concentrated (see top_books_by_abs_desk_net).",
+  "morning_line_trailing_7d": "ANTI-DESK TRIPWIRE (W40-23, trailing 7d, same closes): desk exp +0.0096/trade vs anti exp -0.0700/trade on 16579 closes - desk leads; tripwire 0/2 consecutive anti wins (not tripped)",
+  "tripwire": {
+   "consecutive_anti_wins": 0,
+   "threshold": 2,
+   "tripped": false,
+   "last_eval_date": "2026-12-20",
+   "last_anti_wins": false,
+   "review_action": "named act reviews signal inversion per family - REVIEW ONLY, never an automatic inversion",
+   "state_source": "loop_artefacts/anti_desk_tripwire.json"
+  },
   "comparison_all": {
-   "closes": 41484,
-   "desk_net_sum": -44690.5653,
-   "anti_net_sum": 43035.7784,
-   "desk_exp_per_trade": -1.077296,
-   "anti_exp_per_trade": 1.037407,
+   "closes": 41487,
+   "desk_net_sum": -44690.3234,
+   "anti_net_sum": 43035.3758,
+   "desk_exp_per_trade": -1.077213,
+   "anti_exp_per_trade": 1.037322,
    "desk_win_rate": 0.5341,
    "anti_win_rate": 0.364
   },
   "comparison_live_accruing": {
-   "closes": 506,
-   "desk_net_sum": 2.5389,
-   "anti_net_sum": -36.7887,
-   "desk_exp_per_trade": 0.005018,
-   "anti_exp_per_trade": -0.072705,
-   "desk_win_rate": 0.4822,
+   "closes": 509,
+   "desk_net_sum": 2.7808,
+   "anti_net_sum": -37.1913,
+   "desk_exp_per_trade": 0.005463,
+   "anti_exp_per_trade": -0.073067,
+   "desk_win_rate": 0.4833,
    "anti_win_rate": 0.332
   },
   "comparison_trailing_7d": {
-   "closes": 16583,
-   "desk_net_sum": 159.9015,
-   "anti_net_sum": -1160.468,
-   "desk_exp_per_trade": 0.009642,
-   "anti_exp_per_trade": -0.069979,
-   "desk_win_rate": 0.7048,
-   "anti_win_rate": 0.1483
+   "closes": 16579,
+   "desk_net_sum": 159.8743,
+   "anti_net_sum": -1160.2948,
+   "desk_exp_per_trade": 0.009643,
+   "anti_exp_per_trade": -0.069986,
+   "desk_win_rate": 0.7046,
+   "anti_win_rate": 0.1484
   },
   "alarm": true,
-  "generated_utc": "2026-12-20T15:40:07Z",
+  "generated_utc": "2026-12-20T15:50:11Z",
   "source": "loop_artefacts/anti_desk.json"
  },
  "early_evidence": {
@@ -5363,16 +5374,16 @@
   "source": "loop_artefacts/index_book.json"
  },
  "toll_gauge": {
-  "morning_line": "LIVE TOLL GAUGE (W37-28): live pooled 47.99 bps vs MCD-2 pooled 26.3322 bps \u2014 HMSTR 112.27 bps (4.26x pooled); NOT 44.42 bps (1.69x pooled); POPCAT 21.72 bps (0.82x pooled); SUPER 38.88 bps (1.48x pooled); TNSR 22.67 bps (0.86x pooled); uncovered books: FL-LIQ-FLUSH-V2, GEO4HTRAIL; source loop_artefacts/toll_gauge.json.",
-  "gauge_pooled_bps": 47.9904,
+  "morning_line": "LIVE TOLL GAUGE (W37-28): live pooled 49.01 bps vs MCD-2 pooled 26.3322 bps \u2014 HMSTR 112.27 bps (4.26x pooled); NOT 44.42 bps (1.69x pooled); POPCAT 22.56 bps (0.86x pooled); SUPER 43.15 bps (1.64x pooled); TNSR 22.68 bps (0.86x pooled); uncovered books: FL-LIQ-FLUSH-V2, GEO4HTRAIL; source loop_artefacts/toll_gauge.json.",
+  "gauge_pooled_bps": 49.013,
   "mcd2_pooled_taker_bps": 26.3322,
   "per_coin": {
    "HMSTR": {
     "source": "bbo_bank:subminute",
     "bank_day": "2026-12-20",
-    "last_row_ts": 1797781710007,
-    "last_row_age_s": 29.4,
-    "window_rows": 137,
+    "last_row_ts": 1797781977790,
+    "last_row_age_s": 2.0,
+    "window_rows": 95,
     "spread_bps_median_10m": 103.6269,
     "toll_bps": 112.2669,
     "half_spread_bps": 51.8135,
@@ -5392,9 +5403,9 @@
    "NOT": {
     "source": "bbo_bank:subminute",
     "bank_day": "2026-12-20",
-    "last_row_ts": 1797781726542,
-    "last_row_age_s": 12.9,
-    "window_rows": 268,
+    "last_row_ts": 1797781974971,
+    "last_row_age_s": 4.9,
+    "window_rows": 167,
     "spread_bps_median_10m": 35.7782,
     "toll_bps": 44.4182,
     "half_spread_bps": 17.8891,
@@ -5411,18 +5422,18 @@
    "POPCAT": {
     "source": "bbo_bank:subminute",
     "bank_day": "2026-12-20",
-    "last_row_ts": 1797781732397,
-    "last_row_age_s": 7.1,
-    "window_rows": 345,
-    "spread_bps_median_10m": 13.0799,
-    "toll_bps": 21.7199,
-    "half_spread_bps": 6.54,
+    "last_row_ts": 1797781979198,
+    "last_row_age_s": 0.6,
+    "window_rows": 352,
+    "spread_bps_median_10m": 13.9173,
+    "toll_bps": 22.5573,
+    "half_spread_bps": 6.9587,
     "fee_rt_bps": 8.64,
-    "last_row_toll_bps": 24.1749,
-    "last_row_mid": 0.024460999999999997,
-    "vs_pooled_bps": -4.6123,
-    "x_pooled": 0.825,
-    "bar_3x_toll_bps": 65.1597,
+    "last_row_toll_bps": 21.7082,
+    "last_row_mid": 0.024487000000000002,
+    "vs_pooled_bps": -3.7749,
+    "x_pooled": 0.857,
+    "bar_3x_toll_bps": 67.6719,
     "books": [
      "FR5-POPCAT"
     ]
@@ -5430,18 +5441,18 @@
    "SUPER": {
     "source": "bbo_bank:subminute",
     "bank_day": "2026-12-20",
-    "last_row_ts": 1797781733821,
-    "last_row_age_s": 5.6,
-    "window_rows": 530,
-    "spread_bps_median_10m": 30.2419,
-    "toll_bps": 38.8819,
-    "half_spread_bps": 15.1209,
+    "last_row_ts": 1797781961866,
+    "last_row_age_s": 18.0,
+    "window_rows": 284,
+    "spread_bps_median_10m": 34.5074,
+    "toll_bps": 43.1474,
+    "half_spread_bps": 17.2537,
     "fee_rt_bps": 8.64,
-    "last_row_toll_bps": 43.9153,
-    "last_row_mid": 0.09099850000000001,
-    "vs_pooled_bps": 12.5497,
-    "x_pooled": 1.477,
-    "bar_3x_toll_bps": 116.6457,
+    "last_row_toll_bps": 44.1347,
+    "last_row_mid": 0.09099950000000001,
+    "vs_pooled_bps": 16.8152,
+    "x_pooled": 1.639,
+    "bar_3x_toll_bps": 129.4422,
     "books": [
      "FR5-SUPER-5M"
     ]
@@ -5449,18 +5460,18 @@
    "TNSR": {
     "source": "bbo_bank:subminute",
     "bank_day": "2026-12-20",
-    "last_row_ts": 1797781701165,
-    "last_row_age_s": 38.3,
-    "window_rows": 98,
-    "spread_bps_median_10m": 14.0252,
-    "toll_bps": 22.6652,
-    "half_spread_bps": 7.0126,
+    "last_row_ts": 1797781980425,
+    "last_row_age_s": -0.6,
+    "window_rows": 81,
+    "spread_bps_median_10m": 14.0351,
+    "toll_bps": 22.6751,
+    "half_spread_bps": 7.0175,
     "fee_rt_bps": 8.64,
-    "last_row_toll_bps": 29.6852,
-    "last_row_mid": 0.014255,
-    "vs_pooled_bps": -3.667,
+    "last_row_toll_bps": 22.6554,
+    "last_row_mid": 0.01427,
+    "vs_pooled_bps": -3.6571,
     "x_pooled": 0.861,
-    "bar_3x_toll_bps": 67.9956,
+    "bar_3x_toll_bps": 68.0253,
     "books": [
      "FR5-TNSR-5M"
     ]
@@ -5478,7 +5489,7 @@
    "FL-LIQ-FLUSH-V2": "multi-coin book \u2014 no single BBO; gauge prints no per-coin toll rather than inventing one",
    "GEO4HTRAIL": "multi-coin book \u2014 no single BBO; gauge prints no per-coin toll rather than inventing one"
   },
-  "generated_ms": 1797781739454,
+  "generated_ms": 1797781979832,
   "source": "loop_artefacts/toll_gauge.json"
  }
 }
