@@ -1,5 +1,5 @@
 {
- "updated_ms": 1797774827356,
+ "updated_ms": 1797775129738,
  "hypothesis": "H-194",
  "sources": {
   "bybit": {
@@ -21,60 +21,52 @@
  "consecutive_needed": 2,
  "worst": [
   {
-   "symbol": "HYPERUSDT",
-   "disagreement_pct": 0.641,
-   "prices": {
-    "bybit": 0.0313,
-    "gate": 0.0311
-   }
-  },
-  {
-   "symbol": "ZECUSDT",
-   "disagreement_pct": 0.3697,
-   "prices": {
-    "bybit": 704.61,
-    "gate": 702.01,
-    "okx": 704.22
-   }
-  },
-  {
-   "symbol": "USUALUSDT",
-   "disagreement_pct": 0.3087,
-   "prices": {
-    "bybit": 0.012328,
-    "gate": 0.01229
-   }
-  },
-  {
-   "symbol": "XLFUSDT",
-   "disagreement_pct": 0.255,
-   "prices": {
-    "bybit": 54.84,
-    "gate": 54.98,
-    "okx": 54.922
-   }
-  },
-  {
    "symbol": "GRASSUSDT",
-   "disagreement_pct": 0.2484,
+   "disagreement_pct": 0.5891,
    "prices": {
-    "bybit": 0.3223,
+    "bybit": 0.3231,
     "gate": 0.3216,
-    "okx": 0.3224
+    "okx": 0.3235
+   }
+  },
+  {
+   "symbol": "STXUSDT",
+   "disagreement_pct": 0.4558,
+   "prices": {
+    "bybit": 0.1972,
+    "gate": 0.1979,
+    "okx": 0.197
+   }
+  },
+  {
+   "symbol": "DOTUSDT",
+   "disagreement_pct": 0.3339,
+   "prices": {
+    "bybit": 0.5997,
+    "gate": 0.598,
+    "okx": 0.6
+   }
+  },
+  {
+   "symbol": "ADAUSDT",
+   "disagreement_pct": 0.2978,
+   "prices": {
+    "bybit": 0.1345,
+    "gate": 0.1345,
+    "okx": 0.1341
+   }
+  },
+  {
+   "symbol": "UNIUSDT",
+   "disagreement_pct": 0.2834,
+   "prices": {
+    "bybit": 4.591,
+    "gate": 4.593,
+    "okx": 4.58
    }
   }
  ],
- "flagged": [
-  {
-   "symbol": "HYPERUSDT",
-   "disagreement_pct": 0.641,
-   "prices": {
-    "bybit": 0.0313,
-    "gate": 0.0311
-   },
-   "consecutive_checks": 3
-  }
- ],
- "flag_on": true,
+ "flagged": [],
+ "flag_on": false,
  "note": "Every 5 minutes the same three public ticker pulls the engine's fallback chain makes (Bybit, OKX, Gate), parsed the engine's way, compared symbol by symbol: disagreement = (highest - lowest) / midpoint. A symbol flags after 2 consecutive checks above 0.30% apart. The pulls are near-simultaneous, not tick-matched, so small gaps are ordinary noise. A source that fails to answer is named as missing in sources; a check with fewer than 2 sources cannot raise the flag."
 }
