@@ -1,8 +1,8 @@
 {
  "artefact": "verdicts",
  "hypothesis": "H-351",
- "generated_at": "2026-12-20T21:15:58Z",
- "generated_at_ms": 1797801358105,
+ "generated_at": "2026-12-20T21:16:55Z",
+ "generated_at_ms": 1797801415358,
  "law": "Rank eligibility is computed here, at publication: BUSTED, REFUTED, retired, balance <= 0 and no-live-wallet books are rank_eligible=false with the reason in plain words. Verdicts come from each book's own stats/feed record; a book with no verdict on record is FORWARD/UNPROVEN, never upgraded by this service. A retired book whose record verdict is FORWARD is stamped RETIRED instead, never FORWARD. A book voided by owner directive publishes as VOID (see \"voids\") and is excluded from every total and ranking downstream of this file; a void corrects the published record, it never edits the book's own ledger.",
  "voids": [
   {
@@ -41,8 +41,8 @@
   "cap": 454,
   "definition": "Active fleet: books holding a live wallet with a verdict of PROVEN, UNPROVEN or FORWARD, excluding retired, busted and shadow-rotated books.",
   "ruling": "Owner ruling 2026-12-05: 'Yes -- fix the count to live books only.' The cap (267) and the one-in-one-out discipline are unchanged; books retired before the cap law existed are excluded from the count permanently, and every retirement now moves the count by one.",
-  "active_fleet": 53,
-  "free_slots": 401,
+  "active_fleet": 54,
+  "free_slots": 400,
   "excluded_retired": [
    "ADV",
    "ADVLATE",
@@ -416,7 +416,7 @@
   "median_close_var": 0.006433555704566337,
   "coverage": {
    "own_ledger": 597,
-   "median_var": 44,
+   "median_var": 45,
    "published_ci": 24,
    "uncovered": 2
   },
@@ -427,7 +427,7 @@
   "overlay_generated_at": "2026-12-17T14:30:10Z",
   "band_pct": 0.5,
   "rows_stamped": 621,
-  "rows_total": 937,
+  "rows_total": 938,
   "books_with_quarantined_closes": 18,
   "closes_excluded_from_counted_grades": 109,
   "law": "quar_* fields are the quarantine-adjusted companion grade: expectancy and 95% CI recomputed on counted closes only (quarantined closes excluded, never deleted). Raw fields are untouched and keep their meaning; the auto-arm bar reads the counted figures through the same overlay."
@@ -439,7 +439,7 @@
   "counts": {
    "reachable": 317,
    "data_gap": 61,
-   "booked_close": 559,
+   "booked_close": 560,
    "mirages": 153,
    "proven_stamps_fell": 0
   },
@@ -464,14 +464,14 @@
   "authority": "owner direction 2026-12-19 ~1:20 PM Calgary: no drift toward slow multi-day earners with capital locked up for days",
   "definition": "capital_velocity = headline expectancy (standing grade, reachable/next-bar-open basis, MCD-2 tolls; booked-close where no bar-priced twin exists) / median hold in days from the book's own ledger closes (entry->exit), x (100 / leg_usd); dollars of after-cost profit per $100 of capital per day. Leg: $25 exam leg for the armed 12 (SPL-05 $20.00, SPL-06 $16.67 per the Dec-23 gate tree S1), $100 paper wallet leg otherwise; the leg used prints on every row as velocity_leg_basis.",
   "counts": {
-   "measured": 472,
+   "measured": 473,
    "data_gap": 465,
    "gap_no_expectancy": 258,
    "gap_no_hold": 207
   },
   "fast_book_definition": "median hold <= 2 days, velocity MEASURED",
-  "fast_book_count": 428,
-  "fleet_median_fast_velocity": -1.043484,
+  "fast_book_count": 429,
+  "fleet_median_fast_velocity": -1.04376,
   "law_distinction": "Velocity is an added grade column, the Dec-23 gate's allocator weighting, and a birth floor (birth_gate leg 5). It does NOT change any book's verdict, proof state, headline grade, rank eligibility, roster, leash, cap or toll. DATA-GAP books print no figure, never an invented one."
  },
  "recency_grade": {
@@ -481,7 +481,7 @@
   "half_life_days": 7.0,
   "half_life_justification": "Adjusted from the 30-day starting proposal: the preserved ledger record is only 16.28 days long (25,625 closes, 481 books, first W23-3 run), so at 30 days the oldest close would still weigh 0.687 of the newest and the lens could not separate current from fossil. At 7 days the oldest close weighs 0.199, a 24 h-old close 0.906; 7 days is ~1.75x the median book's whole history span (4.00 days, books with >= 5 closes) at a fleet cadence of ~2,216 closes/day (last 7 days).",
   "counts": {
-   "measured": 472,
+   "measured": 473,
    "data_gap": 465,
    "gap_no_expectancy": 258,
    "gap_no_closes": 207,
@@ -498,10 +498,10 @@
   "method": "leave-one-out cousin pooled prior; k_eff=min(30, 0.25*cousin_closes); posterior=(n*exp+k*prior)/(n+k); BARS UNCHANGED (own 90 closes, 60 if child of PROVEN parent, own CI wholly > 0); lens only, never replaces the standing grade",
   "counts": {
    "measured": 380,
-   "data_gap": 557,
+   "data_gap": 558,
    "gap_no_grade": 268,
-   "gap_no_cousins": 289,
-   "families": 19
+   "gap_no_cousins": 290,
+   "families": 20
   }
  },
  "voltarget_overlay": {
@@ -510,7 +510,7 @@
   "target_sd": 0.177327,
   "counts": {
    "measured": 30,
-   "data_gap": 907,
+   "data_gap": 908,
    "books_with_sd": 30
   }
  },
@@ -624,9 +624,9 @@
  "sources": {
   "terminal_feed": {
    "path": "/opt/obsidian-engine/out/terminal_feed.json",
-   "mtime": 1797801350.966669,
-   "mtime_iso": "2026-12-20T21:15:50Z",
-   "live_wallets_updated_ms": 1797801293416,
+   "mtime": 1797801410.9693933,
+   "mtime_iso": "2026-12-20T21:16:50Z",
+   "live_wallets_updated_ms": 1797801359161,
    "live_wallets_count": 232
   },
   "book_tags": {
@@ -637,14 +637,14 @@
   },
   "second_market_wallets": {
    "path": "/opt/obsidian-engine/repo/snapshots/second_market_wallets.json",
-   "mtime": 1797801353.9923055,
-   "mtime_iso": "2026-12-20T21:15:53Z",
-   "updated_ms": 1797801298468
+   "mtime": 1797801414.3824725,
+   "mtime_iso": "2026-12-20T21:16:54Z",
+   "updated_ms": 1797801362925
   },
   "second_books_state": {
    "path": "/opt/obsidian-engine/second_books_state.json",
-   "mtime": 1797801356.7327387,
-   "mtime_iso": "2026-12-20T21:15:56Z",
+   "mtime": 1797801412.33841,
+   "mtime_iso": "2026-12-20T21:16:52Z",
    "busted_books": [
     "PREDMOM"
    ],
@@ -658,15 +658,15 @@
   },
   "fleet_wallets": {
    "path": "/opt/obsidian-engine/repo/snapshots/fleet_wallets.json",
-   "mtime": 1797801351.5020022,
-   "mtime_iso": "2026-12-20T21:15:51Z",
-   "updated_ms": 1797801302751,
+   "mtime": 1797801413.1234193,
+   "mtime_iso": "2026-12-20T21:16:53Z",
+   "updated_ms": 1797801367856,
    "fleet_books_count": 163
   },
   "fleet_books_state": {
    "path": "/opt/obsidian-engine/fleet_books_state.json",
-   "mtime": 1797801354.4267108,
-   "mtime_iso": "2026-12-20T21:15:54Z",
+   "mtime": 1797801408.0493581,
+   "mtime_iso": "2026-12-20T21:16:48Z",
    "busted_books": [
     "PFD-CRYPTO",
     "PMK-MM-SPORTS"
@@ -674,26 +674,27 @@
   },
   "seating_wallets": {
    "path": "/opt/obsidian-engine/repo/snapshots/seating_wallets.json",
-   "mtime": 1797801312.604206,
-   "mtime_iso": "2026-12-20T21:15:12Z",
-   "updated_ms": 1797801312559,
+   "mtime": 1797801369.098888,
+   "mtime_iso": "2026-12-20T21:16:09Z",
+   "updated_ms": 1797801369068,
    "seating_books_count": 533
   }
  },
  "counts": {
-  "books": 937,
-  "crypto_books": 763,
+  "books": 938,
+  "crypto_books": 764,
   "seat_rows": 1,
   "second_market_books": 6,
   "fleet_books": 163,
   "tags_bridged": 3,
+  "live_only": 1,
   "by_market": {
-   "crypto": 764,
+   "crypto": 765,
    "forex": 114,
    "metals": 14,
    "prediction": 44
   },
-  "rank_eligible": 31,
+  "rank_eligible": 32,
   "rank_ineligible": 906,
   "busted": 3,
   "voided": 2,
@@ -79449,6 +79450,90 @@
    "recency_coverage": null,
    "recency_half_life_days": 7.0,
    "cousin_family": "SLOWXAU",
+   "hier_child_bar": 90,
+   "hier_proven_parent": false,
+   "hier_status": "DATA-GAP",
+   "hier_reason": "no graded cousins to borrow a prior from (W43-19)",
+   "cousin_n": 0,
+   "cousin_prior_exp": null,
+   "prior_k": 0.0,
+   "hier_expectancy": null,
+   "hier_ci_lo": null,
+   "hier_ci_hi": null,
+   "vol_status": "DATA-GAP",
+   "vol_reason": "no per-trade sd recoverable from standing CI (W43-20)",
+   "vol_sd_per_trade": null,
+   "vol_target_factor": null,
+   "vol_target_size_usd": null,
+   "voltarget_expectancy": null
+  },
+  {
+   "name": "FL-LIQ-FLUSH-V2",
+   "market": "crypto",
+   "family": null,
+   "balance": null,
+   "closes": 1,
+   "wins": 0,
+   "losses": 1,
+   "expectancy": -0.210743,
+   "ci_lo": null,
+   "ci_hi": null,
+   "verdict": "FORWARD/UNPROVEN",
+   "proof_state": "UNPROVEN",
+   "busted": false,
+   "retired": false,
+   "live": true,
+   "live_real": true,
+   "rank_eligible": true,
+   "ineligibility_reason": null,
+   "source": "fr5_live_books.live_only",
+   "live_only": true,
+   "live_only_note": "Armed live-real in the executor live set but absent from every wallet registry this service reads (terminal_feed, second_market, fleet, seating, book_tags); row published from the executor live set so no armed book is missing from verdicts.json. Balance unknown (no registry record); closes/stats from seating_ledgers where present, else zero.",
+   "era_stats": {
+    "exp": -0.210743,
+    "n": 1
+   },
+   "era_since_ms": 1797573634798,
+   "shrunk_expectancy": -0.12163697253340734,
+   "shrunk_ci_lo": -0.2452919254955867,
+   "shrunk_ci_hi": 0.0020179804287720343,
+   "quar_excluded": null,
+   "quar_closes": null,
+   "quar_expectancy": null,
+   "quar_ci_lo": null,
+   "quar_ci_hi": null,
+   "paper_expectancy": -0.210743,
+   "paper_ci_lo": null,
+   "paper_ci_hi": null,
+   "paper_verdict": "FORWARD/UNPROVEN",
+   "paper_proof_state": "UNPROVEN",
+   "reachable": {
+    "exp": -0.210743,
+    "ci_lo": null,
+    "ci_hi": null,
+    "n": 1,
+    "basis": "booked-close"
+   },
+   "price_basis": "BOOKED-CLOSE",
+   "grade_status": "BOOKED-CLOSE",
+   "execution_mirage": false,
+   "velocity_leg_usd": 25.0,
+   "velocity_leg_basis": "$25 exam leg (armed roster of 12, Dec-23 gate tree S1)",
+   "capital_velocity": -2.528916,
+   "velocity_status": "MEASURED",
+   "velocity_reason": null,
+   "median_hold_days": 0.333333,
+   "velocity_n_holds": 1,
+   "velocity_hold_source": "seating_ledgers/FL-LIQ-FLUSH-V2.jsonl",
+   "recency_expectancy": -0.210743,
+   "recency_status": "MEASURED",
+   "recency_reason": null,
+   "recency_basis": "BOOKED-CLOSE",
+   "recency_n_closes": 1,
+   "recency_n_eff": 1.0,
+   "recency_coverage": 1.0,
+   "recency_half_life_days": 7.0,
+   "cousin_family": "FL",
    "hier_child_bar": 90,
    "hier_proven_parent": false,
    "hier_status": "DATA-GAP",
