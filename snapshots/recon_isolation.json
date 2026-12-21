@@ -1,8 +1,20 @@
 {
  "artefact": "recon_isolation",
- "cases_this_cycle": [],
- "cases_total": 1738,
- "generated_ms": 1797863402660,
+ "cases_this_cycle": [
+  {
+   "case_key": "sweep|1797833430755|T5224-3",
+   "cased_ms": 1797864302424,
+   "check": "sweep.ledger-vs-history",
+   "detail": "history delta -1.6855 vs ledger sum -2.7887 (residual 1.1032)",
+   "evidence": "trailing-24h ledger-vs-history walk with normalised book names (H-885)",
+   "hypothesis": "H-885",
+   "trades": [],
+   "verdict": "UNISOLABLE",
+   "wallet": "T5224-3"
+  }
+ ],
+ "cases_total": 1739,
+ "generated_ms": 1797864302451,
  "hypothesis": "H-885",
  "known_cases": [
   {
@@ -30,6 +42,14 @@
     "verdict": "LEDGER-MISSING"
    },
    {
+    "book": "T5224-3",
+    "history_delta": -1.6855,
+    "ledger_sum": -2.7887,
+    "residual": 1.1032,
+    "trades": [],
+    "verdict": "UNISOLABLE"
+   },
+   {
     "book": "FR5-HMSTR-1M-T25",
     "history_delta": 1.0085,
     "ledger": null,
@@ -43,7 +63,7 @@
    },
    {
     "book": "FR5-ZETACD8-1M",
-    "history_delta": 1.6125,
+    "history_delta": 1.603,
     "ledger": null,
     "verdict": "LEDGER-MISSING"
    }
@@ -51,7 +71,7 @@
   "largest_residuals": [
    {
     "book": "T5224-3",
-    "residual": 0.4305
+    "residual": 1.1032
    },
    {
     "book": "T5224-2",
@@ -67,7 +87,7 @@
    },
    {
     "book": "SEAT",
-    "residual": -0.0898
+    "residual": -0.0891
    }
   ],
   "mtm_excluded": [
@@ -79,8 +99,8 @@
   ],
   "status": "ok",
   "window": [
-   1797777000317,
-   1797863400317
+   1797777900295,
+   1797864300295
   ]
  },
  "verdict": "DIFFERENCES-CASED"
