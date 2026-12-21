@@ -3,9 +3,9 @@
  "jobs": {
   "feed": {
    "job": "feed",
-   "ts_ms": 1797861538521,
+   "ts_ms": 1797861598773,
    "ok": true,
-   "produced": "terminal_feed.json (heartbeat age 6.8s, source bybit, 102 prices)"
+   "produced": "terminal_feed.json (heartbeat age 2.2s, source bybit, 102 prices)"
   },
   "desk_number": {
    "job": "desk_number",
@@ -21,7 +21,7 @@
   },
   "champions": {
    "job": "champions",
-   "ts_ms": 1797861540151,
+   "ts_ms": 1797861603582,
    "ok": true,
    "produced": "snapshots/champions.json"
   },
@@ -39,9 +39,9 @@
   },
   "bbo_recorder": {
    "job": "bbo_recorder",
-   "ts_ms": 1797861528225,
+   "ts_ms": 1797861588234,
    "ok": true,
-   "produced": "BBO recorder live: last-msg ages s={'coinbase': 0.0, 'bybit': 0.0, 'okx': 0.1} trips={'bybit': 0, 'okx': 0, 'coinbase': 0}"
+   "produced": "BBO recorder live: last-msg ages s={'coinbase': 0.1, 'bybit': 0.0, 'okx': 0.1} trips={'bybit': 0, 'okx': 0, 'coinbase': 0}"
   },
   "heartbeat_content": {
    "job": "heartbeat_content",
@@ -57,9 +57,9 @@
   },
   "freshness_contracts": {
    "job": "freshness_contracts",
-   "ts_ms": 1797860698919,
-   "ok": true,
-   "produced": "freshness_contracts.json breaches=0 none"
+   "ts_ms": 1797861598762,
+   "ok": false,
+   "produced": "freshness_contracts.json breaches=1 w56_6_intake_feed_json"
   },
   "data_lane_dispatcher": {
    "job": "data_lane_dispatcher",
@@ -69,42 +69,12 @@
   },
   "unit_supervisor": {
    "job": "unit_supervisor",
-   "ts_ms": 1797861300196,
+   "ts_ms": 1797861600816,
    "ok": true,
    "produced": "supervision_state.json: SUPERVISION (W55-9): failing-unit class watched (tapetwin, newlisting-detector); no new failure this run; budgets tapetwin: 0/3 used, escalated=False, newlisting-detector: 0/3 used"
   }
  },
  "history": [
-  {
-   "job": "champions",
-   "ts_ms": 1797858590639,
-   "ok": true,
-   "produced": "snapshots/champions.json"
-  },
-  {
-   "job": "unit_supervisor",
-   "ts_ms": 1797858599181,
-   "ok": true,
-   "produced": "supervision_state.json: SUPERVISION (W55-9): failing-unit class watched (tapetwin, newlisting-detector); no new failure this run; budgets tapetwin: 0/3 used, escalated=False, newlisting-detector: 0/3 used"
-  },
-  {
-   "job": "bbo_recorder",
-   "ts_ms": 1797858647780,
-   "ok": true,
-   "produced": "BBO recorder live: last-msg ages s={'coinbase': 0.6, 'bybit': -0.0, 'okx': 0.0} trips={'bybit': 0, 'okx': 0, 'coinbase': 0}"
-  },
-  {
-   "job": "feed",
-   "ts_ms": 1797858647948,
-   "ok": true,
-   "produced": "terminal_feed.json (heartbeat age 8.0s, source bybit, 103 prices)"
-  },
-  {
-   "job": "champions",
-   "ts_ms": 1797858649744,
-   "ok": true,
-   "produced": "snapshots/champions.json"
-  },
   {
    "job": "verdicts",
    "ts_ms": 1797858659628,
@@ -1274,17 +1244,47 @@
    "ts_ms": 1797861555910,
    "ok": false,
    "produced": "data_timer_freshness.json (gaps: 8 of 23 banks)"
+  },
+  {
+   "job": "bbo_recorder",
+   "ts_ms": 1797861588234,
+   "ok": true,
+   "produced": "BBO recorder live: last-msg ages s={'coinbase': 0.1, 'bybit': 0.0, 'okx': 0.1} trips={'bybit': 0, 'okx': 0, 'coinbase': 0}"
+  },
+  {
+   "job": "freshness_contracts",
+   "ts_ms": 1797861598762,
+   "ok": false,
+   "produced": "freshness_contracts.json breaches=1 w56_6_intake_feed_json"
+  },
+  {
+   "job": "feed",
+   "ts_ms": 1797861598773,
+   "ok": true,
+   "produced": "terminal_feed.json (heartbeat age 2.2s, source bybit, 102 prices)"
+  },
+  {
+   "job": "unit_supervisor",
+   "ts_ms": 1797861600816,
+   "ok": true,
+   "produced": "supervision_state.json: SUPERVISION (W55-9): failing-unit class watched (tapetwin, newlisting-detector); no new failure this run; budgets tapetwin: 0/3 used, escalated=False, newlisting-detector: 0/3 used"
+  },
+  {
+   "job": "champions",
+   "ts_ms": 1797861603582,
+   "ok": true,
+   "produced": "snapshots/champions.json"
   }
  ],
  "definition": "One heartbeat line per artefact-producing job: the job's last successful run, what it produced, and when. A job with no line, or a line older than its cadence, is a named gap (Wave 27 F10).",
- "updated_ms": 1797861555910,
+ "updated_ms": 1797861603582,
  "memory": {
-  "ts_ms": 1797861555910,
+  "ts_ms": 1797861603582,
   "total_mb": 15603,
-  "available_mb": 5502,
-  "used_pct": 64.7,
+  "available_mb": 2029,
+  "used_pct": 87.0,
   "swap_total_mb": 6144,
-  "swap_used_mb": 4289
+  "swap_used_mb": 4362
  },
  "heartbeat_content": {
   "artefact": "heartbeat_content",
