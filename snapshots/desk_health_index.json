@@ -1,0 +1,53 @@
+{
+ "artefact": "desk_health_index",
+ "item": "W60-28 DESK HEALTH INDEX",
+ "generated_ms": 1797834307411,
+ "index": 43.02,
+ "formula": "100 x geometric mean(conversion, proof_velocity, uptime, data_purity); every factor measured from its standing artefact; a missing factor prints the index as DATA-GAP, never an estimate",
+ "factors": {
+  "conversion": 0.0957,
+  "proof_velocity": 0.9322,
+  "data_purity": 0.4189,
+  "uptime": 0.9167
+ },
+ "factor_raw": {
+  "conversion": {
+   "acted": 1047,
+   "findings": 10941,
+   "source": "loop_artefacts/conversion_summary.json"
+  },
+  "proof_velocity": {
+   "closes_per_day": 5.1833,
+   "baseline_per_day": 5.56,
+   "basis": "Twin Ladders frequency baseline (frozen at the Twin Ladders landing, 2026-12-20); provisional while the 7d window is incomplete \u2014 printed as such",
+   "source": "morning_report_inputs.twin_ladders.frequency"
+  },
+  "data_purity": {
+   "data_gap": 43,
+   "books_total": 74,
+   "source": "morning_report_inputs.capital_time"
+  },
+  "uptime": {
+   "jobs_ok": 10,
+   "jobs_total": 12,
+   "venue_health": "GREEN",
+   "rule": "(jobs ok-share + venue GREEN=1.0/else 0.5)/2, frozen",
+   "source": "snapshots/health_rollup.json + venue_health.json"
+  }
+ },
+ "missing_factors": [],
+ "trend": {
+  "previous_index": 43.02,
+  "delta": 0.0,
+  "named_falling_factor": null,
+  "fall_verdict": "INDEX FLAT"
+ },
+ "morning_line": "DESK HEALTH INDEX (W60-28): 43.02 \u2014 conversion 0.0957 x proof velocity 0.9322 x uptime 0.9167 x data purity 0.4189. INDEX FLAT",
+ "monthly_correlation_rule": {
+  "rule": "CONTRARIAN AMENDMENT (W60-28, accepted on the launch record): the first monthly read prints the index's correlation with EACH single factor over the daily history; correlation >0.9 with any one factor retires the index to its factors (the index then stops printing as a single number and the four factors print alone).",
+  "first_monthly_read_due": "2027-01-20 (30 daily prints from the 2026-12-21 founding print)",
+  "status": "PENDING \u2014 history holds 3 print(s); correlation is computed by this producer at the monthly read from desk_health_index_history.jsonl",
+  "g1_counter": "W60-28 counter: factor-correlation at first monthly read; a zero reading at that date retires or re-files the item"
+ },
+ "consumer": "the morning report (desk_health block in morning_report_inputs.json, first block after Rung Zero)"
+}

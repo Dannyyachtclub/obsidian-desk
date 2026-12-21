@@ -1,0 +1,114 @@
+{
+ "artefact": "forward_counters",
+ "item": "W63-19 FORWARD COUNTER SURFACE",
+ "generated_ms": 1797834307355,
+ "bar_law": "standing family pooled bar 1,000 closes (family_pooling.json); this producer moves no bar",
+ "families": [
+  {
+   "family": "cascade_sniper",
+   "label": "Cascade Sniper (W62-6)",
+   "forward_closes": 0,
+   "bar": 1000,
+   "closes_to_bar": 1000,
+   "status": "ACCRUING",
+   "source": "loop_artefacts/cascade_sniper_forward.json"
+  },
+  {
+   "family": "cascade_pair",
+   "label": "Cascade Pair (EXT-2 + W18-10 upside cascade)",
+   "forward_closes": 1,
+   "bar": 1000,
+   "closes_to_bar": 999,
+   "status": "ACCRUING",
+   "source": "loop_artefacts/family_pooling.json:cascade_pair"
+  },
+  {
+   "family": "index_dislocation",
+   "label": "Index Dislocation Fade (W59-2)",
+   "forward_closes": 0,
+   "bar": 1000,
+   "closes_to_bar": 1000,
+   "status": "ACCRUING",
+   "source": "loop_artefacts/family_pooling.json:w59_index_dislocation + w59_index_dislocation_family.json",
+   "fitted_screen_n": 105,
+   "fitted_label": "FITTED screen events \u2014 never proof, never counted"
+  },
+  {
+   "family": "sf1_farm",
+   "label": "SF1 farm family (ST-SF1-*)",
+   "forward_closes": 0,
+   "bar": 1000,
+   "closes_to_bar": 1000,
+   "status": "ACCRUING",
+   "source": "loop_artefacts/farm_throughput.json:books_sf1",
+   "books": 6,
+   "fires_open": 6
+  },
+  {
+   "family": "funding_leg",
+   "label": "Funding-Leg (W58-3 design; vehicle v2 = W63-1)",
+   "forward_closes": 0,
+   "bar": 1000,
+   "closes_to_bar": 1000,
+   "status": "NOT-SEATED \u2014 seating act W63-1 (Lane A)",
+   "source": "no farm seat artefact exists at producer run time; count is the honest zero of an unseated family"
+  },
+  {
+   "family": "crowded_side_fade",
+   "label": "Crowded-Side Fade (W59 design)",
+   "forward_closes": 0,
+   "bar": 1000,
+   "closes_to_bar": 1000,
+   "status": "NOT-SEATED \u2014 seating act W63-4 (Lane A)",
+   "source": "no farm seat artefact exists at producer run time; count is the honest zero of an unseated family"
+  },
+  {
+   "family": "lead_lag",
+   "label": "Lead-Lag followers TNSR/UMA (W58-4)",
+   "forward_closes": 0,
+   "bar": 1000,
+   "closes_to_bar": 1000,
+   "status": "NOT-SEATED \u2014 seating act W63-5 (Lane A)",
+   "source": "no farm seat artefact exists at producer run time; count is the honest zero of an unseated family"
+  }
+ ],
+ "standing_farm_populations": [
+  {
+   "population": "steam23_pass",
+   "books": 23,
+   "forward_closes": 0,
+   "open": 25,
+   "source": "loop_artefacts/forward_farm_surface.json"
+  },
+  {
+   "population": "upside_cascade_w18_10",
+   "books": 1,
+   "forward_closes": 1,
+   "open": 2,
+   "source": "loop_artefacts/forward_farm_surface.json"
+  },
+  {
+   "population": "forward25",
+   "books": 34,
+   "forward_closes": 0,
+   "open": 43,
+   "source": "loop_artefacts/forward_farm_surface.json"
+  },
+  {
+   "population": "cascade_sniper_w62_6",
+   "books": 1,
+   "forward_closes": 0,
+   "open": 0,
+   "source": "loop_artefacts/forward_farm_surface.json"
+  }
+ ],
+ "morning_line": "FORWARD COUNTERS (W63-19): CASCADE SNIPER 0/1000 | CASCADE PAIR 1/1000 | INDEX DISLOCATION FADE 0/1000 | SF1 FARM FAMILY 0/1000 | FUNDING-LEG 0/1000 | CROWDED-SIDE FADE 0/1000 | LEAD-LAG FOLLOWERS TNSR/UMA 0/1000 \u2014 forward closes only; fitted never counted; NOT-SEATED families print their seating item.",
+ "consumer": "morning report (forward_counters block in morning_report_inputs.json) + site PAPER forward-counter surface (site leg SEQUENCED at landing \u2014 served page held by the concurrent farm-close display cure; this artefact is the surface's data source when the sequence opens)",
+ "sources_read": [
+  "loop_artefacts/cascade_sniper_forward.json",
+  "loop_artefacts/family_pooling.json",
+  "loop_artefacts/w59_index_dislocation_family.json",
+  "loop_artefacts/farm_throughput.json",
+  "loop_artefacts/forward_farm_surface.json"
+ ]
+}
