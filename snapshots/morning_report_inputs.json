@@ -75,7 +75,7 @@
    "subscription_residual_monthly_usd": 97.51,
    "subscription_residual_basis": "ESTIMATE -- derived residual: $180.00 registered total (rent_accounting.py, EXT F24) minus $82.49 verified server lines; no itemised subscription record"
   },
-  "measured_real_usd_per_day": 0.4031,
+  "measured_real_usd_per_day": 0.4026,
   "measured_real_source": "repo/snapshots/one_number.json (W19-34 counted record)",
   "counted_closes": 14,
   "counted_net_usd": 1.08862,
@@ -86,16 +86,35 @@
    "basis": "overhead_daily_usd ($6.00) + $8.00/day profit rung (desk_goals.py)",
    "label": "TARGET line (W40-32, owner-approved 2026-12-20) -- a goal marker, never a measured pace",
    "reached": false,
-   "gap_usd_per_day": 13.5969
+   "gap_usd_per_day": 13.5974
   },
   "source": "RUNG_ZERO_OUTCOMES.md (W35-1)",
   "source_age_h": null,
   "stale_gt_24h": false
  },
  "desk_health": {
-  "morning_line": "DESK HEALTH INDEX (W60-28): DATA-GAP \u2014 snapshot missing",
-  "source": "repo/snapshots/desk_health_index.json (missing)",
-  "source_age_h": null,
+  "index": 43.02,
+  "factors": {
+   "conversion": 0.0957,
+   "proof_velocity": 0.9322,
+   "data_purity": 0.4189,
+   "uptime": 0.9167
+  },
+  "trend": {
+   "previous_index": 43.02,
+   "delta": 0.0,
+   "named_falling_factor": null,
+   "fall_verdict": "INDEX FLAT"
+  },
+  "monthly_correlation_rule": {
+   "rule": "CONTRARIAN AMENDMENT (W60-28, accepted on the launch record): the first monthly read prints the index's correlation with EACH single factor over the daily history; correlation >0.9 with any one factor retires the index to its factors (the index then stops printing as a single number and the four factors print alone).",
+   "first_monthly_read_due": "2027-01-20 (30 daily prints from the 2026-12-21 founding print)",
+   "status": "PENDING \u2014 history holds 3 print(s); correlation is computed by this producer at the monthly read from desk_health_index_history.jsonl",
+   "g1_counter": "W60-28 counter: factor-correlation at first monthly read; a zero reading at that date retires or re-files the item"
+  },
+  "morning_line": "DESK HEALTH INDEX (W60-28): 43.02 \u2014 conversion 0.0957 x proof velocity 0.9322 x uptime 0.9167 x data purity 0.4189. INDEX FLAT",
+  "source": "repo/snapshots/desk_health_index.json (w60_desk_health.py)",
+  "source_age_h": 0.1,
   "stale_gt_24h": false
  },
  "forward_counters": {
@@ -199,9 +218,9 @@
    }
   ],
   "morning_line": "FORWARD COUNTERS (W63-19): CASCADE SNIPER 0/1000 | CASCADE PAIR 1/1000 | INDEX DISLOCATION FADE 0/1000 | SF1 FARM FAMILY 0/1000 | FUNDING-LEG 0/1000 | CROWDED-SIDE FADE 0/1000 | LEAD-LAG FOLLOWERS TNSR/UMA 0/1000 \u2014 forward closes only; fitted never counted; NOT-SEATED families print their seating item.",
-  "generated_ms": 1797834132474,
+  "generated_ms": 1797834307355,
   "source": "repo/snapshots/forward_counters.json (w63_forward_counters.py)",
-  "source_age_h": 0.0,
+  "source_age_h": 0.1,
   "stale_gt_24h": false
  },
  "honest_countdown": {
@@ -303,17 +322,17 @@
   },
   "as_of_calgary": "2026-12-19 02:39 PM Calgary",
   "source": "loop_artefacts/honest_countdown.json",
-  "source_age_h": 22.9,
+  "source_age_h": 23.1,
   "stale_gt_24h": false
  },
  "one_number": {
   "morning_line": "ONE NUMBER (W19-34 HERO): measured real $0.40/day vs $8/day rung (5.0%) \u2014 14 counted closes, +$1.09 over 2.70 days since the gauntlet stamp; source snapshots/one_number.json.",
-  "hero_usd_per_day": 0.4031,
+  "hero_usd_per_day": 0.4026,
   "counted_closes": 14,
   "counted_net_usd": 1.08862,
-  "generated_ms": 1797834119848,
+  "generated_ms": 1797834419845,
   "source": "repo/snapshots/one_number.json",
-  "source_age_h": 0.0,
+  "source_age_h": 0.1,
   "stale_gt_24h": false
  },
  "four_dial": {
@@ -393,7 +412,7 @@
   },
   "generated_ms": 1797782307559,
   "source": "loop_artefacts/four_dial.json",
-  "source_age_h": 14.4,
+  "source_age_h": 14.6,
   "stale_gt_24h": false
  },
  "armed_live": {
@@ -406,7 +425,7 @@
     "closes_24h": 1,
     "last_entry_utc": null,
     "family_closes_trailing_2h": 0,
-    "silent_hours": 60.21,
+    "silent_hours": 60.38,
     "state": "OK"
    },
    "FR5-HMSTR": {
@@ -414,8 +433,8 @@
     "entries_24h": 1,
     "closes_24h": 1,
     "last_entry_utc": "2026-12-20T07:00:00Z",
-    "family_closes_trailing_2h": 5,
-    "silent_hours": 23.31,
+    "family_closes_trailing_2h": 3,
+    "silent_hours": 23.48,
     "state": "ALARM"
    },
    "FR5-HMSTR-1M": {
@@ -423,8 +442,8 @@
     "entries_24h": 6,
     "closes_24h": 6,
     "last_entry_utc": "2026-12-20T22:32:00Z",
-    "family_closes_trailing_2h": 5,
-    "silent_hours": 7.78,
+    "family_closes_trailing_2h": 3,
+    "silent_hours": 7.95,
     "state": "ALARM"
    },
    "FR5-HMSTR-5M": {
@@ -432,8 +451,8 @@
     "entries_24h": 1,
     "closes_24h": 1,
     "last_entry_utc": "2026-12-20T07:50:00Z",
-    "family_closes_trailing_2h": 5,
-    "silent_hours": 22.48,
+    "family_closes_trailing_2h": 3,
+    "silent_hours": 22.65,
     "state": "ALARM"
    },
    "FR5-NOT": {
@@ -441,8 +460,8 @@
     "entries_24h": 1,
     "closes_24h": 1,
     "last_entry_utc": "2026-12-20T07:30:00Z",
-    "family_closes_trailing_2h": 5,
-    "silent_hours": 22.81,
+    "family_closes_trailing_2h": 3,
+    "silent_hours": 22.98,
     "state": "ALARM"
    },
    "FR5-POPCAT": {
@@ -450,8 +469,8 @@
     "entries_24h": 0,
     "closes_24h": 0,
     "last_entry_utc": "2026-12-19T14:45:00Z",
-    "family_closes_trailing_2h": 5,
-    "silent_hours": 39.56,
+    "family_closes_trailing_2h": 3,
+    "silent_hours": 39.73,
     "state": "ALARM"
    },
    "FR5-SUPER-5M": {
@@ -459,8 +478,8 @@
     "entries_24h": 2,
     "closes_24h": 2,
     "last_entry_utc": "2026-12-20T15:55:00Z",
-    "family_closes_trailing_2h": 5,
-    "silent_hours": 14.4,
+    "family_closes_trailing_2h": 3,
+    "silent_hours": 14.56,
     "state": "ALARM"
    },
    "FR5-TNSR-5M": {
@@ -468,8 +487,8 @@
     "entries_24h": 2,
     "closes_24h": 2,
     "last_entry_utc": "2026-12-21T02:30:00Z",
-    "family_closes_trailing_2h": 5,
-    "silent_hours": 3.81,
+    "family_closes_trailing_2h": 3,
+    "silent_hours": 3.98,
     "state": "ALARM"
    },
    "FR5L90-HMSTR": {
@@ -478,7 +497,7 @@
     "closes_24h": 1,
     "last_entry_utc": "2026-12-20T07:00:00Z",
     "family_closes_trailing_2h": 0,
-    "silent_hours": 23.31,
+    "silent_hours": 23.48,
     "state": "OK"
    },
    "GEO4HTRAIL": {
@@ -487,7 +506,7 @@
     "closes_24h": 0,
     "last_entry_utc": null,
     "family_closes_trailing_2h": 0,
-    "silent_hours": 95.05,
+    "silent_hours": 95.22,
     "state": "OK"
    },
    "SPL-05": {
@@ -496,7 +515,7 @@
     "closes_24h": 0,
     "last_entry_utc": "2026-12-20T00:00:00Z",
     "family_closes_trailing_2h": 0,
-    "silent_hours": 30.31,
+    "silent_hours": 30.48,
     "state": "OK"
    },
    "SPL-06": {
@@ -505,7 +524,7 @@
     "closes_24h": 0,
     "last_entry_utc": "2026-12-20T00:00:00Z",
     "family_closes_trailing_2h": 0,
-    "silent_hours": 30.31,
+    "silent_hours": 30.48,
     "state": "OK"
    },
    "ST-SF1-B50T10-P05": {
@@ -514,17 +533,17 @@
     "closes_24h": 0,
     "last_entry_utc": null,
     "family_closes_trailing_2h": 0,
-    "silent_hours": 7.5,
+    "silent_hours": 7.67,
     "state": "OK"
    }
   },
-  "generated_utc": "2026-12-21T06:18:49Z",
+  "generated_utc": "2026-12-21T06:28:49Z",
   "source": "loop_artefacts/armed_live_status.json",
   "source_age_h": 0.1,
   "stale_gt_24h": false
  },
  "redteam_proven": {
-  "morning_line": "RED-TEAM PROVEN (FS42-21 monthly): 2/63 SURVIVE, 1 WATCH, 0 THIN, 60 FAIL \u2014 FAIL: BASISX, BASISX-QD4, BASISXMAKER, BASISXSMALL, BASISXSMALL-QD4, BASISXWIDE, BASISXWIDE-QD4, BASISXWIDE-TOX, BXEXITB, SEAT, SEAT-QD4, SEAT-TOX, WGRID-F30-H12, WGRID-F30-H24, WGRID-F30-H36, WGRID-F30-H36-QD4, WGRID-F30-H48, WGRID-F30-H48-QD4, WGRID-F35-H12, WGRID-F35-H12-QD4, WGRID-F35-H24, WGRID-F35-H36, WGRID-F35-H36-QD4, WGRID-F35-H48, WGRID-F35-H48-QD4, WGRID-F40-H12, WGRID-F40-H12-QD4, WGRID-F40-H24, WGRID-F40-H24-QD4, WGRID-F40-H36, WGRID-F40-H36-QD4, WGRID-F40-H48, WGRID-F40-H48-QD4, WGRID-F45-H12, WGRID-F45-H24, WGRID-F45-H36, WGRID-F45-H48, WGRID-F50-H12, WGRID-F50-H24, WGRID-F50-H36, WGRID-F50-H48, WGRID-F55-H12, WGRID-F55-H24, WGRID-F60-H12, WGRID-F60-H24, WIDE-FLOOR35, WIDE-FLOOR35-QD4, WIDE-FLOOR45, WIDE-RACE-A, WIDE-RACE-A-QD4, WIDE-RACE-B, WIDE-RACE-B-QD4, WIDEFENCE50, WIDEFENCE50-OVX, WIDESMALL, WIDESMALL-QD4, WIDESMALL-TOX, WIDESTAGED, WIDESTAGED-QD4, WIDESTAGED-TOX (stress grades, demotion review via verdict_service/daily overseer; loop unseats nothing) [STALE: source artefact 189.6h old (>24h) \u2014 W56-6]",
+  "morning_line": "RED-TEAM PROVEN (FS42-21 monthly): 2/63 SURVIVE, 1 WATCH, 0 THIN, 60 FAIL \u2014 FAIL: BASISX, BASISX-QD4, BASISXMAKER, BASISXSMALL, BASISXSMALL-QD4, BASISXWIDE, BASISXWIDE-QD4, BASISXWIDE-TOX, BXEXITB, SEAT, SEAT-QD4, SEAT-TOX, WGRID-F30-H12, WGRID-F30-H24, WGRID-F30-H36, WGRID-F30-H36-QD4, WGRID-F30-H48, WGRID-F30-H48-QD4, WGRID-F35-H12, WGRID-F35-H12-QD4, WGRID-F35-H24, WGRID-F35-H36, WGRID-F35-H36-QD4, WGRID-F35-H48, WGRID-F35-H48-QD4, WGRID-F40-H12, WGRID-F40-H12-QD4, WGRID-F40-H24, WGRID-F40-H24-QD4, WGRID-F40-H36, WGRID-F40-H36-QD4, WGRID-F40-H48, WGRID-F40-H48-QD4, WGRID-F45-H12, WGRID-F45-H24, WGRID-F45-H36, WGRID-F45-H48, WGRID-F50-H12, WGRID-F50-H24, WGRID-F50-H36, WGRID-F50-H48, WGRID-F55-H12, WGRID-F55-H24, WGRID-F60-H12, WGRID-F60-H24, WIDE-FLOOR35, WIDE-FLOOR35-QD4, WIDE-FLOOR45, WIDE-RACE-A, WIDE-RACE-A-QD4, WIDE-RACE-B, WIDE-RACE-B-QD4, WIDEFENCE50, WIDEFENCE50-OVX, WIDESMALL, WIDESMALL-QD4, WIDESMALL-TOX, WIDESTAGED, WIDESTAGED-QD4, WIDESTAGED-TOX (stress grades, demotion review via verdict_service/daily overseer; loop unseats nothing) [STALE: source artefact 189.8h old (>24h) \u2014 W56-6]",
   "fail": [
    "BASISX",
    "BASISX-QD4",
@@ -592,14 +611,14 @@
   ],
   "proven_count": 63,
   "source": "loop_artefacts/fs42_redteam_proven.json",
-  "source_age_h": 189.6,
+  "source_age_h": 189.8,
   "stale_gt_24h": true
  },
  "adversarial_mill": {
-  "morning_line": "ADVERSARIAL MILL (EX35W2-05 monthly): 10 fakes, 0 reached the stamp stage; deepest stage reached S1; catchers S1 x1, S2 x9 \u2014 the gate held this pass. [STALE: source artefact 175.3h old (>24h) \u2014 W56-6]",
+  "morning_line": "ADVERSARIAL MILL (EX35W2-05 monthly): 10 fakes, 0 reached the stamp stage; deepest stage reached S1; catchers S1 x1, S2 x9 \u2014 the gate held this pass. [STALE: source artefact 175.4h old (>24h) \u2014 W56-6]",
   "holes": [],
   "source": "loop_artefacts/adversarial_mill.json",
-  "source_age_h": 175.3,
+  "source_age_h": 175.4,
   "stale_gt_24h": true
  },
  "reward_mechanisms": {
@@ -611,7 +630,7 @@
   },
   "generated_ms": 1797767700257,
   "source": "loop_artefacts/reward_mechanisms.json",
-  "source_age_h": 18.5,
+  "source_age_h": 18.6,
   "stale_gt_24h": false
  },
  "conversion": {
@@ -2216,7 +2235,7 @@
   "unmeasured_acted": 822,
   "generated_ms": 1797832719465,
   "source": "loop_artefacts/conversion_summary.json",
-  "source_age_h": 0.4,
+  "source_age_h": 0.6,
   "stale_gt_24h": false
  },
  "confession": {
@@ -2237,7 +2256,7 @@
    "no_disposition_ids": [],
    "morning_line": "CONFESSIONS (W41-28 weekly pass): 64 confessions \u2014 16 acted, 38 dated, 8 refused-with-reason, 0 NO-DISPOSITION (the standing 37 all dispositioned 2026-12-20; 3 new W41 defects filed and acted). Weekly confession act stands."
   },
-  "source_age_h": 14.4,
+  "source_age_h": 14.6,
   "stale_gt_24h": false
  },
  "clean_room_audit": {
@@ -2321,7 +2340,7 @@
    ],
    "morning_line": "CLEAN-ROOM AUDIT (W41-26): 10 claims checked, 6 unsupported/refuted as stated \u2014 Era-1 pace has no single proving artefact; desk-level profitability unsupported until the Jan stamp window grades; 62 PROVEN stamps stand administratively not evidentially. Full table: clean_room_audit.json."
   },
-  "source_age_h": 14.4,
+  "source_age_h": 14.6,
   "stale_gt_24h": false
  },
  "standing_adversary": {
@@ -2411,7 +2430,7 @@
    "verdict_plain": "FR5-HMSTR-1M SURVIVES as a paper book (booked + reachable + split halves + mirror) and is KILLED as the desk's live favourite: at HMSTR's measured live spread the taker-executable expectancy is negative, and its live canary twin's own ledger (read this act) is negative. Recommendation filed as a graded verdict to the gauntlet + a conversion-ledger disposition; NO arming/disarming/sizing change is made by this lane (standing law).",
    "morning_line": "STANDING ADVERSARY (W41-1): first kill vs favourite FR5-HMSTR-1M - paper SURVIVES (n=246, exp 0.170681, halves 0.176343/0.165018), live-favourite KILLED (taker-adj exp -0.080315/close at HMSTR spread 103.6269 bps; live canary n=70 exp -0.173929 wins 0). Lane earns next week's first dispatch slot."
   },
-  "source_age_h": 14.4,
+  "source_age_h": 14.6,
   "stale_gt_24h": false
  },
  "screen_weights": {
@@ -2483,7 +2502,7 @@
    ],
    "morning_line": "GRADE THE GRADERS (W41-12): booked screen forward hit rate 5.0% (8/160 PASSes keep CI>0 at reachable prices); legacy PROVEN stamps 3.2% (2/62, 0 at CI bar); reachable-twin screen weight 1.00, booked 0.35, legacy stamps 0.05 \u2014 ranking input only, no bar moved."
   },
-  "source_age_h": 14.4,
+  "source_age_h": 14.6,
   "stale_gt_24h": false
  },
  "leverage_strategist": {
@@ -2492,7 +2511,7 @@
   "artefact": {
    "artefact": "leverage_shadow",
    "item": "LEV-1..LEV-4 THE LEVERAGE STRATEGIST",
-   "generated_ms": 1797833787390,
+   "generated_ms": 1797834687401,
    "rails": [
     "LIVE LEVERAGE STAYS 1x. This service is shadow/paper only and changes no live order.",
     "Any future live use requires a gate act (Dec-23 or successor) with a per-book damage case at the proposed leverage, an L1-97 rehearsal on recorded data, and the owner's standing rules untouched."
@@ -2530,8 +2549,8 @@
      "side": "long",
      "leg_usd": 16.666667,
      "entry": 0.26191,
-     "mark": 0.2431,
-     "upnl_usd": -1.194435,
+     "mark": 0.2427,
+     "upnl_usd": -1.219835,
      "shadow_leverage": 1.0,
      "binding": "no-grade",
      "base": null,
@@ -2558,8 +2577,8 @@
      "side": "long",
      "leg_usd": 25.0,
      "entry": 0.05361,
-     "mark": 0.05183,
-     "upnl_usd": -0.82859,
+     "mark": 0.05205,
+     "upnl_usd": -0.72618,
      "shadow_leverage": 1.0,
      "binding": "no-grade",
      "base": null,
@@ -2953,7 +2972,7 @@
       "ci_hi": 0.016387,
       "n": 30,
       "coin": "SUPER",
-      "vol24": 0.030110845789505937,
+      "vol24": 0.02745482202379499,
       "tail_wd_pct": -0.019453333333333326,
       "tail_n": 31,
       "tail_source": "seating_ledgers computation (price-move basis)"
@@ -3005,7 +3024,7 @@
       "ci_hi": 0.338102,
       "n": 54,
       "coin": "SOL",
-      "vol24": 0.03873489780640344,
+      "vol24": 0.034797596947246774,
       "tail_wd_pct": -3.1282377964184467,
       "tail_n": 54,
       "tail_source": "seating_ledgers computation (price-move basis)"
@@ -3062,7 +3081,7 @@
    },
    "shadow_ledger": {
     "started_ms": 1797786463057,
-    "n_rows": 14,
+    "n_rows": 15,
     "n_scored": 1,
     "actual_sum_usd": -0.0749,
     "shadow_sum_usd": -0.0749,
@@ -3075,7 +3094,7 @@
    },
    "morning_line": "LEVERAGE STRATEGIST (shadow \u2014 live stays 1x): mean shadow leverage 1.0x over 10 open positions (2 live / 8 paper), max 1.0x, 0 above 1x; paired shadow ledger: 1 closes scored since birth, shadow $-0.0749 vs actual $-0.0749 (no backfill)."
   },
-  "source_age_h": 0.1,
+  "source_age_h": 0.0,
   "stale_gt_24h": false
  },
  "tape_injection_w61": {
@@ -3150,7 +3169,7 @@
    "morning_line": "TAPE INJECTION (W61-16): suite PASS - 4/4 poisoned fixtures REFUSED-LOUDLY before gauntlet.grade was called, clean fixture graded; 1 grader refused-and-named (naive reference)",
    "source": "tape_injection_suite.py fixtures (synthetic, scratch_w61_16_fixtures/)"
   },
-  "source_age_h": 2.6,
+  "source_age_h": 2.8,
   "stale_gt_24h": false
  },
  "cost_of_delay_w61": {
@@ -3243,7 +3262,7 @@
    "morning_line": "COST OF DELAY (W61-17): 7 gate-deferred decisions on the ledger, 7 UNPRICED until their gates sit (Dec-23 pack carries the section; a line reaching its gate unpriced is a named defect)",
    "source": "cost_of_delay_ledger.py (seed lines from on-record deferrals only)"
   },
-  "source_age_h": 2.6,
+  "source_age_h": 2.8,
   "stale_gt_24h": false
  },
  "exam_autopsy_w61": {
@@ -3258,7 +3277,7 @@
    "morning_line": "EXAM AUTOPSY (W61-18): 1 autopsy(ies) on file for 1 closed exam(s); 1 filed this run; first autopsy LATE (229.8h after close - the loop starts with the backlog named)",
    "source": "exam_autopsy.py from exam_runner_state.json"
   },
-  "source_age_h": 2.6,
+  "source_age_h": 2.8,
   "stale_gt_24h": false
  },
  "paper_twin_drift_w61": {
@@ -3534,7 +3553,7 @@
    "morning_line": "PAPER-TWIN DRIFT (W61-19): 18 of 128 paired closes beyond the stamped band ($0.15 & 1% of twin capital) - causes CAPTURE 5 / TOLL 0 / MARKET 13; worst FR5-LINEA-1M/LINEA $-2.356 dominant CAPTURE",
    "source": "fidelity_per_trade.jsonl via paper_twin_drift_alarm.py"
   },
-  "source_age_h": 2.6,
+  "source_age_h": 2.7,
   "stale_gt_24h": false
  },
  "corr_shock_shadow_w61": {
@@ -3804,7 +3823,7 @@
    "morning_line": "CORR SHOCK GOVERNOR SHADOW (W61-20, SHADOW ONLY - nothing wired): 18 spike window(s) (mean pairwise corr >= 0.5) over 38 windows on 5 armed coins; shadow de-risk would have net saved $6.34 on a $25/leg basket across those windows",
    "source": "corr_shock_governor_shadow.py (banked HL 1h tape, local)"
   },
-  "source_age_h": 2.6,
+  "source_age_h": 2.7,
   "stale_gt_24h": false
  },
  "funding_forecaster_w62": {
@@ -3892,7 +3911,7 @@
    "re_entry": "A forecaster may be re-registered only as a new item with a genuinely new input (sub-hourly premium series or a bank long enough that a premium term calibrates w<1 out-of-sample). Persistence itself is not a forecaster.",
    "consumer": "W58-3 (Perp-Perp Funding Spread) input face + morning_report_inputs funding_forecaster_w62 line"
   },
-  "source_age_h": 1.7,
+  "source_age_h": 1.9,
   "stale_gt_24h": false
  },
  "fee_budget": {
@@ -3910,7 +3929,7 @@
   ],
   "generated_ms": 1797779881680,
   "source": "loop_artefacts/fee_budget.json",
-  "source_age_h": 15.1,
+  "source_age_h": 15.2,
   "stale_gt_24h": false
  },
  "kill_fast": {
@@ -3930,11 +3949,11 @@
   },
   "generated_ms": 1797832022755,
   "source": "loop_artefacts/kill_fast.json",
-  "source_age_h": 0.6,
+  "source_age_h": 0.7,
   "stale_gt_24h": false
  },
  "surge": {
-  "morning_line": "SURGE: 120 candidates surge-graded (3 FITTED pass-bar, 2 FITTED fail-closed), data gaps 4 closed / 4 open (0 accruing), queue re-ranked 120 [STALE: source artefact 49.0h old (>24h) \u2014 W56-6]",
+  "morning_line": "SURGE: 120 candidates surge-graded (3 FITTED pass-bar, 2 FITTED fail-closed), data gaps 4 closed / 4 open (0 accruing), queue re-ranked 120 [STALE: source artefact 49.2h old (>24h) \u2014 W56-6]",
   "candidates_surge_graded": 120,
   "pass_bar_fitted": 3,
   "fail_closed_fitted": 2,
@@ -3944,7 +3963,7 @@
   "queue_reranked": 120,
   "generated_ms": 1797657600424,
   "source": "loop_artefacts/surge_status.json",
-  "source_age_h": 49.0,
+  "source_age_h": 49.2,
   "stale_gt_24h": true
  },
  "coverage_grid": {
@@ -3961,7 +3980,7 @@
   "assigned_books": 638,
   "generated_ms": 1797766500383,
   "source": "loop_artefacts/coverage_grid.json",
-  "source_age_h": 18.8,
+  "source_age_h": 18.9,
   "stale_gt_24h": false
  },
  "adaptation": {
@@ -5182,7 +5201,7 @@
   ],
   "generated_ms": 1797832022766,
   "source": "loop_artefacts/adaptation_orchestrator.json",
-  "source_age_h": 0.6,
+  "source_age_h": 0.7,
   "stale_gt_24h": false
  },
  "coverage_clock": {
@@ -5261,11 +5280,11 @@
   },
   "generated_ms": 1797832322323,
   "source": "loop_artefacts/coverage_clock.json",
-  "source_age_h": 0.5,
+  "source_age_h": 0.7,
   "stale_gt_24h": false
  },
  "redteam": {
-  "morning_line": "RED TEAM (W19-32): 41 wound(s) across the armed 14 \u2014 see loop_artefacts/redteam_of_one.json; grades unchanged by the red team [STALE: source artefact 37.1h old (>24h) \u2014 W56-6]",
+  "morning_line": "RED TEAM (W19-32): 41 wound(s) across the armed 14 \u2014 see loop_artefacts/redteam_of_one.json; grades unchanged by the red team [STALE: source artefact 37.3h old (>24h) \u2014 W56-6]",
   "total_wounds": 41,
   "books": [
    {
@@ -5606,7 +5625,7 @@
    }
   ],
   "source": "loop_artefacts/redteam_of_one.json",
-  "source_age_h": 37.1,
+  "source_age_h": 37.3,
   "stale_gt_24h": true
  },
  "velocity": {
@@ -5691,11 +5710,11 @@
   },
   "generated_ms": 1797793593570,
   "source": "loop_artefacts/proof_velocity.json",
-  "source_age_h": 11.3,
+  "source_age_h": 11.4,
   "stale_gt_24h": false
  },
  "profit_velocity_rank": {
-  "morning_line": "PROFIT VELOCITY (EX35W3-12): 628 books ranked by expectancy x closes/day; fleet lifetime-rate sum -$605.53/day (trailing-7d-rate sum +$52.07/day); top JOIN-POLITICS +$16.17/day (exp 0.486926 x 33.2028 closes/day, n=256). Measure only \u2014 no seat/roster change adopted by this item. [STALE: source artefact 173.4h old (>24h) \u2014 W56-6]",
+  "morning_line": "PROFIT VELOCITY (EX35W3-12): 628 books ranked by expectancy x closes/day; fleet lifetime-rate sum -$605.53/day (trailing-7d-rate sum +$52.07/day); top JOIN-POLITICS +$16.17/day (exp 0.486926 x 33.2028 closes/day, n=256). Measure only \u2014 no seat/roster change adopted by this item. [STALE: source artefact 173.6h old (>24h) \u2014 W56-6]",
   "books_ranked": 628,
   "proven_ranked": 12,
   "fleet_velocity_sum_usd_per_day": -605.5341,
@@ -5794,7 +5813,7 @@
   ],
   "generated_ms": 1797209726775,
   "source": "loop_artefacts/profit_velocity.json",
-  "source_age_h": 173.4,
+  "source_age_h": 173.6,
   "stale_gt_24h": true
  },
  "era": {
@@ -5815,7 +5834,7 @@
   "all_time_realised_usd": -40.50341200999999,
   "all_time_working_capital_usd": 982.51246773,
   "source": "real_era.json + snapshots/bridge_activity.json real_stats + pilot_executor_state.json (all-time, read-only)",
-  "source_age_h": 60.6,
+  "source_age_h": 60.7,
   "stale_gt_24h": true
  },
  "net_scoreboard": {
@@ -5829,7 +5848,7 @@
   "gaps": [],
   "generated_ms": 1797779878202,
   "source": "loop_artefacts/net_scoreboard.json",
-  "source_age_h": 15.1,
+  "source_age_h": 15.2,
   "stale_gt_24h": false
  },
  "desk_proof": {
@@ -5837,7 +5856,7 @@
   "status": "PRE-REGISTERED \u2014 window not yet open",
   "verdict": null,
   "source": "loop_artefacts/desk_proof_stamp.json",
-  "source_age_h": 18.4,
+  "source_age_h": 18.6,
   "stale_gt_24h": false
  },
  "success_rate": {
@@ -5848,7 +5867,7 @@
   "definition": "a book counts as a success only if it is profitable after real fees AND beats doing nothing ($0); success rate = successes / books seated",
   "generated_ms": 1797767400586,
   "source": "loop_artefacts/success_rate.json",
-  "source_age_h": 18.5,
+  "source_age_h": 18.7,
   "stale_gt_24h": false
  },
  "live_rerank": {
@@ -5871,7 +5890,7 @@
   "fifth_seat_candidates": [],
   "generated_ms": 1797767700186,
   "source": "loop_artefacts/live_rerank.json",
-  "source_age_h": 18.5,
+  "source_age_h": 18.6,
   "stale_gt_24h": false
  },
  "effort_budget": {
@@ -5896,7 +5915,7 @@
   },
   "generated_ms": 1797767880116,
   "source": "loop_artefacts/effort_budget.json",
-  "source_age_h": 18.4,
+  "source_age_h": 18.6,
   "stale_gt_24h": false
  },
  "maker_ladder": {
@@ -5906,7 +5925,7 @@
   "volume_14d_usd": 20075.53,
   "generated_ms": 1797767580130,
   "source": "loop_artefacts/maker_ladder.json",
-  "source_age_h": 18.5,
+  "source_age_h": 18.6,
   "stale_gt_24h": false
  },
  "weather_coverage": {
@@ -5920,7 +5939,7 @@
   },
   "generated_ms": 1797832811969,
   "source": "loop_artefacts/weather_coverage_board.json",
-  "source_age_h": 0.4,
+  "source_age_h": 0.5,
   "stale_gt_24h": false
  },
  "weather_accuracy": {
@@ -6065,7 +6084,7 @@
   },
   "generated_ms": 1797832811969,
   "source": "loop_artefacts/weather_coverage_board.json",
-  "source_age_h": 0.4,
+  "source_age_h": 0.5,
   "stale_gt_24h": false
  },
  "calm_coverage": {
@@ -6254,7 +6273,7 @@
   },
   "generated_ms": 1797832811969,
   "source": "loop_artefacts/weather_coverage_board.json coverage_ladder (C-5)",
-  "source_age_h": 0.4,
+  "source_age_h": 0.5,
   "stale_gt_24h": false
  },
  "live_paper_gap": {
@@ -7009,7 +7028,7 @@
    "state_line": "FORWARD-FARM DECOMP: 1 farm closes decomposed across steam-23/forward-25/upside-cascade (closes by population {'upside-cascade': 1})",
    "source": "loop_artefacts/farm_forward_decomp.jsonl"
   },
-  "source_age_h": 0.8,
+  "source_age_h": 0.9,
   "stale_gt_24h": false
  },
  "shrinkage_grading": {
@@ -7240,7 +7259,7 @@
   ],
   "books_ranked": 668,
   "source": "loop_artefacts/shrinkage_grading.json",
-  "source_age_h": 0.7,
+  "source_age_h": 0.8,
   "stale_gt_24h": false
  },
  "compound_ladder": {
@@ -7248,7 +7267,7 @@
   "active_proven_books": 5,
   "active_above_base": 3,
   "source": "loop_artefacts/compound_ladder.json",
-  "source_age_h": 14.4,
+  "source_age_h": 14.6,
   "stale_gt_24h": false
  },
  "why_ledger": {
@@ -7261,12 +7280,12 @@
  "pessimist": {
   "floor_pace_dollars_per_day_30d": -65.7683,
   "paper_pace_dollars_per_day_30d": 13.3387,
-  "morning_line": "PESSIMIST FLOOR (FSP-14, taker + measured slippage): $-65.7683/day beside paper pace $13.3387/day (30d, proven groups); 38 of 838 books flip sign at the floor \u2014 a print, not a verdict. [STALE: source artefact 166.5h old (>24h) \u2014 W56-6]",
+  "morning_line": "PESSIMIST FLOOR (FSP-14, taker + measured slippage): $-65.7683/day beside paper pace $13.3387/day (30d, proven groups); 38 of 838 books flip sign at the floor \u2014 a print, not a verdict. [STALE: source artefact 166.7h old (>24h) \u2014 W56-6]",
   "sign_flips": 38,
   "books_graded": 838,
   "generated_utc": "2026-12-14T07:50:00Z",
   "source": "loop_artefacts/pessimist_regrade.json",
-  "source_age_h": 166.5,
+  "source_age_h": 166.7,
   "stale_gt_24h": true
  },
  "forward_farm": {
@@ -7406,7 +7425,7 @@
   "dv110_events_pending": [],
   "generated_ms": 1797833278394,
   "source": "loop_artefacts/forward_farm_surface.json",
-  "source_age_h": 0.2,
+  "source_age_h": 0.4,
   "stale_gt_24h": false
  },
  "owner_claims": {
@@ -7475,16 +7494,16 @@
   "source_age_h": null,
   "stale_gt_24h": false
  },
- "generated_ms": 1797834144879,
+ "generated_ms": 1797834717632,
  "date_utc": "2026-12-21",
  "h403_headroom": {
   "measure": "H-403 desk-vs-nothing (frozen): sum of balances minus $100 starts over verdicts.json's live population, busted and voided excluded",
   "population_count": 458,
-  "current_usd": -257.1589,
+  "current_usd": -257.8862,
   "line1": {
    "bar_usd": -325.75,
-   "current_measure_usd": -257.1589,
-   "distance_usd": 68.5911,
+   "current_measure_usd": -257.8862,
+   "distance_usd": 67.8638,
    "ahead": true,
    "days_at_current_pace": {
     "trailing_7d_mean_usd_per_day": 81.0358,
@@ -7498,8 +7517,8 @@
   },
   "line2": {
    "bar_usd": 0.0,
-   "current_measure_usd": -257.1589,
-   "distance_usd": -257.1589,
+   "current_measure_usd": -257.8862,
+   "distance_usd": -257.8862,
    "ahead": false,
    "days_at_current_pace": {
     "trailing_7d_mean_usd_per_day": 81.0358,
@@ -7558,7 +7577,7 @@
   "action": "none",
   "prune_due": true,
   "source": "loop_artefacts/seat_reserve.json",
-  "source_age_h": 18.7,
+  "source_age_h": 18.9,
   "stale_gt_24h": false
  },
  "overseer_journal": {
@@ -7595,20 +7614,20 @@
   },
   "generated_utc": "2026-12-20T11:50:00Z",
   "source": "loop_artefacts/overseer_journal.json",
-  "source_age_h": 18.5,
+  "source_age_h": 18.7,
   "stale_gt_24h": false
  },
  "antidesk": {
-  "morning_line": "ANTI-DESK (EX-2, control): 6707 mirrored closes since 2026-12-17 \u2014 desk gross exp 0.015432/close vs anti-desk net exp -0.032972/close (mirror balance $-121.14); alarm off.",
+  "morning_line": "ANTI-DESK (EX-2, control): 6724 mirrored closes since 2026-12-17 \u2014 desk gross exp 0.015316/close vs anti-desk net exp -0.032854/close (mirror balance $-120.91); alarm off.",
   "wallet": {
    "start": 100.0,
-   "balance": -121.1442,
-   "closes": 6707,
-   "wins": 1550,
-   "losses": 5157
+   "balance": -120.9119,
+   "closes": 6724,
+   "wins": 1563,
+   "losses": 5161
   },
   "alarm": false,
-  "generated_utc": "2026-12-21T06:20:00Z",
+  "generated_utc": "2026-12-21T06:30:00Z",
   "source": "loop_artefacts/antidesk.json",
   "source_age_h": 0.0,
   "stale_gt_24h": false
@@ -7618,12 +7637,12 @@
   "alarm": false,
   "generated_utc": "2026-12-21T06:00:01Z",
   "source": "loop_artefacts/antidesk_seating.json",
-  "source_age_h": 0.4,
+  "source_age_h": 0.5,
   "stale_gt_24h": false
  },
  "anti_desk_w37": {
   "portfolio_morning_line": "ANTI-DESK PORTFOLIO (W41-2, full-size paper control): 991 live-accruing closes \u2014 desk +0.0051/tr vs anti -0.0662/tr trailing 7d (16296 closes); anti net $-40.5036 vs desk net $-32.3649 live-accruing. Control only \u2014 never a candidate.",
-  "morning_line": "ANTI-DESK (W37-4, shadow): 42053 closes (41062 backfilled / 991 live-accruing) \u2014 desk exp -1.063568/trade (win 0.5337) vs anti exp 1.023209/trade (win 0.3624); anti net sum $43029.0031 vs desk net sum $-44726.2414; inverted-information alarm ON. Trailing-7d (current fleet): desk exp 0.005103/trade vs anti exp -0.066233/trade on 16296 closes \u2014 all-history alarm is PREDMOM-concentrated (see top_books_by_abs_desk_net).",
+  "morning_line": "ANTI-DESK (W37-4, shadow): 42070 closes (41062 backfilled / 1008 live-accruing) \u2014 desk exp -1.063155/trade (win 0.5336) vs anti exp 1.022803/trade (win 0.3626); anti net sum $43029.3426 vs desk net sum $-44726.9275; inverted-information alarm ON. Trailing-7d (current fleet): desk exp 0.005052/trade vs anti exp -0.066202/trade on 16273 closes \u2014 all-history alarm is PREDMOM-concentrated (see top_books_by_abs_desk_net).",
   "morning_line_trailing_7d": "ANTI-DESK TRIPWIRE (W40-23, trailing 7d, same closes): desk exp +0.0051/trade vs anti exp -0.0662/trade on 16296 closes - desk leads; tripwire 0/2 consecutive anti wins (not tripped)",
   "tripwire": {
    "consecutive_anti_wins": 0,
@@ -7635,34 +7654,34 @@
    "state_source": "loop_artefacts/anti_desk_tripwire.json"
   },
   "comparison_all": {
-   "closes": 42053,
-   "desk_net_sum": -44726.2414,
-   "anti_net_sum": 43029.0031,
-   "desk_exp_per_trade": -1.063568,
-   "anti_exp_per_trade": 1.023209,
-   "desk_win_rate": 0.5337,
-   "anti_win_rate": 0.3624
+   "closes": 42070,
+   "desk_net_sum": -44726.9275,
+   "anti_net_sum": 43029.3426,
+   "desk_exp_per_trade": -1.063155,
+   "anti_exp_per_trade": 1.022803,
+   "desk_win_rate": 0.5336,
+   "anti_win_rate": 0.3626
   },
   "comparison_live_accruing": {
-   "closes": 991,
-   "desk_net_sum": -32.3649,
-   "anti_net_sum": -40.5036,
-   "desk_exp_per_trade": -0.032659,
-   "anti_exp_per_trade": -0.040871,
-   "desk_win_rate": 0.4854,
-   "anti_win_rate": 0.2876
+   "closes": 1008,
+   "desk_net_sum": -33.051,
+   "anti_net_sum": -40.1641,
+   "desk_exp_per_trade": -0.032789,
+   "anti_exp_per_trade": -0.039845,
+   "desk_win_rate": 0.4812,
+   "anti_win_rate": 0.2956
   },
   "comparison_trailing_7d": {
-   "closes": 16296,
-   "desk_net_sum": 83.1567,
-   "anti_net_sum": -1079.3375,
-   "desk_exp_per_trade": 0.005103,
-   "anti_exp_per_trade": -0.066233,
-   "desk_win_rate": 0.6953,
-   "anti_win_rate": 0.1549
+   "closes": 16273,
+   "desk_net_sum": 82.2063,
+   "anti_net_sum": -1077.3014,
+   "desk_exp_per_trade": 0.005052,
+   "anti_exp_per_trade": -0.066202,
+   "desk_win_rate": 0.6951,
+   "anti_win_rate": 0.1551
   },
   "alarm": true,
-  "generated_utc": "2026-12-21T06:20:11Z",
+  "generated_utc": "2026-12-21T06:30:10Z",
   "source": "loop_artefacts/anti_desk.json",
   "source_age_h": 0.0,
   "stale_gt_24h": false
@@ -7730,7 +7749,7 @@
   "source_age_hours": 74.6,
   "board_generated_ms": 1797833278427,
   "source": "loop_artefacts/early_evidence_board.json",
-  "source_age_h": 0.2,
+  "source_age_h": 0.4,
   "stale_gt_24h": false
  },
  "forced_flow": {
@@ -7745,7 +7764,7 @@
   },
   "generated_utc": "2026-12-21T06:17:00Z",
   "source": "loop_artefacts/forced_flow_calendar.json",
-  "source_age_h": 0.1,
+  "source_age_h": 0.2,
   "stale_gt_24h": false
  },
  "unlock_calendar": {
@@ -7756,7 +7775,7 @@
    "UNLOCK-ONDO-20270117"
   ],
   "source": "loop_artefacts/unlock_calendar_state.json",
-  "source_age_h": 0.4,
+  "source_age_h": 0.5,
   "stale_gt_24h": false
  },
  "due_verifications": {
@@ -7790,7 +7809,7 @@
   "open_count": 120,
   "generated_ms": 1797832800292,
   "source": "loop_artefacts/dated_verifications_status.json",
-  "source_age_h": 0.4,
+  "source_age_h": 0.5,
   "stale_gt_24h": false
  },
  "exit_autopsy": {
@@ -7802,7 +7821,7 @@
   "net_usd": "1.133037999999999906",
   "generated_ms": 1797751680322,
   "source": "loop_artefacts/exit_autopsy.json",
-  "source_age_h": 22.9,
+  "source_age_h": 23.1,
   "stale_gt_24h": false
  },
  "loss_cause": {
@@ -7814,7 +7833,7 @@
   "unclassified": 0,
   "generated_ms": 1797790384091,
   "source": "loop_artefacts/loss_cause_census.json + error_vs_loss_ledger.json",
-  "source_age_h": 12.2,
+  "source_age_h": 12.3,
   "stale_gt_24h": false
  },
  "w45_lane_b": {
@@ -7839,7 +7858,7 @@
   "blocked_pairs": 53,
   "generated_ms": 1797833820152,
   "source": "loop_artefacts/w45_lane_b.json",
-  "source_age_h": 0.1,
+  "source_age_h": 0.2,
   "stale_gt_24h": false
  },
  "index_book": {
@@ -7867,7 +7886,7 @@
   },
   "quarterly_verdict_contract": "QUARTERLY VERDICT CONTRACT (W37-21): Each calendar quarter, the fleet's clever books' pooled after-cost expectancy (per counted close, MCD basis, same window) is printed beside the Index Book's return over the same window (wallet value vs its $100 start, net of toll paid). The verdict line reads exactly: 'INDEX VERDICT: BEAT' if the fleet's pooled after-cost expectancy over the quarter is positive AND the fleet's pooled return exceeds the Index Book's return over the same window; otherwise it reads 'INDEX VERDICT: NOT-BEAT'. Both numbers are always printed with the verdict. If the fleet cannot beat doing almost nothing, the fleet's cleverness is a cost centre, and this book exists to say so in one number nobody can argue with.",
   "source": "loop_artefacts/index_book.json",
-  "source_age_h": 0.3,
+  "source_age_h": 0.4,
   "stale_gt_24h": false
  },
  "index_benchmark": {
@@ -7903,20 +7922,20 @@
   "quarterly_verdict_contract": "QUARTERLY VERDICT CONTRACT (W37-21): Each calendar quarter, the fleet's clever books' pooled after-cost expectancy (per counted close, MCD basis, same window) is printed beside the Index Book's return over the same window (wallet value vs its $100 start, net of toll paid). The verdict line reads exactly: 'INDEX VERDICT: BEAT' if the fleet's pooled after-cost expectancy over the quarter is positive AND the fleet's pooled return exceeds the Index Book's return over the same window; otherwise it reads 'INDEX VERDICT: NOT-BEAT'. Both numbers are always printed with the verdict. If the fleet cannot beat doing almost nothing, the fleet's cleverness is a cost centre, and this book exists to say so in one number nobody can argue with.",
   "quarterly_first_verdict_due": "end of Q1 2027 (2027-03-31)",
   "source": "loop_artefacts/index_benchmark_weekly.jsonl + loop_artefacts/index_book.json + repo/snapshots/one_number.json counted_close_list",
-  "source_age_h": 14.5,
+  "source_age_h": 14.6,
   "stale_gt_24h": false
  },
  "toll_gauge": {
-  "morning_line": "LIVE TOLL GAUGE (W37-28): live pooled 65.41 bps vs MCD-2 pooled 26.3322 bps \u2014 HMSTR 216.97 bps (8.24x pooled); NOT 44.42 bps (1.69x pooled); POPCAT 21.56 bps (0.82x pooled); SUPER 21.31 bps (0.81x pooled); TNSR 22.80 bps (0.87x pooled); uncovered books: FL-LIQ-FLUSH-V2, GEO4HTRAIL, ST-SF1-B50T10-P05; source loop_artefacts/toll_gauge.json.",
-  "gauge_pooled_bps": 65.4117,
+  "morning_line": "LIVE TOLL GAUGE (W37-28): live pooled 64.86 bps vs MCD-2 pooled 26.3322 bps \u2014 HMSTR 216.97 bps (8.24x pooled); NOT 44.16 bps (1.68x pooled); POPCAT 19.87 bps (0.76x pooled); SUPER 20.51 bps (0.78x pooled); TNSR 22.79 bps (0.87x pooled); uncovered books: FL-LIQ-FLUSH-V2, GEO4HTRAIL, ST-SF1-B50T10-P05; source loop_artefacts/toll_gauge.json.",
+  "gauge_pooled_bps": 64.8612,
   "mcd2_pooled_taker_bps": 26.3322,
   "per_coin": {
    "HMSTR": {
     "source": "bbo_bank:subminute",
     "bank_day": "2026-12-21",
-    "last_row_ts": 1797834104376,
-    "last_row_age_s": 17.6,
-    "window_rows": 56,
+    "last_row_ts": 1797834654345,
+    "last_row_age_s": 7.8,
+    "window_rows": 148,
     "spread_bps_median_10m": 208.3333,
     "toll_bps": 216.9733,
     "half_spread_bps": 104.1667,
@@ -7936,18 +7955,18 @@
    "NOT": {
     "source": "bbo_bank:subminute",
     "bank_day": "2026-12-21",
-    "last_row_ts": 1797834117363,
-    "last_row_age_s": 4.6,
-    "window_rows": 278,
-    "spread_bps_median_10m": 35.7782,
-    "toll_bps": 44.4182,
-    "half_spread_bps": 17.8891,
+    "last_row_ts": 1797834656543,
+    "last_row_age_s": 5.6,
+    "window_rows": 367,
+    "spread_bps_median_10m": 35.524,
+    "toll_bps": 44.164,
+    "half_spread_bps": 17.762,
     "fee_rt_bps": 8.64,
-    "last_row_toll_bps": 44.2906,
-    "last_row_mid": 0.0002805,
-    "vs_pooled_bps": 18.086,
-    "x_pooled": 1.687,
-    "bar_3x_toll_bps": 133.2546,
+    "last_row_toll_bps": 43.9134,
+    "last_row_mid": 0.0002835,
+    "vs_pooled_bps": 17.8318,
+    "x_pooled": 1.677,
+    "bar_3x_toll_bps": 132.492,
     "books": [
      "FR5-NOT"
     ]
@@ -7955,18 +7974,18 @@
    "POPCAT": {
     "source": "bbo_bank:subminute",
     "bank_day": "2026-12-21",
-    "last_row_ts": 1797834117764,
-    "last_row_age_s": 4.2,
-    "window_rows": 268,
-    "spread_bps_median_10m": 12.9175,
-    "toll_bps": 21.5575,
-    "half_spread_bps": 6.4587,
+    "last_row_ts": 1797834657952,
+    "last_row_age_s": 4.1,
+    "window_rows": 445,
+    "spread_bps_median_10m": 11.2292,
+    "toll_bps": 19.8692,
+    "half_spread_bps": 5.6146,
     "fee_rt_bps": 8.64,
-    "last_row_toll_bps": 23.2267,
-    "last_row_mid": 0.0239945,
-    "vs_pooled_bps": -4.7747,
-    "x_pooled": 0.819,
-    "bar_3x_toll_bps": 64.6725,
+    "last_row_toll_bps": 19.8589,
+    "last_row_mid": 0.0240665,
+    "vs_pooled_bps": -6.463,
+    "x_pooled": 0.755,
+    "bar_3x_toll_bps": 59.6076,
     "books": [
      "FR5-POPCAT"
     ]
@@ -7974,18 +7993,18 @@
    "SUPER": {
     "source": "bbo_bank:subminute",
     "bank_day": "2026-12-21",
-    "last_row_ts": 1797834117145,
-    "last_row_age_s": 4.8,
-    "window_rows": 375,
-    "spread_bps_median_10m": 12.6654,
-    "toll_bps": 21.3054,
-    "half_spread_bps": 6.3327,
+    "last_row_ts": 1797834657749,
+    "last_row_age_s": 4.3,
+    "window_rows": 524,
+    "spread_bps_median_10m": 11.8654,
+    "toll_bps": 20.5054,
+    "half_spread_bps": 5.9327,
     "fee_rt_bps": 8.64,
-    "last_row_toll_bps": 22.1033,
-    "last_row_mid": 0.08838850000000001,
-    "vs_pooled_bps": -5.0268,
-    "x_pooled": 0.809,
-    "bar_3x_toll_bps": 63.9162,
+    "last_row_toll_bps": 18.5773,
+    "last_row_mid": 0.088555,
+    "vs_pooled_bps": -5.8268,
+    "x_pooled": 0.779,
+    "bar_3x_toll_bps": 61.5162,
     "books": [
      "FR5-SUPER-5M"
     ]
@@ -7993,18 +8012,18 @@
    "TNSR": {
     "source": "bbo_bank:subminute",
     "bank_day": "2026-12-21",
-    "last_row_ts": 1797834112099,
-    "last_row_age_s": 9.8,
-    "window_rows": 88,
-    "spread_bps_median_10m": 14.1643,
-    "toll_bps": 22.8043,
-    "half_spread_bps": 7.0822,
+    "last_row_ts": 1797834652068,
+    "last_row_age_s": 10.0,
+    "window_rows": 55,
+    "spread_bps_median_10m": 14.1543,
+    "toll_bps": 22.7943,
+    "half_spread_bps": 7.0771,
     "fee_rt_bps": 8.64,
-    "last_row_toll_bps": 22.8244,
-    "last_row_mid": 0.0141,
-    "vs_pooled_bps": -3.5279,
+    "last_row_toll_bps": 22.7743,
+    "last_row_mid": 0.01415,
+    "vs_pooled_bps": -3.5379,
     "x_pooled": 0.866,
-    "bar_3x_toll_bps": 68.4129,
+    "bar_3x_toll_bps": 68.3829,
     "books": [
      "FR5-TNSR-5M"
     ]
@@ -8023,7 +8042,7 @@
    "GEO4HTRAIL": "multi-coin book \u2014 no single BBO; gauge prints no per-coin toll rather than inventing one",
    "ST-SF1-B50T10-P05": "multi-coin book \u2014 no single BBO; gauge prints no per-coin toll rather than inventing one"
   },
-  "generated_ms": 1797834121948,
+  "generated_ms": 1797834662097,
   "source": "loop_artefacts/toll_gauge.json",
   "source_age_h": 0.0,
   "stale_gt_24h": false
@@ -8044,7 +8063,7 @@
    "FR5-HMSTR-5M"
   ],
   "source": "loop_artefacts/live_toll_regrade.json",
-  "source_age_h": 14.5,
+  "source_age_h": 14.6,
   "stale_gt_24h": false
  },
  "capacity_floor": {
@@ -8075,7 +8094,7 @@
    "verdict": "FLOOR HOLDS"
   },
   "source": "loop_artefacts/capacity_floor.json (W40-27)",
-  "source_age_h": 1.5,
+  "source_age_h": 1.6,
   "stale_gt_24h": false
  },
  "reality_twin": {
@@ -8087,7 +8106,7 @@
   "closes_no_gauge": 9335,
   "generated_ms": 1797832944227,
   "source": "loop_artefacts/reality_twin.json",
-  "source_age_h": 0.3,
+  "source_age_h": 0.5,
   "stale_gt_24h": false
  },
  "calm_chop_paths": {
@@ -8254,7 +8273,7 @@
    }
   ],
   "source": "loop_artefacts/calm_chop_path_verdicts.json",
-  "source_age_h": 0.9,
+  "source_age_h": 0.1,
   "stale_gt_24h": false
  },
  "silence_taxonomy": {
@@ -8272,7 +8291,7 @@
     "MARKET": 12,
     "DATA": 1
    },
-   "generated_ms": 1797833518469
+   "generated_ms": 1797834418463
   },
   "rehearsal": [
    {
@@ -8295,10 +8314,10 @@
     "taxonomy_class": "MARKET",
     "grade": "CONTROL",
     "quiet_since_utc": "2026-12-20T14:00:00Z",
-    "quiet_hours": 16.06,
-    "classified_ms": 1797833030855,
+    "quiet_hours": 16.31,
+    "classified_ms": 1797833930972,
     "classification_lag_bound": "<=30 min (15-min discriminator cadence + 15-min taxonomy timer) \u2014 inside the 1-hour onset law",
-    "evidence": "engine feed heartbeat 0 min old; book state clean; no exact trigger test exists for family 'other' (siblings booked 96 entries) \u2014 quiet attributed to the market by elimination, not by trigger proof"
+    "evidence": "engine feed heartbeat -0 min old; book state clean; no exact trigger test exists for family 'other' (siblings booked 106 entries) \u2014 quiet attributed to the market by elimination, not by trigger proof"
    },
    {
     "book": "FR5-HMSTR",
@@ -8306,10 +8325,10 @@
     "taxonomy_class": "MARKET",
     "grade": "EXACT",
     "quiet_since_utc": "2026-12-20T07:00:00Z",
-    "quiet_hours": 23.06,
-    "classified_ms": 1797833030855,
+    "quiet_hours": 23.31,
+    "classified_ms": 1797833930972,
     "classification_lag_bound": "<=30 min (15-min discriminator cadence + 15-min taxonomy timer) \u2014 inside the 1-hour onset law",
-    "evidence": "frozen fr5_core replay over 91 banked bars since the last entry: 0 qualifying triggers (max |d| 125.8 bps vs thr 141.2 bps)"
+    "evidence": "frozen fr5_core replay over 92 banked bars since the last entry: 0 qualifying triggers (max |d| 125.8 bps vs thr 141.2 bps)"
    },
    {
     "book": "FR5-HMSTR-1M",
@@ -8317,10 +8336,10 @@
     "taxonomy_class": "MARKET",
     "grade": "EXACT",
     "quiet_since_utc": "2026-12-20T22:32:00Z",
-    "quiet_hours": 7.53,
-    "classified_ms": 1797833030855,
+    "quiet_hours": 7.78,
+    "classified_ms": 1797833930972,
     "classification_lag_bound": "<=30 min (15-min discriminator cadence + 15-min taxonomy timer) \u2014 inside the 1-hour onset law",
-    "evidence": "frozen fr5_core replay over 408 banked bars since the last entry: 0 qualifying triggers (max |d| 169.9 bps vs thr 124.5 bps)"
+    "evidence": "frozen fr5_core replay over 421 banked bars since the last entry: 0 qualifying triggers (max |d| 169.9 bps vs thr 124.5 bps)"
    },
    {
     "book": "FR5-HMSTR-5M",
@@ -8328,10 +8347,10 @@
     "taxonomy_class": "MARKET",
     "grade": "EXACT",
     "quiet_since_utc": "2026-12-20T07:50:00Z",
-    "quiet_hours": 22.23,
-    "classified_ms": 1797833030855,
+    "quiet_hours": 22.48,
+    "classified_ms": 1797833930972,
     "classification_lag_bound": "<=30 min (15-min discriminator cadence + 15-min taxonomy timer) \u2014 inside the 1-hour onset law",
-    "evidence": "frozen fr5_core replay over 265 banked bars since the last entry: 0 qualifying triggers (max |d| 125.8 bps vs thr 142.4 bps)"
+    "evidence": "frozen fr5_core replay over 268 banked bars since the last entry: 0 qualifying triggers (max |d| 125.8 bps vs thr 142.4 bps)"
    },
    {
     "book": "FR5-NOT",
@@ -8339,10 +8358,10 @@
     "taxonomy_class": "MARKET",
     "grade": "EXACT",
     "quiet_since_utc": "2026-12-20T07:30:00Z",
-    "quiet_hours": 22.56,
-    "classified_ms": 1797833030855,
+    "quiet_hours": 22.81,
+    "classified_ms": 1797833930972,
     "classification_lag_bound": "<=30 min (15-min discriminator cadence + 15-min taxonomy timer) \u2014 inside the 1-hour onset law",
-    "evidence": "frozen fr5_core replay over 89 banked bars since the last entry: 0 qualifying triggers (max |d| 87.8 bps vs thr 63.4 bps)"
+    "evidence": "frozen fr5_core replay over 90 banked bars since the last entry: 0 qualifying triggers (max |d| 87.8 bps vs thr 63.4 bps)"
    },
    {
     "book": "FR5-POPCAT",
@@ -8350,10 +8369,10 @@
     "taxonomy_class": "MARKET",
     "grade": "EXACT",
     "quiet_since_utc": "2026-12-19T14:45:00Z",
-    "quiet_hours": 39.31,
-    "classified_ms": 1797833030855,
+    "quiet_hours": 39.56,
+    "classified_ms": 1797833930972,
     "classification_lag_bound": "<=30 min (15-min discriminator cadence + 15-min taxonomy timer) \u2014 inside the 1-hour onset law",
-    "evidence": "frozen fr5_core replay over 156 banked bars since the last entry: 0 qualifying triggers (max |d| 43.9 bps vs thr 29.3 bps)"
+    "evidence": "frozen fr5_core replay over 157 banked bars since the last entry: 0 qualifying triggers (max |d| 43.9 bps vs thr 29.3 bps)"
    },
    {
     "book": "FR5-SUPER-5M",
@@ -8361,10 +8380,10 @@
     "taxonomy_class": "MARKET",
     "grade": "EXACT",
     "quiet_since_utc": "2026-12-20T15:55:00Z",
-    "quiet_hours": 14.15,
-    "classified_ms": 1797833030855,
+    "quiet_hours": 14.4,
+    "classified_ms": 1797833930972,
     "classification_lag_bound": "<=30 min (15-min discriminator cadence + 15-min taxonomy timer) \u2014 inside the 1-hour onset law",
-    "evidence": "frozen fr5_core replay over 168 banked bars since the last entry: 0 qualifying triggers (max |d| 26.4 bps vs thr 29.7 bps)"
+    "evidence": "frozen fr5_core replay over 171 banked bars since the last entry: 0 qualifying triggers (max |d| 26.4 bps vs thr 29.7 bps)"
    },
    {
     "book": "FR5-TNSR-5M",
@@ -8372,10 +8391,10 @@
     "taxonomy_class": "MARKET",
     "grade": "EXACT",
     "quiet_since_utc": "2026-12-21T02:30:00Z",
-    "quiet_hours": 3.56,
-    "classified_ms": 1797833030855,
+    "quiet_hours": 3.81,
+    "classified_ms": 1797833930972,
     "classification_lag_bound": "<=30 min (15-min discriminator cadence + 15-min taxonomy timer) \u2014 inside the 1-hour onset law",
-    "evidence": "frozen fr5_core replay over 41 banked bars since the last entry: 0 qualifying triggers (max |d| 21.4 bps vs thr 29.7 bps)"
+    "evidence": "frozen fr5_core replay over 44 banked bars since the last entry: 0 qualifying triggers (max |d| 21.4 bps vs thr 29.7 bps)"
    },
    {
     "book": "FR5L90-HMSTR",
@@ -8383,8 +8402,8 @@
     "taxonomy_class": "MARKET",
     "grade": "CONTROL",
     "quiet_since_utc": "2026-12-20T07:00:00Z",
-    "quiet_hours": 23.06,
-    "classified_ms": 1797833030855,
+    "quiet_hours": 23.31,
+    "classified_ms": 1797833930972,
     "classification_lag_bound": "<=30 min (15-min discriminator cadence + 15-min taxonomy timer) \u2014 inside the 1-hour onset law",
     "evidence": "book wallet touched 0.0 h ago; book state clean; no exact trigger test exists for family 'cross-venue dislocation' (siblings booked 46 entries) \u2014 quiet attributed to the market by elimination, not by trigger proof"
    },
@@ -8394,10 +8413,10 @@
     "taxonomy_class": "MARKET",
     "grade": "CONTROL",
     "quiet_since_utc": "2026-12-09T16:00:02Z",
-    "quiet_hours": 278.06,
-    "classified_ms": 1797833030855,
+    "quiet_hours": 278.31,
+    "classified_ms": 1797833930972,
     "classification_lag_bound": "<=30 min (15-min discriminator cadence + 15-min taxonomy timer) \u2014 inside the 1-hour onset law",
-    "evidence": "engine feed heartbeat 0 min old; family 'slow trend' siblings also quiet (0 entries in the window); book state clean"
+    "evidence": "engine feed heartbeat -0 min old; family 'slow trend' siblings also quiet (0 entries in the window); book state clean"
    },
    {
     "book": "SPL-05",
@@ -8405,8 +8424,8 @@
     "taxonomy_class": "MARKET",
     "grade": "CONTROL",
     "quiet_since_utc": "2026-12-20T00:00:00Z",
-    "quiet_hours": 30.06,
-    "classified_ms": 1797833030855,
+    "quiet_hours": 30.31,
+    "classified_ms": 1797833930972,
     "classification_lag_bound": "<=30 min (15-min discriminator cadence + 15-min taxonomy timer) \u2014 inside the 1-hour onset law",
     "evidence": "book wallet touched 0.0 h ago; family 'BRK20 breakout x trailing exit (EX-11 DNA splice)' siblings also quiet (0 entries in the window); book state clean"
    },
@@ -8416,8 +8435,8 @@
     "taxonomy_class": "MARKET",
     "grade": "CONTROL",
     "quiet_since_utc": "2026-12-20T00:00:00Z",
-    "quiet_hours": 30.06,
-    "classified_ms": 1797833030855,
+    "quiet_hours": 30.31,
+    "classified_ms": 1797833930972,
     "classification_lag_bound": "<=30 min (15-min discriminator cadence + 15-min taxonomy timer) \u2014 inside the 1-hour onset law",
     "evidence": "book wallet touched 0.0 h ago; family 'BRK20 breakout x 10-day hold (EX-11 DNA splice)' siblings also quiet (0 entries in the window); book state clean"
    },
@@ -8428,13 +8447,13 @@
     "grade": "NONE",
     "quiet_since_utc": null,
     "quiet_hours": null,
-    "classified_ms": 1797833030855,
+    "classified_ms": 1797833930972,
     "classification_lag_bound": "<=30 min (15-min discriminator cadence + 15-min taxonomy timer) \u2014 inside the 1-hour onset law",
     "evidence": "no entry or close records in any standing store \u2014 quiet cannot be measured from the book's own records, so no cause can be evidenced"
    }
   ],
   "source": "loop_artefacts/armed_silence_taxonomy.json",
-  "source_age_h": 0.2,
+  "source_age_h": 0.1,
   "stale_gt_24h": false
  },
  "dual_universe": {
@@ -8490,7 +8509,7 @@
   ],
   "generated_ms": 1797782476260,
   "source": "loop_artefacts/dual_universe_w42_28.json",
-  "source_age_h": 14.4,
+  "source_age_h": 14.5,
   "stale_gt_24h": false
  },
  "tail_insurance": {
@@ -8570,7 +8589,7 @@
    "verdict": "PRICED, NOT BOUGHT. Cheapest broad tail (BTC 35000 put, 1.90%/40d) costs $0.48/day on working capital = 55% of the $0.87/day hero and 158% of the measured-real Era pace ($0.3029/day). The desk's tail currently costs more than the desk earns; the line stands in the morning report until earnings grow into it.",
    "morning_line": "FLEET TAIL INSURANCE (W42-18, PAPER \u2014 priced, never bought): BTC 29JAN27 35000 put = 1.90% of notional/40d ($19.14 on $1,007.54 working capital, $0.48/day) vs fleet return +$1.16 Era-1 realised / $0.87/day hero \u2014 the tail costs 55% of the hero; ETH 1100 put 1.60%/40d. Any real purchase is an owner item."
   },
-  "source_age_h": 14.3,
+  "source_age_h": 14.5,
   "stale_gt_24h": false
  },
  "exit_readiness": {
@@ -8665,7 +8684,7 @@
    ],
    "morning_line": "EXIT READINESS (W47-2): 1 live trade(s), $16.67 open; measured time-to-flat 18s on paper rehearsal (cancel-all dry-run 2.7s); withdrawal NOT rehearsed live \u2014 owner's word only."
   },
-  "source_age_h": 12.2,
+  "source_age_h": 12.3,
   "stale_gt_24h": false
  },
  "crash_exit": {
@@ -9638,7 +9657,7 @@
    },
    "morning_line": "CRASH EXIT AUDIT (W47-12): storm re-price of 103 symbols \u2014 0 blocked, 41 degraded at $25; live coin WLD: CAN EXIT."
   },
-  "source_age_h": 12.2,
+  "source_age_h": 12.3,
   "stale_gt_24h": false
  },
  "venue_rules": {
@@ -9668,7 +9687,7 @@
    "morning_line": "VENUE RULES WATCH (W47-13): fees page verified NO CHANGE vs baseline (Tier-0 perps 0.045% taker / 0.015% maker published; desk measured 0.0432% / 0.0144%; toll USD 0.0216 per USD 25 taker round trip). Terms page returns a JS shell only - terms diff not machine-verifiable at that URL (defect W47B-D2); baseline terms dated 2026-06-15 stand, no change asserted.",
    "toll_impact": "none asserted (source unreachable)"
   },
-  "source_age_h": 1.1,
+  "source_age_h": 1.2,
   "stale_gt_24h": false
  },
  "what_changed": {
@@ -9725,7 +9744,7 @@
   ],
   "vs_date": "2026-12-19",
   "source": "loop_artefacts/what_changed.json",
-  "source_age_h": 12.2,
+  "source_age_h": 12.4,
   "stale_gt_24h": false
  },
  "attention_budget": {
@@ -9748,7 +9767,7 @@
   },
   "churn_tax_named": false,
   "source": "loop_artefacts/attention_budget.json",
-  "source_age_h": 12.2,
+  "source_age_h": 12.4,
   "stale_gt_24h": false
  },
  "tail_grading": {
@@ -9809,7 +9828,7 @@
   ],
   "books_graded_n_ge_10": 442,
   "source": "loop_artefacts/tail_grading.json",
-  "source_age_h": 12.2,
+  "source_age_h": 12.4,
   "stale_gt_24h": false
  },
  "detection_lag": {
@@ -9871,82 +9890,82 @@
    "goals_module": "desk_goals.py NOT edited (hard-coded module): the detection-lag ladder is filed as a module amendment proposal in WAVE45_LANED_OUTCOMES.md for an owner-word act"
   },
   "source": "loop_artefacts/detection_lag.json",
-  "source_age_h": 12.2,
+  "source_age_h": 12.4,
   "stale_gt_24h": false
  },
  "twin_ladders": {
-  "morning_line": "TWIN LADDERS (Twin Ladders Act, 2026-12-20): MONEY: measured real $0.40/day (one_number hero) vs $8.00/day rung -- NOT REACHED (gap $7.60/day); GO TARGET $14.00/day (W40-32: overhead + $8.00 profit rung) -- NOT REACHED. FREQUENCY (T-1): 5.18 live closes/day lifetime since the stamp (n=14); trailing-7d average 5.18/day (PROVISIONAL -- window incomplete, no rung certifies); trailing-24h closes 2 -- DECAY FLAG: the last 24h ran below the average; rung 6/day NOT CERTIFIED (gap 0.8167 closes/day). COVERAGE (T-2): 47.62% of the trailing 168 hours held a live fire, a live close, or an open live position (span-measured) (80/168 h); rungs reached: 25%; next rung 50% (gap 2.38 pts); dead-hours 03:00-08:00 UTC coverage 60.00% (21/35 h) -- the T-3 programme's ground. ACCURACY (T-4): 5W/9L, win rate 35.71%, expectancy +0.0778/close (95% CI [-0.1111, +0.2666]); desk-run-only expectancy -0.0592/close (n=12); BREAKEVEN rung NOT CERTIFIED (certifies at >= 90 fresh closes with the CI wholly above the floor). GOALS MODULE (H-2): desk-goals/v1 sha256 a1fa8b9e9351428d22c027c7b506c6173b5886472d89b5736d5f568bc75537e4 -- owner-act stamp AGREE.",
+  "morning_line": "TWIN LADDERS (Twin Ladders Act, 2026-12-20): MONEY: measured real $0.40/day (one_number hero) vs $8.00/day rung -- NOT REACHED (gap $7.60/day); GO TARGET $14.00/day (W40-32: overhead + $8.00 profit rung) -- NOT REACHED. FREQUENCY (T-1): 5.17 live closes/day lifetime since the stamp (n=14); trailing-7d average 5.17/day (PROVISIONAL -- window incomplete, no rung certifies); trailing-24h closes 2 -- DECAY FLAG: the last 24h ran below the average; rung 6/day NOT CERTIFIED (gap 0.8294 closes/day). COVERAGE (T-2): 47.62% of the trailing 168 hours held a live fire, a live close, or an open live position (span-measured) (80/168 h); rungs reached: 25%; next rung 50% (gap 2.38 pts); dead-hours 03:00-08:00 UTC coverage 60.00% (21/35 h) -- the T-3 programme's ground. ACCURACY (T-4): 5W/9L, win rate 35.71%, expectancy +0.0778/close (95% CI [-0.1111, +0.2666]); desk-run-only expectancy -0.0592/close (n=12); BREAKEVEN rung NOT CERTIFIED (certifies at >= 90 fresh closes with the CI wholly above the floor). GOALS MODULE (H-2): desk-goals/v1 sha256 a1fa8b9e9351428d22c027c7b506c6173b5886472d89b5736d5f568bc75537e4 -- owner-act stamp AGREE.",
   "lines": [
    "MONEY: measured real $0.40/day (one_number hero) vs $8.00/day rung -- NOT REACHED (gap $7.60/day); GO TARGET $14.00/day (W40-32: overhead + $8.00 profit rung) -- NOT REACHED.",
-   "FREQUENCY (T-1): 5.18 live closes/day lifetime since the stamp (n=14); trailing-7d average 5.18/day (PROVISIONAL -- window incomplete, no rung certifies); trailing-24h closes 2 -- DECAY FLAG: the last 24h ran below the average; rung 6/day NOT CERTIFIED (gap 0.8167 closes/day).",
+   "FREQUENCY (T-1): 5.17 live closes/day lifetime since the stamp (n=14); trailing-7d average 5.17/day (PROVISIONAL -- window incomplete, no rung certifies); trailing-24h closes 2 -- DECAY FLAG: the last 24h ran below the average; rung 6/day NOT CERTIFIED (gap 0.8294 closes/day).",
    "COVERAGE (T-2): 47.62% of the trailing 168 hours held a live fire, a live close, or an open live position (span-measured) (80/168 h); rungs reached: 25%; next rung 50% (gap 2.38 pts); dead-hours 03:00-08:00 UTC coverage 60.00% (21/35 h) -- the T-3 programme's ground.",
    "ACCURACY (T-4): 5W/9L, win rate 35.71%, expectancy +0.0778/close (95% CI [-0.1111, +0.2666]); desk-run-only expectancy -0.0592/close (n=12); BREAKEVEN rung NOT CERTIFIED (certifies at >= 90 fresh closes with the CI wholly above the floor).",
    "GOALS MODULE (H-2): desk-goals/v1 sha256 a1fa8b9e9351428d22c027c7b506c6173b5886472d89b5736d5f568bc75537e4 -- owner-act stamp AGREE."
   ],
   "money": {
-   "measured_real_usd_per_day": 0.4031,
+   "measured_real_usd_per_day": 0.4026,
    "current_rung_usd_per_day": 8.0,
    "rung_reached": false,
-   "gap_to_rung_usd_per_day": 7.5969,
+   "gap_to_rung_usd_per_day": 7.5974,
    "go_target_usd_per_day": 14.0,
    "go_reached": false,
-   "gap_to_go_usd_per_day": 13.5969,
+   "gap_to_go_usd_per_day": 13.5974,
    "rungs": [
     {
      "rung": 8.0,
      "reached": false,
-     "gap": 7.5969
+     "gap": 7.5974
     },
     {
      "rung": 16.0,
      "reached": false,
-     "gap": 15.5969
+     "gap": 15.5974
     },
     {
      "rung": 32.0,
      "reached": false,
-     "gap": 31.5969
+     "gap": 31.5974
     },
     {
      "rung": 64.0,
      "reached": false,
-     "gap": 63.5969
+     "gap": 63.5974
     },
     {
      "rung": 128.0,
      "reached": false,
-     "gap": 127.5969
+     "gap": 127.5974
     },
     {
      "rung": 256.0,
      "reached": false,
-     "gap": 255.5969
+     "gap": 255.5974
     },
     {
      "rung": 512.0,
      "reached": false,
-     "gap": 511.5969
+     "gap": 511.5974
     },
     {
      "rung": 1024.0,
      "reached": false,
-     "gap": 1023.5969
+     "gap": 1023.5974
     },
     {
      "rung": 2000.0,
      "reached": false,
-     "gap": 1999.5969
+     "gap": 1999.5974
     }
    ]
   },
   "frequency": {
    "closes_n": 14,
-   "elapsed_days_since_stamp": 2.701,
-   "lifetime_closes_per_day": 5.1833,
+   "elapsed_days_since_stamp": 2.7076,
+   "lifetime_closes_per_day": 5.1706,
    "trailing_7d_closes": 14,
-   "avg_7d_closes_per_day": 5.1833,
+   "avg_7d_closes_per_day": 5.1706,
    "avg_7d_window_complete": false,
-   "avg_7d_basis": "PROVISIONAL -- only 2.70 days of counted history exist; no rung certifies until the window completes",
+   "avg_7d_basis": "PROVISIONAL -- only 2.71 days of counted history exist; no rung certifies until the window completes",
    "trailing_24h_closes": 2,
    "last_close_ms": 1797820815500,
    "certified_rung": null,
@@ -9955,27 +9974,27 @@
     {
      "rung": 6.0,
      "reached": false,
-     "gap": 0.8167
+     "gap": 0.8294
     },
     {
      "rung": 12.0,
      "reached": false,
-     "gap": 6.8167
+     "gap": 6.8294
     },
     {
      "rung": 24.0,
      "reached": false,
-     "gap": 18.8167
+     "gap": 18.8294
     },
     {
      "rung": 48.0,
      "reached": false,
-     "gap": 42.8167
+     "gap": 42.8294
     },
     {
      "rung": 96.0,
      "reached": false,
-     "gap": 90.8167
+     "gap": 90.8294
     }
    ],
    "cert_rule": "a rung certifies only on a full 7-day measured average at or above it, independently recomputed"
@@ -10135,7 +10154,7 @@
   ],
   "generated_ms": 1797787088512,
   "source": "loop_artefacts/goal_reach_census.json",
-  "source_age_h": 13.1,
+  "source_age_h": 13.2,
   "stale_gt_24h": false
  },
  "governance_w44": {
@@ -10156,7 +10175,7 @@
   },
   "goals_module_sha256": "a1fa8b9e9351428d22c027c7b506c6173b5886472d89b5736d5f568bc75537e4",
   "source": "loop_artefacts/two_fleet_split.json (W44-1) via morning_report_inputs.py",
-  "source_age_h": 0.4,
+  "source_age_h": 0.5,
   "stale_gt_24h": false
  },
  "control_vs_empire": {
@@ -10164,7 +10183,7 @@
   "empire_beats_control": false,
   "explanation": "Empire expectancy 0.02647 vs control 1.174659 per close: empire DOES NOT BEAT the control desk on the paper reachable grades. Caveat printed by law: the empire figure pools 900+ historical closes across retired-era survivors still active; the control desk has 36 fresh closes on 2 days of tape -- the monthly print firms as the control ledger accrues. If the empire does not beat the control, the standing explanation owed is complexity without expectancy: the burden stays on the empire every month.",
   "source": "loop_artefacts/control_vs_empire.json (W44-2) via morning_report_inputs.py",
-  "source_age_h": 0.4,
+  "source_age_h": 0.5,
   "stale_gt_24h": false
  },
  "offence_ledger": {
@@ -10180,7 +10199,7 @@
   "offence_defence_ratio": 1.094,
   "generated_ms": 1797790459569,
   "source": "loop_artefacts/offence_ledger.json (W46-10) via morning_report_inputs.py",
-  "source_age_h": 12.1,
+  "source_age_h": 12.3,
   "stale_gt_24h": false
  },
  "fleet_funding": {
@@ -10214,7 +10233,7 @@
   ],
   "hedge_verdict": "CONCENTRATED \u2014 hedge study triggered: top coin NOT is 88% of gross funding. The dominant coin is NOT currently open (no funding payment in the last 26h): the concentration is historical, in closed positions, so there is no live exposure to hedge \u2014 the cure is entry-side (funding concentration check before a new dominant-coin position), not an offsetting leg. Options in the study below; no hedge placed by this act (records only).",
   "source": "loop_artefacts/fleet_funding_balance.json (W47-11)",
-  "source_age_h": 12.1,
+  "source_age_h": 12.3,
   "stale_gt_24h": false
  },
  "fitted_forward_divergence": {
@@ -10227,7 +10246,7 @@
   },
   "generated_ms": 1797791820869,
   "source": "loop_artefacts/fitted_forward_divergence.json (W48-11) via morning_report_inputs.py",
-  "source_age_h": 11.8,
+  "source_age_h": 11.9,
   "stale_gt_24h": false
  },
  "first_close_clock": {
@@ -11244,7 +11263,7 @@
   ],
   "generated_ms": 1797831477759,
   "source": "loop_artefacts/first_close_conversion_clock.json (W48-1) via morning_report_inputs.py",
-  "source_age_h": 0.7,
+  "source_age_h": 0.9,
   "stale_gt_24h": false
  },
  "first_close_watch": {
@@ -11289,9 +11308,9 @@
    },
    "delivery": "owner chat via first_close_check.py (obsidian-first-close-watch cron) + morning report first_close_watch block"
   },
-  "generated_ms": 1797834120247,
+  "generated_ms": 1797834420211,
   "source": "loop_artefacts/first_close_watch.json (W49-C2) via morning_report_inputs.py",
-  "source_age_h": 0.0,
+  "source_age_h": 0.1,
   "stale_gt_24h": false
  },
  "holiday_board": {
@@ -11364,7 +11383,7 @@
   ],
   "generated_ms": 1797793477635,
   "source": "loop_artefacts/holiday_board.json (W49-10) via morning_report_inputs.py",
-  "source_age_h": 11.3,
+  "source_age_h": 11.5,
   "stale_gt_24h": false
  },
  "subscription_burn": {
@@ -11377,7 +11396,7 @@
   "reserve_read": "Aggregate headroom 54.0% of the weekly limit remains, above the envelope's 10% RESERVE-STOP floor at this read; per-act reserve compliance is UNMEASURED (see per_act_attribution).",
   "generated_ms": 1797810297765,
   "source": "loop_artefacts/subscription_burn_gauge.json (W55-8) via morning_report_inputs.py",
-  "source_age_h": 6.6,
+  "source_age_h": 6.8,
   "stale_gt_24h": false
  },
  "capital_time": {
@@ -12856,7 +12875,7 @@
   ],
   "generated_ms": 1797807031357,
   "source": "loop_artefacts/capital_time_accounting.json (FULL FIELD Lane D) via morning_report_inputs.py",
-  "source_age_h": 7.5,
+  "source_age_h": 7.7,
   "stale_gt_24h": false
  },
  "proof_accel": {
@@ -12989,7 +13008,7 @@
   "data_gap_rows": 15,
   "generated_ms": 1797820566489,
   "source": "loop_artefacts/proof_accel_staging.json (PA-3) via morning_report_inputs.py",
-  "source_age_h": 3.8,
+  "source_age_h": 3.9,
   "stale_gt_24h": false
  },
  "profit_recycling_w55": {
@@ -13011,7 +13030,7 @@
   ],
   "generated_ms": 1797831888064,
   "source": "loop_artefacts/w55_profit_recycling.json (W55-4, w55_lane_a.py) via morning_report_inputs.py",
-  "source_age_h": 0.6,
+  "source_age_h": 0.8,
   "stale_gt_24h": false
  },
  "cleanroom_w60": {
@@ -13021,7 +13040,7 @@
   "n_different_method": 33,
   "generated_utc": "2026-12-21T03:47:50Z",
   "source": "loop_artefacts/w60_cleanroom_divergences.json (W60-23) via morning_report_inputs.py",
-  "source_age_h": 2.6,
+  "source_age_h": 2.7,
   "stale_gt_24h": false
  },
  "markettime_w60": {
@@ -13050,7 +13069,7 @@
   },
   "generated_utc": "2026-12-21T06:00:14Z",
   "source": "loop_artefacts/markettime_clock.json (W60-25) via morning_report_inputs.py",
-  "source_age_h": 0.4,
+  "source_age_h": 0.5,
   "stale_gt_24h": false
  },
  "intraday_recycling_w58": {
@@ -13067,9 +13086,9 @@
    "afternoon_closes": 0,
    "afternoon_exam_fundable_usd": 0.0
   },
-  "generated_ms": 1797833378724,
+  "generated_ms": 1797834278751,
   "source": "loop_artefacts/w58_intraday_recycling.json (W58-29, w58_intraday_recycling.py) via morning_report_inputs.py",
-  "source_age_h": 0.2,
+  "source_age_h": 0.1,
   "stale_gt_24h": false
  },
  "plan_variance": {
@@ -13117,7 +13136,7 @@
   },
   "generated_ms": 1797823504467,
   "source": "loop_artefacts/w58_plan_variance.json (W58-26, w58_26_plan_variance.py, daily 11:30 UTC) via morning_report_inputs.py",
-  "source_age_h": 3.0,
+  "source_age_h": 3.1,
   "stale_gt_24h": false
  },
  "overseer_scorecard": {
@@ -13136,7 +13155,7 @@
   "per_wave_conversion_attribution": "DATA-GAP: the conversion ledger keys effects by finding_id/act, not by wave \u2014 per-wave conversion cannot be split from the ledger as it stands without inventing an allocation. Re-entry: conversion_ledger act adding a wave field to new effect rows; from then on this card prints per-wave rows. Until then the card grades the overseer on the aggregate measured conversion only, and says so.",
   "generated_ms": 1797823504387,
   "source": "loop_artefacts/w58_overseer_scorecard.json (W58-25, w58_25_scorecard.py) via morning_report_inputs.py",
-  "source_age_h": 3.0,
+  "source_age_h": 3.1,
   "stale_gt_24h": false
  },
  "living_map": {
@@ -13159,7 +13178,7 @@
   },
   "generated_ms": 1797814042754,
   "source": "loop_artefacts/living_map.json",
-  "source_age_h": 5.6,
+  "source_age_h": 5.7,
   "stale_gt_24h": false
  },
  "autonomy_census": {
@@ -13234,7 +13253,7 @@
    }
   ],
   "source": "loop_artefacts/autonomy_census.json",
-  "source_age_h": 6.6,
+  "source_age_h": 6.8,
   "stale_gt_24h": false
  },
  "q1_campaign_board": {
@@ -13308,7 +13327,7 @@
    }
   ],
   "source": "loop_artefacts/q1_campaign_board.json",
-  "source_age_h": 5.7,
+  "source_age_h": 5.9,
   "stale_gt_24h": false
  },
  "data_purity_quarantine_w59_15": {
@@ -13426,7 +13445,7 @@
    }
   ],
   "source": "loop_artefacts/data_purity_quarantine.json",
-  "source_age_h": 2.8,
+  "source_age_h": 3.0,
   "stale_gt_24h": false
  },
  "mirror_adversary_w60_13": {
@@ -13450,7 +13469,7 @@
    "unmeasured": false
   },
   "source": "loop_artefacts/w60/mirror_adversary.json",
-  "source_age_h": 1.9,
+  "source_age_h": 2.0,
   "stale_gt_24h": false
  },
  "filter_cost_ledger_w60_15": {
@@ -13460,7 +13479,7 @@
   "proposals_refused_at_filing": [],
   "caveat_g2": "EXECUTION-MIRAGE CAVEAT: reconstructed grades are banked-tape prices, not venue-confirmed fills; paper price != reachable price (Wave 17 standing fact).",
   "source": "loop_artefacts/w60/filter_cost_ledger.json",
-  "source_age_h": 1.4,
+  "source_age_h": 1.5,
   "stale_gt_24h": false
  },
  "stale_face": {
