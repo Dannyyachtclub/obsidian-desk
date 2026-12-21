@@ -1,8 +1,20 @@
 {
  "artefact": "recon_isolation",
- "cases_this_cycle": [],
- "cases_total": 1736,
- "generated_ms": 1797836403937,
+ "cases_this_cycle": [
+  {
+   "case_key": "sweep|1797833430755|PMK-JOIN",
+   "cased_ms": 1797837302405,
+   "check": "sweep.ledger-vs-history",
+   "detail": "history delta -82.8078 vs ledger sum 0.7578 (residual -83.5656)",
+   "evidence": "trailing-24h ledger-vs-history walk with normalised book names (H-885)",
+   "hypothesis": "H-885",
+   "trades": [],
+   "verdict": "UNISOLABLE",
+   "wallet": "PMK-JOIN"
+  }
+ ],
+ "cases_total": 1737,
+ "generated_ms": 1797837302425,
  "hypothesis": "H-885",
  "known_cases": [
   {
@@ -30,6 +42,14 @@
     "verdict": "LEDGER-MISSING"
    },
    {
+    "book": "PMK-JOIN",
+    "history_delta": -82.8078,
+    "ledger_sum": 0.7578,
+    "residual": -83.5656,
+    "trades": [],
+    "verdict": "UNISOLABLE"
+   },
+   {
     "book": "FR5-HMSTR-1M-T25",
     "history_delta": 1.4957,
     "ledger": null,
@@ -37,37 +57,37 @@
    },
    {
     "book": "FR5-ZETA99-1M",
-    "history_delta": 1.0995,
+    "history_delta": 1.1507,
     "ledger": null,
     "verdict": "LEDGER-MISSING"
    },
    {
     "book": "FR5-ZETACD8-1M",
-    "history_delta": 1.494,
+    "history_delta": 1.5451,
     "ledger": null,
     "verdict": "LEDGER-MISSING"
    }
   ],
   "largest_residuals": [
    {
+    "book": "PMK-JOIN",
+    "residual": -83.5656
+   },
+   {
+    "book": "T5225-3",
+    "residual": -0.245
+   },
+   {
     "book": "FUNDTERM",
     "residual": 0.2205
    },
    {
-    "book": "T5225-1",
-    "residual": 0.1512
+    "book": "T5224-2",
+    "residual": -0.1751
    },
    {
-    "book": "T5224-1",
-    "residual": 0.1512
-   },
-   {
-    "book": "T5224-3",
-    "residual": -0.122
-   },
-   {
-    "book": "T5224-6",
-    "residual": 0.1155
+    "book": "T5224-4",
+    "residual": -0.1183
    }
   ],
   "mtm_excluded": [
@@ -79,8 +99,8 @@
   ],
   "status": "ok",
   "window": [
-   1797750000687,
-   1797836400687
+   1797750900305,
+   1797837300305
   ]
  },
  "verdict": "DIFFERENCES-CASED"
