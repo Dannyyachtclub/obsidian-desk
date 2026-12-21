@@ -1,5 +1,5 @@
 {
- "updated_ms": 1797826447032,
+ "updated_ms": 1797826746031,
  "hypothesis": "H-194",
  "sources": {
   "bybit": {
@@ -22,28 +22,18 @@
  "worst": [
   {
    "symbol": "USUALUSDT",
-   "disagreement_pct": 0.4165,
+   "disagreement_pct": 0.6821,
    "prices": {
-    "bybit": 0.01203,
+    "bybit": 0.012062,
     "gate": 0.01198
    }
   },
   {
-   "symbol": "SQQQUSDT",
-   "disagreement_pct": 0.333,
+   "symbol": "CFGUSDT",
+   "disagreement_pct": 0.3123,
    "prices": {
-    "bybit": 38.98,
-    "gate": 39.1,
-    "okx": 38.97
-   }
-  },
-  {
-   "symbol": "SAHARAUSDT",
-   "disagreement_pct": 0.3275,
-   "prices": {
-    "bybit": 0.003658,
-    "gate": 0.00367,
-    "okx": 0.00366
+    "bybit": 0.05116,
+    "gate": 0.05132
    }
   },
   {
@@ -56,16 +46,35 @@
    }
   },
   {
-   "symbol": "BCHUSDT",
-   "disagreement_pct": 0.2608,
+   "symbol": "ADAUSDT",
+   "disagreement_pct": 0.2296,
    "prices": {
-    "bybit": 180.47,
-    "gate": 180.46,
-    "okx": 180.0
+    "bybit": 0.1308,
+    "gate": 0.1306,
+    "okx": 0.1305
+   }
+  },
+  {
+   "symbol": "CCUSDT",
+   "disagreement_pct": 0.2234,
+   "prices": {
+    "bybit": 0.07601,
+    "gate": 0.07618,
+    "okx": 0.07602
    }
   }
  ],
- "flagged": [],
- "flag_on": false,
+ "flagged": [
+  {
+   "symbol": "USUALUSDT",
+   "disagreement_pct": 0.6821,
+   "prices": {
+    "bybit": 0.012062,
+    "gate": 0.01198
+   },
+   "consecutive_checks": 2
+  }
+ ],
+ "flag_on": true,
  "note": "Every 5 minutes the same three public ticker pulls the engine's fallback chain makes (Bybit, OKX, Gate), parsed the engine's way, compared symbol by symbol: disagreement = (highest - lowest) / midpoint. A symbol flags after 2 consecutive checks above 0.30% apart. The pulls are near-simultaneous, not tick-matched, so small gaps are ordinary noise. A source that fails to answer is named as missing in sources; a check with fewer than 2 sources cannot raise the flag."
 }
