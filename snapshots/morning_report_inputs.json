@@ -70,18 +70,28 @@
   "COVERAGE-GAUGE"
  ],
  "rung_zero": {
-  "morning_line": "RUNG ZERO (W35-1): overhead $6.00/day ($180.00/mo) -- measured real unavailable -- NOT COVERED. The desk's first profit is its own rent, before the first money rung. TRUE SUCCESS (W40-32, owner-approved 2026-12-20): the GO TARGET is UNAVAILABLE -- GOALS MODULE UNREADABLE (drift: loop_artefacts/goals_drift.json) -- rent covered PLUS the profit rung from desk_goals.py (target line, not a measured pace; H-1: the value is computed by the goals module, never re-typed here).",
+  "morning_line": "RUNG ZERO (W35-1): overhead $6.00/day ($180.00/mo: server $82.49/mo verified + subscription residual $97.51/mo ESTIMATE) vs measured real $0.32/day (one_number hero, 15 counted closes) -- NOT COVERED. The desk's first profit is its own rent, before the $8.00/day rung. TRUE SUCCESS (W40-32, owner-approved 2026-12-20): the GO TARGET is $14.00/day -- rent $6.00/day covered PLUS $8.00/day clear profit. The $8.00/day rung stands on the ladder; $14.00/day is the line the desk is aimed at (target line, not a measured pace).",
   "overhead_monthly_usd": 180.0,
   "overhead_daily_usd": 6.0,
-  "measured_real_usd_per_day": null,
+  "overhead_components": {
+   "hetzner_cpx42_monthly_usd": 69.49,
+   "hetzner_storage_box_monthly_usd": 13.0,
+   "server_subtotal_monthly_usd": 82.49,
+   "subscription_residual_monthly_usd": 97.51,
+   "subscription_residual_basis": "ESTIMATE -- derived residual: $180.00 registered total (rent_accounting.py, EXT F24) minus $82.49 verified server lines; no itemised subscription record"
+  },
+  "measured_real_usd_per_day": 0.3173,
+  "measured_real_source": "repo/snapshots/one_number.json (W19-34 counted record)",
+  "counted_closes": 15,
+  "counted_net_usd": 1.01215,
   "covered": false,
   "verdict": "NOT COVERED",
   "true_success": {
-   "go_target_usd_per_day": null,
-   "basis": "overhead + profit rung per desk_goals.py (module unreadable)",
+   "go_target_usd_per_day": 14.0,
+   "basis": "overhead_daily_usd ($6.00) + $8.00/day profit rung (desk_goals.py)",
    "label": "TARGET line (W40-32, owner-approved 2026-12-20) -- a goal marker, never a measured pace",
    "reached": false,
-   "gap_usd_per_day": null
+   "gap_usd_per_day": 13.6827
   },
   "source": "RUNG_ZERO_OUTCOMES.md (W35-1)",
   "source_age_h": null,
@@ -5351,25 +5361,25 @@
   "stale_gt_24h": true
  },
  "era": {
-  "current_era": null,
-  "label": null,
-  "era_started_ms": null,
+  "current_era": 1,
+  "label": "Era 1 - the gate-cleared era (Era 1 re-flip, 2026-12-16)",
+  "era_started_ms": 1797448020752,
   "anchor": {
    "pair": null,
-   "closed_ms": null,
-   "realised_usd": null
+   "closed_ms": 1797448020752,
+   "realised_usd": 0.0
   },
-  "reset_reason": null,
-  "era_realised_usd": null,
-  "era_wins": null,
-  "era_losses": null,
-  "era_closed_book_trades": null,
-  "era_win_rate_pct": null,
-  "all_time_realised_usd": null,
-  "all_time_working_capital_usd": null,
-  "source": "real_era.json missing \u2014 era block unavailable",
-  "source_age_h": null,
-  "stale_gt_24h": false
+  "reset_reason": "Gate-cleared Era 1 re-flip, 2026-12-16: the 894-item shelf complete (875 built+audited + 19 standing skips), all 20 machinery reds cleared, the One-Brain integration audit clean. The owner's pre-authorisation (2026-12-14/15) fired without a further word, per the gate ruling. ERA_RULES_DRAFT.md is in force from this anchor: real counters, paper era counters and the era equity chain re-derive from it; PODIUM and SWARM shadow pools are born at the same seed; the section 5 drag re-fit trigger is armed from day one; the outgoing presented Era One is archived whole in this file's archive (era 9) and in /opt/obsidian-engine/flip_backups/era1-reflip-20261216T190700Z. The ledger underneath is never rewritten.",
+  "era_realised_usd": 1.0121499999999999,
+  "era_wins": 5,
+  "era_losses": 10,
+  "era_closed_book_trades": 15,
+  "era_win_rate_pct": 33.3,
+  "all_time_realised_usd": -40.57988200999999,
+  "all_time_working_capital_usd": 957.34402273,
+  "source": "real_era.json + snapshots/bridge_activity.json real_stats + pilot_executor_state.json (all-time, read-only)",
+  "source_age_h": 72.3,
+  "stale_gt_24h": true
  },
  "net_scoreboard": {
   "morning_line": "NET SCOREBOARD (EX35-04): headline $2.6539/day net of measured deductions (paper basis, H-1378 not active) \u2014 paper pace $11.7745/day, real-fee adjustment -$4.8071/day, slippage $-1.5919/day (74.0% coverage), server -$2.7497/day; funding $0.0281/day (measured: $0.325217 over 86 payments, live account); measured-real Era 1 pace $0.2316/day (14 closes); next rung $8.0/day",
@@ -7175,7 +7185,7 @@
   "source_age_h": null,
   "stale_gt_24h": false
  },
- "generated_ms": 1797876443932,
+ "generated_ms": 1797876461348,
  "date_utc": "2026-12-21",
  "h403_headroom": {
   "measure": "H-403 desk-vs-nothing (frozen): sum of balances minus $100 starts over verdicts.json's live population, busted and voided excluded",
@@ -7235,8 +7245,8 @@
   "trade_earnings_beside_not_netted": {
    "paper_pace_usd_per_day": 11.7745,
    "real_fee_pace_usd_per_day": 6.9674,
-   "live_pilot_realised_usd": null,
-   "live_pilot_working_capital_usd": null,
+   "live_pilot_realised_usd": -40.57988200999999,
+   "live_pilot_working_capital_usd": 957.34402273,
    "source": "gap_ledger.json + pilot_executor_state.json"
   },
   "source_age_h": null,
@@ -9519,14 +9529,247 @@
   "stale_gt_24h": false
  },
  "twin_ladders": {
-  "morning_line": "TWIN LADDERS (Twin Ladders Act, 2026-12-20): block unavailable -- goals module or a measured source could not be read; treat the ladder state as a COVERAGE GAP until this block renders (drift check: loop_artefacts/goals_drift.json).",
-  "lines": null,
-  "money": null,
-  "frequency": null,
-  "coverage": null,
-  "accuracy": null,
-  "goals_module": null,
-  "source": "desk_goals.py (unavailable)",
+  "morning_line": "TWIN LADDERS (Twin Ladders Act, 2026-12-20): MONEY: measured real $0.32/day (one_number hero) vs $8.00/day rung -- NOT REACHED (gap $7.68/day); GO TARGET $14.00/day (W40-32: overhead + $8.00 profit rung) -- NOT REACHED. FREQUENCY (T-1): 4.70 live closes/day lifetime since the stamp (n=15); trailing-7d average 4.70/day (PROVISIONAL -- window incomplete, no rung certifies); trailing-24h closes 2 -- DECAY FLAG: the last 24h ran below the average; rung 6/day NOT CERTIFIED (gap 1.299 closes/day). COVERAGE (T-2): 47.62% of the trailing 168 hours held a live fire, a live close, or an open live position (span-measured) (80/168 h); rungs reached: 25%; next rung 50% (gap 2.38 pts); dead-hours 03:00-08:00 UTC coverage 62.86% (22/35 h) -- the T-3 programme's ground. ACCURACY (T-4): 5W/10L, win rate 33.33%, expectancy +0.0675/close (95% CI [-0.1095, +0.2445]); desk-run-only expectancy -0.0605/close (n=13); BREAKEVEN rung NOT CERTIFIED (certifies at >= 90 fresh closes with the CI wholly above the floor). GOALS MODULE (H-2): desk-goals/v1 sha256 a1fa8b9e9351428d22c027c7b506c6173b5886472d89b5736d5f568bc75537e4 -- owner-act stamp AGREE.",
+  "lines": [
+   "MONEY: measured real $0.32/day (one_number hero) vs $8.00/day rung -- NOT REACHED (gap $7.68/day); GO TARGET $14.00/day (W40-32: overhead + $8.00 profit rung) -- NOT REACHED.",
+   "FREQUENCY (T-1): 4.70 live closes/day lifetime since the stamp (n=15); trailing-7d average 4.70/day (PROVISIONAL -- window incomplete, no rung certifies); trailing-24h closes 2 -- DECAY FLAG: the last 24h ran below the average; rung 6/day NOT CERTIFIED (gap 1.299 closes/day).",
+   "COVERAGE (T-2): 47.62% of the trailing 168 hours held a live fire, a live close, or an open live position (span-measured) (80/168 h); rungs reached: 25%; next rung 50% (gap 2.38 pts); dead-hours 03:00-08:00 UTC coverage 62.86% (22/35 h) -- the T-3 programme's ground.",
+   "ACCURACY (T-4): 5W/10L, win rate 33.33%, expectancy +0.0675/close (95% CI [-0.1095, +0.2445]); desk-run-only expectancy -0.0605/close (n=13); BREAKEVEN rung NOT CERTIFIED (certifies at >= 90 fresh closes with the CI wholly above the floor).",
+   "GOALS MODULE (H-2): desk-goals/v1 sha256 a1fa8b9e9351428d22c027c7b506c6173b5886472d89b5736d5f568bc75537e4 -- owner-act stamp AGREE."
+  ],
+  "money": {
+   "measured_real_usd_per_day": 0.3173,
+   "current_rung_usd_per_day": 8.0,
+   "rung_reached": false,
+   "gap_to_rung_usd_per_day": 7.6827,
+   "go_target_usd_per_day": 14.0,
+   "go_reached": false,
+   "gap_to_go_usd_per_day": 13.6827,
+   "rungs": [
+    {
+     "rung": 8.0,
+     "reached": false,
+     "gap": 7.6827
+    },
+    {
+     "rung": 16.0,
+     "reached": false,
+     "gap": 15.6827
+    },
+    {
+     "rung": 32.0,
+     "reached": false,
+     "gap": 31.6827
+    },
+    {
+     "rung": 64.0,
+     "reached": false,
+     "gap": 63.6827
+    },
+    {
+     "rung": 128.0,
+     "reached": false,
+     "gap": 127.6827
+    },
+    {
+     "rung": 256.0,
+     "reached": false,
+     "gap": 255.6827
+    },
+    {
+     "rung": 512.0,
+     "reached": false,
+     "gap": 511.6827
+    },
+    {
+     "rung": 1024.0,
+     "reached": false,
+     "gap": 1023.6827
+    },
+    {
+     "rung": 2000.0,
+     "reached": false,
+     "gap": 1999.6827
+    }
+   ]
+  },
+  "frequency": {
+   "closes_n": 15,
+   "elapsed_days_since_stamp": 3.1908,
+   "lifetime_closes_per_day": 4.701,
+   "trailing_7d_closes": 15,
+   "avg_7d_closes_per_day": 4.701,
+   "avg_7d_window_complete": false,
+   "avg_7d_basis": "PROVISIONAL -- only 3.19 days of counted history exist; no rung certifies until the window completes",
+   "trailing_24h_closes": 2,
+   "last_close_ms": 1797858618534,
+   "certified_rung": null,
+   "decay_flag": true,
+   "rungs": [
+    {
+     "rung": 6.0,
+     "reached": false,
+     "gap": 1.299
+    },
+    {
+     "rung": 12.0,
+     "reached": false,
+     "gap": 7.299
+    },
+    {
+     "rung": 24.0,
+     "reached": false,
+     "gap": 19.299
+    },
+    {
+     "rung": 48.0,
+     "reached": false,
+     "gap": 43.299
+    },
+    {
+     "rung": 96.0,
+     "reached": false,
+     "gap": 91.299
+    }
+   ],
+   "cert_rule": "a rung certifies only on a full 7-day measured average at or above it, independently recomputed"
+  },
+  "coverage": {
+   "window_hours": 168,
+   "covered_hours": 80,
+   "coverage_pct": 47.62,
+   "dead_hours_covered": 22,
+   "dead_hours_total": 35,
+   "dead_hours_coverage_pct": 62.86,
+   "rungs": [
+    {
+     "rung": 25.0,
+     "reached": true,
+     "gap": -22.62
+    },
+    {
+     "rung": 50.0,
+     "reached": false,
+     "gap": 2.38
+    },
+    {
+     "rung": 75.0,
+     "reached": false,
+     "gap": 27.38
+    },
+    {
+     "rung": 90.0,
+     "reached": false,
+     "gap": 42.38
+    },
+    {
+     "rung": 98.0,
+     "reached": false,
+     "gap": 50.38
+    }
+   ],
+   "cert_rule": "coverage is the trailing-168-hour measured fraction; a rung is reached when the measured fraction meets it"
+  },
+  "accuracy": {
+   "closes_n": 15,
+   "wins": 5,
+   "losses": 10,
+   "flats": 0,
+   "win_rate_pct": 33.33,
+   "expectancy_usd_per_close": 0.067477,
+   "expectancy_ci95": [
+    -0.109514,
+    0.244467
+   ],
+   "certified_rung": null,
+   "rungs": [
+    {
+     "rung": "BREAKEVEN",
+     "floor_usd_per_close": 0.0,
+     "certified": false,
+     "gap_usd_per_close": -0.067477
+    },
+    {
+     "rung": "+$0.05",
+     "floor_usd_per_close": 0.05,
+     "certified": false,
+     "gap_usd_per_close": -0.017477
+    },
+    {
+     "rung": "+$0.10",
+     "floor_usd_per_close": 0.1,
+     "certified": false,
+     "gap_usd_per_close": 0.032523
+    },
+    {
+     "rung": "+$0.20",
+     "floor_usd_per_close": 0.2,
+     "certified": false,
+     "gap_usd_per_close": 0.132523
+    },
+    {
+     "rung": "+$0.40",
+     "floor_usd_per_close": 0.4,
+     "certified": false,
+     "gap_usd_per_close": 0.332523
+    }
+   ],
+   "cert_rule": "a rung certifies only on >= 90 fresh counted closes with the 95% CI of expectancy wholly above the rung floor",
+   "desk_run_only": {
+    "closes_n": 13,
+    "wins": 3,
+    "losses": 10,
+    "flats": 0,
+    "win_rate_pct": 23.08,
+    "expectancy_usd_per_close": -0.060504,
+    "expectancy_ci95": [
+     -0.11082,
+     -0.010188
+    ],
+    "certified_rung": null,
+    "rungs": [
+     {
+      "rung": "BREAKEVEN",
+      "floor_usd_per_close": 0.0,
+      "certified": false,
+      "gap_usd_per_close": 0.060504
+     },
+     {
+      "rung": "+$0.05",
+      "floor_usd_per_close": 0.05,
+      "certified": false,
+      "gap_usd_per_close": 0.110504
+     },
+     {
+      "rung": "+$0.10",
+      "floor_usd_per_close": 0.1,
+      "certified": false,
+      "gap_usd_per_close": 0.160504
+     },
+     {
+      "rung": "+$0.20",
+      "floor_usd_per_close": 0.2,
+      "certified": false,
+      "gap_usd_per_close": 0.260504
+     },
+     {
+      "rung": "+$0.40",
+      "floor_usd_per_close": 0.4,
+      "certified": false,
+      "gap_usd_per_close": 0.460504
+     }
+    ],
+    "cert_rule": "a rung certifies only on >= 90 fresh counted closes with the 95% CI of expectancy wholly above the rung floor",
+    "owner_exit_closes_excluded": 2,
+    "note": "counted closes excluding the owner-exit class, graded by the same module function; the all-in expectancy above rests on the owner exits and is printed beside this desk-run read, never instead of it"
+   }
+  },
+  "goals_module": {
+   "version": "desk-goals/v1",
+   "sha256": "a1fa8b9e9351428d22c027c7b506c6173b5886472d89b5736d5f568bc75537e4",
+   "stamp_status": "AGREE"
+  },
+  "source": "desk_goals.py (H-1 single goals module) + repo/snapshots/one_number.json counted record + fidelity_per_trade.jsonl live spans + repo/snapshots/bridge_activity.json open_live_trades",
   "source_age_h": null,
   "stale_gt_24h": false
  },
@@ -10811,7 +11054,7 @@
   ],
   "generated_ms": 1797793477635,
   "source": "loop_artefacts/holiday_board.json (W49-10) via morning_report_inputs.py",
-  "source_age_h": 23.0,
+  "source_age_h": 23.1,
   "stale_gt_24h": false
  },
  "subscription_burn": {
@@ -13207,7 +13450,7 @@
  },
  "stale_face": {
   "rule": "per-block source_age_h from source artefact mtime; STALE stamp appended to morning_line when age > 24h (W56-6 / W54-6-STALEFACE)",
-  "stale_count": 15,
+  "stale_count": 16,
   "stale_blocks": [
    "redteam_proven",
    "adversarial_mill",
@@ -13217,6 +13460,7 @@
    "screen_weights",
    "surge",
    "profit_velocity_rank",
+   "era",
    "success_rate",
    "compound_ladder",
    "exit_autopsy",
