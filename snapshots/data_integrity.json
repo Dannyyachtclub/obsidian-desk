@@ -1,5 +1,5 @@
 {
- "updated_ms": 1797844750950,
+ "updated_ms": 1797845049128,
  "hypothesis": "H-194",
  "sources": {
   "bybit": {
@@ -22,19 +22,37 @@
  "worst": [
   {
    "symbol": "MNTUSDT",
-   "disagreement_pct": 0.4051,
+   "disagreement_pct": 0.6082,
    "prices": {
-    "bybit": 0.1971,
+    "bybit": 0.1967,
     "gate": 0.1979
    }
   },
   {
-   "symbol": "PENGUUSDT",
-   "disagreement_pct": 0.2774,
+   "symbol": "GRASSUSDT",
+   "disagreement_pct": 0.4324,
    "prices": {
-    "bybit": 0.00324,
-    "gate": 0.003249,
-    "okx": 0.003241
+    "bybit": 0.3,
+    "gate": 0.3013,
+    "okx": 0.3
+   }
+  },
+  {
+   "symbol": "STXUSDT",
+   "disagreement_pct": 0.4258,
+   "prices": {
+    "bybit": 0.1875,
+    "gate": 0.1883,
+    "okx": 0.1878
+   }
+  },
+  {
+   "symbol": "SPXUSDT",
+   "disagreement_pct": 0.3261,
+   "prices": {
+    "bybit": 0.2451,
+    "gate": 0.2457,
+    "okx": 0.2449
    }
   },
   {
@@ -45,27 +63,19 @@
     "gate": 1034.84,
     "okx": 1036.32
    }
-  },
-  {
-   "symbol": "XLFUSDT",
-   "disagreement_pct": 0.2493,
-   "prices": {
-    "bybit": 54.63,
-    "gate": 54.63,
-    "okx": 54.494
-   }
-  },
-  {
-   "symbol": "EQTUSDT",
-   "disagreement_pct": 0.2143,
-   "prices": {
-    "bybit": 46.61,
-    "gate": 46.71,
-    "okx": 46.689
-   }
   }
  ],
- "flagged": [],
- "flag_on": false,
+ "flagged": [
+  {
+   "symbol": "MNTUSDT",
+   "disagreement_pct": 0.6082,
+   "prices": {
+    "bybit": 0.1967,
+    "gate": 0.1979
+   },
+   "consecutive_checks": 2
+  }
+ ],
+ "flag_on": true,
  "note": "Every 5 minutes the same three public ticker pulls the engine's fallback chain makes (Bybit, OKX, Gate), parsed the engine's way, compared symbol by symbol: disagreement = (highest - lowest) / midpoint. A symbol flags after 2 consecutive checks above 0.30% apart. The pulls are near-simultaneous, not tick-matched, so small gaps are ordinary noise. A source that fails to answer is named as missing in sources; a check with fewer than 2 sources cannot raise the flag."
 }
