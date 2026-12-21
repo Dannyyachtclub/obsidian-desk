@@ -1,5 +1,5 @@
 {
- "updated_ms": 1797847752949,
+ "updated_ms": 1797848052018,
  "hypothesis": "H-194",
  "sources": {
   "bybit": {
@@ -21,6 +21,22 @@
  "consecutive_needed": 2,
  "worst": [
   {
+   "symbol": "WAXPUSDT",
+   "disagreement_pct": 0.6448,
+   "prices": {
+    "bybit": 0.002937,
+    "gate": 0.002956
+   }
+  },
+  {
+   "symbol": "CFGUSDT",
+   "disagreement_pct": 0.4751,
+   "prices": {
+    "bybit": 0.0525,
+    "gate": 0.05275
+   }
+  },
+  {
    "symbol": "EQTUSDT",
    "disagreement_pct": 0.3748,
    "prices": {
@@ -30,42 +46,35 @@
    }
   },
   {
-   "symbol": "CCUSDT",
-   "disagreement_pct": 0.2765,
-   "prices": {
-    "bybit": 0.0759,
-    "gate": 0.07605,
-    "okx": 0.07584
-   }
-  },
-  {
-   "symbol": "ATOMUSDT",
-   "disagreement_pct": 0.2162,
-   "prices": {
-    "bybit": 0.926,
-    "gate": 0.926,
-    "okx": 0.924
-   }
-  },
-  {
-   "symbol": "BCHUSDT",
-   "disagreement_pct": 0.2145,
-   "prices": {
-    "bybit": 177.23,
-    "gate": 177.38,
-    "okx": 177.0
-   }
-  },
-  {
    "symbol": "HYPERUSDT",
-   "disagreement_pct": 0.2022,
+   "disagreement_pct": 0.3711,
    "prices": {
-    "bybit": 0.02964,
+    "bybit": 0.02959,
     "gate": 0.0297
+   }
+  },
+  {
+   "symbol": "UNIUSDT",
+   "disagreement_pct": 0.3383,
+   "prices": {
+    "bybit": 4.439,
+    "gate": 4.442,
+    "okx": 4.427
    }
   }
  ],
- "flagged": [],
- "flag_on": false,
+ "flagged": [
+  {
+   "symbol": "EQTUSDT",
+   "disagreement_pct": 0.3748,
+   "prices": {
+    "bybit": 46.61,
+    "gate": 46.71,
+    "okx": 46.785
+   },
+   "consecutive_checks": 2
+  }
+ ],
+ "flag_on": true,
  "note": "Every 5 minutes the same three public ticker pulls the engine's fallback chain makes (Bybit, OKX, Gate), parsed the engine's way, compared symbol by symbol: disagreement = (highest - lowest) / midpoint. A symbol flags after 2 consecutive checks above 0.30% apart. The pulls are near-simultaneous, not tick-matched, so small gaps are ordinary noise. A source that fails to answer is named as missing in sources; a check with fewer than 2 sources cannot raise the flag."
 }
