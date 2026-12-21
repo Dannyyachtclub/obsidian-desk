@@ -1,8 +1,86 @@
 {
  "artefact": "recon_isolation",
- "cases_this_cycle": [],
- "cases_total": 1729,
- "generated_ms": 1797832803745,
+ "cases_this_cycle": [
+  {
+   "case_key": "1797833430755|era.artefact.seat.closes: stats_era vs era ledger slice as-of its generation",
+   "cased_ms": 1797833702204,
+   "check": "era.artefact.seat.closes: stats_era vs era ledger slice as-of its generation",
+   "detail": "published 130 vs recomputed 198",
+   "evidence": "count delta +68 with no close in +/-1 h of the artefact stamp (1797833401538) whose net matches the sibling net diff (1.2156); the explaining row is not in the surviving ledger",
+   "hypothesis": "H-885",
+   "recon_generated_ms": 1797833430755,
+   "verdict": "UNISOLABLE",
+   "wallet": "seat"
+  },
+  {
+   "case_key": "1797833430755|era.artefact.seat.net: stats_era vs era ledger slice as-of its generation",
+   "cased_ms": 1797833702208,
+   "check": "era.artefact.seat.net: stats_era vs era ledger slice as-of its generation",
+   "detail": "published -0.8053 vs recomputed -2.0209 (diff +1.2156)",
+   "evidence": "no single close or pair in the 24 h before the reconciliation stamp sums to the residual (1.2156) in the surviving ledger for this wallet; see the sweep block for the fleet walk",
+   "hypothesis": "H-885",
+   "recon_generated_ms": 1797833430755,
+   "verdict": "UNISOLABLE",
+   "wallet": "seat"
+  },
+  {
+   "case_key": "sweep|1797833430755|POLYSHORT",
+   "cased_ms": 1797833702634,
+   "check": "sweep.ledger-vs-history",
+   "detail": "history delta 1.7393 vs ledger sum None (residual None)",
+   "evidence": "trailing-24h ledger-vs-history walk with normalised book names (H-885)",
+   "hypothesis": "H-885",
+   "trades": [],
+   "verdict": "LEDGER-MISSING",
+   "wallet": "POLYSHORT"
+  },
+  {
+   "case_key": "sweep|1797833430755|SLOWREFLEX",
+   "cased_ms": 1797833702634,
+   "check": "sweep.ledger-vs-history",
+   "detail": "history delta -16.5625 vs ledger sum None (residual None)",
+   "evidence": "trailing-24h ledger-vs-history walk with normalised book names (H-885)",
+   "hypothesis": "H-885",
+   "trades": [],
+   "verdict": "LEDGER-MISSING",
+   "wallet": "SLOWREFLEX"
+  },
+  {
+   "case_key": "sweep|1797833430755|FR5-HMSTR-1M-T25",
+   "cased_ms": 1797833702635,
+   "check": "sweep.ledger-vs-history",
+   "detail": "history delta 1.4957 vs ledger sum None (residual None)",
+   "evidence": "trailing-24h ledger-vs-history walk with normalised book names (H-885)",
+   "hypothesis": "H-885",
+   "trades": [],
+   "verdict": "LEDGER-MISSING",
+   "wallet": "FR5-HMSTR-1M-T25"
+  },
+  {
+   "case_key": "sweep|1797833430755|FR5-ZETA99-1M",
+   "cased_ms": 1797833702635,
+   "check": "sweep.ledger-vs-history",
+   "detail": "history delta 1.0995 vs ledger sum None (residual None)",
+   "evidence": "trailing-24h ledger-vs-history walk with normalised book names (H-885)",
+   "hypothesis": "H-885",
+   "trades": [],
+   "verdict": "LEDGER-MISSING",
+   "wallet": "FR5-ZETA99-1M"
+  },
+  {
+   "case_key": "sweep|1797833430755|FR5-ZETACD8-1M",
+   "cased_ms": 1797833702635,
+   "check": "sweep.ledger-vs-history",
+   "detail": "history delta 1.494 vs ledger sum None (residual None)",
+   "evidence": "trailing-24h ledger-vs-history walk with normalised book names (H-885)",
+   "hypothesis": "H-885",
+   "trades": [],
+   "verdict": "LEDGER-MISSING",
+   "wallet": "FR5-ZETACD8-1M"
+  }
+ ],
+ "cases_total": 1736,
+ "generated_ms": 1797833702651,
  "hypothesis": "H-885",
  "known_cases": [
   {
@@ -11,12 +89,24 @@
    "status": "EXPLAINED"
   }
  ],
- "open_differences": 0,
- "recon_generated_ms": 1797749260728,
+ "open_differences": 2,
+ "recon_generated_ms": 1797833430755,
  "rule": "every reconciliation difference is isolated to the exact trade (or named timing / missing record) the same night it appears; a clean night publishes CLEAN with zero isolations",
  "sweep": {
   "books_walked": 538,
   "flagged": [
+   {
+    "book": "POLYSHORT",
+    "history_delta": 1.7393,
+    "ledger": null,
+    "verdict": "LEDGER-MISSING"
+   },
+   {
+    "book": "SLOWREFLEX",
+    "history_delta": -16.5625,
+    "ledger": null,
+    "verdict": "LEDGER-MISSING"
+   },
    {
     "book": "FR5-HMSTR-1M-T25",
     "history_delta": 1.4957,
@@ -25,13 +115,13 @@
    },
    {
     "book": "FR5-ZETA99-1M",
-    "history_delta": 1.0758,
+    "history_delta": 1.0995,
     "ledger": null,
     "verdict": "LEDGER-MISSING"
    },
    {
     "book": "FR5-ZETACD8-1M",
-    "history_delta": 1.4703,
+    "history_delta": 1.494,
     "ledger": null,
     "verdict": "LEDGER-MISSING"
    }
@@ -42,16 +132,16 @@
     "residual": 0.2205
    },
    {
-    "book": "SEAT",
-    "residual": 0.0118
-   },
-   {
     "book": "WGRID-F60-H24",
-    "residual": 0.0118
+    "residual": 0.0392
    },
    {
     "book": "WGRID-F60-H12",
-    "residual": 0.0118
+    "residual": 0.0392
+   },
+   {
+    "book": "SEAT",
+    "residual": 0.0203
    },
    {
     "book": "TRENDUNIVERSE",
@@ -67,9 +157,9 @@
   ],
   "status": "ok",
   "window": [
-   1797746401097,
-   1797832801097
+   1797747300389,
+   1797833700389
   ]
  },
- "verdict": "CLEAN"
+ "verdict": "DIFFERENCES-CASED"
 }
