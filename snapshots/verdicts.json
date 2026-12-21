@@ -1,8 +1,8 @@
 {
  "artefact": "verdicts",
  "hypothesis": "H-351",
- "generated_at": "2026-12-21T17:55:10Z",
- "generated_at_ms": 1797875710276,
+ "generated_at": "2026-12-21T18:00:15Z",
+ "generated_at_ms": 1797876015010,
  "law": "Rank eligibility is computed here, at publication: BUSTED, REFUTED, retired, balance <= 0 and no-live-wallet books are rank_eligible=false with the reason in plain words. Verdicts come from each book's own stats/feed record; a book with no verdict on record is FORWARD/UNPROVEN, never upgraded by this service. A retired book whose record verdict is FORWARD is stamped RETIRED instead, never FORWARD. A book voided by owner directive publishes as VOID (see \"voids\") and is excluded from every total and ranking downstream of this file; a void corrects the published record, it never edits the book's own ledger.",
  "voids": [
   {
@@ -41,8 +41,8 @@
   "cap": 454,
   "definition": "Active fleet: books holding a live wallet with a verdict of PROVEN, UNPROVEN or FORWARD, excluding retired, busted and shadow-rotated books.",
   "ruling": "Owner ruling 2026-12-05: 'Yes -- fix the count to live books only.' The cap (267) and the one-in-one-out discipline are unchanged; books retired before the cap law existed are excluded from the count permanently, and every retirement now moves the count by one.",
-  "active_fleet": 56,
-  "free_slots": 398,
+  "active_fleet": 55,
+  "free_slots": 399,
   "excluded_retired": [
    "ADV",
    "ADVLATE",
@@ -314,6 +314,7 @@
    "T5226-5",
    "T5227-1",
    "T5227-2",
+   "T5227-3",
    "TERMSLOPE",
    "TREND2H",
    "TRENDCOUNCIL",
@@ -479,21 +480,21 @@
   "item": "W43-19 HIERARCHICAL PROOF",
   "method": "leave-one-out cousin pooled prior; k_eff=min(30, 0.25*cousin_closes); posterior=(n*exp+k*prior)/(n+k); BARS UNCHANGED (own 90 closes, 60 if child of PROVEN parent, own CI wholly > 0); lens only, never replaces the standing grade",
   "counts": {
-   "measured": 377,
-   "data_gap": 563,
+   "measured": 375,
+   "data_gap": 565,
    "gap_no_grade": 270,
-   "gap_no_cousins": 293,
-   "families": 22
+   "gap_no_cousins": 295,
+   "families": 21
   }
  },
  "voltarget_overlay": {
   "item": "W43-20 VOL-TARGET OVERLAY",
   "method": "sd from own CI; target = median sd of measured books; factor=clamp(target/sd,0.25,4); paper size=$100*factor; voltarget_expectancy=expectancy*factor (linear-size assumption, FITTED lens); grading comparison only \u2014 no live leg resized, no bar moved",
-  "target_sd": 0.304239,
+  "target_sd": 0.384803,
   "counts": {
-   "measured": 32,
-   "data_gap": 908,
-   "books_with_sd": 32
+   "measured": 31,
+   "data_gap": 909,
+   "books_with_sd": 31
   }
  },
  "heirs": {
@@ -606,9 +607,9 @@
  "sources": {
   "terminal_feed": {
    "path": "/opt/obsidian-engine/out/terminal_feed.json",
-   "mtime": 1797875707.737374,
-   "mtime_iso": "2026-12-21T17:55:07Z",
-   "live_wallets_updated_ms": 1797875698568,
+   "mtime": 1797876002.5439131,
+   "mtime_iso": "2026-12-21T18:00:02Z",
+   "live_wallets_updated_ms": 1797876000478,
    "live_wallets_count": 232
   },
   "book_tags": {
@@ -619,14 +620,14 @@
   },
   "second_market_wallets": {
    "path": "/opt/obsidian-engine/repo/snapshots/second_market_wallets.json",
-   "mtime": 1797875709.7153978,
-   "mtime_iso": "2026-12-21T17:55:09Z",
-   "updated_ms": 1797875697603
+   "mtime": 1797876012.9550092,
+   "mtime_iso": "2026-12-21T18:00:12Z",
+   "updated_ms": 1797875998696
   },
   "second_books_state": {
    "path": "/opt/obsidian-engine/second_books_state.json",
-   "mtime": 1797875707.6713734,
-   "mtime_iso": "2026-12-21T17:55:07Z",
+   "mtime": 1797876010.9200137,
+   "mtime_iso": "2026-12-21T18:00:10Z",
    "busted_books": [
     "PREDMOM"
    ],
@@ -640,15 +641,15 @@
   },
   "fleet_wallets": {
    "path": "/opt/obsidian-engine/repo/snapshots/fleet_wallets.json",
-   "mtime": 1797875709.717398,
-   "mtime_iso": "2026-12-21T17:55:09Z",
-   "updated_ms": 1797875700575,
+   "mtime": 1797876013.0230389,
+   "mtime_iso": "2026-12-21T18:00:13Z",
+   "updated_ms": 1797876002300,
    "fleet_books_count": 163
   },
   "fleet_books_state": {
    "path": "/opt/obsidian-engine/fleet_books_state.json",
-   "mtime": 1797875704.645337,
-   "mtime_iso": "2026-12-21T17:55:04Z",
+   "mtime": 1797876007.9639666,
+   "mtime_iso": "2026-12-21T18:00:07Z",
    "busted_books": [
     "PFD-CRYPTO",
     "PMK-MM-SPORTS"
@@ -656,9 +657,9 @@
   },
   "seating_wallets": {
    "path": "/opt/obsidian-engine/repo/snapshots/seating_wallets.json",
-   "mtime": 1797875657.8887758,
-   "mtime_iso": "2026-12-21T17:54:17Z",
-   "updated_ms": 1797875657862,
+   "mtime": 1797875957.6913748,
+   "mtime_iso": "2026-12-21T17:59:17Z",
+   "updated_ms": 1797875957658,
    "seating_books_count": 533
   }
  },
@@ -676,8 +677,8 @@
    "metals": 14,
    "prediction": 44
   },
-  "rank_eligible": 34,
-  "rank_ineligible": 906,
+  "rank_eligible": 33,
+  "rank_ineligible": 907,
   "busted": 3,
   "voided": 2,
   "proven": 63,
@@ -3440,9 +3441,9 @@
    "vol_status": "MEASURED",
    "vol_reason": null,
    "vol_sd_per_trade": 0.084951,
-   "vol_target_factor": 3.5814,
-   "vol_target_size_usd": 358.14,
-   "voltarget_expectancy": -0.078432
+   "vol_target_factor": 4.0,
+   "vol_target_size_usd": 400.0,
+   "voltarget_expectancy": -0.0876
   },
   {
    "name": "COUNCILDAILY",
@@ -5579,9 +5580,9 @@
    "vol_status": "MEASURED",
    "vol_reason": null,
    "vol_sd_per_trade": 0.717226,
-   "vol_target_factor": 0.4242,
-   "vol_target_size_usd": 42.42,
-   "voltarget_expectancy": 0.079026
+   "vol_target_factor": 0.5365,
+   "vol_target_size_usd": 53.65,
+   "voltarget_expectancy": 0.099953
   },
   {
    "name": "GEOENSEMBLE",
@@ -8826,9 +8827,9 @@
    "vol_status": "MEASURED",
    "vol_reason": null,
    "vol_sd_per_trade": 0.082466,
-   "vol_target_factor": 3.6892,
-   "vol_target_size_usd": 368.92,
-   "voltarget_expectancy": -0.076367
+   "vol_target_factor": 4.0,
+   "vol_target_size_usd": 400.0,
+   "voltarget_expectancy": -0.0828
   },
   {
    "name": "REALGATE",
@@ -11368,14 +11369,14 @@
    "cousin_family": "T5227",
    "hier_child_bar": 90,
    "hier_proven_parent": false,
-   "hier_status": "MEASURED",
-   "hier_reason": null,
-   "cousin_n": 116,
-   "cousin_prior_exp": -0.011,
-   "prior_k": 29.0,
-   "hier_expectancy": -0.008275,
-   "hier_ci_lo": -0.019958,
-   "hier_ci_hi": 0.003407,
+   "hier_status": "DATA-GAP",
+   "hier_reason": "no graded cousins to borrow a prior from (W43-19)",
+   "cousin_n": 0,
+   "cousin_prior_exp": null,
+   "prior_k": 0.0,
+   "hier_expectancy": null,
+   "hier_ci_lo": null,
+   "hier_ci_hi": null,
    "vol_status": "DATA-GAP",
    "vol_reason": "no per-trade sd recoverable from standing CI (W43-20)",
    "vol_sd_per_trade": null,
@@ -11437,14 +11438,14 @@
    "cousin_family": "T5227",
    "hier_child_bar": 90,
    "hier_proven_parent": false,
-   "hier_status": "MEASURED",
-   "hier_reason": null,
-   "cousin_n": 116,
-   "cousin_prior_exp": -0.011,
-   "prior_k": 29.0,
-   "hier_expectancy": -0.015267,
-   "hier_ci_lo": -0.031733,
-   "hier_ci_hi": 0.0012,
+   "hier_status": "DATA-GAP",
+   "hier_reason": "no graded cousins to borrow a prior from (W43-19)",
+   "cousin_n": 0,
+   "cousin_prior_exp": null,
+   "prior_k": 0.0,
+   "hier_expectancy": null,
+   "hier_ci_lo": null,
+   "hier_ci_hi": null,
    "vol_status": "DATA-GAP",
    "vol_reason": "no per-trade sd recoverable from standing CI (W43-20)",
    "vol_sd_per_trade": null,
@@ -11466,11 +11467,11 @@
    "verdict": "UNPROVEN",
    "proof_state": "UNPROVEN",
    "busted": false,
-   "retired": false,
+   "retired": true,
    "live": true,
    "live_real": false,
-   "rank_eligible": true,
-   "ineligibility_reason": null,
+   "rank_eligible": false,
+   "ineligibility_reason": "Retired: this book has been retired and no longer trades, so it cannot hold a rank.",
    "source": "terminal_feed.live_wallets.books",
    "shrunk_expectancy": -0.01078780877934924,
    "shrunk_ci_lo": -0.02660625154888767,
@@ -11514,12 +11515,12 @@
    "hier_expectancy": null,
    "hier_ci_lo": null,
    "hier_ci_hi": null,
-   "vol_status": "MEASURED",
-   "vol_reason": null,
-   "vol_sd_per_trade": 0.087372,
-   "vol_target_factor": 3.4821,
-   "vol_target_size_usd": 348.21,
-   "voltarget_expectancy": -0.038303
+   "vol_status": "DATA-GAP",
+   "vol_reason": "no per-trade sd recoverable from standing CI (W43-20)",
+   "vol_sd_per_trade": null,
+   "vol_target_factor": null,
+   "vol_target_size_usd": null,
+   "voltarget_expectancy": null
   },
   {
    "name": "TEMPSIZE",
@@ -14829,9 +14830,9 @@
    "vol_status": "MEASURED",
    "vol_reason": null,
    "vol_sd_per_trade": 0.098236,
-   "vol_target_factor": 3.097,
-   "vol_target_size_usd": 309.7,
-   "voltarget_expectancy": 0.201617
+   "vol_target_factor": 3.9171,
+   "vol_target_size_usd": 391.71,
+   "voltarget_expectancy": 0.255006
   },
   {
    "name": "WGRID-F60-H24",
@@ -14898,9 +14899,9 @@
    "vol_status": "MEASURED",
    "vol_reason": null,
    "vol_sd_per_trade": 0.096946,
-   "vol_target_factor": 3.1382,
-   "vol_target_size_usd": 313.82,
-   "voltarget_expectancy": 0.200847
+   "vol_target_factor": 3.9693,
+   "vol_target_size_usd": 396.93,
+   "voltarget_expectancy": 0.254033
   },
   {
    "name": "WGRID-F60-H36",
@@ -25332,9 +25333,9 @@
    "vol_status": "MEASURED",
    "vol_reason": null,
    "vol_sd_per_trade": 1.206395,
-   "vol_target_factor": 0.2522,
-   "vol_target_size_usd": 25.22,
-   "voltarget_expectancy": 0.121207
+   "vol_target_factor": 0.319,
+   "vol_target_size_usd": 31.9,
+   "voltarget_expectancy": 0.153304
   },
   {
    "name": "JOIN-SOL",
@@ -26923,9 +26924,9 @@
    "vol_status": "MEASURED",
    "vol_reason": null,
    "vol_sd_per_trade": 1.438138,
-   "vol_target_factor": 0.25,
-   "vol_target_size_usd": 25.0,
-   "voltarget_expectancy": 0.069574
+   "vol_target_factor": 0.2676,
+   "vol_target_size_usd": 26.76,
+   "voltarget_expectancy": 0.074463
   },
   {
    "name": "PMK-MM-SPORTS",
@@ -28452,9 +28453,9 @@
    "vol_status": "MEASURED",
    "vol_reason": null,
    "vol_sd_per_trade": 0.086362,
-   "vol_target_factor": 3.5228,
-   "vol_target_size_usd": 352.28,
-   "voltarget_expectancy": -0.574904
+   "vol_target_factor": 4.0,
+   "vol_target_size_usd": 400.0,
+   "voltarget_expectancy": -0.652772
   },
   {
    "name": "CCI-DOGE",
@@ -29155,9 +29156,9 @@
    "vol_status": "MEASURED",
    "vol_reason": null,
    "vol_sd_per_trade": 0.951034,
-   "vol_target_factor": 0.3199,
-   "vol_target_size_usd": 31.99,
-   "voltarget_expectancy": 0.006097
+   "vol_target_factor": 0.4046,
+   "vol_target_size_usd": 40.46,
+   "voltarget_expectancy": 0.007711
   },
   {
    "name": "EXIT-BASIS-T0M1-CAPX",
@@ -29231,9 +29232,9 @@
    "vol_status": "MEASURED",
    "vol_reason": null,
    "vol_sd_per_trade": 0.569407,
-   "vol_target_factor": 0.5343,
-   "vol_target_size_usd": 53.43,
-   "voltarget_expectancy": 0.023683
+   "vol_target_factor": 0.6758,
+   "vol_target_size_usd": 67.58,
+   "voltarget_expectancy": 0.029955
   },
   {
    "name": "EXIT-BASIS-T0M2",
@@ -29307,9 +29308,9 @@
    "vol_status": "MEASURED",
    "vol_reason": null,
    "vol_sd_per_trade": 0.951327,
-   "vol_target_factor": 0.3198,
-   "vol_target_size_usd": 31.98,
-   "voltarget_expectancy": 0.007145
+   "vol_target_factor": 0.4045,
+   "vol_target_size_usd": 40.45,
+   "voltarget_expectancy": 0.009037
   },
   {
    "name": "EXIT-BASIS-T0M2-CAPX",
@@ -29383,9 +29384,9 @@
    "vol_status": "MEASURED",
    "vol_reason": null,
    "vol_sd_per_trade": 0.569863,
-   "vol_target_factor": 0.5339,
-   "vol_target_size_usd": 53.39,
-   "voltarget_expectancy": 0.024707
+   "vol_target_factor": 0.6753,
+   "vol_target_size_usd": 67.53,
+   "voltarget_expectancy": 0.03125
   },
   {
    "name": "EXIT-BPAIRS-SL5",
@@ -35375,9 +35376,9 @@
    "vol_status": "MEASURED",
    "vol_reason": null,
    "vol_sd_per_trade": 0.384803,
-   "vol_target_factor": 0.7906,
-   "vol_target_size_usd": 79.06,
-   "voltarget_expectancy": 0.120965
+   "vol_target_factor": 1.0,
+   "vol_target_size_usd": 100.0,
+   "voltarget_expectancy": 0.152997
   },
   {
    "name": "FR5-HMSTR-1M",
@@ -35451,9 +35452,9 @@
    "vol_status": "MEASURED",
    "vol_reason": null,
    "vol_sd_per_trade": 0.129076,
-   "vol_target_factor": 2.357,
-   "vol_target_size_usd": 235.7,
-   "voltarget_expectancy": 0.177073
+   "vol_target_factor": 2.9812,
+   "vol_target_size_usd": 298.12,
+   "voltarget_expectancy": 0.223963
   },
   {
    "name": "FR5-HMSTR-1M-UG",
@@ -35603,9 +35604,9 @@
    "vol_status": "MEASURED",
    "vol_reason": null,
    "vol_sd_per_trade": 0.126661,
-   "vol_target_factor": 2.402,
-   "vol_target_size_usd": 240.2,
-   "voltarget_expectancy": 0.200886
+   "vol_target_factor": 3.0381,
+   "vol_target_size_usd": 303.81,
+   "voltarget_expectancy": 0.254082
   },
   {
    "name": "FR5-HMSTR-5M-UG",
@@ -41329,9 +41330,9 @@
    "vol_status": "MEASURED",
    "vol_reason": null,
    "vol_sd_per_trade": 0.130978,
-   "vol_target_factor": 2.3228,
-   "vol_target_size_usd": 232.28,
-   "voltarget_expectancy": 0.031279
+   "vol_target_factor": 2.9379,
+   "vol_target_size_usd": 293.79,
+   "voltarget_expectancy": 0.039562
   },
   {
    "name": "FR5-POPCAT-1M",
@@ -43763,9 +43764,9 @@
    "vol_status": "MEASURED",
    "vol_reason": null,
    "vol_sd_per_trade": 0.782179,
-   "vol_target_factor": 0.389,
-   "vol_target_size_usd": 38.9,
-   "voltarget_expectancy": 0.036566
+   "vol_target_factor": 0.492,
+   "vol_target_size_usd": 49.2,
+   "voltarget_expectancy": 0.046249
   },
   {
    "name": "FR5-TNSR-5M-UG",
@@ -50876,9 +50877,9 @@
    "vol_status": "MEASURED",
    "vol_reason": null,
    "vol_sd_per_trade": 0.692205,
-   "vol_target_factor": 0.4395,
-   "vol_target_size_usd": 43.95,
-   "voltarget_expectancy": 0.191357
+   "vol_target_factor": 0.5559,
+   "vol_target_size_usd": 55.59,
+   "voltarget_expectancy": 0.242029
   },
   {
    "name": "FR5E99-SAGA",
@@ -52513,9 +52514,9 @@
    "vol_status": "MEASURED",
    "vol_reason": null,
    "vol_sd_per_trade": 0.223675,
-   "vol_target_factor": 1.3602,
-   "vol_target_size_usd": 136.02,
-   "voltarget_expectancy": 0.101517
+   "vol_target_factor": 1.7204,
+   "vol_target_size_usd": 172.04,
+   "voltarget_expectancy": 0.1284
   },
   {
    "name": "FR5L90-HMSTR-UG",
@@ -64466,9 +64467,9 @@
    "vol_status": "MEASURED",
    "vol_reason": null,
    "vol_sd_per_trade": 0.550679,
-   "vol_target_factor": 0.5525,
-   "vol_target_size_usd": 55.25,
-   "voltarget_expectancy": -0.459093
+   "vol_target_factor": 0.6988,
+   "vol_target_size_usd": 69.88,
+   "voltarget_expectancy": -0.580663
   },
   {
    "name": "LMOVE-INJ",
@@ -68991,9 +68992,9 @@
    "vol_status": "MEASURED",
    "vol_reason": null,
    "vol_sd_per_trade": 0.99636,
-   "vol_target_factor": 0.3054,
-   "vol_target_size_usd": 30.54,
-   "voltarget_expectancy": -0.329635
+   "vol_target_factor": 0.3862,
+   "vol_target_size_usd": 38.62,
+   "voltarget_expectancy": -0.416924
   },
   {
    "name": "SPL-06",
@@ -72107,9 +72108,9 @@
    "vol_status": "MEASURED",
    "vol_reason": null,
    "vol_sd_per_trade": 1.051205,
-   "vol_target_factor": 0.2894,
-   "vol_target_size_usd": 28.94,
-   "voltarget_expectancy": 0.154136
+   "vol_target_factor": 0.3661,
+   "vol_target_size_usd": 36.61,
+   "voltarget_expectancy": 0.194953
   },
   {
    "name": "ST-SF1-B50T10-P05",
