@@ -1,5 +1,5 @@
 {
- "updated_ms": 1797825544767,
+ "updated_ms": 1797825843977,
  "hypothesis": "H-194",
  "sources": {
   "bybit": {
@@ -21,27 +21,20 @@
  "consecutive_needed": 2,
  "worst": [
   {
-   "symbol": "USUALUSDT",
-   "disagreement_pct": 0.7052,
+   "symbol": "SAHARAUSDT",
+   "disagreement_pct": 0.4643,
    "prices": {
-    "bybit": 0.012095,
-    "gate": 0.01201
+    "bybit": 0.003653,
+    "gate": 0.00367,
+    "okx": 0.003654
    }
   },
   {
-   "symbol": "MNTUSDT",
-   "disagreement_pct": 0.3496,
+   "symbol": "CFGUSDT",
+   "disagreement_pct": 0.313,
    "prices": {
-    "bybit": 0.1999,
-    "gate": 0.2006
-   }
-  },
-  {
-   "symbol": "WAXPUSDT",
-   "disagreement_pct": 0.3359,
-   "prices": {
-    "bybit": 0.002982,
-    "gate": 0.002972
+    "bybit": 0.05104,
+    "gate": 0.0512
    }
   },
   {
@@ -54,34 +47,25 @@
    }
   },
   {
-   "symbol": "HYPERUSDT",
-   "disagreement_pct": 0.2644,
+   "symbol": "SPXUSDT",
+   "disagreement_pct": 0.2453,
    "prices": {
-    "bybit": 0.03022,
-    "gate": 0.0303
+    "bybit": 0.2443,
+    "gate": 0.2449,
+    "okx": 0.2444
+   }
+  },
+  {
+   "symbol": "ATOMUSDT",
+   "disagreement_pct": 0.2144,
+   "prices": {
+    "bybit": 0.933,
+    "gate": 0.934,
+    "okx": 0.932
    }
   }
  ],
- "flagged": [
-  {
-   "symbol": "USUALUSDT",
-   "disagreement_pct": 0.7052,
-   "prices": {
-    "bybit": 0.012095,
-    "gate": 0.01201
-   },
-   "consecutive_checks": 2
-  },
-  {
-   "symbol": "MNTUSDT",
-   "disagreement_pct": 0.3496,
-   "prices": {
-    "bybit": 0.1999,
-    "gate": 0.2006
-   },
-   "consecutive_checks": 2
-  }
- ],
- "flag_on": true,
+ "flagged": [],
+ "flag_on": false,
  "note": "Every 5 minutes the same three public ticker pulls the engine's fallback chain makes (Bybit, OKX, Gate), parsed the engine's way, compared symbol by symbol: disagreement = (highest - lowest) / midpoint. A symbol flags after 2 consecutive checks above 0.30% apart. The pulls are near-simultaneous, not tick-matched, so small gaps are ordinary noise. A source that fails to answer is named as missing in sources; a check with fewer than 2 sources cannot raise the flag."
 }
