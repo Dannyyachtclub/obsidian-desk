@@ -1,5 +1,5 @@
 {
- "updated_ms": 1797845651225,
+ "updated_ms": 1797845950815,
  "hypothesis": "H-194",
  "sources": {
   "bybit": {
@@ -21,12 +21,39 @@
  "consecutive_needed": 2,
  "worst": [
   {
-   "symbol": "SAHARAUSDT",
-   "disagreement_pct": 0.3896,
+   "symbol": "ATOMUSDT",
+   "disagreement_pct": 0.3241,
    "prices": {
-    "bybit": 0.003586,
+    "bybit": 0.926,
+    "gate": 0.927,
+    "okx": 0.924
+   }
+  },
+  {
+   "symbol": "JUPUSDT",
+   "disagreement_pct": 0.2636,
+   "prices": {
+    "bybit": 0.1899,
+    "gate": 0.1894,
+    "okx": 0.1899
+   }
+  },
+  {
+   "symbol": "AEROUSDT",
+   "disagreement_pct": 0.251,
+   "prices": {
+    "bybit": 0.3985,
+    "gate": 0.3979,
+    "okx": 0.3989
+   }
+  },
+  {
+   "symbol": "SAHARAUSDT",
+   "disagreement_pct": 0.2503,
+   "prices": {
+    "bybit": 0.003591,
     "gate": 0.0036,
-    "okx": 0.00359
+    "okx": 0.003594
    }
   },
   {
@@ -37,47 +64,9 @@
     "gate": 54.63,
     "okx": 54.494
    }
-  },
-  {
-   "symbol": "DOTUSDT",
-   "disagreement_pct": 0.2312,
-   "prices": {
-    "bybit": 0.5617,
-    "gate": 0.563,
-    "okx": 0.562
-   }
-  },
-  {
-   "symbol": "ATOMUSDT",
-   "disagreement_pct": 0.2165,
-   "prices": {
-    "bybit": 0.924,
-    "gate": 0.925,
-    "okx": 0.923
-   }
-  },
-  {
-   "symbol": "ALGOUSDT",
-   "disagreement_pct": 0.2163,
-   "prices": {
-    "bybit": 0.10159,
-    "gate": 0.10181,
-    "okx": 0.10166
-   }
   }
  ],
- "flagged": [
-  {
-   "symbol": "SAHARAUSDT",
-   "disagreement_pct": 0.3896,
-   "prices": {
-    "bybit": 0.003586,
-    "gate": 0.0036,
-    "okx": 0.00359
-   },
-   "consecutive_checks": 2
-  }
- ],
- "flag_on": true,
+ "flagged": [],
+ "flag_on": false,
  "note": "Every 5 minutes the same three public ticker pulls the engine's fallback chain makes (Bybit, OKX, Gate), parsed the engine's way, compared symbol by symbol: disagreement = (highest - lowest) / midpoint. A symbol flags after 2 consecutive checks above 0.30% apart. The pulls are near-simultaneous, not tick-matched, so small gaps are ordinary noise. A source that fails to answer is named as missing in sources; a check with fewer than 2 sources cannot raise the flag."
 }
