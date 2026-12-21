@@ -1,5 +1,5 @@
 {
- "updated_ms": 1797830048053,
+ "updated_ms": 1797830346475,
  "hypothesis": "H-194",
  "sources": {
   "bybit": {
@@ -21,37 +21,37 @@
  "consecutive_needed": 2,
  "worst": [
   {
-   "symbol": "HYPERUSDT",
-   "disagreement_pct": 0.4285,
-   "prices": {
-    "bybit": 0.03027,
-    "gate": 0.0304
-   }
-  },
-  {
    "symbol": "WAXPUSDT",
-   "disagreement_pct": 0.3358,
+   "disagreement_pct": 0.5715,
    "prices": {
-    "bybit": 0.002973,
+    "bybit": 0.002966,
     "gate": 0.002983
    }
   },
   {
-   "symbol": "STXUSDT",
-   "disagreement_pct": 0.3098,
+   "symbol": "HYPERUSDT",
+   "disagreement_pct": 0.4946,
    "prices": {
-    "bybit": 0.1934,
-    "gate": 0.194,
-    "okx": 0.1934
+    "bybit": 0.03025,
+    "gate": 0.0304
+   }
+  },
+  {
+   "symbol": "SAHARAUSDT",
+   "disagreement_pct": 0.3822,
+   "prices": {
+    "bybit": 0.003656,
+    "gate": 0.00367,
+    "okx": 0.00366
    }
   },
   {
    "symbol": "AEROUSDT",
-   "disagreement_pct": 0.275,
+   "disagreement_pct": 0.3,
    "prices": {
-    "bybit": 0.4,
+    "bybit": 0.4001,
     "gate": 0.3994,
-    "okx": 0.4005
+    "okx": 0.4006
    }
   },
   {
@@ -64,7 +64,26 @@
    }
   }
  ],
- "flagged": [],
- "flag_on": false,
+ "flagged": [
+  {
+   "symbol": "WAXPUSDT",
+   "disagreement_pct": 0.5715,
+   "prices": {
+    "bybit": 0.002966,
+    "gate": 0.002983
+   },
+   "consecutive_checks": 2
+  },
+  {
+   "symbol": "HYPERUSDT",
+   "disagreement_pct": 0.4946,
+   "prices": {
+    "bybit": 0.03025,
+    "gate": 0.0304
+   },
+   "consecutive_checks": 2
+  }
+ ],
+ "flag_on": true,
  "note": "Every 5 minutes the same three public ticker pulls the engine's fallback chain makes (Bybit, OKX, Gate), parsed the engine's way, compared symbol by symbol: disagreement = (highest - lowest) / midpoint. A symbol flags after 2 consecutive checks above 0.30% apart. The pulls are near-simultaneous, not tick-matched, so small gaps are ordinary noise. A source that fails to answer is named as missing in sources; a check with fewer than 2 sources cannot raise the flag."
 }
