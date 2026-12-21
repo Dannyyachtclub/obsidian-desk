@@ -1,12 +1,12 @@
 {
  "artefact": "bridge_activity",
- "generated_ms": 1797857098495,
- "generated_at": "2026-12-21T12:44:58Z",
- "last_updated_calgary": "Dec 21, 2026 \u00b7 6:44 AM Calgary",
+ "generated_ms": 1797857143510,
+ "generated_at": "2026-12-21T12:45:43Z",
+ "last_updated_calgary": "Dec 21, 2026 \u00b7 6:45 AM Calgary",
  "cadence": "This feed updates every push cycle \u2014 about once a minute. The page refreshes itself; nothing here is faster than the last update stamp above.",
  "law": "Real and paper never share a figure. Paper activity is labelled paper; real-money entries are live venue activity through the bridge and the executor, and the bridge's one-off proof trade is labelled as a proof and never counted as a book trade. This artefact is read-only display: it places no trade and sends no order.",
  "any_connected": true,
- "total_real_usd": 1021.5287974660856,
+ "total_real_usd": 1021.5033888648313,
  "stage": "START WORD GIVEN \u2014 AN ACCOUNT IS CONNECTED. The pilot's authority state is read from this ledger and real_money.json; stage movement still needs its registered stage-gate conditions, printed above.",
  "balances_per_venue": [
   {
@@ -14,7 +14,7 @@
    "name": "Kraken Canada",
    "state_label": "TRADING",
    "connected": true,
-   "balance_usd": 530.4810184660856
+   "balance_usd": 530.4809958648312
   },
   {
    "venue": "coinbase",
@@ -49,10 +49,69 @@
    "name": "Hyperliquid",
    "state_label": "TRADING",
    "connected": true,
-   "balance_usd": 491.047779
+   "balance_usd": 491.022393
   }
  ],
  "entries": [
+  {
+   "ts_ms": 1797857109851,
+   "calgary": "Dec 21, 2026 \u00b7 6:45 AM Calgary",
+   "kind": "fill",
+   "source": "pilot executor (live)",
+   "coin": null,
+   "symbol": null,
+   "leg": "hl",
+   "px": 0.01366,
+   "sz": 1828.8,
+   "text": "Real order filled \u2014 FR5-TNSR-5M hl leg: 1828.8 @ 0.01366.",
+   "line": "Real order filled \u2014 FR5-TNSR-5M hl leg: 1828.8 @ 0.01366."
+  },
+  {
+   "ts_ms": 1797857109851,
+   "calgary": "Dec 21, 2026 \u00b7 6:45 AM Calgary",
+   "kind": "pair_open",
+   "source": "pilot executor (live)",
+   "coin": "TNSR",
+   "symbol": "TNSRUSDT",
+   "hl_leg_usd": 25.0,
+   "kr_leg_usd": 0.0,
+   "text": "Real pair opened \u2014 FR5-TNSR-5M TNSRUSDT: HL leg $25.00 \u00b7 Kraken leg $0.00.",
+   "line": "Real pair opened \u2014 FR5-TNSR-5M TNSRUSDT: HL leg $25.00 \u00b7 Kraken leg $0.00."
+  },
+  {
+   "ts_ms": 1797857107457,
+   "calgary": "Dec 21, 2026 \u00b7 6:45 AM Calgary",
+   "kind": "order_sent",
+   "source": "pilot bridge (live)",
+   "text": "Order sent \u2014 TNSR on hyperliquid.",
+   "line": "Order sent \u2014 TNSR on hyperliquid."
+  },
+  {
+   "ts_ms": 1797857107457,
+   "calgary": "Dec 21, 2026 \u00b7 6:45 AM Calgary",
+   "kind": "order_staged",
+   "source": "pilot executor (live)",
+   "text": "Pair leg staged \u2014 FR5-TNSR-5M short TNSR-PERP on hyperliquid for $25.00.",
+   "coin": "TNSR-PERP",
+   "line": "Pair leg staged \u2014 FR5-TNSR-5M short TNSR-PERP on hyperliquid for $25.00."
+  },
+  {
+   "ts_ms": 1797857107455,
+   "calgary": "Dec 21, 2026 \u00b7 6:45 AM Calgary",
+   "kind": "order_sent",
+   "source": "pilot bridge (live)",
+   "text": "Order sent \u2014 TNSR on hyperliquid.",
+   "line": "Order sent \u2014 TNSR on hyperliquid."
+  },
+  {
+   "ts_ms": 1797857105910,
+   "calgary": "Dec 21, 2026 \u00b7 6:45 AM Calgary",
+   "kind": "order_staged",
+   "source": "pilot bridge (live)",
+   "text": "Order staged on the live bridge \u2014 FR5-TNSR-5M, short TNSR-PERP for $25.00. Staged by the executor; it sends on release.",
+   "coin": "TNSR-PERP",
+   "line": "Order staged on the live bridge \u2014 FR5-TNSR-5M, short TNSR-PERP for $25.00. Staged by the executor; it sends on release."
+  },
   {
    "ts_ms": 1797856702566,
    "calgary": "Dec 21, 2026 \u00b7 6:38 AM Calgary",
@@ -592,80 +651,11 @@
    "source": "reconciler (live)",
    "text": "Nightly reconciliation \u2014 books agree \u2014 the one difference is isolated to a trade.",
    "line": "Nightly reconciliation \u2014 books agree \u2014 the one difference is isolated to a trade."
-  },
-  {
-   "ts_ms": 1797744123123,
-   "calgary": "Dec 19, 2026 \u00b7 11:22 PM Calgary",
-   "kind": "executor_fenced",
-   "source": "pilot executor (live)",
-   "book": "WGRID-F60-H24",
-   "coin": "SAND",
-   "symbol": "SANDUSDT",
-   "reason": "cheap_side_no_short_spot",
-   "text": "Fenced \u2014 WGRID-F60-H24 held off SANDUSDT: the cheap side needs a short spot leg \u2014 Kraken Canada has no margin, so this half sits out \u00b7 \u00d712 today.",
-   "folded_count": 12,
-   "first_ts_ms": 1797663160656,
-   "line": "WGRID-F60-H24 held off SANDUSDT \u2014 the cheap side needs a short spot leg \u2014 Kraken Canada has no margin, so this half sits out \u00b7 \u00d712 today."
-  },
-  {
-   "ts_ms": 1797744123123,
-   "calgary": "Dec 19, 2026 \u00b7 11:22 PM Calgary",
-   "kind": "executor_fenced",
-   "source": "pilot executor (live)",
-   "book": "WGRID-F60-H12",
-   "coin": "SAND",
-   "symbol": "SANDUSDT",
-   "reason": "cheap_side_no_short_spot",
-   "text": "Fenced \u2014 WGRID-F60-H12 held off SANDUSDT: the cheap side needs a short spot leg \u2014 Kraken Canada has no margin, so this half sits out \u00b7 \u00d712 today.",
-   "folded_count": 12,
-   "first_ts_ms": 1797663160656,
-   "line": "WGRID-F60-H12 held off SANDUSDT \u2014 the cheap side needs a short spot leg \u2014 Kraken Canada has no margin, so this half sits out \u00b7 \u00d712 today."
-  },
-  {
-   "ts_ms": 1797724887653,
-   "calgary": "Dec 19, 2026 \u00b7 6:01 PM Calgary",
-   "kind": "fill",
-   "source": "pilot executor (live)",
-   "coin": null,
-   "symbol": null,
-   "leg": "hl",
-   "px": 0.26191,
-   "sz": 63.5,
-   "text": "Real order filled \u2014 SPL-06 hl leg: 63.5 @ 0.26191.",
-   "line": "Real order filled \u2014 SPL-06 hl leg: 63.5 @ 0.26191."
-  },
-  {
-   "ts_ms": 1797724887653,
-   "calgary": "Dec 19, 2026 \u00b7 6:01 PM Calgary",
-   "kind": "pair_open",
-   "source": "pilot executor (live)",
-   "coin": "WLD",
-   "symbol": "WLDUSDT",
-   "hl_leg_usd": 16.666666666666668,
-   "kr_leg_usd": 0.0,
-   "text": "Real pair opened \u2014 SPL-06 WLDUSDT: HL leg $16.67 \u00b7 Kraken leg $0.00.",
-   "line": "Real pair opened \u2014 SPL-06 WLDUSDT: HL leg $16.67 \u00b7 Kraken leg $0.00."
-  },
-  {
-   "ts_ms": 1797724882391,
-   "calgary": "Dec 19, 2026 \u00b7 6:01 PM Calgary",
-   "kind": "order_sent",
-   "source": "pilot bridge (live)",
-   "text": "Order sent \u2014 WLD on hyperliquid.",
-   "line": "Order sent \u2014 WLD on hyperliquid."
-  },
-  {
-   "ts_ms": 1797724882391,
-   "calgary": "Dec 19, 2026 \u00b7 6:01 PM Calgary",
-   "kind": "order_sent",
-   "source": "pilot bridge (live)",
-   "text": "Order sent \u2014 WLD on hyperliquid.",
-   "line": "Order sent \u2014 WLD on hyperliquid."
   }
  ],
  "executor": {
-  "last_run_ms": 1797857096586,
-  "last_run_acts": 28115,
+  "last_run_ms": 1797857133062,
+  "last_run_acts": 28142,
   "halted": false,
   "halt_level": null,
   "carried": 42,
@@ -3821,6 +3811,14 @@
    "symbol": "TNSRUSDT",
    "coin": "TNSR",
    "pnl": -0.074925
+  },
+  {
+   "ms": 1797857109851,
+   "kind": "open",
+   "pair_key": "FR5-TNSR-5M|TNSRUSDT|1797856800000",
+   "book": "FR5-TNSR-5M",
+   "symbol": "TNSRUSDT",
+   "coin": "TNSR"
   }
  ],
  "squad": {
@@ -4288,7 +4286,7 @@
     "open": null
    }
   ],
-  "working_capital_usd": 982.51246773,
+  "working_capital_usd": 957.49448373,
   "cum_realised_usd": -40.50341200999999
  },
  "open_live_trades": [
@@ -4310,12 +4308,12 @@
    "hl_qty": 63.5,
    "hl_fee_usd": 0.007184,
    "fees_usd": 0.007184,
-   "mark": 0.2358,
+   "mark": 0.2357,
    "mark_src": "desk feed",
-   "mark_ms": 1797857101003,
-   "hl_upnl_usd": -1.657985,
-   "upnl_usd": -1.657985,
-   "upnl_pct": -9.9479,
+   "mark_ms": 1797857146681,
+   "hl_upnl_usd": -1.664335,
+   "upnl_usd": -1.664335,
+   "upnl_pct": -9.986,
    "waiting_for": {
     "rule": "paper_twin_close",
     "text": "the paper version of this trade to close \u2014 this real pair exits when it does"
@@ -4339,12 +4337,42 @@
    "hl_qty": 465.5,
    "hl_fee_usd": 0.01078,
    "fees_usd": 0.01078,
-   "mark": 0.05184,
+   "mark": 0.05175,
    "mark_src": "desk feed",
-   "mark_ms": 1797857101003,
-   "hl_upnl_usd": -0.823935,
-   "upnl_usd": -0.823935,
-   "upnl_pct": -3.2957,
+   "mark_ms": 1797857146681,
+   "hl_upnl_usd": -0.86583,
+   "upnl_usd": -0.86583,
+   "upnl_pct": -3.4633,
+   "waiting_for": {
+    "rule": "paper_twin_close",
+    "text": "the paper version of this trade to close \u2014 this real pair exits when it does"
+   }
+  },
+  {
+   "book": "FR5-TNSR-5M",
+   "pair_key": "FR5-TNSR-5M|TNSRUSDT|1797856800000",
+   "symbol": "TNSRUSDT",
+   "coin": "TNSR",
+   "state": "OPEN",
+   "exiting": false,
+   "opened_ms": 1797856800000,
+   "opened_live_ms": 1797857109851,
+   "hl_side": "short",
+   "route": "FR5",
+   "hl_leg_usd": 25.0,
+   "kr_leg_usd": 0.0,
+   "size_usd": 25.0,
+   "hl_entry_px": 0.01366,
+   "hl_qty": 1828.8,
+   "hl_fee_usd": 0.010791,
+   "fees_usd": 0.010791,
+   "mark": 0.01367,
+   "mark_src": "last published",
+   "mark_ms": 1797857131320,
+   "mark_stale": true,
+   "hl_upnl_usd": -0.018288,
+   "upnl_usd": -0.018288,
+   "upnl_pct": -0.0732,
    "waiting_for": {
     "rule": "paper_twin_close",
     "text": "the paper version of this trade to close \u2014 this real pair exits when it does"
@@ -4353,7 +4381,7 @@
  ],
  "day_flow": {
   "day_calgary": "2026-12-21",
-  "rich": 4,
+  "rich": 5,
   "cheap": 14,
   "basis": "executor ledger (bridge_events.jsonl), distinct pairs, Calgary day",
   "history": [
@@ -4448,8 +4476,13 @@
     "cheap": 14
    },
    {
-    "ms": 1797857098495,
-    "rich": 4,
+    "ms": 1797857107457,
+    "rich": 5,
+    "cheap": 14
+   },
+   {
+    "ms": 1797857143510,
+    "rich": 5,
     "cheap": 14
    }
   ]
@@ -4831,18 +4864,18 @@
    },
    {
     "ms": 1797857040000,
-    "acts": 36,
+    "acts": 63,
     "fences": 0,
-    "events": 0
+    "events": 4
    }
   ]
  },
  "funnel": {
-  "judged": 18,
-  "rich": 4,
-  "attempted": 0,
-  "legs_filled": 0,
-  "opened": 0,
+  "judged": 19,
+  "rich": 5,
+  "attempted": 1,
+  "legs_filled": 1,
+  "opened": 1,
   "closed": 0
  },
  "fences_today": {
@@ -4892,7 +4925,7 @@
   "slots_used": 0,
   "slots_max": 14,
   "in_trades_usd": 0.0,
-  "idle_usd": 982.51246773,
+  "idle_usd": 957.49448373,
   "reserve_usd": 25.0,
   "reserve_intact": true
  },
@@ -4900,9 +4933,9 @@
   "book": "FR5-TNSR-5M",
   "coin": null,
   "symbol": "TNSRUSDT",
-  "signal_ms": 1797820200000,
-  "open_ms": 1797820510100,
-  "seconds": 310.1,
+  "signal_ms": 1797856800000,
+  "open_ms": 1797857109851,
+  "seconds": 309.9,
   "ladder_s": [
    397,
    200,
