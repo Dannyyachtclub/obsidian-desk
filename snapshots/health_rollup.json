@@ -3,9 +3,9 @@
  "jobs": {
   "feed": {
    "job": "feed",
-   "ts_ms": 1797963889280,
+   "ts_ms": 1797963949103,
    "ok": true,
-   "produced": "terminal_feed.json (heartbeat age 5.7s, source bybit, 103 prices)"
+   "produced": "terminal_feed.json (heartbeat age 1.5s, source bybit, 103 prices)"
   },
   "desk_number": {
    "job": "desk_number",
@@ -21,7 +21,7 @@
   },
   "champions": {
    "job": "champions",
-   "ts_ms": 1797963890992,
+   "ts_ms": 1797963951306,
    "ok": true,
    "produced": "snapshots/champions.json"
   },
@@ -69,30 +69,12 @@
   },
   "unit_supervisor": {
    "job": "unit_supervisor",
-   "ts_ms": 1797963630808,
-   "ok": true,
-   "produced": "supervision_state.json: SUPERVISION (W55-9): obsidian-fleetcount.timer: recovered (active, next elapse armed), escalation cleared"
+   "ts_ms": 1797963930774,
+   "ok": false,
+   "produced": "supervision_state.json: SUPERVISION (W55-9): obsidian-fleetcount.timer: TIMER BUDGET EXHAUSTED (3 restarts/6h) -> STOPPED, escalated to health watch"
   }
  },
  "history": [
-  {
-   "job": "unit_supervisor",
-   "ts_ms": 1797960928580,
-   "ok": true,
-   "produced": "supervision_state.json: SUPERVISION (W55-9): failing-unit class watched (tapetwin, newlisting-detector); no new failure this run; budgets tapetwin: 0/3 used, escalated=False, newlisting-detector: 0/3 used"
-  },
-  {
-   "job": "feed",
-   "ts_ms": 1797960939704,
-   "ok": true,
-   "produced": "terminal_feed.json (heartbeat age 6.8s, source bybit, 103 prices)"
-  },
-  {
-   "job": "champions",
-   "ts_ms": 1797960941507,
-   "ok": true,
-   "produced": "snapshots/champions.json"
-  },
   {
    "job": "verdicts",
    "ts_ms": 1797960962314,
@@ -1274,17 +1256,35 @@
    "ts_ms": 1797963910715,
    "ok": false,
    "produced": "data_timer_freshness.json (gaps: 1 of 23 banks)"
+  },
+  {
+   "job": "unit_supervisor",
+   "ts_ms": 1797963930774,
+   "ok": false,
+   "produced": "supervision_state.json: SUPERVISION (W55-9): obsidian-fleetcount.timer: TIMER BUDGET EXHAUSTED (3 restarts/6h) -> STOPPED, escalated to health watch"
+  },
+  {
+   "job": "feed",
+   "ts_ms": 1797963949103,
+   "ok": true,
+   "produced": "terminal_feed.json (heartbeat age 1.5s, source bybit, 103 prices)"
+  },
+  {
+   "job": "champions",
+   "ts_ms": 1797963951306,
+   "ok": true,
+   "produced": "snapshots/champions.json"
   }
  ],
  "definition": "One heartbeat line per artefact-producing job: the job's last successful run, what it produced, and when. A job with no line, or a line older than its cadence, is a named gap (Wave 27 F10).",
- "updated_ms": 1797963910715,
+ "updated_ms": 1797963951306,
  "memory": {
-  "ts_ms": 1797963910715,
+  "ts_ms": 1797963951306,
   "total_mb": 15603,
-  "available_mb": 6561,
-  "used_pct": 57.9,
+  "available_mb": 5020,
+  "used_pct": 67.8,
   "swap_total_mb": 6144,
-  "swap_used_mb": 4441
+  "swap_used_mb": 4473
  },
  "heartbeat_content": {
   "artefact": "heartbeat_content",
