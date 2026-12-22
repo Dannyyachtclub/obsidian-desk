@@ -3,9 +3,9 @@
  "jobs": {
   "feed": {
    "job": "feed",
-   "ts_ms": 1797948844763,
+   "ts_ms": 1797948905643,
    "ok": true,
-   "produced": "terminal_feed.json (heartbeat age 2.4s, source bybit, 103 prices)"
+   "produced": "terminal_feed.json (heartbeat age 11.0s, source bybit, 102 prices)"
   },
   "desk_number": {
    "job": "desk_number",
@@ -21,7 +21,7 @@
   },
   "champions": {
    "job": "champions",
-   "ts_ms": 1797948850986,
+   "ts_ms": 1797948913294,
    "ok": true,
    "produced": "snapshots/champions.json"
   },
@@ -39,9 +39,9 @@
   },
   "bbo_recorder": {
    "job": "bbo_recorder",
-   "ts_ms": 1797948842732,
+   "ts_ms": 1797948902749,
    "ok": true,
-   "produced": "BBO recorder live: last-msg ages s={'coinbase': 0.0, 'bybit': 0.0, 'okx': 0.0} trips={'bybit': 0, 'okx': 0, 'coinbase': 0}"
+   "produced": "BBO recorder live: last-msg ages s={'coinbase': 0.2, 'bybit': 0.0, 'okx': 0.1} trips={'bybit': 0, 'okx': 0, 'coinbase': 0}"
   },
   "heartbeat_content": {
    "job": "heartbeat_content",
@@ -51,15 +51,15 @@
   },
   "data_banks": {
    "job": "data_banks",
-   "ts_ms": 1797948601383,
+   "ts_ms": 1797948901967,
    "ok": false,
    "produced": "data_timer_freshness.json (gaps: 1 of 23 banks)"
   },
   "freshness_contracts": {
    "job": "freshness_contracts",
-   "ts_ms": 1797948002929,
+   "ts_ms": 1797948902865,
    "ok": false,
-   "produced": "freshness_contracts.json breaches=4 nl48_board,w56_6_w19_reachable_grades_json,w56_6_new_listing_detector_state_json,w56_6_gap_ledger_json"
+   "produced": "freshness_contracts.json breaches=3 nl48_board,w56_6_w19_reachable_grades_json,w56_6_gap_ledger_json"
   },
   "data_lane_dispatcher": {
    "job": "data_lane_dispatcher",
@@ -69,48 +69,12 @@
   },
   "unit_supervisor": {
    "job": "unit_supervisor",
-   "ts_ms": 1797948609445,
+   "ts_ms": 1797948909811,
    "ok": true,
    "produced": "supervision_state.json: SUPERVISION (W55-9): failing-unit class watched (tapetwin, newlisting-detector); no new failure this run; budgets tapetwin: 0/3 used, escalated=False, newlisting-detector: 0/3 used"
   }
  },
  "history": [
-  {
-   "job": "feed",
-   "ts_ms": 1797945903856,
-   "ok": true,
-   "produced": "terminal_feed.json (heartbeat age 1.6s, source bybit, 102 prices)"
-  },
-  {
-   "job": "champions",
-   "ts_ms": 1797945908533,
-   "ok": true,
-   "produced": "snapshots/champions.json"
-  },
-  {
-   "job": "unit_supervisor",
-   "ts_ms": 1797945909103,
-   "ok": true,
-   "produced": "supervision_state.json: SUPERVISION (W55-9): obsidian-fleetcount.timer: recovered (active, next elapse armed), escalation cleared"
-  },
-  {
-   "job": "verdicts",
-   "ts_ms": 1797945960395,
-   "ok": true,
-   "produced": "snapshots/verdicts.json"
-  },
-  {
-   "job": "bbo_recorder",
-   "ts_ms": 1797945962182,
-   "ok": true,
-   "produced": "BBO recorder live: last-msg ages s={'coinbase': 0.3, 'bybit': 0.0, 'okx': 0.0} trips={'bybit': 0, 'okx': 0, 'coinbase': 0}"
-  },
-  {
-   "job": "feed",
-   "ts_ms": 1797945963790,
-   "ok": true,
-   "produced": "terminal_feed.json (heartbeat age 5.8s, source bybit, 103 prices)"
-  },
   {
    "job": "champions",
    "ts_ms": 1797945967705,
@@ -1274,17 +1238,53 @@
    "ts_ms": 1797948850986,
    "ok": true,
    "produced": "snapshots/champions.json"
+  },
+  {
+   "job": "data_banks",
+   "ts_ms": 1797948901967,
+   "ok": false,
+   "produced": "data_timer_freshness.json (gaps: 1 of 23 banks)"
+  },
+  {
+   "job": "bbo_recorder",
+   "ts_ms": 1797948902749,
+   "ok": true,
+   "produced": "BBO recorder live: last-msg ages s={'coinbase': 0.2, 'bybit': 0.0, 'okx': 0.1} trips={'bybit': 0, 'okx': 0, 'coinbase': 0}"
+  },
+  {
+   "job": "freshness_contracts",
+   "ts_ms": 1797948902865,
+   "ok": false,
+   "produced": "freshness_contracts.json breaches=3 nl48_board,w56_6_w19_reachable_grades_json,w56_6_gap_ledger_json"
+  },
+  {
+   "job": "feed",
+   "ts_ms": 1797948905643,
+   "ok": true,
+   "produced": "terminal_feed.json (heartbeat age 11.0s, source bybit, 102 prices)"
+  },
+  {
+   "job": "unit_supervisor",
+   "ts_ms": 1797948909811,
+   "ok": true,
+   "produced": "supervision_state.json: SUPERVISION (W55-9): failing-unit class watched (tapetwin, newlisting-detector); no new failure this run; budgets tapetwin: 0/3 used, escalated=False, newlisting-detector: 0/3 used"
+  },
+  {
+   "job": "champions",
+   "ts_ms": 1797948913294,
+   "ok": true,
+   "produced": "snapshots/champions.json"
   }
  ],
  "definition": "One heartbeat line per artefact-producing job: the job's last successful run, what it produced, and when. A job with no line, or a line older than its cadence, is a named gap (Wave 27 F10).",
- "updated_ms": 1797948850986,
+ "updated_ms": 1797948913294,
  "memory": {
-  "ts_ms": 1797948850986,
+  "ts_ms": 1797948913294,
   "total_mb": 15603,
-  "available_mb": 3245,
-  "used_pct": 79.2,
+  "available_mb": 2977,
+  "used_pct": 80.9,
   "swap_total_mb": 6144,
-  "swap_used_mb": 4724
+  "swap_used_mb": 5329
  },
  "heartbeat_content": {
   "artefact": "heartbeat_content",
