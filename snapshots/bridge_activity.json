@@ -1,12 +1,12 @@
 {
  "artefact": "bridge_activity",
- "generated_ms": 1797964257740,
- "generated_at": "2026-12-22T18:30:57Z",
- "last_updated_calgary": "Dec 22, 2026 \u00b7 12:30 PM Calgary",
+ "generated_ms": 1797964303036,
+ "generated_at": "2026-12-22T18:31:43Z",
+ "last_updated_calgary": "Dec 22, 2026 \u00b7 12:31 PM Calgary",
  "cadence": "This feed updates every push cycle \u2014 about once a minute. The page refreshes itself; nothing here is faster than the last update stamp above.",
  "law": "Real and paper never share a figure. Paper activity is labelled paper; real-money entries are live venue activity through the bridge and the executor, and the bridge's one-off proof trade is labelled as a proof and never counted as a book trade. This artefact is read-only display: it places no trade and sends no order.",
  "any_connected": true,
- "total_real_usd": 1020.5193341595628,
+ "total_real_usd": 1020.481462024338,
  "stage": "START WORD GIVEN \u2014 AN ACCOUNT IS CONNECTED. The pilot's authority state is read from this ledger and real_money.json; stage movement still needs its registered stage-gate conditions, printed above.",
  "balances_per_venue": [
   {
@@ -14,7 +14,7 @@
    "name": "Kraken Canada",
    "state_label": "TRADING",
    "connected": true,
-   "balance_usd": 530.4862491595628
+   "balance_usd": 530.486252024338
   },
   {
    "venue": "coinbase",
@@ -49,10 +49,34 @@
    "name": "Hyperliquid",
    "state_label": "TRADING",
    "connected": true,
-   "balance_usd": 490.033085
+   "balance_usd": 489.99521
   }
  ],
  "entries": [
+  {
+   "ts_ms": 1797964266205,
+   "calgary": "Dec 22, 2026 \u00b7 12:31 PM Calgary",
+   "kind": "executor_fenced",
+   "source": "pilot executor (live)",
+   "book": "WGRID-F60-H12",
+   "coin": "CRV",
+   "symbol": "CRVUSDT",
+   "reason": "choke_admission",
+   "text": "Fenced \u2014 WGRID-F60-H12 held off CRVUSDT: the gap at the venues right now is 4.7 bps, but this route needs 48.5 bps to cover its measured costs (friction 32.3 bps x 1.5 safety margin) -- a trade that cannot pay its way stays on paper.",
+   "line": "WGRID-F60-H12 held off CRVUSDT \u2014 the gap at the venues right now is 4.7 bps, but this route needs 48.5 bps to cover its measured costs (friction 32.3 bps x 1.5 safety margin) -- a trade that cannot pay its way stays on paper."
+  },
+  {
+   "ts_ms": 1797964266205,
+   "calgary": "Dec 22, 2026 \u00b7 12:31 PM Calgary",
+   "kind": "executor_fenced",
+   "source": "pilot executor (live)",
+   "book": "WGRID-F60-H24",
+   "coin": "CRV",
+   "symbol": "CRVUSDT",
+   "reason": "choke_admission",
+   "text": "Fenced \u2014 WGRID-F60-H24 held off CRVUSDT: the gap at the venues right now is 4.7 bps, but this route needs 48.5 bps to cover its measured costs (friction 32.3 bps x 1.5 safety margin) -- a trade that cannot pay its way stays on paper.",
+   "line": "WGRID-F60-H24 held off CRVUSDT \u2014 the gap at the venues right now is 4.7 bps, but this route needs 48.5 bps to cover its measured costs (friction 32.3 bps x 1.5 safety margin) -- a trade that cannot pay its way stays on paper."
+  },
   {
    "ts_ms": 1797964142145,
    "calgary": "Dec 22, 2026 \u00b7 12:29 PM Calgary",
@@ -629,39 +653,18 @@
    "source": "pilot bridge (live)",
    "text": "Order sent \u2014 an order on a venue.",
    "line": "Order sent \u2014 an order on a venue."
-  },
-  {
-   "ts_ms": 1797899545380,
-   "calgary": "Dec 21, 2026 \u00b7 6:32 PM Calgary",
-   "kind": "order_sent",
-   "source": "pilot bridge (live)",
-   "text": "Order sent \u2014 an order on a venue.",
-   "line": "Order sent \u2014 an order on a venue."
-  },
-  {
-   "ts_ms": 1797891018597,
-   "calgary": "Dec 21, 2026 \u00b7 4:10 PM Calgary",
-   "kind": "fill",
-   "source": "pilot executor (live)",
-   "coin": null,
-   "symbol": null,
-   "leg": "exit_hl",
-   "px": 0.01353,
-   "sz": null,
-   "text": "Real order filled \u2014 FR5-TNSR-5M exit_hl leg:  @ 0.01353.",
-   "line": "Real order filled \u2014 FR5-TNSR-5M exit_hl leg:  @ 0.01353."
   }
  ],
  "executor": {
-  "last_run_ms": 1797964243722,
-  "last_run_acts": 28761,
+  "last_run_ms": 1797964289742,
+  "last_run_acts": 28805,
   "halted": false,
   "halt_level": null,
   "carried": 42,
   "queued": 0,
   "committed_usd": 1062.18512842,
-  "fences_total": 8371,
-  "last_fence_ms": 1797964142145,
+  "fences_total": 8373,
+  "last_fence_ms": 1797964266205,
   "roster_carried": [
    {
     "book": "WGRID-F60-H24",
@@ -3906,8 +3909,8 @@
     "realised_usd": 0.0,
     "closes": 0,
     "state": "fenced",
-    "fence_reason": "cheap_side_no_short_spot",
-    "last_ms": 1797964142145,
+    "fence_reason": "choke_admission",
+    "last_ms": 1797964266205,
     "open": null
    },
    {
@@ -3917,8 +3920,8 @@
     "realised_usd": 0.0,
     "closes": 0,
     "state": "fenced",
-    "fence_reason": "cheap_side_no_short_spot",
-    "last_ms": 1797964142145,
+    "fence_reason": "choke_admission",
+    "last_ms": 1797964266205,
     "open": null
    },
    {
@@ -4386,7 +4389,7 @@
    "fees_usd": 0.007184,
    "mark": 0.2356,
    "mark_src": "desk feed",
-   "mark_ms": 1797964260073,
+   "mark_ms": 1797964305451,
    "hl_upnl_usd": -1.670685,
    "upnl_usd": -1.670685,
    "upnl_pct": -10.0241,
@@ -4413,12 +4416,12 @@
    "hl_qty": 465.5,
    "hl_fee_usd": 0.01078,
    "fees_usd": 0.01078,
-   "mark": 0.04979,
+   "mark": 0.04974,
    "mark_src": "desk feed",
-   "mark_ms": 1797964260073,
-   "hl_upnl_usd": -1.77821,
-   "upnl_usd": -1.77821,
-   "upnl_pct": -7.1128,
+   "mark_ms": 1797964305451,
+   "hl_upnl_usd": -1.801485,
+   "upnl_usd": -1.801485,
+   "upnl_pct": -7.2059,
    "waiting_for": {
     "rule": "paper_twin_close",
     "text": "the paper version of this trade to close \u2014 this real pair exits when it does"
@@ -4427,7 +4430,7 @@
  ],
  "day_flow": {
   "day_calgary": "2026-12-22",
-  "rich": 6,
+  "rich": 8,
   "cheap": 48,
   "basis": "executor ledger (bridge_events.jsonl), distinct pairs, Calgary day",
   "history": [
@@ -4702,8 +4705,18 @@
     "cheap": 48
    },
    {
-    "ms": 1797964257740,
-    "rich": 6,
+    "ms": 1797964266205,
+    "rich": 7,
+    "cheap": 48
+   },
+   {
+    "ms": 1797964266205,
+    "rich": 8,
+    "cheap": 48
+   },
+   {
+    "ms": 1797964303036,
+    "rich": 8,
     "cheap": 48
    }
   ]
@@ -5085,22 +5098,22 @@
    },
    {
     "ms": 1797964200000,
-    "acts": 26,
-    "fences": 0,
-    "events": 0
+    "acts": 70,
+    "fences": 2,
+    "events": 2
    }
   ]
  },
  "funnel": {
-  "judged": 54,
-  "rich": 6,
+  "judged": 56,
+  "rich": 8,
   "attempted": 2,
   "legs_filled": 2,
   "opened": 2,
   "closed": 2
  },
  "fences_today": {
-  "total": 52,
+  "total": 54,
   "by_reason": [
    {
     "reason": "cheap_side_no_short_spot",
@@ -5130,6 +5143,16 @@
      },
      {
       "coin": "SAHARA",
+      "count": 2
+     }
+    ]
+   },
+   {
+    "reason": "choke_admission",
+    "count": 2,
+    "top_coins": [
+     {
+      "coin": "CRV",
       "count": 2
      }
     ]
