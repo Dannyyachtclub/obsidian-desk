@@ -51,7 +51,7 @@
   },
   "data_banks": {
    "job": "data_banks",
-   "ts_ms": 1797976812733,
+   "ts_ms": 1797977112250,
    "ok": false,
    "produced": "data_timer_freshness.json (gaps: 1 of 23 banks)"
   },
@@ -69,24 +69,12 @@
   },
   "unit_supervisor": {
    "job": "unit_supervisor",
-   "ts_ms": 1797976832093,
+   "ts_ms": 1797977132086,
    "ok": true,
-   "produced": "supervision_state.json: SUPERVISION (W55-9): obsidian-fleetcount.timer: STOPPED-TIMER #3 in window -> auto-restart rc=0 (budget 3/6h)"
+   "produced": "supervision_state.json: SUPERVISION (W55-9): failing-unit class watched (tapetwin, newlisting-detector); no new failure this run; budgets tapetwin: 0/3 used, escalated=False, newlisting-detector: 0/3 used"
   }
  },
  "history": [
-  {
-   "job": "feed",
-   "ts_ms": 1797974163749,
-   "ok": true,
-   "produced": "terminal_feed.json (heartbeat age 1.6s, source bybit, 103 prices)"
-  },
-  {
-   "job": "champions",
-   "ts_ms": 1797974166117,
-   "ok": true,
-   "produced": "snapshots/champions.json"
-  },
   {
    "job": "bbo_recorder",
    "ts_ms": 1797974167266,
@@ -1274,17 +1262,29 @@
    "ts_ms": 1797977107736,
    "ok": true,
    "produced": "BBO recorder live: last-msg ages s={'coinbase': 0.0, 'bybit': 0.0, 'okx': 0.0} trips={'bybit': 0, 'okx': 0, 'coinbase': 0}"
+  },
+  {
+   "job": "data_banks",
+   "ts_ms": 1797977112250,
+   "ok": false,
+   "produced": "data_timer_freshness.json (gaps: 1 of 23 banks)"
+  },
+  {
+   "job": "unit_supervisor",
+   "ts_ms": 1797977132086,
+   "ok": true,
+   "produced": "supervision_state.json: SUPERVISION (W55-9): failing-unit class watched (tapetwin, newlisting-detector); no new failure this run; budgets tapetwin: 0/3 used, escalated=False, newlisting-detector: 0/3 used"
   }
  ],
  "definition": "One heartbeat line per artefact-producing job: the job's last successful run, what it produced, and when. A job with no line, or a line older than its cadence, is a named gap (Wave 27 F10).",
- "updated_ms": 1797977107736,
+ "updated_ms": 1797977132086,
  "memory": {
-  "ts_ms": 1797977107736,
+  "ts_ms": 1797977132086,
   "total_mb": 15603,
-  "available_mb": 5908,
-  "used_pct": 62.1,
+  "available_mb": 5005,
+  "used_pct": 67.9,
   "swap_total_mb": 6144,
-  "swap_used_mb": 4725
+  "swap_used_mb": 4812
  },
  "heartbeat_content": {
   "artefact": "heartbeat_content",
