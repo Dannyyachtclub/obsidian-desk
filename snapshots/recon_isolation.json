@@ -1,53 +1,8 @@
 {
  "artefact": "recon_isolation",
- "cases_this_cycle": [
-  {
-   "case_key": "1797919828413|era.artefact.seat.closes: stats_era vs era ledger slice as-of its generation",
-   "cased_ms": 1797920101483,
-   "check": "era.artefact.seat.closes: stats_era vs era ledger slice as-of its generation",
-   "detail": "published 114 vs recomputed 243",
-   "evidence": "count delta +129 with no close in +/-1 h of the artefact stamp (1797919814287) whose net matches the sibling net diff (1.6869); the explaining row is not in the surviving ledger",
-   "hypothesis": "H-885",
-   "recon_generated_ms": 1797919828413,
-   "verdict": "UNISOLABLE",
-   "wallet": "seat"
-  },
-  {
-   "case_key": "1797919828413|era.artefact.seat.net: stats_era vs era ledger slice as-of its generation",
-   "cased_ms": 1797920101483,
-   "check": "era.artefact.seat.net: stats_era vs era ledger slice as-of its generation",
-   "detail": "published 0.0309 vs recomputed -1.6560 (diff +1.6869)",
-   "evidence": "no single close or pair in the 24 h before the reconciliation stamp sums to the residual (1.6869) in the surviving ledger for this wallet; see the sweep block for the fleet walk",
-   "hypothesis": "H-885",
-   "recon_generated_ms": 1797919828413,
-   "verdict": "UNISOLABLE",
-   "wallet": "seat"
-  },
-  {
-   "case_key": "sweep|1797919828413|SLOWREFLEX",
-   "cased_ms": 1797920101844,
-   "check": "sweep.ledger-vs-history",
-   "detail": "history delta 15.4003 vs ledger sum None (residual None)",
-   "evidence": "trailing-24h ledger-vs-history walk with normalised book names (H-885)",
-   "hypothesis": "H-885",
-   "trades": [],
-   "verdict": "LEDGER-MISSING",
-   "wallet": "SLOWREFLEX"
-  },
-  {
-   "case_key": "sweep|1797919828413|FR5-ZETACD8-1M",
-   "cased_ms": 1797920101844,
-   "check": "sweep.ledger-vs-history",
-   "detail": "history delta 1.1664 vs ledger sum None (residual None)",
-   "evidence": "trailing-24h ledger-vs-history walk with normalised book names (H-885)",
-   "hypothesis": "H-885",
-   "trades": [],
-   "verdict": "LEDGER-MISSING",
-   "wallet": "FR5-ZETACD8-1M"
-  }
- ],
+ "cases_this_cycle": [],
  "cases_total": 1744,
- "generated_ms": 1797920101862,
+ "generated_ms": 1797921002360,
  "hypothesis": "H-885",
  "known_cases": [
   {
@@ -70,7 +25,7 @@
    },
    {
     "book": "FR5-ZETACD8-1M",
-    "history_delta": 1.1664,
+    "history_delta": 1.269,
     "ledger": null,
     "verdict": "LEDGER-MISSING"
    }
@@ -78,15 +33,15 @@
   "largest_residuals": [
    {
     "book": "T5224-3",
-    "residual": 0.148
+    "residual": 0.255
    },
    {
     "book": "WGRID-F60-H24",
-    "residual": -0.0649
+    "residual": -0.1095
    },
    {
     "book": "WGRID-F60-H12",
-    "residual": -0.0334
+    "residual": -0.0781
    },
    {
     "book": "SEAT",
@@ -106,8 +61,8 @@
   ],
   "status": "ok",
   "window": [
-   1797833700405,
-   1797920100405
+   1797834600562,
+   1797921000562
   ]
  },
  "verdict": "DIFFERENCES-CASED"
