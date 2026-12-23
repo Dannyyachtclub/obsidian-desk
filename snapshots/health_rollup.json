@@ -3,9 +3,9 @@
  "jobs": {
   "feed": {
    "job": "feed",
-   "ts_ms": 1797997466576,
+   "ts_ms": 1797997526350,
    "ok": true,
-   "produced": "terminal_feed.json (heartbeat age 4.1s, source bybit, 102 prices)"
+   "produced": "terminal_feed.json (heartbeat age 1.5s, source bybit, 102 prices)"
   },
   "desk_number": {
    "job": "desk_number",
@@ -21,7 +21,7 @@
   },
   "champions": {
    "job": "champions",
-   "ts_ms": 1797997468569,
+   "ts_ms": 1797997529711,
    "ok": true,
    "produced": "snapshots/champions.json"
   },
@@ -39,9 +39,9 @@
   },
   "bbo_recorder": {
    "job": "bbo_recorder",
-   "ts_ms": 1797997451594,
+   "ts_ms": 1797997511609,
    "ok": true,
-   "produced": "BBO recorder live: last-msg ages s={'coinbase': 1.1, 'bybit': 0.0, 'okx': 0.0} trips={'bybit': 0, 'okx': 0, 'coinbase': 0}"
+   "produced": "BBO recorder live: last-msg ages s={'coinbase': 0.1, 'bybit': 0.0, 'okx': 0.0} trips={'bybit': 0, 'okx': 0, 'coinbase': 0}"
   },
   "heartbeat_content": {
    "job": "heartbeat_content",
@@ -51,7 +51,7 @@
   },
   "data_banks": {
    "job": "data_banks",
-   "ts_ms": 1797997216814,
+   "ts_ms": 1797997516926,
    "ok": true,
    "produced": "data_timer_freshness.json (gaps: 0 of 23 banks)"
   },
@@ -69,42 +69,12 @@
   },
   "unit_supervisor": {
    "job": "unit_supervisor",
-   "ts_ms": 1797997232644,
-   "ok": true,
-   "produced": "supervision_state.json: SUPERVISION (W55-9): failing-unit class watched (tapetwin, newlisting-detector); no new failure this run; budgets tapetwin: 0/3 used, escalated=False, newlisting-detector: 0/3 used"
+   "ts_ms": 1797997532710,
+   "ok": false,
+   "produced": "supervision_state.json: SUPERVISION (W55-9): obsidian-fleetcount.timer: TIMER BUDGET EXHAUSTED (3 restarts/6h) -> STOPPED, escalated to health watch"
   }
  },
  "history": [
-  {
-   "job": "champions",
-   "ts_ms": 1797994527742,
-   "ok": true,
-   "produced": "snapshots/champions.json"
-  },
-  {
-   "job": "unit_supervisor",
-   "ts_ms": 1797994532623,
-   "ok": true,
-   "produced": "supervision_state.json: SUPERVISION (W55-9): obsidian-fleetcount.timer: recovered (active, next elapse armed), escalation cleared"
-  },
-  {
-   "job": "verdicts",
-   "ts_ms": 1797994569673,
-   "ok": true,
-   "produced": "snapshots/verdicts.json"
-  },
-  {
-   "job": "bbo_recorder",
-   "ts_ms": 1797994571170,
-   "ok": true,
-   "produced": "BBO recorder live: last-msg ages s={'coinbase': 0.1, 'bybit': 0.0, 'okx': 0.1} trips={'bybit': 0, 'okx': 0, 'coinbase': 0}"
-  },
-  {
-   "job": "feed",
-   "ts_ms": 1797994584988,
-   "ok": true,
-   "produced": "terminal_feed.json (heartbeat age 7.7s, source bybit, 102 prices)"
-  },
   {
    "job": "champions",
    "ts_ms": 1797994587516,
@@ -1274,17 +1244,47 @@
    "ts_ms": 1797997504241,
    "ok": false,
    "produced": "freshness_contracts.json breaches=7 nl48_board,w56_6_goals_module_stamp_json,w56_6_venue_rules_baseline_json,w56_6_w19_reachable_grades_json,w56_6_gap_ledger_json,w56_6_reproof_register_json,w57_7_standing_adversary_json"
+  },
+  {
+   "job": "bbo_recorder",
+   "ts_ms": 1797997511609,
+   "ok": true,
+   "produced": "BBO recorder live: last-msg ages s={'coinbase': 0.1, 'bybit': 0.0, 'okx': 0.0} trips={'bybit': 0, 'okx': 0, 'coinbase': 0}"
+  },
+  {
+   "job": "data_banks",
+   "ts_ms": 1797997516926,
+   "ok": true,
+   "produced": "data_timer_freshness.json (gaps: 0 of 23 banks)"
+  },
+  {
+   "job": "feed",
+   "ts_ms": 1797997526350,
+   "ok": true,
+   "produced": "terminal_feed.json (heartbeat age 1.5s, source bybit, 102 prices)"
+  },
+  {
+   "job": "champions",
+   "ts_ms": 1797997529711,
+   "ok": true,
+   "produced": "snapshots/champions.json"
+  },
+  {
+   "job": "unit_supervisor",
+   "ts_ms": 1797997532710,
+   "ok": false,
+   "produced": "supervision_state.json: SUPERVISION (W55-9): obsidian-fleetcount.timer: TIMER BUDGET EXHAUSTED (3 restarts/6h) -> STOPPED, escalated to health watch"
   }
  ],
  "definition": "One heartbeat line per artefact-producing job: the job's last successful run, what it produced, and when. A job with no line, or a line older than its cadence, is a named gap (Wave 27 F10).",
- "updated_ms": 1797997504241,
+ "updated_ms": 1797997532710,
  "memory": {
-  "ts_ms": 1797997504241,
+  "ts_ms": 1797997532710,
   "total_mb": 15603,
-  "available_mb": 3642,
-  "used_pct": 76.7,
+  "available_mb": 4817,
+  "used_pct": 69.1,
   "swap_total_mb": 6144,
-  "swap_used_mb": 4815
+  "swap_used_mb": 5175
  },
  "heartbeat_content": {
   "artefact": "heartbeat_content",
