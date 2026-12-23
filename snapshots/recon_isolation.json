@@ -1,8 +1,20 @@
 {
  "artefact": "recon_isolation",
- "cases_this_cycle": [],
- "cases_total": 1755,
- "generated_ms": 1798027205980,
+ "cases_this_cycle": [
+  {
+   "case_key": "sweep|1798006247201|TREND2H",
+   "cased_ms": 1798028102572,
+   "check": "sweep.ledger-vs-history",
+   "detail": "history delta 0.0 vs ledger sum 1.3204 (residual -1.3204)",
+   "evidence": "trailing-24h ledger-vs-history walk with normalised book names (H-885)",
+   "hypothesis": "H-885",
+   "trades": [],
+   "verdict": "UNISOLABLE",
+   "wallet": "TREND2H"
+  }
+ ],
+ "cases_total": 1756,
+ "generated_ms": 1798028102596,
  "hypothesis": "H-885",
  "known_cases": [
   {
@@ -24,6 +36,14 @@
     "verdict": "LEDGER-MISSING"
    },
    {
+    "book": "TREND2H",
+    "history_delta": 0.0,
+    "ledger_sum": 1.3204,
+    "residual": -1.3204,
+    "trades": [],
+    "verdict": "UNISOLABLE"
+   },
+   {
     "book": "FR5-HMSTR-1M",
     "history_delta": 2.1151,
     "ledger": null,
@@ -37,19 +57,23 @@
    },
    {
     "book": "FR5-ZETACD8-1M",
-    "history_delta": 1.3232,
+    "history_delta": 1.2987,
     "ledger": null,
     "verdict": "LEDGER-MISSING"
    }
   ],
   "largest_residuals": [
    {
-    "book": "SEAT",
-    "residual": 0.0959
+    "book": "TREND2H",
+    "residual": -1.3204
    },
    {
     "book": "WGRID-F60-H24",
-    "residual": 0.063
+    "residual": 0.1281
+   },
+   {
+    "book": "WGRID-F60-H12",
+    "residual": 0.0966
    },
    {
     "book": "T5229-3",
@@ -58,10 +82,6 @@
    {
     "book": "T5228-3",
     "residual": 0.0494
-   },
-   {
-    "book": "WGRID-F60-H12",
-    "residual": 0.0315
    }
   ],
   "mtm_excluded": [
@@ -73,8 +93,8 @@
   ],
   "status": "ok",
   "window": [
-   1797940801770,
-   1798027201770
+   1797941700576,
+   1798028100576
   ]
  },
  "verdict": "DIFFERENCES-CASED"
