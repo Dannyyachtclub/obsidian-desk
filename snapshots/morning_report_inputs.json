@@ -767,7 +767,7 @@
   "counted_net_usd": 0.90063,
   "generated_ms": 1798047183453,
   "source": "repo/snapshots/one_number.json",
-  "source_age_h": 0.0,
+  "source_age_h": 0.1,
   "stale_gt_24h": false
  },
  "w76_self_grader": {
@@ -1101,7 +1101,7 @@
    }
   ],
   "source": "loop_artefacts/w78_32_war_room.json (W78-32) via morning_report_inputs.py",
-  "source_age_h": 17.5,
+  "source_age_h": 17.6,
   "stale_gt_24h": false
  },
  "w78_negative_book": {
@@ -2303,12 +2303,98 @@
    }
   },
   "generated_utc": "2026-12-23T11:49:14Z",
+  "silence_cause_table": {
+   "item": "DG-5 ARMED-LIVE SILENCE CAUSE PRINT",
+   "table_generated_utc": "2026-12-23T17:35:39Z",
+   "population": "the five ALARM books named at DG-5 filing (armed_live_status: 6 ALARM / 8 OK over 14 books)",
+   "vocabulary": "market-absent / feed / route / signal, mapped from the standing discriminator causes MARKET / FEED-DEAD / BROKEN-SUSPECT; UNCLASSED where the discriminator prints no row",
+   "rows": {
+    "FR5-POPCAT": {
+     "armed_state": "ALARM",
+     "silent_hours_armed_status": 93.07,
+     "last_entry_utc_armed_status": "2026-12-19T14:45:00Z",
+     "armed_status_generated_utc": "2026-12-23T11:49:14Z",
+     "cause_class": "UNCLASSED",
+     "discriminator_cause": null,
+     "grade": null,
+     "quiet_hours_discriminator": null,
+     "quiet_since_utc": null,
+     "discriminator_generated_utc": "2026-12-23T17:34:04Z",
+     "evidence": null,
+     "missing_evidence": "no row for FR5-POPCAT in silence_discriminator.json (generated 2026-12-23T17:34:04Z) nor in armed_silence_taxonomy.json (generated 2026-12-23T17:27:04Z), despite armed_live_status ALARM at silent 93.07h; on-demand discriminator consult could not be run by this worker (module import OOM-killed, exit 137) \u2014 cause not guessed"
+    },
+    "FR5-HMSTR": {
+     "armed_state": "ALARM",
+     "silent_hours_armed_status": 16.32,
+     "last_entry_utc_armed_status": "2026-12-22T19:30:00Z",
+     "armed_status_generated_utc": "2026-12-23T11:49:14Z",
+     "cause_class": "market-absent",
+     "discriminator_cause": "MARKET",
+     "grade": "EXACT",
+     "quiet_hours_discriminator": 22.07,
+     "quiet_since_utc": "2026-12-22T19:30:00Z",
+     "discriminator_generated_utc": "2026-12-23T17:34:04Z",
+     "evidence": "frozen fr5_core replay over 87 banked bars since the last entry: 0 qualifying triggers (max |d| 123.2 bps vs thr 141.0 bps)"
+    },
+    "FR5-HMSTR-5M": {
+     "armed_state": "ALARM",
+     "silent_hours_armed_status": 16.15,
+     "last_entry_utc_armed_status": "2026-12-22T19:40:00Z",
+     "armed_status_generated_utc": "2026-12-23T11:49:14Z",
+     "cause_class": "market-absent",
+     "discriminator_cause": "MARKET",
+     "grade": "EXACT",
+     "quiet_hours_discriminator": 21.9,
+     "quiet_since_utc": "2026-12-22T19:40:00Z",
+     "discriminator_generated_utc": "2026-12-23T17:34:04Z",
+     "evidence": "frozen fr5_core replay over 261 banked bars since the last entry: 0 qualifying triggers (max |d| 125.8 bps vs thr 137.8 bps)"
+    },
+    "FR5-NOT": {
+     "armed_state": "ALARM",
+     "silent_hours_armed_status": 12.07,
+     "last_entry_utc_armed_status": "2026-12-22T23:45:00Z",
+     "armed_status_generated_utc": "2026-12-23T11:49:14Z",
+     "cause_class": "market-absent",
+     "discriminator_cause": "MARKET",
+     "grade": "EXACT",
+     "quiet_hours_discriminator": 17.82,
+     "quiet_since_utc": "2026-12-22T23:45:00Z",
+     "discriminator_generated_utc": "2026-12-23T17:34:04Z",
+     "evidence": "frozen fr5_core replay over 70 banked bars since the last entry: 0 qualifying triggers (max |d| 49.9 bps vs thr 63.4 bps)"
+    },
+    "FR5-TNSR-5M": {
+     "armed_state": "ALARM",
+     "silent_hours_armed_status": 20.82,
+     "last_entry_utc_armed_status": "2026-12-22T15:00:00Z",
+     "armed_status_generated_utc": "2026-12-23T11:49:14Z",
+     "cause_class": "market-absent",
+     "discriminator_cause": "MARKET",
+     "grade": "EXACT",
+     "quiet_hours_discriminator": 26.57,
+     "quiet_since_utc": "2026-12-22T15:00:00Z",
+     "discriminator_generated_utc": "2026-12-23T17:34:04Z",
+     "evidence": "frozen fr5_core replay over 317 banked bars since the last entry: 0 qualifying triggers (max |d| 29.2 bps vs thr 28.7 bps)"
+    }
+   },
+   "pending_append": [
+    {
+     "book": "FR5-HMSTR-1M",
+     "owner_item": "EH-4",
+     "note": "sixth ALARM book; EH-4 appends its row to this table (rows is a book-keyed dict \u2014 add the key, do not restructure)"
+    }
+   ],
+   "source_artefacts": [
+    "loop_artefacts/armed_live_status.json generated 2026-12-23T11:49:14Z",
+    "loop_artefacts/silence_discriminator.json generated 2026-12-23T17:34:04Z",
+    "loop_artefacts/armed_silence_taxonomy.json generated 2026-12-23T17:27:04Z"
+   ]
+  },
   "source": "loop_artefacts/armed_live_status.json",
   "source_age_h": 0.0,
   "stale_gt_24h": false
  },
  "redteam_proven": {
-  "morning_line": "RED-TEAM PROVEN (FS42-21 monthly): 2/63 SURVIVE, 1 WATCH, 0 THIN, 60 FAIL \u2014 FAIL: BASISX, BASISX-QD4, BASISXMAKER, BASISXSMALL, BASISXSMALL-QD4, BASISXWIDE, BASISXWIDE-QD4, BASISXWIDE-TOX, BXEXITB, SEAT, SEAT-QD4, SEAT-TOX, WGRID-F30-H12, WGRID-F30-H24, WGRID-F30-H36, WGRID-F30-H36-QD4, WGRID-F30-H48, WGRID-F30-H48-QD4, WGRID-F35-H12, WGRID-F35-H12-QD4, WGRID-F35-H24, WGRID-F35-H36, WGRID-F35-H36-QD4, WGRID-F35-H48, WGRID-F35-H48-QD4, WGRID-F40-H12, WGRID-F40-H12-QD4, WGRID-F40-H24, WGRID-F40-H24-QD4, WGRID-F40-H36, WGRID-F40-H36-QD4, WGRID-F40-H48, WGRID-F40-H48-QD4, WGRID-F45-H12, WGRID-F45-H24, WGRID-F45-H36, WGRID-F45-H48, WGRID-F50-H12, WGRID-F50-H24, WGRID-F50-H36, WGRID-F50-H48, WGRID-F55-H12, WGRID-F55-H24, WGRID-F60-H12, WGRID-F60-H24, WIDE-FLOOR35, WIDE-FLOOR35-QD4, WIDE-FLOOR45, WIDE-RACE-A, WIDE-RACE-A-QD4, WIDE-RACE-B, WIDE-RACE-B-QD4, WIDEFENCE50, WIDEFENCE50-OVX, WIDESMALL, WIDESMALL-QD4, WIDESMALL-TOX, WIDESTAGED, WIDESTAGED-QD4, WIDESTAGED-TOX (stress grades, demotion review via verdict_service/daily overseer; loop unseats nothing) [STALE: source artefact 248.8h old (>24h) \u2014 W56-6]",
+  "morning_line": "RED-TEAM PROVEN (FS42-21 monthly): 2/63 SURVIVE, 1 WATCH, 0 THIN, 60 FAIL \u2014 FAIL: BASISX, BASISX-QD4, BASISXMAKER, BASISXSMALL, BASISXSMALL-QD4, BASISXWIDE, BASISXWIDE-QD4, BASISXWIDE-TOX, BXEXITB, SEAT, SEAT-QD4, SEAT-TOX, WGRID-F30-H12, WGRID-F30-H24, WGRID-F30-H36, WGRID-F30-H36-QD4, WGRID-F30-H48, WGRID-F30-H48-QD4, WGRID-F35-H12, WGRID-F35-H12-QD4, WGRID-F35-H24, WGRID-F35-H36, WGRID-F35-H36-QD4, WGRID-F35-H48, WGRID-F35-H48-QD4, WGRID-F40-H12, WGRID-F40-H12-QD4, WGRID-F40-H24, WGRID-F40-H24-QD4, WGRID-F40-H36, WGRID-F40-H36-QD4, WGRID-F40-H48, WGRID-F40-H48-QD4, WGRID-F45-H12, WGRID-F45-H24, WGRID-F45-H36, WGRID-F45-H48, WGRID-F50-H12, WGRID-F50-H24, WGRID-F50-H36, WGRID-F50-H48, WGRID-F55-H12, WGRID-F55-H24, WGRID-F60-H12, WGRID-F60-H24, WIDE-FLOOR35, WIDE-FLOOR35-QD4, WIDE-FLOOR45, WIDE-RACE-A, WIDE-RACE-A-QD4, WIDE-RACE-B, WIDE-RACE-B-QD4, WIDEFENCE50, WIDEFENCE50-OVX, WIDESMALL, WIDESMALL-QD4, WIDESMALL-TOX, WIDESTAGED, WIDESTAGED-QD4, WIDESTAGED-TOX (stress grades, demotion review via verdict_service/daily overseer; loop unseats nothing) [STALE: source artefact 248.9h old (>24h) \u2014 W56-6]",
   "fail": [
    "BASISX",
    "BASISX-QD4",
@@ -2376,7 +2462,7 @@
   ],
   "proven_count": 63,
   "source": "loop_artefacts/fs42_redteam_proven.json",
-  "source_age_h": 248.8,
+  "source_age_h": 248.9,
   "stale_gt_24h": true
  },
  "adversarial_mill": {
@@ -3356,17 +3442,3022 @@
   "stale_gt_24h": false
  },
  "hz_r4": {
-  "morning_line": "HZ-R4 SIZE-BY-EDGE (PAPER): artefact missing",
-  "source": "loop_artefacts/hz_r4_size_by_edge.json (missing)",
-  "artefact": null,
-  "source_age_h": null,
+  "morning_line": "HZ-R4 SIZE-BY-EDGE (PAPER): on 188 recorded speed-honest closes across 6 families, flat-$25 ROI +0.2239% (PnL +10.53 on 4700 deployed) vs size-by-edge ROI +0.2517% (PnL +11.26 on 4475 deployed); mean compounded/family flat +1.78% vs sized +1.91% (weights 0.25x-3x of $25 by speed-honest edge/dollar, floor 0.25x)",
+  "source": "loop_artefacts/hz_r4_size_by_edge.json",
+  "artefact": {
+   "artefact": "hz_r4_size_by_edge",
+   "item": "HZ-R4 PAPER SIZE-BY-EDGE LADDER",
+   "source": "loop_artefacts/speed_honest_grades.json (banked, consumed not re-pulled)",
+   "families": [
+    {
+     "family": "FR5-HMSTR-1M",
+     "n": 29,
+     "exp": 0.030849,
+     "total": 0.894634,
+     "win_rate": 0.6207,
+     "notional": 15.0,
+     "exp_per_dollar": 0.0020566,
+     "weight": 0.81,
+     "size_usd": 20.26,
+     "flat25_pnl": 1.4911,
+     "sized_pnl": 1.2081
+    },
+    {
+     "family": "FR5-HMSTR-5M",
+     "n": 2,
+     "exp": -0.118445,
+     "total": -0.236891,
+     "win_rate": 0.0,
+     "notional": 15.0,
+     "exp_per_dollar": -0.007896333333333333,
+     "weight": 0.25,
+     "size_usd": 6.25,
+     "flat25_pnl": -0.3948,
+     "sized_pnl": -0.0987
+    },
+    {
+     "family": "FR5-SUPER-5M",
+     "n": 6,
+     "exp": -0.031242,
+     "total": -0.187451,
+     "win_rate": 0.5,
+     "notional": 15.0,
+     "exp_per_dollar": -0.0020828,
+     "weight": 0.25,
+     "size_usd": 6.25,
+     "flat25_pnl": -0.3124,
+     "sized_pnl": -0.0781
+    },
+    {
+     "family": "CLIMAX_BASISXWIDE_signal_bps_ge_50",
+     "n": 36,
+     "exp": 0.050878,
+     "total": 1.831625,
+     "win_rate": 0.9444,
+     "notional": 15.0,
+     "exp_per_dollar": 0.0033918666666666666,
+     "weight": 1.336,
+     "size_usd": 33.41,
+     "flat25_pnl": 3.0527,
+     "sized_pnl": 4.0792
+    },
+    {
+     "family": "GRAV-BIG-4h",
+     "n": 68,
+     "exp": 0.0331645335,
+     "total": 2.2551882749999996,
+     "win_rate": 0.6029,
+     "notional": 15.0,
+     "exp_per_dollar": 0.0022109689,
+     "weight": 0.871,
+     "size_usd": 21.78,
+     "flat25_pnl": 3.7586,
+     "sized_pnl": 3.2739
+    },
+    {
+     "family": "GRAV-BIG-DOM-4h",
+     "n": 47,
+     "exp": 0.0374095725,
+     "total": 1.7582499345000002,
+     "win_rate": 0.5532,
+     "notional": 15.0,
+     "exp_per_dollar": 0.0024939715,
+     "weight": 0.983,
+     "size_usd": 24.56,
+     "flat25_pnl": 2.9304,
+     "sized_pnl": 2.8792
+    }
+   ],
+   "flat25": {
+    "pnl": 10.5256,
+    "deployed": 4700.0,
+    "roi": 0.002239,
+    "mean_compounded_per_family": 0.017826
+   },
+   "size_by_edge": {
+    "pnl": 11.2635,
+    "deployed": 4475.23,
+    "roi": 0.002517,
+    "mean_compounded_per_family": 0.01908
+   },
+   "method_note": "Weights from speed-honest expectancy per dollar, clipped [0.25, 3]x$25; compounding is the equal-mean-close approximation per family (close order within family is not preserved by the grades artefact) -- labelled, not hidden.",
+   "morning_line": "HZ-R4 SIZE-BY-EDGE (PAPER): on 188 recorded speed-honest closes across 6 families, flat-$25 ROI +0.2239% (PnL +10.53 on 4700 deployed) vs size-by-edge ROI +0.2517% (PnL +11.26 on 4475 deployed); mean compounded/family flat +1.78% vs sized +1.91% (weights 0.25x-3x of $25 by speed-honest edge/dollar, floor 0.25x)",
+   "consumer": "morning ROI line",
+   "generated_ms": 1798047392695
+  },
+  "source_age_h": 0.0,
   "stale_gt_24h": false
  },
  "hz_r5": {
-  "morning_line": "HZ-R5 IDLE-PAPER-CAPITAL SWEEP: artefact missing",
-  "source": "loop_artefacts/hz_r5_idle_sweep.json (missing)",
-  "artefact": null,
-  "source_age_h": null,
+  "morning_line": "HZ-R5 IDLE-PAPER-CAPITAL SWEEP: 321 paper wallets swept; 225 idle (no close in 7d, no open position) return $22115.54 to the pool; 96 working seats hold ~$4080.00 deployed/under exam (exam size $25); idle capital works a named seat or returns -- none sits unnamed",
+  "source": "loop_artefacts/hz_r5_idle_sweep.json",
+  "artefact": {
+   "artefact": "hz_r5_idle_sweep",
+   "item": "HZ-R5 IDLE-PAPER-CAPITAL SWEEP (weekly producer)",
+   "exam_size_usd": 25.0,
+   "wallets": [
+    {
+     "wallet": "ADV",
+     "equity": 98.1145,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.1145
+    },
+    {
+     "wallet": "ADVLATE",
+     "equity": 99.9321,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 99.9321
+    },
+    {
+     "wallet": "ADVNOW",
+     "equity": 100.0777,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 100.0777
+    },
+    {
+     "wallet": "ANTIFLEET",
+     "equity": 97.9433,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 97.9433
+    },
+    {
+     "wallet": "ANTIRAW",
+     "equity": 100.0091,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 100.0091
+    },
+    {
+     "wallet": "APPRENTICE",
+     "equity": 98.0456,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.0456
+    },
+    {
+     "wallet": "BELLFADE",
+     "equity": 100.1566,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 100.1566
+    },
+    {
+     "wallet": "BIGPRINTFADE",
+     "equity": 97.8418,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 97.8418
+    },
+    {
+     "wallet": "BIGPRINTFOLLOW",
+     "equity": 96.6042,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 96.6042
+    },
+    {
+     "wallet": "CALM",
+     "equity": 96.2043,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 96.2043
+    },
+    {
+     "wallet": "CAP",
+     "equity": 96.2132,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 96.2132
+    },
+    {
+     "wallet": "CARRY",
+     "equity": 94.0561,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 94.0561
+    },
+    {
+     "wallet": "CASCADE",
+     "equity": 91.6426,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 91.6426
+    },
+    {
+     "wallet": "CBLEAD",
+     "equity": 97.0184,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 97.0184
+    },
+    {
+     "wallet": "CHOIR",
+     "equity": 96.7958,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 96.7958
+    },
+    {
+     "wallet": "COIN",
+     "equity": 92.1605,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 92.1605
+    },
+    {
+     "wallet": "CURDLE",
+     "equity": 97.988,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 97.988
+    },
+    {
+     "wallet": "DRIFT",
+     "equity": 98.8198,
+     "closes_7d": 0,
+     "open_positions": 6,
+     "deployed_usd": 90.0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "ENSEMBLE",
+     "equity": 98.3024,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.3024
+    },
+    {
+     "wallet": "EXPIRY",
+     "equity": 99.8903,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 99.8903
+    },
+    {
+     "wallet": "FADE",
+     "equity": 92.6583,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 92.6583
+    },
+    {
+     "wallet": "FADE-ANTUSDT",
+     "equity": 98.6039,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.6039
+    },
+    {
+     "wallet": "FEARGAUGE",
+     "equity": 99.8491,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 99.8491
+    },
+    {
+     "wallet": "FLIPX",
+     "equity": 96.8241,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 96.8241
+    },
+    {
+     "wallet": "FLOWETF",
+     "equity": 98.1596,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.1596
+    },
+    {
+     "wallet": "FLUSH",
+     "equity": 99.5911,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 99.5911
+    },
+    {
+     "wallet": "FRAG-AMD",
+     "equity": 100.1273,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 100.1273
+    },
+    {
+     "wallet": "FUNDDRIFT",
+     "equity": 98.1959,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.1959
+    },
+    {
+     "wallet": "FUNDTREND",
+     "equity": 99.3134,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 99.3134
+    },
+    {
+     "wallet": "GEO",
+     "equity": 92.0746,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 92.0746
+    },
+    {
+     "wallet": "GHOSTDEAD",
+     "equity": 97.649,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 97.649
+    },
+    {
+     "wallet": "GRAVEYARD",
+     "equity": 97.3154,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 97.3154
+    },
+    {
+     "wallet": "INVEST",
+     "equity": 93.1623,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 93.1623
+    },
+    {
+     "wallet": "LAG",
+     "equity": 97.3674,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 97.3674
+    },
+    {
+     "wallet": "LIQ",
+     "equity": 97.8218,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 97.8218
+    },
+    {
+     "wallet": "LIQ2",
+     "equity": 95.212,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 95.212
+    },
+    {
+     "wallet": "LIQRIDE",
+     "equity": 100.3348,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 100.3348
+    },
+    {
+     "wallet": "MAGNET",
+     "equity": 99.27,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 99.27
+    },
+    {
+     "wallet": "MAKER",
+     "equity": 98.1906,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.1906
+    },
+    {
+     "wallet": "MAKER2",
+     "equity": 98.3048,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.3048
+    },
+    {
+     "wallet": "MICROXVENUE",
+     "equity": 98.1697,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.1697
+    },
+    {
+     "wallet": "MOGATE",
+     "equity": 95.8586,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 95.8586
+    },
+    {
+     "wallet": "MONKFUND",
+     "equity": 95.761,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 95.761
+    },
+    {
+     "wallet": "ONCHAIN",
+     "equity": 99.9796,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 99.9796
+    },
+    {
+     "wallet": "PILEUP",
+     "equity": 98.8274,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.8274
+    },
+    {
+     "wallet": "POSITIONING",
+     "equity": 95.9858,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 95.9858
+    },
+    {
+     "wallet": "PRINTFADE",
+     "equity": 99.7645,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 99.7645
+    },
+    {
+     "wallet": "PRINTRIDE",
+     "equity": 100.2634,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 100.2634
+    },
+    {
+     "wallet": "PULSE",
+     "equity": 98.8363,
+     "closes_7d": 0,
+     "open_positions": 6,
+     "deployed_usd": 90.0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "RAW",
+     "equity": 88.3244,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 88.3244
+    },
+    {
+     "wallet": "REALGATE",
+     "equity": 97.706,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 97.706
+    },
+    {
+     "wallet": "REALOKX",
+     "equity": 98.2878,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.2878
+    },
+    {
+     "wallet": "REGIME",
+     "equity": 99.6804,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 99.6804
+    },
+    {
+     "wallet": "REVERT",
+     "equity": 96.3893,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 96.3893
+    },
+    {
+     "wallet": "ROUTER",
+     "equity": 95.1432,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 95.1432
+    },
+    {
+     "wallet": "RVIV",
+     "equity": 100.5244,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 100.5244
+    },
+    {
+     "wallet": "SCRATCH120",
+     "equity": 98.4023,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.4023
+    },
+    {
+     "wallet": "SCRATCH300",
+     "equity": 98.2715,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.2715
+    },
+    {
+     "wallet": "SCRATCH60",
+     "equity": 98.0709,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.0709
+    },
+    {
+     "wallet": "SLOW",
+     "equity": 99.7574,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 99.7574
+    },
+    {
+     "wallet": "SPREADWATCH",
+     "equity": 100.0,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 100.0
+    },
+    {
+     "wallet": "SQUEEZE",
+     "equity": 97.7754,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 97.7754
+    },
+    {
+     "wallet": "T01-1",
+     "equity": 93.2929,
+     "closes_7d": 0,
+     "open_positions": 6,
+     "deployed_usd": 90.0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T01-2",
+     "equity": 95.8402,
+     "closes_7d": 0,
+     "open_positions": 6,
+     "deployed_usd": 90.0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T01-3",
+     "equity": 94.6077,
+     "closes_7d": 0,
+     "open_positions": 6,
+     "deployed_usd": 90.0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T01-4",
+     "equity": 97.6689,
+     "closes_7d": 0,
+     "open_positions": 6,
+     "deployed_usd": 90.0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T01-5",
+     "equity": 87.2204,
+     "closes_7d": 0,
+     "open_positions": 6,
+     "deployed_usd": 90.0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T01-6",
+     "equity": 90.1431,
+     "closes_7d": 0,
+     "open_positions": 6,
+     "deployed_usd": 90.0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T02-1",
+     "equity": 99.6912,
+     "closes_7d": 0,
+     "open_positions": 6,
+     "deployed_usd": 90.0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T02-2",
+     "equity": 98.6202,
+     "closes_7d": 0,
+     "open_positions": 6,
+     "deployed_usd": 90.0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T02-3",
+     "equity": 99.5073,
+     "closes_7d": 0,
+     "open_positions": 6,
+     "deployed_usd": 90.0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T02-4",
+     "equity": 98.9114,
+     "closes_7d": 0,
+     "open_positions": 6,
+     "deployed_usd": 90.0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T02-5",
+     "equity": 98.3279,
+     "closes_7d": 0,
+     "open_positions": 6,
+     "deployed_usd": 90.0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T02-6",
+     "equity": 97.0656,
+     "closes_7d": 0,
+     "open_positions": 6,
+     "deployed_usd": 90.0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T03-1",
+     "equity": 97.3658,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 97.3658
+    },
+    {
+     "wallet": "T03-10",
+     "equity": 97.1056,
+     "closes_7d": 0,
+     "open_positions": 6,
+     "deployed_usd": 90.0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T03-11",
+     "equity": 98.659,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.659
+    },
+    {
+     "wallet": "T03-12",
+     "equity": 98.6668,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.6668
+    },
+    {
+     "wallet": "T03-2",
+     "equity": 97.8735,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 97.8735
+    },
+    {
+     "wallet": "T03-3",
+     "equity": 98.5839,
+     "closes_7d": 0,
+     "open_positions": 6,
+     "deployed_usd": 90.0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T03-4",
+     "equity": 98.018,
+     "closes_7d": 0,
+     "open_positions": 6,
+     "deployed_usd": 90.0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T03-5",
+     "equity": 98.5259,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.5259
+    },
+    {
+     "wallet": "T03-6",
+     "equity": 98.9981,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.9981
+    },
+    {
+     "wallet": "T03-7",
+     "equity": 98.0327,
+     "closes_7d": 0,
+     "open_positions": 1,
+     "deployed_usd": 15.0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T03-8",
+     "equity": 97.5956,
+     "closes_7d": 0,
+     "open_positions": 1,
+     "deployed_usd": 15.0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T03-9",
+     "equity": 98.8399,
+     "closes_7d": 0,
+     "open_positions": 6,
+     "deployed_usd": 90.0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T04-1",
+     "equity": 98.3567,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.3567
+    },
+    {
+     "wallet": "T04-11",
+     "equity": 97.9521,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 97.9521
+    },
+    {
+     "wallet": "T04-12",
+     "equity": 96.6296,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 96.6296
+    },
+    {
+     "wallet": "T04-13",
+     "equity": 97.7809,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 97.7809
+    },
+    {
+     "wallet": "T04-2",
+     "equity": 94.5272,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 94.5272
+    },
+    {
+     "wallet": "T04-5",
+     "equity": 97.9867,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 97.9867
+    },
+    {
+     "wallet": "T04-6",
+     "equity": 97.6372,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 97.6372
+    },
+    {
+     "wallet": "T04-7",
+     "equity": 98.1987,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.1987
+    },
+    {
+     "wallet": "T05-1",
+     "equity": 96.6735,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 96.6735
+    },
+    {
+     "wallet": "T05-4",
+     "equity": 97.7439,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 97.7439
+    },
+    {
+     "wallet": "T05-5",
+     "equity": 97.9042,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 97.9042
+    },
+    {
+     "wallet": "T05-6",
+     "equity": 98.2381,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.2381
+    },
+    {
+     "wallet": "T06-1",
+     "equity": 98.5678,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.5678
+    },
+    {
+     "wallet": "T06-2",
+     "equity": 98.0599,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.0599
+    },
+    {
+     "wallet": "T06-3",
+     "equity": 98.1699,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.1699
+    },
+    {
+     "wallet": "T06-4",
+     "equity": 96.6532,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 96.6532
+    },
+    {
+     "wallet": "T06-5",
+     "equity": 98.7691,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.7691
+    },
+    {
+     "wallet": "T06-6",
+     "equity": 98.0478,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.0478
+    },
+    {
+     "wallet": "T06-7",
+     "equity": 96.5099,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 96.5099
+    },
+    {
+     "wallet": "T06-8",
+     "equity": 98.3116,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.3116
+    },
+    {
+     "wallet": "T07-1",
+     "equity": 96.5561,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 96.5561
+    },
+    {
+     "wallet": "T07-2",
+     "equity": 97.1009,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 97.1009
+    },
+    {
+     "wallet": "T07-3",
+     "equity": 97.2915,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 97.2915
+    },
+    {
+     "wallet": "T07-4",
+     "equity": 97.2009,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 97.2009
+    },
+    {
+     "wallet": "T08-1",
+     "equity": 99.2662,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 99.2662
+    },
+    {
+     "wallet": "T08-2",
+     "equity": 98.6173,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.6173
+    },
+    {
+     "wallet": "T08-3",
+     "equity": 98.9552,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.9552
+    },
+    {
+     "wallet": "T08-4",
+     "equity": 99.078,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 99.078
+    },
+    {
+     "wallet": "T08-5",
+     "equity": 99.2765,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 99.2765
+    },
+    {
+     "wallet": "T08-6",
+     "equity": 98.5725,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.5725
+    },
+    {
+     "wallet": "T08-7",
+     "equity": 99.0462,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 99.0462
+    },
+    {
+     "wallet": "T08-8",
+     "equity": 99.1223,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 99.1223
+    },
+    {
+     "wallet": "T09-1",
+     "equity": 98.7304,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.7304
+    },
+    {
+     "wallet": "T09-2",
+     "equity": 97.4294,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 97.4294
+    },
+    {
+     "wallet": "T09-3",
+     "equity": 98.9885,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.9885
+    },
+    {
+     "wallet": "T09-4",
+     "equity": 99.0563,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 99.0563
+    },
+    {
+     "wallet": "T10-1",
+     "equity": 99.0289,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 99.0289
+    },
+    {
+     "wallet": "T10-2",
+     "equity": 99.2796,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 99.2796
+    },
+    {
+     "wallet": "T10-3",
+     "equity": 98.4093,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.4093
+    },
+    {
+     "wallet": "T10-4",
+     "equity": 98.7445,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.7445
+    },
+    {
+     "wallet": "T10-5",
+     "equity": 99.4506,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 99.4506
+    },
+    {
+     "wallet": "T10-6",
+     "equity": 99.4862,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 99.4862
+    },
+    {
+     "wallet": "T10-7",
+     "equity": 98.6545,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.6545
+    },
+    {
+     "wallet": "T10-8",
+     "equity": 98.5326,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.5326
+    },
+    {
+     "wallet": "T11-1",
+     "equity": 98.6291,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.6291
+    },
+    {
+     "wallet": "T11-2",
+     "equity": 98.2835,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.2835
+    },
+    {
+     "wallet": "T11-3",
+     "equity": 98.9635,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.9635
+    },
+    {
+     "wallet": "T11-4",
+     "equity": 99.2285,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 99.2285
+    },
+    {
+     "wallet": "T12-1",
+     "equity": 98.5891,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.5891
+    },
+    {
+     "wallet": "T12-2",
+     "equity": 97.1852,
+     "closes_7d": 0,
+     "open_positions": 1,
+     "deployed_usd": 15.0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T12-3",
+     "equity": 98.3799,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.3799
+    },
+    {
+     "wallet": "T12-4",
+     "equity": 99.2104,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 99.2104
+    },
+    {
+     "wallet": "T12-5",
+     "equity": 99.2488,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 99.2488
+    },
+    {
+     "wallet": "T12-6",
+     "equity": 99.2787,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 99.2787
+    },
+    {
+     "wallet": "T12-7",
+     "equity": 98.5784,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.5784
+    },
+    {
+     "wallet": "T13-1",
+     "equity": 98.5443,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.5443
+    },
+    {
+     "wallet": "T13-2",
+     "equity": 98.9682,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.9682
+    },
+    {
+     "wallet": "T13-3",
+     "equity": 98.3855,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.3855
+    },
+    {
+     "wallet": "T13-4",
+     "equity": 98.7644,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.7644
+    },
+    {
+     "wallet": "T14-1",
+     "equity": 99.5744,
+     "closes_7d": 0,
+     "open_positions": 6,
+     "deployed_usd": 90.0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T14-2",
+     "equity": 98.5436,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.5436
+    },
+    {
+     "wallet": "T14-3",
+     "equity": 98.8317,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.8317
+    },
+    {
+     "wallet": "T14-4",
+     "equity": 98.8042,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.8042
+    },
+    {
+     "wallet": "T14-5",
+     "equity": 98.9033,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.9033
+    },
+    {
+     "wallet": "T14-6",
+     "equity": 99.4211,
+     "closes_7d": 0,
+     "open_positions": 6,
+     "deployed_usd": 90.0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T14-7",
+     "equity": 98.8165,
+     "closes_7d": 0,
+     "open_positions": 3,
+     "deployed_usd": 45.0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T15-1",
+     "equity": 98.9613,
+     "closes_7d": 0,
+     "open_positions": 4,
+     "deployed_usd": 60.0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T15-2",
+     "equity": 99.5653,
+     "closes_7d": 0,
+     "open_positions": 6,
+     "deployed_usd": 90.0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T15-3",
+     "equity": 99.3799,
+     "closes_7d": 0,
+     "open_positions": 6,
+     "deployed_usd": 90.0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T15-4",
+     "equity": 98.8,
+     "closes_7d": 0,
+     "open_positions": 3,
+     "deployed_usd": 45.0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T16-1",
+     "equity": 99.0228,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 99.0228
+    },
+    {
+     "wallet": "T16-2",
+     "equity": 98.6535,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.6535
+    },
+    {
+     "wallet": "T16-3",
+     "equity": 99.4681,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 99.4681
+    },
+    {
+     "wallet": "T16-4",
+     "equity": 98.5908,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.5908
+    },
+    {
+     "wallet": "T16-5",
+     "equity": 98.8216,
+     "closes_7d": 0,
+     "open_positions": 3,
+     "deployed_usd": 45.0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T16-6",
+     "equity": 98.7672,
+     "closes_7d": 0,
+     "open_positions": 1,
+     "deployed_usd": 15.0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T17-1",
+     "equity": 99.1729,
+     "closes_7d": 0,
+     "open_positions": 6,
+     "deployed_usd": 90.0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T17-2",
+     "equity": 98.8134,
+     "closes_7d": 0,
+     "open_positions": 3,
+     "deployed_usd": 45.0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T17-3",
+     "equity": 98.693,
+     "closes_7d": 0,
+     "open_positions": 1,
+     "deployed_usd": 15.0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T18-1",
+     "equity": 98.7905,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.7905
+    },
+    {
+     "wallet": "T18-2",
+     "equity": 98.9861,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.9861
+    },
+    {
+     "wallet": "T18-3",
+     "equity": 99.1977,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 99.1977
+    },
+    {
+     "wallet": "T18-4",
+     "equity": 99.2159,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 99.2159
+    },
+    {
+     "wallet": "T18-5",
+     "equity": 98.769,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.769
+    },
+    {
+     "wallet": "T18-6",
+     "equity": 98.6369,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.6369
+    },
+    {
+     "wallet": "T19-1",
+     "equity": 98.7822,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.7822
+    },
+    {
+     "wallet": "T19-2",
+     "equity": 98.5596,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.5596
+    },
+    {
+     "wallet": "T19-3",
+     "equity": 98.7376,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.7376
+    },
+    {
+     "wallet": "T20-2",
+     "equity": 98.9616,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.9616
+    },
+    {
+     "wallet": "T20-3",
+     "equity": 98.2571,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.2571
+    },
+    {
+     "wallet": "T20-4",
+     "equity": 99.1248,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 99.1248
+    },
+    {
+     "wallet": "T21-2",
+     "equity": 98.5004,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.5004
+    },
+    {
+     "wallet": "T21-4",
+     "equity": 98.6833,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.6833
+    },
+    {
+     "wallet": "T21-5",
+     "equity": 99.2139,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 99.2139
+    },
+    {
+     "wallet": "T22-3",
+     "equity": 99.1167,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 99.1167
+    },
+    {
+     "wallet": "T22-5",
+     "equity": 97.7024,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 97.7024
+    },
+    {
+     "wallet": "T22-6",
+     "equity": 98.8676,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.8676
+    },
+    {
+     "wallet": "T23-3",
+     "equity": 97.9723,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 97.9723
+    },
+    {
+     "wallet": "T23-4",
+     "equity": 98.6048,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.6048
+    },
+    {
+     "wallet": "T23-5",
+     "equity": 99.2499,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 99.2499
+    },
+    {
+     "wallet": "T24-1",
+     "equity": 98.4514,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.4514
+    },
+    {
+     "wallet": "T24-2",
+     "equity": 98.6334,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.6334
+    },
+    {
+     "wallet": "T24-3",
+     "equity": 98.6663,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.6663
+    },
+    {
+     "wallet": "T24-4",
+     "equity": 98.9741,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.9741
+    },
+    {
+     "wallet": "T24-5",
+     "equity": 98.9092,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.9092
+    },
+    {
+     "wallet": "T24-6",
+     "equity": 98.8746,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.8746
+    },
+    {
+     "wallet": "T24-7",
+     "equity": 98.4798,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.4798
+    },
+    {
+     "wallet": "T2405-1",
+     "equity": 97.9572,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 97.9572
+    },
+    {
+     "wallet": "T2405-2",
+     "equity": 98.1792,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.1792
+    },
+    {
+     "wallet": "T2405-3",
+     "equity": 99.0778,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 99.0778
+    },
+    {
+     "wallet": "T2405-4",
+     "equity": 99.5129,
+     "closes_7d": 0,
+     "open_positions": 6,
+     "deployed_usd": 90.0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T2405-5",
+     "equity": 99.1631,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 99.1631
+    },
+    {
+     "wallet": "T2405-6",
+     "equity": 98.2975,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.2975
+    },
+    {
+     "wallet": "T2405-7",
+     "equity": 98.5865,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.5865
+    },
+    {
+     "wallet": "T2406-1",
+     "equity": 99.0102,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 99.0102
+    },
+    {
+     "wallet": "T2406-2",
+     "equity": 98.8584,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.8584
+    },
+    {
+     "wallet": "T2406-3",
+     "equity": 98.9163,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.9163
+    },
+    {
+     "wallet": "T2407-1",
+     "equity": 99.0873,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 99.0873
+    },
+    {
+     "wallet": "T2407-2",
+     "equity": 98.937,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.937
+    },
+    {
+     "wallet": "T2407-3",
+     "equity": 98.5951,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.5951
+    },
+    {
+     "wallet": "T2407-4",
+     "equity": 98.4456,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.4456
+    },
+    {
+     "wallet": "T2407-5",
+     "equity": 99.3334,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 99.3334
+    },
+    {
+     "wallet": "T2407-6",
+     "equity": 99.0802,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 99.0802
+    },
+    {
+     "wallet": "T2408-1",
+     "equity": 98.7494,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.7494
+    },
+    {
+     "wallet": "T2408-2",
+     "equity": 99.2056,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 99.2056
+    },
+    {
+     "wallet": "T2408-3",
+     "equity": 99.2198,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 99.2198
+    },
+    {
+     "wallet": "T2409-1",
+     "equity": 98.8078,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.8078
+    },
+    {
+     "wallet": "T2409-2",
+     "equity": 99.1928,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 99.1928
+    },
+    {
+     "wallet": "T2409-3",
+     "equity": 98.3066,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.3066
+    },
+    {
+     "wallet": "T2409-4",
+     "equity": 99.7295,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 99.7295
+    },
+    {
+     "wallet": "T2409-5",
+     "equity": 99.0934,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 99.0934
+    },
+    {
+     "wallet": "T2409-6",
+     "equity": 99.326,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 99.326
+    },
+    {
+     "wallet": "T2410-1",
+     "equity": 99.219,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 99.219
+    },
+    {
+     "wallet": "T2410-2",
+     "equity": 98.9206,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.9206
+    },
+    {
+     "wallet": "T2410-3",
+     "equity": 98.7667,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.7667
+    },
+    {
+     "wallet": "T2411-1",
+     "equity": 98.9505,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.9505
+    },
+    {
+     "wallet": "T2411-2",
+     "equity": 99.1061,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 99.1061
+    },
+    {
+     "wallet": "T2411-3",
+     "equity": 98.9353,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.9353
+    },
+    {
+     "wallet": "T2411-4",
+     "equity": 98.5042,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.5042
+    },
+    {
+     "wallet": "T2411-5",
+     "equity": 99.1943,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 99.1943
+    },
+    {
+     "wallet": "T2411-6",
+     "equity": 98.8771,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.8771
+    },
+    {
+     "wallet": "T2412-1",
+     "equity": 99.4802,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 99.4802
+    },
+    {
+     "wallet": "T2412-2",
+     "equity": 99.0155,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 99.0155
+    },
+    {
+     "wallet": "T2412-3",
+     "equity": 98.6913,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.6913
+    },
+    {
+     "wallet": "T25-1",
+     "equity": 99.1653,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 99.1653
+    },
+    {
+     "wallet": "T25-2",
+     "equity": 98.9564,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.9564
+    },
+    {
+     "wallet": "T25-3",
+     "equity": 99.0332,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 99.0332
+    },
+    {
+     "wallet": "T3386-1",
+     "equity": 99.5083,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 99.5083
+    },
+    {
+     "wallet": "T3387-1",
+     "equity": 99.2493,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 99.2493
+    },
+    {
+     "wallet": "T3388-1",
+     "equity": 98.6978,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.6978
+    },
+    {
+     "wallet": "T3389-1",
+     "equity": 98.8489,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.8489
+    },
+    {
+     "wallet": "T3390-1",
+     "equity": 98.9599,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.9599
+    },
+    {
+     "wallet": "T3391-1",
+     "equity": 99.2988,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 99.2988
+    },
+    {
+     "wallet": "T3392-1",
+     "equity": 98.2878,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.2878
+    },
+    {
+     "wallet": "T3393-1",
+     "equity": 98.9911,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.9911
+    },
+    {
+     "wallet": "T3394-1",
+     "equity": 98.8543,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.8543
+    },
+    {
+     "wallet": "T5210-1",
+     "equity": 98.9099,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.9099
+    },
+    {
+     "wallet": "T5211-1",
+     "equity": 99.5348,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 99.5348
+    },
+    {
+     "wallet": "T5212-1",
+     "equity": 98.8563,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.8563
+    },
+    {
+     "wallet": "T5213-1",
+     "equity": 99.2105,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 99.2105
+    },
+    {
+     "wallet": "T5214-1",
+     "equity": 99.1896,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 99.1896
+    },
+    {
+     "wallet": "T5215-1",
+     "equity": 99.1969,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 99.1969
+    },
+    {
+     "wallet": "T5216-1",
+     "equity": 99.2206,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 99.2206
+    },
+    {
+     "wallet": "T5217-1",
+     "equity": 98.6197,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.6197
+    },
+    {
+     "wallet": "T5218-1",
+     "equity": 98.7311,
+     "closes_7d": 36,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T5218-2",
+     "equity": 99.3013,
+     "closes_7d": 36,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T5218-3",
+     "equity": 98.1287,
+     "closes_7d": 100,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T5218-4",
+     "equity": 98.6455,
+     "closes_7d": 80,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T5218-5",
+     "equity": 99.2146,
+     "closes_7d": 37,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T5218-6",
+     "equity": 98.6907,
+     "closes_7d": 36,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T5219-1",
+     "equity": 99.0706,
+     "closes_7d": 39,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T5219-2",
+     "equity": 99.4392,
+     "closes_7d": 38,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T5219-3",
+     "equity": 99.1166,
+     "closes_7d": 43,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T5220-1",
+     "equity": 99.3157,
+     "closes_7d": 70,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T5220-2",
+     "equity": 98.1208,
+     "closes_7d": 36,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T5220-3",
+     "equity": 98.1591,
+     "closes_7d": 84,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T5220-4",
+     "equity": 98.7909,
+     "closes_7d": 73,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T5220-5",
+     "equity": 99.0652,
+     "closes_7d": 47,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T5220-6",
+     "equity": 99.042,
+     "closes_7d": 80,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T5221-1",
+     "equity": 98.9276,
+     "closes_7d": 98,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T5221-2",
+     "equity": 99.0718,
+     "closes_7d": 55,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T5221-3",
+     "equity": 99.2918,
+     "closes_7d": 37,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T5222-1",
+     "equity": 98.806,
+     "closes_7d": 42,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T5222-2",
+     "equity": 99.0625,
+     "closes_7d": 73,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T5222-3",
+     "equity": 98.7579,
+     "closes_7d": 39,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T5222-4",
+     "equity": 98.2608,
+     "closes_7d": 100,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T5222-5",
+     "equity": 98.8888,
+     "closes_7d": 45,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T5222-6",
+     "equity": 98.8889,
+     "closes_7d": 100,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T5223-1",
+     "equity": 99.051,
+     "closes_7d": 36,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T5223-2",
+     "equity": 98.9988,
+     "closes_7d": 36,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T5223-3",
+     "equity": 98.942,
+     "closes_7d": 100,
+     "open_positions": 1,
+     "deployed_usd": 15.0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T5224-1",
+     "equity": 98.6399,
+     "closes_7d": 35,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T5224-2",
+     "equity": 98.7633,
+     "closes_7d": 71,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T5224-3",
+     "equity": 97.6518,
+     "closes_7d": 100,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T5224-4",
+     "equity": 99.3885,
+     "closes_7d": 67,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T5224-5",
+     "equity": 98.8493,
+     "closes_7d": 48,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T5224-6",
+     "equity": 98.5748,
+     "closes_7d": 53,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T5225-1",
+     "equity": 98.6979,
+     "closes_7d": 34,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T5225-2",
+     "equity": 98.6223,
+     "closes_7d": 37,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T5225-3",
+     "equity": 99.1729,
+     "closes_7d": 37,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T5226-1",
+     "equity": 99.1513,
+     "closes_7d": 48,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T5226-2",
+     "equity": 97.7632,
+     "closes_7d": 36,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T5226-3",
+     "equity": 98.961,
+     "closes_7d": 54,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T5226-4",
+     "equity": 99.0566,
+     "closes_7d": 39,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T5226-5",
+     "equity": 99.1999,
+     "closes_7d": 36,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T5227-1",
+     "equity": 99.1064,
+     "closes_7d": 100,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T5227-2",
+     "equity": 98.9019,
+     "closes_7d": 64,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T5227-3",
+     "equity": 98.3627,
+     "closes_7d": 100,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T5228-1",
+     "equity": 98.1441,
+     "closes_7d": 36,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T5228-2",
+     "equity": 99.2661,
+     "closes_7d": 36,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T5228-3",
+     "equity": 98.3426,
+     "closes_7d": 93,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T5228-4",
+     "equity": 98.8857,
+     "closes_7d": 67,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T5228-5",
+     "equity": 98.8203,
+     "closes_7d": 49,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T5228-6",
+     "equity": 98.9535,
+     "closes_7d": 87,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T5229-1",
+     "equity": 98.6987,
+     "closes_7d": 60,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T5229-2",
+     "equity": 98.9161,
+     "closes_7d": 37,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T5229-3",
+     "equity": 98.2583,
+     "closes_7d": 100,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T5230-1",
+     "equity": 99.3461,
+     "closes_7d": 53,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T5230-2",
+     "equity": 99.2835,
+     "closes_7d": 36,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T5230-3",
+     "equity": 98.6406,
+     "closes_7d": 91,
+     "open_positions": 6,
+     "deployed_usd": 90.0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T5230-4",
+     "equity": 99.4454,
+     "closes_7d": 35,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T5230-5",
+     "equity": 98.9102,
+     "closes_7d": 36,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T5230-6",
+     "equity": 98.4397,
+     "closes_7d": 97,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T5231-1",
+     "equity": 99.113,
+     "closes_7d": 39,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T5231-2",
+     "equity": 99.095,
+     "closes_7d": 92,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "T5231-3",
+     "equity": 98.5726,
+     "closes_7d": 72,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "WORKING",
+     "idle_returned_usd": 0.0
+    },
+    {
+     "wallet": "TEMPSIZE",
+     "equity": 98.3386,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.3386
+    },
+    {
+     "wallet": "TERMSLOPE",
+     "equity": 100.0846,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 100.0846
+    },
+    {
+     "wallet": "TGM4H",
+     "equity": 97.8462,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 97.8462
+    },
+    {
+     "wallet": "TGMD",
+     "equity": 98.3427,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 98.3427
+    },
+    {
+     "wallet": "THIN",
+     "equity": 97.0886,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 97.0886
+    },
+    {
+     "wallet": "TRAIL",
+     "equity": 91.8164,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 91.8164
+    },
+    {
+     "wallet": "WHALEFADE",
+     "equity": 97.473,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 97.473
+    },
+    {
+     "wallet": "WHALEFOLLOW",
+     "equity": 96.2723,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 96.2723
+    },
+    {
+     "wallet": "XVENUE",
+     "equity": 97.4358,
+     "closes_7d": 0,
+     "open_positions": 0,
+     "deployed_usd": 0,
+     "status": "IDLE->POOL",
+     "idle_returned_usd": 97.4358
+    }
+   ],
+   "totals": {
+    "wallets": 321,
+    "idle_wallets": 225,
+    "idle_returned_usd": 22115.54,
+    "working_deployed_usd": 4080.0
+   },
+   "rule": "Paper capital under exam size either works a named seat (>=1 close in 7d or an open position) or returns to the pool. Paper only; no live wallet touched.",
+   "morning_line": "HZ-R5 IDLE-PAPER-CAPITAL SWEEP: 321 paper wallets swept; 225 idle (no close in 7d, no open position) return $22115.54 to the pool; 96 working seats hold ~$4080.00 deployed/under exam (exam size $25); idle capital works a named seat or returns -- none sits unnamed",
+   "consumer": "paper fleet board",
+   "generated_ms": 1798047361520
+  },
+  "source_age_h": 0.0,
   "stale_gt_24h": false
  },
  "hz_w2": {
@@ -3850,7 +6941,7 @@
   "stale_gt_24h": true
  },
  "corr_shock_shadow_w61": {
-  "morning_line": "CORR SHOCK GOVERNOR SHADOW (W61-20, SHADOW ONLY - nothing wired): 18 spike window(s) (mean pairwise corr >= 0.5) over 38 windows on 5 armed coins; shadow de-risk would have net saved $6.34 on a $25/leg basket across those windows [STALE: source artefact 58.7h old (>24h) \u2014 W56-6]",
+  "morning_line": "CORR SHOCK GOVERNOR SHADOW (W61-20, SHADOW ONLY - nothing wired): 18 spike window(s) (mean pairwise corr >= 0.5) over 38 windows on 5 armed coins; shadow de-risk would have net saved $6.34 on a $25/leg basket across those windows [STALE: source artefact 58.8h old (>24h) \u2014 W56-6]",
   "source": "loop_artefacts/w61_corr_shock_shadow.json",
   "artefact": {
    "item": "W61-20",
@@ -4116,7 +7207,7 @@
    "morning_line": "CORR SHOCK GOVERNOR SHADOW (W61-20, SHADOW ONLY - nothing wired): 18 spike window(s) (mean pairwise corr >= 0.5) over 38 windows on 5 armed coins; shadow de-risk would have net saved $6.34 on a $25/leg basket across those windows",
    "source": "corr_shock_governor_shadow.py (banked HL 1h tape, local)"
   },
-  "source_age_h": 58.7,
+  "source_age_h": 58.8,
   "stale_gt_24h": true
  },
  "funding_forecaster_w62": {
@@ -4251,7 +7342,7 @@
   "stale_gt_24h": false
  },
  "surge": {
-  "morning_line": "SURGE: 120 candidates surge-graded (3 FITTED pass-bar, 2 FITTED fail-closed), data gaps 4 closed / 4 open (0 accruing), queue re-ranked 120 [STALE: source artefact 108.2h old (>24h) \u2014 W56-6]",
+  "morning_line": "SURGE: 120 candidates surge-graded (3 FITTED pass-bar, 2 FITTED fail-closed), data gaps 4 closed / 4 open (0 accruing), queue re-ranked 120 [STALE: source artefact 108.3h old (>24h) \u2014 W56-6]",
   "candidates_surge_graded": 120,
   "pass_bar_fitted": 3,
   "fail_closed_fitted": 2,
@@ -4261,7 +7352,7 @@
   "queue_reranked": 120,
   "generated_ms": 1797657600424,
   "source": "loop_artefacts/surge_status.json",
-  "source_age_h": 108.2,
+  "source_age_h": 108.3,
   "stale_gt_24h": true
  },
  "coverage_grid": {
@@ -6032,7 +9123,7 @@
   },
   "generated_ms": 1798026300361,
   "source": "loop_artefacts/proof_velocity.json",
-  "source_age_h": 5.8,
+  "source_age_h": 5.9,
   "stale_gt_24h": false
  },
  "profit_velocity_rank": {
@@ -6178,7 +9269,7 @@
   "status": "PRE-REGISTERED \u2014 window not yet open",
   "verdict": null,
   "source": "loop_artefacts/desk_proof_stamp.json",
-  "source_age_h": 5.6,
+  "source_age_h": 5.7,
   "stale_gt_24h": false
  },
  "success_rate": {
@@ -8524,11 +11615,11 @@
   "stale_gt_24h": false
  },
  "compound_ladder": {
-  "morning_line": "COMPOUND LADDER (paper only): 5 active PROVEN books, 3 above base rung; top paper stake $25; pool stress PASS ($105 of $981.3 usable); live application gated to allocator Phase 2 (2026-12-23) / EX35-30-R1 [STALE: source artefact 73.6h old (>24h) \u2014 W56-6]",
+  "morning_line": "COMPOUND LADDER (paper only): 5 active PROVEN books, 3 above base rung; top paper stake $25; pool stress PASS ($105 of $981.3 usable); live application gated to allocator Phase 2 (2026-12-23) / EX35-30-R1 [STALE: source artefact 73.7h old (>24h) \u2014 W56-6]",
   "active_proven_books": 5,
   "active_above_base": 3,
   "source": "loop_artefacts/compound_ladder.json",
-  "source_age_h": 73.6,
+  "source_age_h": 73.7,
   "stale_gt_24h": true
  },
  "why_ledger": {
@@ -8793,7 +11884,7 @@
  "owner_claims": {
   "artefact": "owner_claims",
   "item": "W59-27",
-  "updated_ms": 1798045566640,
+  "updated_ms": 1798047366816,
   "claims_total": 2,
   "claims_graded": 1,
   "claims_open": 1,
@@ -8856,16 +11947,16 @@
   "source_age_h": null,
   "stale_gt_24h": false
  },
- "generated_ms": 1798047345394,
+ "generated_ms": 1798047404806,
  "date_utc": "2026-12-23",
  "h403_headroom": {
   "measure": "H-403 desk-vs-nothing (frozen): sum of balances minus $100 starts over verdicts.json's live population, busted and voided excluded",
   "population_count": 345,
-  "current_usd": -291.2195,
+  "current_usd": -285.1802,
   "line1": {
    "bar_usd": -325.75,
-   "current_measure_usd": -291.2195,
-   "distance_usd": 34.5305,
+   "current_measure_usd": -285.1802,
+   "distance_usd": 40.5698,
    "ahead": true,
    "days_at_current_pace": {
     "trailing_7d_mean_usd_per_day": 59.6827,
@@ -8879,8 +11970,8 @@
   },
   "line2": {
    "bar_usd": 0.0,
-   "current_measure_usd": -291.2195,
-   "distance_usd": -291.2195,
+   "current_measure_usd": -285.1802,
+   "distance_usd": -285.1802,
    "ahead": false,
    "days_at_current_pace": {
     "trailing_7d_mean_usd_per_day": 59.6827,
@@ -10137,7 +13228,7 @@
    "line": "VERDICT-DATE BUDGET (HZ-B2): 2597 queue items audited \u2014 1543 name a verdict/dated date, 1054 DEFECT-MISSING-VERDICT-DATE; feeds: Dec-25 proof-velocity verdict x26, climax re-grade x17, KL-5 keeper-or-kill x15, Jan-10 mid-course verdict x11, Jan-21 Hyperdash reset / trial verdict x12, Jan-31 Era-1 verdict x7",
    "rule": "No new build files unless it names the verdict date it feeds; defects above are the filing backlog to cure at their next stamp."
   },
-  "source_age_h": 0.0,
+  "source_age_h": 0.1,
   "stale_gt_24h": false
  },
  "hz_b1_fleet_cap": {
@@ -10218,6 +13309,49 @@
   "source_age_h": 2.2,
   "stale_gt_24h": false
  },
+ "hz_s5_delay_budgets": {
+  "legs_breaching": 9,
+  "legs_total": 9,
+  "defect_lines": [
+   "DEFECT HZ-S5: ENTRY wake+signal (bar close -> stage, ex bar-wait) median 7.775s breaches the 0.5s budget by 7.275s (p90 17.077s, n=13) \u2014 owner: runner/presignal chain + executor wake (SX-2 wake)",
+   "DEFECT HZ-S5: ENTRY stage->order median 2.194s breaches the 0.5s budget by 1.694s (p90 3.117s, n=18) \u2014 owner: executor/bridge staging (live_bridge)",
+   "DEFECT HZ-S5: ENTRY order->fill median 3.635s breaches the 0.5s budget by 3.135s (p90 11.337s, n=18) \u2014 owner: venue fill / maker ladder (executor)",
+   "DEFECT HZ-S5: EXIT signal (trigger -> stage, ex bar-wait) median 4.481s breaches the 0.5s budget by 3.981s (p90 16.655s, n=13) \u2014 owner: runner exit evaluation + executor wake (SX-4 stream trigger)",
+   "DEFECT HZ-S5: EXIT stage->order median 2.183s breaches the 0.5s budget by 1.683s (p90 2.543s, n=18) \u2014 owner: executor/bridge staging (live_bridge)",
+   "DEFECT HZ-S5: EXIT order->fill median 10.154s breaches the 0.5s budget by 9.654s (p90 12.806s, n=17) \u2014 owner: venue fill / maker-chase rest (executor exit ladder)",
+   "DEFECT HZ-S5: ENTRY TOTAL (SA-1 line, raw incl bar-wait) median 317.225s breaches the 0.5s budget by 316.725s (p90 1159.075s, n=18) \u2014 owner: entry path end-to-end (SX-2+SX-3)",
+   "DEFECT HZ-S5: EXIT TOTAL (SA-1 line, act -> fill) median 13.603s breaches the 0.5s budget by 13.103s (p90 16.558s, n=17) \u2014 owner: exit path end-to-end (SX-4)",
+   "DEFECT HZ-S5: post-close own-delay (desk post-close leg, speed act cross-check) median 8.42s breaches the 0.5s budget by 7.92s (p90 Nones, n=None) \u2014 owner: executor post-close pass"
+  ],
+  "morning_line": "HZ-S5 DELAY BUDGETS: 9/9 legs breach the 0.5s budget \u2014 worst: DEFECT HZ-S5: ENTRY wake+signal (bar close -> stage, ex bar-wait) median 7.775s breaches the 0.5s budget by 7.275s (p90 17.077s, n=13) \u2014 owner: runner/presignal chain + executor wake (SX-2 wake)",
+  "source": "loop_artefacts/hz_s5_delay_budgets.json",
+  "source_age_h": 0.0,
+  "stale_gt_24h": false
+ },
+ "hz_s1_paired_counts": {
+  "paired_total": 17,
+  "paired_remaining_to_minimum": 3,
+  "morning_line": "HZ-S1 FLEET PRESTAGE: 18 close payloads pre-staged across 7 armed books, 17 paired to live exit fills (3 to SX-5 minimum 20); live-tail fill->ready median None ms",
+  "source": "loop_artefacts/hz_s1_paired_counts.json",
+  "source_age_h": 0.0,
+  "stale_gt_24h": false
+ },
+ "hz_s3_paired_counts": {
+  "paired_total": 0,
+  "paired_remaining_to_minimum": 20,
+  "morning_line": "HZ-S3 WS EXIT SHADOW: 0 exit shadows, 0 paired vs live REST fills (20 to SX-5 minimum 20); WS RTT median 509.223 ms / p90 759.397 ms (n=2); would-be WS leg median None s vs live act->fill median None s",
+  "source": "loop_artefacts/hz_s3_paired_counts.json",
+  "source_age_h": 0.0,
+  "stale_gt_24h": false
+ },
+ "hz_s4_paired_counts": {
+  "paired_total": 0,
+  "paired_remaining_to_minimum": 20,
+  "morning_line": "HZ-S4 FORMING-BAR (paper twins): 1 decisions staged in the final second, 0 paired bars, 0 with an actual presignal (20 to SX-5 minimum 20), direction agreement None, staged lead median None ms",
+  "source": "loop_artefacts/hz_s4_paired_counts.json",
+  "source_age_h": 0.0,
+  "stale_gt_24h": false
+ },
  "pi4_second_read_roster": {
   "items": [
    {
@@ -10285,7 +13419,7 @@
   "read_landed": [],
   "morning_line": "SX SECOND-READ ROSTER (PI-4): SX-2 ACCRUING paired 1/20 (builder sx-2, reader second-read-sx2); SX-3 ACCRUING paired 1/20 (builder sx-3, reader second-read-sx3); SX-4 ACCRUING paired 0/20 (builder sx-4, reader second-read-sx4)",
   "source": "loop_artefacts/pi4_second_read_roster.json",
-  "source_age_h": 1.9,
+  "source_age_h": 2.0,
   "stale_gt_24h": false
  },
  "pi5_tape_coverage": {
@@ -10311,6 +13445,34 @@
   "morning_line": "TAPE COVERAGE (PI-5): 11 armed coins \u2014 STANDING 6 / SPARSE 5 / GAP 0; sparse: HMSTR, NOT, POPCAT, SUPER, TNSR; gap: none",
   "source": "loop_artefacts/pi5_tape_coverage.json",
   "source_age_h": 1.8,
+  "stale_gt_24h": false
+ },
+ "hz_lane_freq": {
+  "f1_datagap": {
+   "morning_line": "HZ-F1 DATA-GAP CURE-OR-STRIKE: 28 coins \u2014 CURED-ACCRUING 6 / CURE-PENDING-ROSTER 0 / STRUCK 22; unresolved DATA-GAP 0 (was 28); struck coins leave the hunting list on this print; accruing coins re-screen at DV-113",
+   "source": "loop_artefacts/hz_f1_datagap.json"
+  },
+  "f3_paired_twin": {
+   "morning_line": "HZ-F3 INSTANT PAIRED TWIN: ledger 162 emissions (162 new this run); newest live close FR5-HMSTR-1M HMSTR at 2026-12-23T17:25:03Z attributed UNGRADEABLE within the standing hourly run; every live close now spawns its paper-twin attribution within the hour (timer obsidian-hzf3.timer)",
+   "source": "loop_artefacts/hz_f3_paired_twin.json"
+  },
+  "f2_forced_close_harvest": {
+   "morning_line": "HZ-F2 FORCED-CLOSE HARVEST (weekly, Thu 00:00 UTC \u2014 the Dec-24 pattern standing): 52 open paper positions in 10 ENTRY-NO-CLOSE books form the harvest stock at the next window (0 aged past their own cap); PRINT ONLY \u2014 this producer closes nothing, the standing W82-11/W84-18 authority is consumed as-is",
+   "source": "loop_artefacts/hz_f2_forced_close_harvest.json"
+  },
+  "f4_family_seats": {
+   "morning_line": "HZ-F4 POOLED FAMILY SEATS (PAPER): 16 families pooled toward the 90-close family-seat bar; 1 families already at/past 90 pooled fresh closes; nearest incomplete CASCADE PAIR at 5/90 (85 to go); individual books keep accruing, per-coin proof still from zero; standing 1,000 family-claim bar unmoved",
+   "source": "loop_artefacts/hz_f4_family_seats.json"
+  },
+  "f5_toll_tide": {
+   "morning_line": "HZ-F5 TOLL-TIDE SCHEDULING: low-tide window 08Z+09Z+10Z+11Z+12Z UTC (banked median spread 0.41-0.50 bps vs 2.03 bps peak); banked paper closes 9, 2 already in low tide; mean toll/close unscheduled 9.908 bps vs low-tide 9.086 bps \u2014 paper twins preferentially fire in low tide from this print",
+   "source": "loop_artefacts/hz_f5_toll_tide.json"
+  },
+  "f6_pool_rotation": {
+   "morning_line": "HZ-F6 POOL ROTATION (PRINT/STUDY ONLY): 14 live pairs ranked by expected closes/hour (paper pace); 6 pairs at 0.000/h would rotate out under the rule (CASCADE-C500, FR5-POPCAT, GEO4HTRAIL, SPL-05, SPL-06, ST-SF1-B50T10-P05) \u2014 NO seat change made; live seats change only at the proof bar (swap law)",
+   "source": "loop_artefacts/hz_f6_pool_rotation.json"
+  },
+  "source_age_h": null,
   "stale_gt_24h": false
  },
  "pi6_sx7_readiness": {
@@ -10407,7 +13569,7 @@
   "standing_rule": "HOLDS \u2014 no new live arming / no size expansion until the SX-7 re-measurement reports (SX-7's print is what lifts or holds it)",
   "morning_line": "SX-7 READINESS (PI-6): NOT READY \u2014 SX-7 cannot judge the SA-1 0.5s line on any leg \u2014 signal (SX-2) paired 1/20, Second-Read ACCRUING, 19 to minimum; entry (SX-3) paired 1/20, Second-Read ACCRUING, 19 to minimum; exit (SX-4) paired 0/20, Second-Read ACCRUING, 20 to minimum; wire 277ms median = 55.4% of the 0.5s budget (relay budget-enabling, not a current-path cure; seq 497 A1 relay path DATA-GAP, must measure itself before any go claim); standing speed-before-size rule HOLDS (no new live arming / size expansion until SX-7 re-measurement reports)",
   "source": "loop_artefacts/pi6_sx7_readiness.json",
-  "source_age_h": 1.7,
+  "source_age_h": 0.0,
   "stale_gt_24h": false
  },
  "harbour": {
@@ -10460,7 +13622,7 @@
   },
   "morning_line": "TIE-OUT (UW-1): site $1,022.79 = wallet $1,022.79 = ledger $1,022.79 (ALL-IN NET $-0.16 = realised $0.90 + open marks $-1.06 on base $1,034.62) \u2014 three-way tie OK | ARMED-ROSTER INTEGRITY (UW-2): armed count 14 (expected 14); 6 ALARM [FR5-HMSTR, FR5-HMSTR-1M, FR5-HMSTR-5M, FR5-NOT, FR5-POPCAT, FR5-TNSR-5M]; 8 OK [CASCADE-C500, FL-LIQ-FLUSH-V2, FR5-SUPER-5M, FR5L90-HMSTR, GEO4HTRAIL, SPL-05, SPL-06, ST-SF1-B50T10-P05]; open positions AGREE (bridge 4 = executor 4, helper checked 0.0 min ago, refreshed by UW-2) | LANE-HOLD SWEEP (UW-3): LANE HELD \u2014 BUILD: LANE HELD by dc1069t3 for 0.5 min \u2014 purpose: Cycle 1069 Tranche 3 items 11-15 | DATA: DATA LANE HELD by cs7-1361 for 0.6 min \u2014 purpose: CS-7-scout-sweep-1361 \u2014 named here every morning until released | LANDING READ-BACK RULE (UW-4): no act prints 'landed' in any report unless its named consumer's read-back is in its outcomes file; the overseer initiative pass audits a sample of each day's landings against this rule and names any landing that fails it. audit hook: sampled 5 landing-claiming outcomes file(s) from the last 36h, all 5 carry a consumer read-back \u2014 PASS | PROOF-PIPELINE ACCRUAL (UW-5): (1) TF-1 climax tally 7 (toward >=90, ETA 2026-12-26; no UW baseline yet (first print)), (2) GRAV-BIG-DOM forward-seat closes 12 (no UW baseline yet (first print)), (3) era-lane seats holding first closes 3 of 32 (no UW baseline yet (first print)) | H-403 + SPEED GAUGES (UW-6): H-403 measure $-287.18 over 345 wallets, Line-1 distance $38.57 (KILL-LINE APPROACHING \u2014 inside $50, printed daily until it clears $50); speed_honest medians entry 12.781s / exit 18.597s vs <5s target (Speed-First producer, consumed \u2014 no new measurement)",
   "source": "loop_artefacts/update_period_watch.json",
-  "source_age_h": 0.1,
+  "source_age_h": 0.2,
   "stale_gt_24h": false
  },
  "seat_eviction": {
@@ -11297,16 +14459,16 @@
   "stale_gt_24h": true
  },
  "toll_gauge": {
-  "morning_line": "LIVE TOLL GAUGE (W37-28): live pooled 39.11 bps vs MCD-2 pooled 26.3322 bps \u2014 HMSTR 110.16 bps (4.18x pooled); NOT 46.02 bps (1.75x pooled); POPCAT 21.24 bps (0.81x pooled); SUPER 22.57 bps (0.86x pooled); TNSR 23.45 bps (0.89x pooled); kPEPE 11.23 bps (0.43x pooled); uncovered books: CASCADE-C500, FL-LIQ-FLUSH-V2, GEO4HTRAIL, ST-SF1-B50T10-P05; source loop_artefacts/toll_gauge.json.",
-  "gauge_pooled_bps": 39.1134,
+  "morning_line": "LIVE TOLL GAUGE (W37-28): live pooled 39.23 bps vs MCD-2 pooled 26.3322 bps \u2014 HMSTR 110.16 bps (4.18x pooled); NOT 46.02 bps (1.75x pooled); POPCAT 21.64 bps (0.82x pooled); SUPER 22.88 bps (0.87x pooled); TNSR 23.45 bps (0.89x pooled); kPEPE 11.23 bps (0.43x pooled); uncovered books: CASCADE-C500, FL-LIQ-FLUSH-V2, GEO4HTRAIL, ST-SF1-B50T10-P05; source loop_artefacts/toll_gauge.json.",
+  "gauge_pooled_bps": 39.231,
   "mcd2_pooled_taker_bps": 26.3322,
   "per_coin": {
    "HMSTR": {
     "source": "bbo_bank:subminute",
     "bank_day": "2026-12-23",
-    "last_row_ts": 1798047316838,
-    "last_row_age_s": 6.0,
-    "window_rows": 56,
+    "last_row_ts": 1798047334531,
+    "last_row_age_s": 47.8,
+    "window_rows": 57,
     "spread_bps_median_10m": 101.5228,
     "toll_bps": 110.1628,
     "half_spread_bps": 50.7614,
@@ -11326,9 +14488,9 @@
    "NOT": {
     "source": "bbo_bank:subminute",
     "bank_day": "2026-12-23",
-    "last_row_ts": 1798047244659,
-    "last_row_age_s": 78.1,
-    "window_rows": 88,
+    "last_row_ts": 1798047379649,
+    "last_row_age_s": 2.7,
+    "window_rows": 66,
     "spread_bps_median_10m": 37.3832,
     "toll_bps": 46.0232,
     "half_spread_bps": 18.6916,
@@ -11345,18 +14507,18 @@
    "POPCAT": {
     "source": "bbo_bank:subminute",
     "bank_day": "2026-12-23",
-    "last_row_ts": 1798047319681,
-    "last_row_age_s": 3.1,
-    "window_rows": 225,
-    "spread_bps_median_10m": 12.598,
-    "toll_bps": 21.238,
-    "half_spread_bps": 6.299,
+    "last_row_ts": 1798047378434,
+    "last_row_age_s": 3.9,
+    "window_rows": 228,
+    "spread_bps_median_10m": 12.9971,
+    "toll_bps": 21.6371,
+    "half_spread_bps": 6.4986,
     "fee_rt_bps": 8.64,
-    "last_row_toll_bps": 18.6611,
-    "last_row_mid": 0.0229515,
-    "vs_pooled_bps": -5.0942,
-    "x_pooled": 0.807,
-    "bar_3x_toll_bps": 63.714,
+    "last_row_toll_bps": 23.4381,
+    "last_row_mid": 0.022976,
+    "vs_pooled_bps": -4.6951,
+    "x_pooled": 0.822,
+    "bar_3x_toll_bps": 64.9113,
     "books": [
      "FR5-POPCAT"
     ]
@@ -11364,18 +14526,18 @@
    "SUPER": {
     "source": "bbo_bank:subminute",
     "bank_day": "2026-12-23",
-    "last_row_ts": 1798047319681,
-    "last_row_age_s": 3.1,
-    "window_rows": 478,
-    "spread_bps_median_10m": 13.9315,
-    "toll_bps": 22.5715,
-    "half_spread_bps": 6.9658,
+    "last_row_ts": 1798047379649,
+    "last_row_age_s": 2.7,
+    "window_rows": 450,
+    "spread_bps_median_10m": 14.2377,
+    "toll_bps": 22.8777,
+    "half_spread_bps": 7.1188,
     "fee_rt_bps": 8.64,
-    "last_row_toll_bps": 32.7504,
-    "last_row_mid": 0.0866845,
-    "vs_pooled_bps": -3.7607,
-    "x_pooled": 0.857,
-    "bar_3x_toll_bps": 67.7145,
+    "last_row_toll_bps": 27.5469,
+    "last_row_mid": 0.086741,
+    "vs_pooled_bps": -3.4545,
+    "x_pooled": 0.869,
+    "bar_3x_toll_bps": 68.6331,
     "books": [
      "FR5-SUPER-5M"
     ]
@@ -11383,15 +14545,15 @@
    "TNSR": {
     "source": "bbo_bank:subminute",
     "bank_day": "2026-12-23",
-    "last_row_ts": 1798047311515,
-    "last_row_age_s": 11.3,
-    "window_rows": 74,
+    "last_row_ts": 1798047328239,
+    "last_row_age_s": 54.1,
+    "window_rows": 75,
     "spread_bps_median_10m": 14.8148,
     "toll_bps": 23.4548,
     "half_spread_bps": 7.4074,
     "fee_rt_bps": 8.64,
-    "last_row_toll_bps": 23.5099,
-    "last_row_mid": 0.01345,
+    "last_row_toll_bps": 16.0667,
+    "last_row_mid": 0.013465,
     "vs_pooled_bps": -2.8774,
     "x_pooled": 0.891,
     "bar_3x_toll_bps": 70.3644,
@@ -11402,15 +14564,15 @@
    "kPEPE": {
     "source": "bbo_bank:subminute",
     "bank_day": "2026-12-23",
-    "last_row_ts": 1798047323875,
-    "last_row_age_s": -1.1,
-    "window_rows": 607,
+    "last_row_ts": 1798047379444,
+    "last_row_age_s": 2.9,
+    "window_rows": 629,
     "spread_bps_median_10m": 2.5903,
     "toll_bps": 11.2303,
     "half_spread_bps": 1.2952,
     "fee_rt_bps": 8.64,
-    "last_row_toll_bps": 11.2324,
-    "last_row_mid": 0.0038575,
+    "last_row_toll_bps": 11.2303,
+    "last_row_mid": 0.0038605,
     "vs_pooled_bps": -15.1019,
     "x_pooled": 0.426,
     "bar_3x_toll_bps": 33.6909,
@@ -11426,7 +14588,7 @@
    "GEO4HTRAIL": "multi-coin book \u2014 no single BBO; gauge prints no per-coin toll rather than inventing one",
    "ST-SF1-B50T10-P05": "multi-coin book \u2014 no single BBO; gauge prints no per-coin toll rather than inventing one"
   },
-  "generated_ms": 1798047322793,
+  "generated_ms": 1798047382341,
   "source": "loop_artefacts/toll_gauge.json",
   "source_age_h": 0.0,
   "stale_gt_24h": false
@@ -11839,7 +15001,7 @@
    }
   ],
   "source": "loop_artefacts/armed_silence_taxonomy.json",
-  "source_age_h": 0.1,
+  "source_age_h": 0.2,
   "stale_gt_24h": false
  },
  "dual_universe": {
@@ -13278,10 +16440,10 @@
   "stale_gt_24h": false
  },
  "twin_ladders": {
-  "morning_line": "TWIN LADDERS (Twin Ladders Act, 2026-12-20): MONEY: measured real $0.17/day (one_number hero) vs $8.00/day rung -- NOT REACHED (gap $7.83/day); GO TARGET $14.00/day (W40-32: overhead + $8.00 profit rung) -- NOT REACHED. FREQUENCY (T-1): 3.68 live closes/day lifetime since the stamp (n=19); trailing-7d average 3.68/day (PROVISIONAL -- window incomplete, no rung certifies); trailing-24h closes 0 -- DECAY FLAG: the last 24h ran below the average; rung 6/day NOT CERTIFIED (gap 2.324 closes/day). COVERAGE (T-2): 73.21% of the trailing 168 hours held a live fire, a live close, or an open live position (span-measured) (123/168 h); rungs reached: 25%, 50%; next rung 75% (gap 1.79 pts); dead-hours 03:00-08:00 UTC coverage 91.43% (32/35 h) -- the T-3 programme's ground. ACCURACY (T-4): 6W/13L, win rate 31.58%, expectancy +0.0474/close (95% CI [-0.0927, +0.1875]); desk-run-only expectancy -0.0528/close (n=17); BREAKEVEN rung NOT CERTIFIED (certifies at >= 90 fresh closes with the CI wholly above the floor). GOALS MODULE (H-2): desk-goals/v1 sha256 a1fa8b9e9351428d22c027c7b506c6173b5886472d89b5736d5f568bc75537e4 -- owner-act stamp AGREE.",
+  "morning_line": "TWIN LADDERS (Twin Ladders Act, 2026-12-20): MONEY: measured real $0.17/day (one_number hero) vs $8.00/day rung -- NOT REACHED (gap $7.83/day); GO TARGET $14.00/day (W40-32: overhead + $8.00 profit rung) -- NOT REACHED. FREQUENCY (T-1): 3.68 live closes/day lifetime since the stamp (n=19); trailing-7d average 3.68/day (PROVISIONAL -- window incomplete, no rung certifies); trailing-24h closes 0 -- DECAY FLAG: the last 24h ran below the average; rung 6/day NOT CERTIFIED (gap 2.3244 closes/day). COVERAGE (T-2): 73.21% of the trailing 168 hours held a live fire, a live close, or an open live position (span-measured) (123/168 h); rungs reached: 25%, 50%; next rung 75% (gap 1.79 pts); dead-hours 03:00-08:00 UTC coverage 91.43% (32/35 h) -- the T-3 programme's ground. ACCURACY (T-4): 6W/13L, win rate 31.58%, expectancy +0.0474/close (95% CI [-0.0927, +0.1875]); desk-run-only expectancy -0.0528/close (n=17); BREAKEVEN rung NOT CERTIFIED (certifies at >= 90 fresh closes with the CI wholly above the floor). GOALS MODULE (H-2): desk-goals/v1 sha256 a1fa8b9e9351428d22c027c7b506c6173b5886472d89b5736d5f568bc75537e4 -- owner-act stamp AGREE.",
   "lines": [
    "MONEY: measured real $0.17/day (one_number hero) vs $8.00/day rung -- NOT REACHED (gap $7.83/day); GO TARGET $14.00/day (W40-32: overhead + $8.00 profit rung) -- NOT REACHED.",
-   "FREQUENCY (T-1): 3.68 live closes/day lifetime since the stamp (n=19); trailing-7d average 3.68/day (PROVISIONAL -- window incomplete, no rung certifies); trailing-24h closes 0 -- DECAY FLAG: the last 24h ran below the average; rung 6/day NOT CERTIFIED (gap 2.324 closes/day).",
+   "FREQUENCY (T-1): 3.68 live closes/day lifetime since the stamp (n=19); trailing-7d average 3.68/day (PROVISIONAL -- window incomplete, no rung certifies); trailing-24h closes 0 -- DECAY FLAG: the last 24h ran below the average; rung 6/day NOT CERTIFIED (gap 2.3244 closes/day).",
    "COVERAGE (T-2): 73.21% of the trailing 168 hours held a live fire, a live close, or an open live position (span-measured) (123/168 h); rungs reached: 25%, 50%; next rung 75% (gap 1.79 pts); dead-hours 03:00-08:00 UTC coverage 91.43% (32/35 h) -- the T-3 programme's ground.",
    "ACCURACY (T-4): 6W/13L, win rate 31.58%, expectancy +0.0474/close (95% CI [-0.0927, +0.1875]); desk-run-only expectancy -0.0528/close (n=17); BREAKEVEN rung NOT CERTIFIED (certifies at >= 90 fresh closes with the CI wholly above the floor).",
    "GOALS MODULE (H-2): desk-goals/v1 sha256 a1fa8b9e9351428d22c027c7b506c6173b5886472d89b5736d5f568bc75537e4 -- owner-act stamp AGREE."
@@ -13344,10 +16506,10 @@
   },
   "frequency": {
    "closes_n": 19,
-   "elapsed_days_since_stamp": 5.1686,
-   "lifetime_closes_per_day": 3.676,
+   "elapsed_days_since_stamp": 5.1693,
+   "lifetime_closes_per_day": 3.6756,
    "trailing_7d_closes": 19,
-   "avg_7d_closes_per_day": 3.676,
+   "avg_7d_closes_per_day": 3.6756,
    "avg_7d_window_complete": false,
    "avg_7d_basis": "PROVISIONAL -- only 5.17 days of counted history exist; no rung certifies until the window completes",
    "trailing_24h_closes": 0,
@@ -13358,27 +16520,27 @@
     {
      "rung": 6.0,
      "reached": false,
-     "gap": 2.324
+     "gap": 2.3244
     },
     {
      "rung": 12.0,
      "reached": false,
-     "gap": 8.324
+     "gap": 8.3244
     },
     {
      "rung": 24.0,
      "reached": false,
-     "gap": 20.324
+     "gap": 20.3244
     },
     {
      "rung": 48.0,
      "reached": false,
-     "gap": 44.324
+     "gap": 44.3244
     },
     {
      "rung": 96.0,
      "reached": false,
-     "gap": 92.324
+     "gap": 92.3244
     }
    ],
    "cert_rule": "a rung certifies only on a full 7-day measured average at or above it, independently recomputed"
@@ -15021,7 +18183,7 @@
   },
   "generated_ms": 1798047183469,
   "source": "loop_artefacts/first_close_watch.json (W49-C2) via morning_report_inputs.py",
-  "source_age_h": 0.0,
+  "source_age_h": 0.1,
   "stale_gt_24h": false
  },
  "holiday_board": {
@@ -15098,7 +18260,7 @@
   "stale_gt_24h": true
  },
  "subscription_burn": {
-  "morning_line": "SUBSCRIPTION BURN (W55-8): usage 46% of weekly limit, 54% remaining; weekly reset Dec 23 at 7:20 AM CST; W40-28 envelope 35/40/15 + 10% reserve into the 2027-01-06 reset; per-act split UNMEASURED (aggregate meter only). -- GAUGE STALE (read 66h old; refresh subscription_burn_gauge.py on the Muse VM) [STALE: source artefact 65.8h old (>24h) \u2014 W56-6]",
+  "morning_line": "SUBSCRIPTION BURN (W55-8): usage 46% of weekly limit, 54% remaining; weekly reset Dec 23 at 7:20 AM CST; W40-28 envelope 35/40/15 + 10% reserve into the 2027-01-06 reset; per-act split UNMEASURED (aggregate meter only). -- GAUGE STALE (read 66h old; refresh subscription_burn_gauge.py on the Muse VM) [STALE: source artefact 65.9h old (>24h) \u2014 W56-6]",
   "status": "MEASURED-AGGREGATE",
   "usage_pct_of_weekly_limit": 46.0,
   "remaining_pct_of_weekly_limit": 54.0,
@@ -15107,7 +18269,7 @@
   "reserve_read": "Aggregate headroom 54.0% of the weekly limit remains, above the envelope's 10% RESERVE-STOP floor at this read; per-act reserve compliance is UNMEASURED (see per_act_attribution).",
   "generated_ms": 1797810297765,
   "source": "loop_artefacts/subscription_burn_gauge.json (W55-8) via morning_report_inputs.py",
-  "source_age_h": 65.8,
+  "source_age_h": 65.9,
   "stale_gt_24h": true
  },
  "capital_time": {
@@ -16741,7 +19903,7 @@
   ],
   "generated_ms": 1798044301113,
   "source": "loop_artefacts/w55_profit_recycling.json (W55-4, w55_lane_a.py) via morning_report_inputs.py",
-  "source_age_h": 0.8,
+  "source_age_h": 0.9,
   "stale_gt_24h": false
  },
  "cleanroom_w60": {
@@ -16914,7 +20076,7 @@
   "stale_gt_24h": true
  },
  "time_ledger": {
-  "morning_line": "DAYS TO NEXT VERDICT (W68-13): Cascade Sniper (W62-6) \u2014 887 days (2029-05-26 Calgary); all other accruing families print NO-FINITE-DATE at current close rates (time ledger: loop_artefacts/w68_time_ledger.json) [STALE: source artefact 51.8h old (>24h) \u2014 W56-6]",
+  "morning_line": "DAYS TO NEXT VERDICT (W68-13): Cascade Sniper (W62-6) \u2014 887 days (2029-05-26 Calgary); all other accruing families print NO-FINITE-DATE at current close rates (time ledger: loop_artefacts/w68_time_ledger.json) [STALE: source artefact 51.9h old (>24h) \u2014 W56-6]",
   "nearest_verdict": {
    "family": "cascade_sniper",
    "label": "Cascade Sniper (W62-6)",
@@ -17030,7 +20192,7 @@
   ],
   "generated_ms": 1797860700199,
   "source": "loop_artefacts/w68_time_ledger.json (W68-13, w68_time_ledger.py, weekly Mon 13:45 UTC) via morning_report_inputs.py",
-  "source_age_h": 51.8,
+  "source_age_h": 51.9,
   "stale_gt_24h": true
  },
  "owners_clock": {
@@ -17159,7 +20321,7 @@
   },
   "generated_ms": 1798024800240,
   "source": "loop_artefacts/living_map.json",
-  "source_age_h": 6.2,
+  "source_age_h": 6.3,
   "stale_gt_24h": false
  },
  "connection_census": {
@@ -17172,7 +20334,7 @@
   },
   "total": 539,
   "connected_share_pct": 58.26,
-  "census_age_h": 6.51,
+  "census_age_h": 6.53,
   "stale": false,
   "trend_7": [
    {
@@ -17360,7 +20522,7 @@
    "data": {
     "artefact": "hz_concentration",
     "item": "HZ-B3",
-    "generated_ms": 1798047345398,
+    "generated_ms": 1798047404810,
     "method": "reachable total>0 and reachable ci_lo>0 books in w19_reachable_grades.json, weighted by reachable total USD, grouped by coin",
     "source": "loop_artefacts/w19_reachable_grades.json",
     "top_coin": "HMSTR",
@@ -17397,7 +20559,7 @@
    "data": {
     "artefact": "hz_paper_discount",
     "item": "HZ-B6",
-    "generated_ms": 1798047345411,
+    "generated_ms": 1798047404811,
     "method": "pooled live/pooled paper(twin) expectancy totals over paired closes with twin_exp>0, per $25 leg, from live_paper_gap.json; SPL-05/SPL-06 excluded (owner-manual exits)",
     "source": "loop_artefacts/live_paper_gap.json",
     "factor": -0.473,
@@ -17461,7 +20623,7 @@
    "data": {
     "artefact": "hz_survivorship",
     "item": "HZ-A5",
-    "generated_ms": 1798047345453,
+    "generated_ms": 1798047404830,
     "method": "denominator corrected = all books in verdicts.json; raw = rank_eligible subset only",
     "source": "repo/snapshots/verdicts.json",
     "denominator_corrected": 940,
@@ -18633,8 +21795,8 @@
    "THIN": 12
   },
   "n_tests": 22,
-  "joined_lag_s": 171.2,
-  "joined_head_bar_ms": 1798046940000,
+  "joined_lag_s": 123.8,
+  "joined_head_bar_ms": 1798047120000,
   "generated_ms": 1797917823794,
   "source": "loop_artefacts/pattern_weaver.json + joined_view_latest.json"
  },
