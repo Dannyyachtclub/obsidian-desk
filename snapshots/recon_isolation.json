@@ -1,8 +1,20 @@
 {
  "artefact": "recon_isolation",
- "cases_this_cycle": [],
- "cases_total": 1753,
- "generated_ms": 1798008302457,
+ "cases_this_cycle": [
+  {
+   "case_key": "sweep|1798006247201|T5229-3",
+   "cased_ms": 1798009205469,
+   "check": "sweep.ledger-vs-history",
+   "detail": "history delta -1.9297 vs ledger sum -0.725 (residual -1.2047)",
+   "evidence": "trailing-24h ledger-vs-history walk with normalised book names (H-885)",
+   "hypothesis": "H-885",
+   "trades": [],
+   "verdict": "UNISOLABLE",
+   "wallet": "T5229-3"
+  }
+ ],
+ "cases_total": 1754,
+ "generated_ms": 1798009205491,
  "hypothesis": "H-885",
  "known_cases": [
   {
@@ -15,13 +27,21 @@
  "recon_generated_ms": 1798006247201,
  "rule": "every reconciliation difference is isolated to the exact trade (or named timing / missing record) the same night it appears; a clean night publishes CLEAN with zero isolations",
  "sweep": {
-  "books_walked": 555,
+  "books_walked": 564,
   "flagged": [
    {
     "book": "SLOWREFLEX",
     "history_delta": -28.2339,
     "ledger": null,
     "verdict": "LEDGER-MISSING"
+   },
+   {
+    "book": "T5229-3",
+    "history_delta": -1.9297,
+    "ledger_sum": -0.725,
+    "residual": -1.2047,
+    "trades": [],
+    "verdict": "UNISOLABLE"
    },
    {
     "book": "FR5-HMSTR-1M",
@@ -44,24 +64,24 @@
   ],
   "largest_residuals": [
    {
-    "book": "WGRID-F60-H24",
-    "residual": 0.117
+    "book": "T5229-3",
+    "residual": -1.2047
    },
    {
     "book": "WGRID-F60-H12",
-    "residual": 0.0855
+    "residual": -0.197
    },
    {
-    "book": "SEAT",
-    "residual": 0.0729
+    "book": "WGRID-F60-H24",
+    "residual": -0.1656
    },
    {
-    "book": "PREDCOIN",
-    "residual": -0.0
+    "book": "T5228-3",
+    "residual": 0.1489
    },
    {
-    "book": "XVENUE",
-    "residual": 0.0
+    "book": "T5228-4",
+    "residual": 0.0787
    }
   ],
   "mtm_excluded": [
@@ -73,8 +93,8 @@
   ],
   "status": "ok",
   "window": [
-   1797921901041,
-   1798008301041
+   1797922802425,
+   1798009202425
   ]
  },
  "verdict": "DIFFERENCES-CASED"
