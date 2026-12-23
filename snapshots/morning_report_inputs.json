@@ -108,7 +108,7 @@
   "stale_gt_24h": false
  },
  "overhead_coverage": {
-  "morning_line": "OVERHEAD COVERAGE (W65-22): proven $0.40/day / overhead $6.00/day = 0.0668 coverage (counted record 14 closes, +$1.088620); covering rent at the current +$0.077759/close expectancy takes 77.2 closes/day; ex-owner-exit expectancy is $-0.059174/close, at which no close count covers rent [STALE: source artefact 58.6h old (>24h) \u2014 W56-6]",
+  "morning_line": "OVERHEAD COVERAGE (W65-22): proven $0.40/day / overhead $6.00/day = 0.0668 coverage (counted record 14 closes, +$1.088620); covering rent at the current +$0.077759/close expectancy takes 77.2 closes/day; ex-owner-exit expectancy is $-0.059174/close, at which no close count covers rent [STALE: source artefact 58.7h old (>24h) \u2014 W56-6]",
   "coverage_ratio": 0.0668,
   "proven_usd_per_day": 0.4005,
   "overhead_usd_per_day": 6.0,
@@ -121,7 +121,7 @@
    "coverage_note": "desk-run expectancy is negative; at that expectancy NO closes/day covers the $6.00/day overhead - printed, not smoothed"
   },
   "source": "loop_artefacts/w65_overhead_coverage.json (W65-22)",
-  "source_age_h": 58.6,
+  "source_age_h": 58.7,
   "stale_gt_24h": true
  },
  "desk_health": {
@@ -233,6 +233,46 @@
     "open": 0,
     "fitted_widened_n": 4274,
     "fitted_label": "FITTED widened grade (W66-1): +66.291 bps, CI [+48.609, +83.972], CI-lo +12.152c \u2014 never counted as forward"
+   },
+   {
+    "family": "gravbigdom_cadence",
+    "label": "GRAV-BIG-DOM Forward-Seat Cadence (FHA-6)",
+    "forward_closes": 12,
+    "bar": 90,
+    "closes_to_bar": 78,
+    "status": "SEATED-ACCRUING -- seated from zero by PGC-2 (seq 492); bar = seat falsifier 90 fresh closes (era_lanes.json)",
+    "source": "loop_artefacts/era_lanes.json:EL2-GRAVBIGDOM-4H + era_lane_seats.json + cc1_liq_cluster_grades.json + speed_honest_grades.json",
+    "closes_per_day_actual": 18.3109,
+    "elapsed_days_since_birth": 0.6553,
+    "birth_watermark_ms": 1797990416269,
+    "fitted_cadence_per_day": 201.2308,
+    "fitted_n": 109,
+    "fitted_window_days": 0.5417,
+    "fitted_horizon_h": 4,
+    "cadence_ratio_actual_over_fitted": 0.091,
+    "per_day_closes": [
+     {
+      "date": "2026-12-23",
+      "closes": 12
+     }
+    ],
+    "gap_rule": "actual < half of fitted for two consecutive observed days",
+    "gap_verdict": "NOT TRIGGERED -- two-consecutive-days rule not yet evaluable: only 1 observed day(s) of accrual since the seat's 2026-12-23 birth watermark (all closes to date fall on 2026-12-23); the rule first becomes evaluable after a second observed day",
+    "gap_cause": "structural: fitted cadence pooled 25 coins on banked Hyperdash heatmap hourly snapshots, dominance ratio >=1.5, no minimum cluster size; forward seat reads live desk liqfeed tape for 6 coins (BTC/ETH/SOL/HYPE/XRP/DOGE) with dominance >=3.0 AND cluster >=$300k (era_lanes.py) -- narrower universe, stricter trigger, sparser live feed; fitted bank's Hyperdash source closed 2026-12-22 (credits exhausted), so the fitted cadence cannot recur from that feed",
+    "fitted_grade_bps": 32.97428,
+    "fitted_grade_ci": [
+     7.140814,
+     58.807746
+    ],
+    "fitted_grade_n": 109,
+    "speed_honest_grade_bps": 24.939715,
+    "speed_honest_grade_ci": [
+     -25.297859,
+     75.17729
+    ],
+    "speed_honest_grade_n": 47,
+    "speed_honest_verdict": "THINS at measured speed (CI crosses zero)",
+    "cadence_line": "GRAV-BIG-DOM CADENCE (FHA-6): forward closes 12 (seat EL2-GRAVBIGDOM-4H, from zero, PGC-2) | actual 18.31 closes/day over 0.66 days since birth watermark | fitted cadence 201.23 closes/day (CC-1 fitted n=109 over 0.5417 days, 4h horizon, desk-tape) | ratio 0.091 | fitted grade +32.9743 bps CI [+7.1408, +58.8077] n=109 | speed-honest grade +24.9397 bps CI [-25.2979, +75.1773] n=47 (THINS at measured speed (CI crosses zero)) | gap rule: NOT TRIGGERED -- two-consecutive-days rule not yet evaluable: only 1 observed day(s) of accrual since the seat's 2026-12-23 birth watermark (all closes to date fall on 2026-12-23); the rule first becomes evaluable after a second observed day | gap cause: structural: fitted cadence pooled 25 coins on banked Hyperdash heatmap hourly snapshots, dominance ratio >=1.5, no minimum cluster size; forward seat reads live desk liqfeed tape for 6 coins (BTC/ETH/SOL/HYPE/XRP/DOGE) with dominance >=3.0 AND cluster >=$300k (era_lanes.py) -- narrower universe, stricter trigger, sparser live feed; fitted bank's Hyperdash source closed 2026-12-22 (credits exhausted), so the fitted cadence cannot recur from that feed"
    }
   ],
   "standing_farm_populations": [
@@ -293,10 +333,10 @@
     "source": "loop_artefacts/forward_farm_surface.json"
    }
   ],
-  "morning_line": "FORWARD COUNTERS (W63-19): CASCADE SNIPER 196/1000 | CASCADE PAIR 5/1000 | INDEX DISLOCATION FADE 26/1000 | SF1 FARM FAMILY 3/1000 | FUNDING-LEG 0/1000 | CROWDED-SIDE FADE 0/1000 | LEAD-LAG FOLLOWERS TNSR/UMA 0/1000 | SCFLOW-FOLLOW24 0/1000 \u2014 forward closes only; fitted never counted; NOT-SEATED families print their seating item.",
-  "generated_ms": 1798046668714,
+  "morning_line": "FORWARD COUNTERS (W63-19): CASCADE SNIPER 196/1000 | CASCADE PAIR 5/1000 | INDEX DISLOCATION FADE 26/1000 | SF1 FARM FAMILY 3/1000 | FUNDING-LEG 0/1000 | CROWDED-SIDE FADE 0/1000 | LEAD-LAG FOLLOWERS TNSR/UMA 0/1000 | SCFLOW-FOLLOW24 0/1000 | GRAV-BIG-DOM FORWARD-SEAT CADENCE 12/90 \u2014 forward closes only; fitted never counted; NOT-SEATED families print their seating item.",
+  "generated_ms": 1798047038406,
   "source": "repo/snapshots/forward_counters.json (w63_forward_counters.py)",
-  "source_age_h": 0.1,
+  "source_age_h": 0.0,
   "stale_gt_24h": false
  },
  "verdict_dates": {
@@ -310,7 +350,7 @@
     "status": "ACCRUING",
     "forecast_date_utc": "2027-01-16",
     "forecast_date_calgary": "2027-01-15",
-    "reason": "34.380 closes/day measured over 5.70 d; 804 closes remain -> 23 days",
+    "reason": "34.254 closes/day measured over 5.72 d; 804 closes remain -> 23 days",
     "ledger_fires_per_day": 34.673,
     "ledger_closes_per_day": 34.673,
     "ledger_status": "ACCRUING",
@@ -332,9 +372,9 @@
     "bar": 1000,
     "closes_to_bar": 995,
     "status": "ACCRUING",
-    "forecast_date_utc": "2030-01-31",
-    "forecast_date_calgary": "2030-01-30",
-    "reason": "0.877 closes/day measured over 5.70 d; 995 closes remain -> 1134 days",
+    "forecast_date_utc": "2030-02-04",
+    "forecast_date_calgary": "2030-02-04",
+    "reason": "0.874 closes/day measured over 5.72 d; 995 closes remain -> 1139 days",
     "ledger_fires_per_day": 3.302,
     "ledger_closes_per_day": 0.917,
     "ledger_status": "ACCRUING",
@@ -356,9 +396,9 @@
     "bar": 1000,
     "closes_to_bar": 974,
     "status": "ACCRUING",
-    "forecast_date_utc": "2027-07-25",
+    "forecast_date_utc": "2027-07-26",
     "forecast_date_calgary": "2027-07-25",
-    "reason": "4.561 closes/day measured over 5.70 d; 974 closes remain -> 214 days",
+    "reason": "4.544 closes/day measured over 5.72 d; 974 closes remain -> 214 days",
     "ledger_fires_per_day": 4.77,
     "ledger_closes_per_day": 4.77,
     "ledger_status": "ACCRUING",
@@ -371,9 +411,9 @@
     "bar": 1000,
     "closes_to_bar": 997,
     "status": "ACCRUING",
-    "forecast_date_utc": "2032-03-01",
-    "forecast_date_calgary": "2032-03-01",
-    "reason": "0.526 closes/day measured over 5.70 d; 997 closes remain -> 1895 days",
+    "forecast_date_utc": "2032-03-08",
+    "forecast_date_calgary": "2032-03-08",
+    "reason": "0.524 closes/day measured over 5.72 d; 997 closes remain -> 1902 days",
     "ledger_fires_per_day": 7.244,
     "ledger_closes_per_day": 0.869,
     "ledger_status": "ACCRUING",
@@ -388,7 +428,7 @@
     "status": "NOT-SEATED \u2014 W63-1 vehicle v2 REFUTED on its fitted falsifier (weekly net CI crosses zero; W64-1); no seat filed",
     "forecast_date_utc": null,
     "forecast_date_calgary": null,
-    "reason": "NO-FINITE-DATE \u2014 zero forward closes in 5.70 measured days; at the current rate the bar is never reached (status: NOT-SEATED \u2014 W63-1 vehicle v2 REFUTED on its fitted falsifier (weekly net CI crosses zero; W64-1); no seat filed)",
+    "reason": "NO-FINITE-DATE \u2014 zero forward closes in 5.72 measured days; at the current rate the bar is never reached (status: NOT-SEATED \u2014 W63-1 vehicle v2 REFUTED on its fitted falsifier (weekly net CI crosses zero; W64-1); no seat filed)",
     "ledger_fires_per_day": null,
     "ledger_closes_per_day": 0.0,
     "ledger_status": "NOT-SEATED \u2014 W63-1 vehicle v2 REFUTED on its fitted falsifier (weekly net CI crosses zero; W64-1); no seat filed",
@@ -403,7 +443,7 @@
     "status": "SEATED-ACCRUING \u2014 seated W63-4 (Lane A) (registry 20261221T062223Z); fresh closes 0",
     "forecast_date_utc": null,
     "forecast_date_calgary": null,
-    "reason": "NO-FINITE-DATE \u2014 zero forward closes in 5.70 measured days; at the current rate the bar is never reached (status: SEATED-ACCRUING \u2014 seated W63-4 (Lane A) (registry 20261221T062223Z); fresh closes 0)",
+    "reason": "NO-FINITE-DATE \u2014 zero forward closes in 5.72 measured days; at the current rate the bar is never reached (status: SEATED-ACCRUING \u2014 seated W63-4 (Lane A) (registry 20261221T062223Z); fresh closes 0)",
     "ledger_fires_per_day": null,
     "ledger_closes_per_day": null,
     "ledger_status": null,
@@ -418,7 +458,7 @@
     "status": "SEATED-ACCRUING \u2014 seated W63-5 (Lane A) (registry 20261221T062223Z); fresh closes 0",
     "forecast_date_utc": null,
     "forecast_date_calgary": null,
-    "reason": "NO-FINITE-DATE \u2014 zero forward closes in 5.70 measured days; at the current rate the bar is never reached (status: SEATED-ACCRUING \u2014 seated W63-5 (Lane A) (registry 20261221T062223Z); fresh closes 0)",
+    "reason": "NO-FINITE-DATE \u2014 zero forward closes in 5.72 measured days; at the current rate the bar is never reached (status: SEATED-ACCRUING \u2014 seated W63-5 (Lane A) (registry 20261221T062223Z); fresh closes 0)",
     "ledger_fires_per_day": null,
     "ledger_closes_per_day": null,
     "ledger_status": null,
@@ -433,7 +473,7 @@
     "status": "SEATED-ACCRUING \u2014 seated Conversion Sprint Lane A (registry 20261221T141644Z); paper accrual only, does NOT pre-judge the Dec-23 gate; O-3 sensitivity print owed, gate reads worst variant; O-4 pooled CI is an upper bound on precision (only 8/56 coins clear alone); CFX DATA-GAP",
     "forecast_date_utc": null,
     "forecast_date_calgary": null,
-    "reason": "NO-FINITE-DATE \u2014 zero forward closes in 5.70 measured days; at the current rate the bar is never reached (status: SEATED-ACCRUING \u2014 seated Conversion Sprint Lane A (registry 20261221T141644Z); paper accrual only, does NOT pre-judge the Dec-23 gate; O-3 sensitivity print owed, gate reads worst variant; O-4 pooled CI is an upper bound on precision (only 8/56 coins clear alone); CFX DATA-GAP)",
+    "reason": "NO-FINITE-DATE \u2014 zero forward closes in 5.72 measured days; at the current rate the bar is never reached (status: SEATED-ACCRUING \u2014 seated Conversion Sprint Lane A (registry 20261221T141644Z); paper accrual only, does NOT pre-judge the Dec-23 gate; O-3 sensitivity print owed, gate reads worst variant; O-4 pooled CI is an upper bound on precision (only 8/56 coins clear alone); CFX DATA-GAP)",
     "ledger_fires_per_day": 0.0,
     "ledger_closes_per_day": 0.0,
     "ledger_status": "SEATED-ACCRUING \u2014 paper accrual only (Conversion Sprint Lane A, 2026-12-21); does NOT pre-judge the Dec-23 gate",
@@ -447,23 +487,23 @@
     "forward_closes": 0,
     "bar_reference": 1000,
     "forecast_date_calgary": null,
-    "reason": "NO-FINITE-DATE \u2014 zero forward closes in 5.70 measured days; at the current rate the bar is never reached (status: ACCRUING (population))"
+    "reason": "NO-FINITE-DATE \u2014 zero forward closes in 5.72 measured days; at the current rate the bar is never reached (status: ACCRUING (population))"
    },
    {
     "population": "upside_cascade_w18_10",
     "books": 1,
     "forward_closes": 2,
     "bar_reference": 1000,
-    "forecast_date_calgary": "2034-10-07",
-    "reason": "0.351 closes/day measured over 5.70 d; 998 closes remain -> 2845 days"
+    "forecast_date_calgary": "2034-10-17",
+    "reason": "0.350 closes/day measured over 5.72 d; 998 closes remain -> 2855 days"
    },
    {
     "population": "forward25",
     "books": 12,
     "forward_closes": 5,
     "bar_reference": 1000,
-    "forecast_date_calgary": "2030-01-30",
-    "reason": "0.877 closes/day measured over 5.70 d; 995 closes remain -> 1134 days"
+    "forecast_date_calgary": "2030-02-04",
+    "reason": "0.874 closes/day measured over 5.72 d; 995 closes remain -> 1139 days"
    },
    {
     "population": "cascade_sniper_w62_6",
@@ -471,7 +511,7 @@
     "forward_closes": 196,
     "bar_reference": 1000,
     "forecast_date_calgary": "2027-01-15",
-    "reason": "34.380 closes/day measured over 5.70 d; 804 closes remain -> 23 days"
+    "reason": "34.254 closes/day measured over 5.72 d; 804 closes remain -> 23 days"
    },
    {
     "population": "index_dislocation_w59_2",
@@ -479,7 +519,7 @@
     "forward_closes": 26,
     "bar_reference": 1000,
     "forecast_date_calgary": "2027-07-25",
-    "reason": "4.561 closes/day measured over 5.70 d; 974 closes remain -> 214 days"
+    "reason": "4.544 closes/day measured over 5.72 d; 974 closes remain -> 214 days"
    },
    {
     "population": "ph_hyperdash",
@@ -487,7 +527,7 @@
     "forward_closes": 208,
     "bar_reference": 1000,
     "forecast_date_calgary": "2027-01-14",
-    "reason": "36.485 closes/day measured over 5.70 d; 792 closes remain -> 22 days"
+    "reason": "36.351 closes/day measured over 5.72 d; 792 closes remain -> 22 days"
    },
    {
     "population": "ph_deribit",
@@ -495,22 +535,22 @@
     "forward_closes": 0,
     "bar_reference": 1000,
     "forecast_date_calgary": null,
-    "reason": "NO-FINITE-DATE \u2014 zero forward closes in 5.70 measured days; at the current rate the bar is never reached (status: ACCRUING (population))"
+    "reason": "NO-FINITE-DATE \u2014 zero forward closes in 5.72 measured days; at the current rate the bar is never reached (status: ACCRUING (population))"
    },
    {
     "population": "ph_hip3",
     "books": 1,
     "forward_closes": 28,
     "bar_reference": 1000,
-    "forecast_date_calgary": "2027-07-09",
-    "reason": "4.911 closes/day measured over 5.70 d; 972 closes remain -> 198 days"
+    "forecast_date_calgary": "2027-07-10",
+    "reason": "4.893 closes/day measured over 5.72 d; 972 closes remain -> 199 days"
    }
   ],
-  "morning_line": "VERDICT DATES (W65-15): Cascade Sniper (W62-6) -> 2027-01-15 | Cascade Pair (EXT-2 + W18-10 upside cascade) -> 2030-01-30 | Index Dislocation Fade (W59-2) -> 2027-07-25 | SF1 farm family (ST-SF1-*) -> 2032-03-01 | Funding-Leg (W58-3 design; vehicle v2 = W63-1) -> NO-FINITE-DATE | Crowded-Side Fade (W59 design) -> NO-FINITE-DATE | Lead-Lag followers TNSR/UMA (W58-4) -> NO-FINITE-DATE | SCFLOW-FOLLOW24 (W66-1 widened) -> NO-FINITE-DATE \u2014 forward closes only; a family with no measurable close rate prints NO-FINITE-DATE with its reason on the artefact, never a blank || RATES CITED FROM FIRE-RATE LEDGER (W66-9, generated_ms 1798024800161): cascade_sniper ledger fires/day=34.673 closes/day=34.673; cascade_pair ledger fires/day=3.302 closes/day=0.917; index_dislocation ledger fires/day=4.77 closes/day=4.77; sf1_farm ledger fires/day=7.244 closes/day=0.869; funding_leg ledger fires/day=None closes/day=0.0; crowded_side_fade ledger fires/day=None closes/day=None; lead_lag ledger fires/day=None closes/day=None; scflow ledger fires/day=0.0 closes/day=0.0 | CASCADE FITTED POOL (W66-2, FITTED not forecast): 108.589 events/day pooled over 175 coins, 108.589 fitted closes/day at the stated 1.0 conversion",
-  "generated_ms": 1798045201011,
+  "morning_line": "VERDICT DATES (W65-15): Cascade Sniper (W62-6) -> 2027-01-15 | Cascade Pair (EXT-2 + W18-10 upside cascade) -> 2030-02-04 | Index Dislocation Fade (W59-2) -> 2027-07-25 | SF1 farm family (ST-SF1-*) -> 2032-03-08 | Funding-Leg (W58-3 design; vehicle v2 = W63-1) -> NO-FINITE-DATE | Crowded-Side Fade (W59 design) -> NO-FINITE-DATE | Lead-Lag followers TNSR/UMA (W58-4) -> NO-FINITE-DATE | SCFLOW-FOLLOW24 (W66-1 widened) -> NO-FINITE-DATE \u2014 forward closes only; a family with no measurable close rate prints NO-FINITE-DATE with its reason on the artefact, never a blank || RATES CITED FROM FIRE-RATE LEDGER (W66-9, generated_ms 1798024800161): cascade_sniper ledger fires/day=34.673 closes/day=34.673; cascade_pair ledger fires/day=3.302 closes/day=0.917; index_dislocation ledger fires/day=4.77 closes/day=4.77; sf1_farm ledger fires/day=7.244 closes/day=0.869; funding_leg ledger fires/day=None closes/day=0.0; crowded_side_fade ledger fires/day=None closes/day=None; lead_lag ledger fires/day=None closes/day=None; scflow ledger fires/day=0.0 closes/day=0.0 | CASCADE FITTED POOL (W66-2, FITTED not forecast): 108.589 events/day pooled over 175 coins, 108.589 fitted closes/day at the stated 1.0 conversion",
+  "generated_ms": 1798047000263,
   "every_family_dated_or_reasoned": true,
   "source": "loop_artefacts/verdict_date_forecast.json (w65_verdict_forecaster.py)",
-  "source_age_h": 0.5,
+  "source_age_h": 0.0,
   "stale_gt_24h": false
  },
  "fire_rate_ledger": {
@@ -726,7 +766,7 @@
   "counted_net_usd": 0.90063,
   "generated_ms": 1798046883447,
   "source": "repo/snapshots/one_number.json",
-  "source_age_h": 0.0,
+  "source_age_h": 0.1,
   "stale_gt_24h": false
  },
  "w76_self_grader": {
@@ -1047,11 +1087,11 @@
    }
   ],
   "source": "loop_artefacts/w78_32_war_room.json (W78-32) via morning_report_inputs.py",
-  "source_age_h": 17.4,
+  "source_age_h": 17.5,
   "stale_gt_24h": false
  },
  "w78_negative_book": {
-  "morning_line": "NEGATIVE BOOK (W78-30): refused signals taken on paper \u2014 A toll-gate realized -3.7449 USD over 9 closed (9 twin + 0 BBO), 236 open/unmarkable \u00b7 B executor-refused realized +3.1157 USD over 92 closed \u00b7 C birth-gate FITTED +4.4083 USD over 632 priced refusals (fitted basis, never pooled) \u00b7 FILTER-LEAK FLAG (leg A): not raised [STALE: source artefact 36.4h old (>24h) \u2014 W56-6]",
+  "morning_line": "NEGATIVE BOOK (W78-30): refused signals taken on paper \u2014 A toll-gate realized -3.7449 USD over 9 closed (9 twin + 0 BBO), 236 open/unmarkable \u00b7 B executor-refused realized +3.1157 USD over 92 closed \u00b7 C birth-gate FITTED +4.4083 USD over 632 priced refusals (fitted basis, never pooled) \u00b7 FILTER-LEAK FLAG (leg A): not raised [STALE: source artefact 36.5h old (>24h) \u2014 W56-6]",
   "legA_toll_gate_realized": {
    "refusals": 245,
    "status_counts": {
@@ -1097,7 +1137,7 @@
    "basis": "FITTED \u2014 the gate's own fitted_exp minus its toll; no realized mark exists for a book never born"
   },
   "source": "loop_artefacts/w78_30_negative_book.json (W78-30) via morning_report_inputs.py",
-  "source_age_h": 36.4,
+  "source_age_h": 36.5,
   "stale_gt_24h": true
  },
  "doctrine_scorecard": {
@@ -2227,7 +2267,7 @@
   "stale_gt_24h": false
  },
  "redteam_proven": {
-  "morning_line": "RED-TEAM PROVEN (FS42-21 monthly): 2/63 SURVIVE, 1 WATCH, 0 THIN, 60 FAIL \u2014 FAIL: BASISX, BASISX-QD4, BASISXMAKER, BASISXSMALL, BASISXSMALL-QD4, BASISXWIDE, BASISXWIDE-QD4, BASISXWIDE-TOX, BXEXITB, SEAT, SEAT-QD4, SEAT-TOX, WGRID-F30-H12, WGRID-F30-H24, WGRID-F30-H36, WGRID-F30-H36-QD4, WGRID-F30-H48, WGRID-F30-H48-QD4, WGRID-F35-H12, WGRID-F35-H12-QD4, WGRID-F35-H24, WGRID-F35-H36, WGRID-F35-H36-QD4, WGRID-F35-H48, WGRID-F35-H48-QD4, WGRID-F40-H12, WGRID-F40-H12-QD4, WGRID-F40-H24, WGRID-F40-H24-QD4, WGRID-F40-H36, WGRID-F40-H36-QD4, WGRID-F40-H48, WGRID-F40-H48-QD4, WGRID-F45-H12, WGRID-F45-H24, WGRID-F45-H36, WGRID-F45-H48, WGRID-F50-H12, WGRID-F50-H24, WGRID-F50-H36, WGRID-F50-H48, WGRID-F55-H12, WGRID-F55-H24, WGRID-F60-H12, WGRID-F60-H24, WIDE-FLOOR35, WIDE-FLOOR35-QD4, WIDE-FLOOR45, WIDE-RACE-A, WIDE-RACE-A-QD4, WIDE-RACE-B, WIDE-RACE-B-QD4, WIDEFENCE50, WIDEFENCE50-OVX, WIDESMALL, WIDESMALL-QD4, WIDESMALL-TOX, WIDESTAGED, WIDESTAGED-QD4, WIDESTAGED-TOX (stress grades, demotion review via verdict_service/daily overseer; loop unseats nothing) [STALE: source artefact 248.7h old (>24h) \u2014 W56-6]",
+  "morning_line": "RED-TEAM PROVEN (FS42-21 monthly): 2/63 SURVIVE, 1 WATCH, 0 THIN, 60 FAIL \u2014 FAIL: BASISX, BASISX-QD4, BASISXMAKER, BASISXSMALL, BASISXSMALL-QD4, BASISXWIDE, BASISXWIDE-QD4, BASISXWIDE-TOX, BXEXITB, SEAT, SEAT-QD4, SEAT-TOX, WGRID-F30-H12, WGRID-F30-H24, WGRID-F30-H36, WGRID-F30-H36-QD4, WGRID-F30-H48, WGRID-F30-H48-QD4, WGRID-F35-H12, WGRID-F35-H12-QD4, WGRID-F35-H24, WGRID-F35-H36, WGRID-F35-H36-QD4, WGRID-F35-H48, WGRID-F35-H48-QD4, WGRID-F40-H12, WGRID-F40-H12-QD4, WGRID-F40-H24, WGRID-F40-H24-QD4, WGRID-F40-H36, WGRID-F40-H36-QD4, WGRID-F40-H48, WGRID-F40-H48-QD4, WGRID-F45-H12, WGRID-F45-H24, WGRID-F45-H36, WGRID-F45-H48, WGRID-F50-H12, WGRID-F50-H24, WGRID-F50-H36, WGRID-F50-H48, WGRID-F55-H12, WGRID-F55-H24, WGRID-F60-H12, WGRID-F60-H24, WIDE-FLOOR35, WIDE-FLOOR35-QD4, WIDE-FLOOR45, WIDE-RACE-A, WIDE-RACE-A-QD4, WIDE-RACE-B, WIDE-RACE-B-QD4, WIDEFENCE50, WIDEFENCE50-OVX, WIDESMALL, WIDESMALL-QD4, WIDESMALL-TOX, WIDESTAGED, WIDESTAGED-QD4, WIDESTAGED-TOX (stress grades, demotion review via verdict_service/daily overseer; loop unseats nothing) [STALE: source artefact 248.8h old (>24h) \u2014 W56-6]",
   "fail": [
    "BASISX",
    "BASISX-QD4",
@@ -2295,7 +2335,7 @@
   ],
   "proven_count": 63,
   "source": "loop_artefacts/fs42_redteam_proven.json",
-  "source_age_h": 248.7,
+  "source_age_h": 248.8,
   "stale_gt_24h": true
  },
  "adversarial_mill": {
@@ -2355,7 +2395,7 @@
   "stale_gt_24h": false
  },
  "confession": {
-  "morning_line": "CONFESSIONS (W41-28 weekly pass): 64 confessions \u2014 16 acted, 38 dated, 8 refused-with-reason, 0 NO-DISPOSITION (the standing 37 all dispositioned 2026-12-20; 3 new W41 defects filed and acted). Weekly confession act stands. [STALE: source artefact 73.5h old (>24h) \u2014 W56-6]",
+  "morning_line": "CONFESSIONS (W41-28 weekly pass): 64 confessions \u2014 16 acted, 38 dated, 8 refused-with-reason, 0 NO-DISPOSITION (the standing 37 all dispositioned 2026-12-20; 3 new W41 defects filed and acted). Weekly confession act stands. [STALE: source artefact 73.6h old (>24h) \u2014 W56-6]",
   "source": "loop_artefacts/confession_summary.json",
   "artefact": {
    "artefact": "confession_summary",
@@ -2372,11 +2412,11 @@
    "no_disposition_ids": [],
    "morning_line": "CONFESSIONS (W41-28 weekly pass): 64 confessions \u2014 16 acted, 38 dated, 8 refused-with-reason, 0 NO-DISPOSITION (the standing 37 all dispositioned 2026-12-20; 3 new W41 defects filed and acted). Weekly confession act stands."
   },
-  "source_age_h": 73.5,
+  "source_age_h": 73.6,
   "stale_gt_24h": true
  },
  "clean_room_audit": {
-  "morning_line": "CLEAN-ROOM AUDIT (W41-26): 10 claims checked, 6 unsupported/refuted as stated \u2014 Era-1 pace has no single proving artefact; desk-level profitability unsupported until the Jan stamp window grades; 62 PROVEN stamps stand administratively not evidentially. Full table: clean_room_audit.json. [STALE: source artefact 73.5h old (>24h) \u2014 W56-6]",
+  "morning_line": "CLEAN-ROOM AUDIT (W41-26): 10 claims checked, 6 unsupported/refuted as stated \u2014 Era-1 pace has no single proving artefact; desk-level profitability unsupported until the Jan stamp window grades; 62 PROVEN stamps stand administratively not evidentially. Full table: clean_room_audit.json. [STALE: source artefact 73.6h old (>24h) \u2014 W56-6]",
   "source": "loop_artefacts/clean_room_audit.json",
   "artefact": {
    "artefact": "clean_room_audit",
@@ -2456,11 +2496,11 @@
    ],
    "morning_line": "CLEAN-ROOM AUDIT (W41-26): 10 claims checked, 6 unsupported/refuted as stated \u2014 Era-1 pace has no single proving artefact; desk-level profitability unsupported until the Jan stamp window grades; 62 PROVEN stamps stand administratively not evidentially. Full table: clean_room_audit.json."
   },
-  "source_age_h": 73.5,
+  "source_age_h": 73.6,
   "stale_gt_24h": true
  },
  "standing_adversary": {
-  "morning_line": "STANDING ADVERSARY (W41-1): first kill vs favourite FR5-HMSTR-1M - paper SURVIVES (n=246, exp 0.170681, halves 0.176343/0.165018), live-favourite KILLED (taker-adj exp -0.080315/close at HMSTR spread 103.6269 bps; live canary n=70 exp -0.173929 wins 0). Lane earns next week's first dispatch slot. [STALE: source artefact 73.5h old (>24h) \u2014 W56-6]",
+  "morning_line": "STANDING ADVERSARY (W41-1): first kill vs favourite FR5-HMSTR-1M - paper SURVIVES (n=246, exp 0.170681, halves 0.176343/0.165018), live-favourite KILLED (taker-adj exp -0.080315/close at HMSTR spread 103.6269 bps; live canary n=70 exp -0.173929 wins 0). Lane earns next week's first dispatch slot. [STALE: source artefact 73.6h old (>24h) \u2014 W56-6]",
   "source": "loop_artefacts/standing_adversary.json",
   "artefact": {
    "artefact": "standing_adversary",
@@ -2546,11 +2586,11 @@
    "verdict_plain": "FR5-HMSTR-1M SURVIVES as a paper book (booked + reachable + split halves + mirror) and is KILLED as the desk's live favourite: at HMSTR's measured live spread the taker-executable expectancy is negative, and its live canary twin's own ledger (read this act) is negative. Recommendation filed as a graded verdict to the gauntlet + a conversion-ledger disposition; NO arming/disarming/sizing change is made by this lane (standing law).",
    "morning_line": "STANDING ADVERSARY (W41-1): first kill vs favourite FR5-HMSTR-1M - paper SURVIVES (n=246, exp 0.170681, halves 0.176343/0.165018), live-favourite KILLED (taker-adj exp -0.080315/close at HMSTR spread 103.6269 bps; live canary n=70 exp -0.173929 wins 0). Lane earns next week's first dispatch slot."
   },
-  "source_age_h": 73.5,
+  "source_age_h": 73.6,
   "stale_gt_24h": true
  },
  "screen_weights": {
-  "morning_line": "GRADE THE GRADERS (W41-12): booked screen forward hit rate 5.0% (8/160 PASSes keep CI>0 at reachable prices); legacy PROVEN stamps 3.2% (2/62, 0 at CI bar); reachable-twin screen weight 1.00, booked 0.35, legacy stamps 0.05 \u2014 ranking input only, no bar moved. [STALE: source artefact 73.5h old (>24h) \u2014 W56-6]",
+  "morning_line": "GRADE THE GRADERS (W41-12): booked screen forward hit rate 5.0% (8/160 PASSes keep CI>0 at reachable prices); legacy PROVEN stamps 3.2% (2/62, 0 at CI bar); reachable-twin screen weight 1.00, booked 0.35, legacy stamps 0.05 \u2014 ranking input only, no bar moved. [STALE: source artefact 73.6h old (>24h) \u2014 W56-6]",
   "source": "loop_artefacts/screen_weights.json",
   "artefact": {
    "artefact": "screen_weights",
@@ -2618,7 +2658,7 @@
    ],
    "morning_line": "GRADE THE GRADERS (W41-12): booked screen forward hit rate 5.0% (8/160 PASSes keep CI>0 at reachable prices); legacy PROVEN stamps 3.2% (2/62, 0 at CI bar); reachable-twin screen weight 1.00, booked 0.35, legacy stamps 0.05 \u2014 ranking input only, no bar moved."
   },
-  "source_age_h": 73.5,
+  "source_age_h": 73.6,
   "stale_gt_24h": true
  },
  "leverage_strategist": {
@@ -3226,7 +3266,7 @@
   "stale_gt_24h": false
  },
  "tape_injection_w61": {
-  "morning_line": "TAPE INJECTION (W61-16): suite PASS - 4/4 poisoned fixtures REFUSED-LOUDLY before gauntlet.grade was called, clean fixture graded; 1 grader refused-and-named (naive reference) [STALE: source artefact 61.7h old (>24h) \u2014 W56-6]",
+  "morning_line": "TAPE INJECTION (W61-16): suite PASS - 4/4 poisoned fixtures REFUSED-LOUDLY before gauntlet.grade was called, clean fixture graded; 1 grader refused-and-named (naive reference) [STALE: source artefact 61.8h old (>24h) \u2014 W56-6]",
   "source": "loop_artefacts/w61_tape_injection.json",
   "artefact": {
    "item": "W61-16",
@@ -3297,11 +3337,11 @@
    "morning_line": "TAPE INJECTION (W61-16): suite PASS - 4/4 poisoned fixtures REFUSED-LOUDLY before gauntlet.grade was called, clean fixture graded; 1 grader refused-and-named (naive reference)",
    "source": "tape_injection_suite.py fixtures (synthetic, scratch_w61_16_fixtures/)"
   },
-  "source_age_h": 61.7,
+  "source_age_h": 61.8,
   "stale_gt_24h": true
  },
  "cost_of_delay_w61": {
-  "morning_line": "COST OF DELAY (W61-17): 7 gate-deferred decisions on the ledger, 7 UNPRICED until their gates sit (Dec-23 pack carries the section; a line reaching its gate unpriced is a named defect) [STALE: source artefact 61.7h old (>24h) \u2014 W56-6]",
+  "morning_line": "COST OF DELAY (W61-17): 7 gate-deferred decisions on the ledger, 7 UNPRICED until their gates sit (Dec-23 pack carries the section; a line reaching its gate unpriced is a named defect) [STALE: source artefact 61.8h old (>24h) \u2014 W56-6]",
   "source": "loop_artefacts/w61_cost_of_delay.json",
   "artefact": {
    "item": "W61-17",
@@ -3390,7 +3430,7 @@
    "morning_line": "COST OF DELAY (W61-17): 7 gate-deferred decisions on the ledger, 7 UNPRICED until their gates sit (Dec-23 pack carries the section; a line reaching its gate unpriced is a named defect)",
    "source": "cost_of_delay_ledger.py (seed lines from on-record deferrals only)"
   },
-  "source_age_h": 61.7,
+  "source_age_h": 61.8,
   "stale_gt_24h": true
  },
  "exam_autopsy_w61": {
@@ -3685,7 +3725,7 @@
   "stale_gt_24h": true
  },
  "corr_shock_shadow_w61": {
-  "morning_line": "CORR SHOCK GOVERNOR SHADOW (W61-20, SHADOW ONLY - nothing wired): 18 spike window(s) (mean pairwise corr >= 0.5) over 38 windows on 5 armed coins; shadow de-risk would have net saved $6.34 on a $25/leg basket across those windows [STALE: source artefact 58.6h old (>24h) \u2014 W56-6]",
+  "morning_line": "CORR SHOCK GOVERNOR SHADOW (W61-20, SHADOW ONLY - nothing wired): 18 spike window(s) (mean pairwise corr >= 0.5) over 38 windows on 5 armed coins; shadow de-risk would have net saved $6.34 on a $25/leg basket across those windows [STALE: source artefact 58.7h old (>24h) \u2014 W56-6]",
   "source": "loop_artefacts/w61_corr_shock_shadow.json",
   "artefact": {
    "item": "W61-20",
@@ -3951,7 +3991,7 @@
    "morning_line": "CORR SHOCK GOVERNOR SHADOW (W61-20, SHADOW ONLY - nothing wired): 18 spike window(s) (mean pairwise corr >= 0.5) over 38 windows on 5 armed coins; shadow de-risk would have net saved $6.34 on a $25/leg basket across those windows",
    "source": "corr_shock_governor_shadow.py (banked HL 1h tape, local)"
   },
-  "source_age_h": 58.6,
+  "source_age_h": 58.7,
   "stale_gt_24h": true
  },
  "funding_forecaster_w62": {
@@ -4043,11 +4083,11 @@
   "stale_gt_24h": true
  },
  "fee_budget": {
-  "morning_line": "FEE BUDGET: THROTTLE-CANDIDATES (non-live, named for review): EXIT-BASIS-T0M1, EXIT-BASIS-T0M1-CAPX, EXIT-BASIS-T0M2, EXIT-BASIS-T0M2-CAPX, SEAT, T5230-3, WGRID-F60-H12, WGRID-F60-H24 | fleet fee spend 24h $173.45 over 31 measured books",
+  "morning_line": "FEE BUDGET: THROTTLE-CANDIDATES (non-live, named for review): EXIT-BASIS-T0M1, EXIT-BASIS-T0M1-CAPX, EXIT-BASIS-T0M2, EXIT-BASIS-T0M2-CAPX, SEAT, T5230-3, WGRID-F60-H12, WGRID-F60-H24 | fleet fee spend 24h $171.60 over 31 measured books",
   "active_books": 33,
   "measured_books": 31,
   "no_ledger_books": 2,
-  "fleet_fee_spend_24h": 173.4451,
+  "fleet_fee_spend_24h": 171.602,
   "throttle_candidates": [
    "EXIT-BASIS-T0M1",
    "EXIT-BASIS-T0M1-CAPX",
@@ -4058,9 +4098,9 @@
    "WGRID-F60-H12",
    "WGRID-F60-H24"
   ],
-  "generated_ms": 1798043423899,
+  "generated_ms": 1798047027056,
   "source": "loop_artefacts/fee_budget.json",
-  "source_age_h": 1.0,
+  "source_age_h": 0.0,
   "stale_gt_24h": false
  },
  "kill_fast": {
@@ -4086,7 +4126,7 @@
   "stale_gt_24h": false
  },
  "surge": {
-  "morning_line": "SURGE: 120 candidates surge-graded (3 FITTED pass-bar, 2 FITTED fail-closed), data gaps 4 closed / 4 open (0 accruing), queue re-ranked 120 [STALE: source artefact 108.1h old (>24h) \u2014 W56-6]",
+  "morning_line": "SURGE: 120 candidates surge-graded (3 FITTED pass-bar, 2 FITTED fail-closed), data gaps 4 closed / 4 open (0 accruing), queue re-ranked 120 [STALE: source artefact 108.2h old (>24h) \u2014 W56-6]",
   "candidates_surge_graded": 120,
   "pass_bar_fitted": 3,
   "fail_closed_fitted": 2,
@@ -4096,7 +4136,7 @@
   "queue_reranked": 120,
   "generated_ms": 1797657600424,
   "source": "loop_artefacts/surge_status.json",
-  "source_age_h": 108.1,
+  "source_age_h": 108.2,
   "stale_gt_24h": true
  },
  "coverage_grid": {
@@ -5423,11 +5463,11 @@
   },
   "generated_ms": 1798044723697,
   "source": "loop_artefacts/coverage_clock.json",
-  "source_age_h": 0.6,
+  "source_age_h": 0.7,
   "stale_gt_24h": false
  },
  "redteam": {
-  "morning_line": "RED TEAM (W19-32): 44 wound(s) across the armed 14 \u2014 see loop_artefacts/redteam_of_one.json; grades unchanged by the red team [STALE: source artefact 54.3h old (>24h) \u2014 W56-6]",
+  "morning_line": "RED TEAM (W19-32): 44 wound(s) across the armed 14 \u2014 see loop_artefacts/redteam_of_one.json; grades unchanged by the red team [STALE: source artefact 54.4h old (>24h) \u2014 W56-6]",
   "total_wounds": 44,
   "books": [
    {
@@ -5768,7 +5808,7 @@
    }
   ],
   "source": "loop_artefacts/redteam_of_one.json",
-  "source_age_h": 54.3,
+  "source_age_h": 54.4,
   "stale_gt_24h": true
  },
  "velocity": {
@@ -5853,7 +5893,7 @@
   },
   "generated_ms": 1798026300361,
   "source": "loop_artefacts/proof_velocity.json",
-  "source_age_h": 5.7,
+  "source_age_h": 5.8,
   "stale_gt_24h": false
  },
  "profit_velocity_rank": {
@@ -5975,23 +6015,23 @@
   "era_closed_book_trades": 19,
   "era_win_rate_pct": 31.6,
   "all_time_realised_usd": -40.69140201,
-  "all_time_working_capital_usd": 932.54309896,
+  "all_time_working_capital_usd": 932.5430989600001,
   "source": "real_era.json + snapshots/bridge_activity.json real_stats + pilot_executor_state.json (all-time, read-only)",
   "source_age_h": 119.7,
   "stale_gt_24h": true
  },
  "net_scoreboard": {
-  "morning_line": "NET SCOREBOARD (EX35-04): headline $3.5055/day net of measured deductions (paper basis, H-1378 not active) \u2014 paper pace $11.7745/day, real-fee adjustment -$4.8071/day, slippage $-0.7386/day (30.9% coverage), server -$2.7497/day; funding $0.0264/day (measured: $0.364275 over 227 payments, live account); measured-real Era 1 pace $0.1307/day (19 closes); next rung $8.0/day",
-  "headline_net_usd_per_day": 3.5055,
-  "measured_real_pace_usd_per_day": 0.1307,
+  "morning_line": "NET SCOREBOARD (EX35-04): headline $3.507/day net of measured deductions (paper basis, H-1378 not active) \u2014 paper pace $11.7745/day, real-fee adjustment -$4.8071/day, slippage $-0.737/day (30.9% coverage), server -$2.7497/day; funding $0.0263/day (measured: $0.364176 over 231 payments, live account); measured-real Era 1 pace $0.1299/day (19 closes); next rung $8.0/day",
+  "headline_net_usd_per_day": 3.507,
+  "measured_real_pace_usd_per_day": 0.1299,
   "rung_state_headline": {
    "cleared": null,
    "next": 8.0
   },
   "gaps": [],
-  "generated_ms": 1798043419594,
+  "generated_ms": 1798047019537,
   "source": "loop_artefacts/net_scoreboard.json",
-  "source_age_h": 1.0,
+  "source_age_h": 0.0,
   "stale_gt_24h": false
  },
  "desk_proof": {
@@ -5999,7 +6039,7 @@
   "status": "PRE-REGISTERED \u2014 window not yet open",
   "verdict": null,
   "source": "loop_artefacts/desk_proof_stamp.json",
-  "source_age_h": 5.5,
+  "source_age_h": 5.6,
   "stale_gt_24h": false
  },
  "success_rate": {
@@ -6060,7 +6100,7 @@
   },
   "generated_ms": 1798027080176,
   "source": "loop_artefacts/effort_budget.json",
-  "source_age_h": 5.5,
+  "source_age_h": 5.6,
   "stale_gt_24h": false
  },
  "maker_ladder": {
@@ -8339,11 +8379,11 @@
   "stale_gt_24h": false
  },
  "compound_ladder": {
-  "morning_line": "COMPOUND LADDER (paper only): 5 active PROVEN books, 3 above base rung; top paper stake $25; pool stress PASS ($105 of $981.3 usable); live application gated to allocator Phase 2 (2026-12-23) / EX35-30-R1 [STALE: source artefact 73.5h old (>24h) \u2014 W56-6]",
+  "morning_line": "COMPOUND LADDER (paper only): 5 active PROVEN books, 3 above base rung; top paper stake $25; pool stress PASS ($105 of $981.3 usable); live application gated to allocator Phase 2 (2026-12-23) / EX35-30-R1 [STALE: source artefact 73.6h old (>24h) \u2014 W56-6]",
   "active_proven_books": 5,
   "active_above_base": 3,
   "source": "loop_artefacts/compound_ladder.json",
-  "source_age_h": 73.5,
+  "source_age_h": 73.6,
   "stale_gt_24h": true
  },
  "why_ledger": {
@@ -8569,7 +8609,7 @@
   "dv110_events_pending": [],
   "generated_ms": 1798046403561,
   "source": "loop_artefacts/forward_farm_surface.json",
-  "source_age_h": 0.1,
+  "source_age_h": 0.2,
   "stale_gt_24h": false
  },
  "w65_lanea": {
@@ -8671,7 +8711,7 @@
   "source_age_h": null,
   "stale_gt_24h": false
  },
- "generated_ms": 1798046942850,
+ "generated_ms": 1798047084739,
  "date_utc": "2026-12-23",
  "h403_headroom": {
   "measure": "H-403 desk-vs-nothing (frozen): sum of balances minus $100 starts over verdicts.json's live population, busted and voided excluded",
@@ -8716,6 +8756,96 @@
     "prong_met": true
    }
   },
+  "drift": {
+   "artefact": "h403_drift",
+   "act": "FHA-4",
+   "generated_from": "journalctl obsidian-h403distance.service + repo/snapshots/h403_kill_line_distance.json + loop_artefacts/h403_drift_history.jsonl",
+   "reads_on_record": 104,
+   "first_read": {
+    "ts": "2026-12-19T10:54:38+00:00",
+    "epoch": 1797677678.0,
+    "measure_usd": -84.3441,
+    "population": 638,
+    "line1_distance_usd": 241.4059,
+    "source": "journalctl obsidian-h403distance.service"
+   },
+   "last_read": {
+    "ts": "2026-12-23T17:28:38.332000+00:00",
+    "epoch": 1798046918.332,
+    "measure_usd": -294.3421,
+    "population": 345,
+    "line1_distance_usd": 31.4079,
+    "source": "repo/snapshots/h403_kill_line_distance.json"
+   },
+   "window_days": 4.2736,
+   "requested_window_days": 7,
+   "drift_rate_usd_per_day_raw_endpoint": -49.1383,
+   "drift_definition": "daily drift rate = (last H-403 measure - first H-403 measure) / days between the reads; Line-1 distance drift is the same figure (distance = measure - frozen bar)",
+   "line1_distance_usd_at_last_read": 31.4079,
+   "daily_last_reads": [
+    {
+     "day": "2026-12-19",
+     "measure_usd": -10.0147,
+     "line1_distance_usd": 315.7353,
+     "population": 460,
+     "reads": 14
+    },
+    {
+     "day": "2026-12-20",
+     "measure_usd": -218.1524,
+     "line1_distance_usd": 107.5976,
+     "population": 458,
+     "reads": 24
+    },
+    {
+     "day": "2026-12-21",
+     "measure_usd": -349.511,
+     "line1_distance_usd": -23.761,
+     "population": 458,
+     "reads": 24
+    },
+    {
+     "day": "2026-12-22",
+     "measure_usd": -301.5209,
+     "line1_distance_usd": 24.2291,
+     "population": 347,
+     "reads": 24
+    },
+    {
+     "day": "2026-12-23",
+     "measure_usd": -294.3421,
+     "line1_distance_usd": 31.4079,
+     "population": 345,
+     "reads": 18
+    }
+   ],
+   "constant_population_tail": {
+    "population": 345,
+    "days": 0.6484,
+    "reads": 17,
+    "drift_rate_usd_per_day": 18.8636,
+    "first": {
+     "ts": "2026-12-23T01:54:55+00:00",
+     "epoch": 1797990895.0,
+     "measure_usd": -306.5736,
+     "population": 345,
+     "line1_distance_usd": 19.1764,
+     "source": "journalctl obsidian-h403distance.service"
+    },
+    "last": {
+     "ts": "2026-12-23T17:28:38.332000+00:00",
+     "epoch": 1798046918.332,
+     "measure_usd": -294.3421,
+     "population": 345,
+     "line1_distance_usd": 31.4079,
+     "source": "repo/snapshots/h403_kill_line_distance.json"
+    }
+   },
+   "shortfall": "SHORTFALL: only 4.27 of the requested 7 days of h403_distance reads exist on record (104 reads, 2026-12-19T10:54:38+00:00 to 2026-12-23T17:28:38.332000+00:00) - the drift is printed over the history that exists, not 7 days",
+   "population_note": "population changed 638 -> 345 across the window (paper cull / seam re-base / seat evictions), so the raw endpoint drift mixes population-change movement with trading drift and is NOT a pure trading drift",
+   "morning_line": "H-403 DRIFT (FHA-4): $-49.1383/day raw endpoint drift over 4.27 days of reads on record (104 hourly reads; measure $-84.3441 -> $-294.3421, Line-1 distance now $31.4079 beside it); SHORTFALL: only 4.27 of the requested 7 days of h403_distance reads exist on record (104 reads, 2026-12-19T10:54:38+00:00 to 2026-12-23T17:28:38.332000+00:00) - the drift is printed over the history that exists, not 7 days; population changed 638 -> 345 across the window (paper cull / seam re-base / seat evictions), so the raw endpoint drift mixes population-change movement with trading drift and is NOT a pure trading drift; constant-population tail (pop 345, 0.65 days, 17 reads): $18.8636/day"
+  },
+  "morning_line": "H-403 DRIFT (FHA-4): $-49.1383/day raw endpoint drift over 4.27 days of reads on record (104 hourly reads; measure $-84.3441 -> $-294.3421, Line-1 distance now $31.4079 beside it); SHORTFALL: only 4.27 of the requested 7 days of h403_distance reads exist on record (104 reads, 2026-12-19T10:54:38+00:00 to 2026-12-23T17:28:38.332000+00:00) - the drift is printed over the history that exists, not 7 days; population changed 638 -> 345 across the window (paper cull / seam re-base / seat evictions), so the raw endpoint drift mixes population-change movement with trading drift and is NOT a pure trading drift; constant-population tail (pop 345, 0.65 days, 17 reads): $18.8636/day",
   "source_age_h": null,
   "stale_gt_24h": false
  },
@@ -8732,7 +8862,7 @@
    "paper_pace_usd_per_day": 11.7745,
    "real_fee_pace_usd_per_day": 6.9674,
    "live_pilot_realised_usd": -40.69140201,
-   "live_pilot_working_capital_usd": 932.54309896,
+   "live_pilot_working_capital_usd": 932.5430989600001,
    "source": "gap_ledger.json + pilot_executor_state.json"
   },
   "source_age_h": null,
@@ -8754,7 +8884,7 @@
   "action": "none",
   "prune_due": true,
   "source": "loop_artefacts/seat_reserve.json",
-  "source_age_h": 5.8,
+  "source_age_h": 5.9,
   "stale_gt_24h": false
  },
  "climax_tally": {
@@ -8781,7 +8911,52 @@
   "pace_guard_status": "ON-PACE",
   "pace_guard_line": "CLIMAX PACE GUARD (FHA-5): ON-PACE - 7 fresh closes, 83 remaining, current pace 23.75/day vs required 20.75/day to hold 2026-12-27 re-grade ETA (4 days left) and 13.83/day to KL-5 2026-12-29 (6 days left)",
   "source": "loop_artefacts/climax_tally.json",
-  "source_age_h": 5.6,
+  "source_age_h": 5.7,
+  "stale_gt_24h": false
+ },
+ "hz_b1_fleet_cap": {
+  "active_seats": 32,
+  "hz_cap": 32,
+  "physical_cap": 454,
+  "physical_free": 422,
+  "freed_seats_available": 0,
+  "status": "BLOCKED-BY-CAP",
+  "claimants": [
+   {
+    "rank": 1,
+    "claimant": "H-2416 CCI-DOGE",
+    "source": "standing seat order"
+   },
+   {
+    "rank": 2,
+    "claimant": "H-2417 Donchian SOL",
+    "source": "standing seat order"
+   },
+   {
+    "rank": 3,
+    "claimant": "H-2431 NEWLIST",
+    "source": "rangeexpratio_seatdue.json queue_position"
+   },
+   {
+    "rank": 4,
+    "claimant": "RANGEEXP-RATIO APT + XRP (PASS, SEAT-DUE parked 2026-12-12)",
+    "source": "rangeexpratio_seatdue.json / queue"
+   },
+   {
+    "rank": 5,
+    "claimant": "FR-5 widening park order (39 passers, fitted-expectancy order)",
+    "source": "fr5_xvenue_widening_h2354.json"
+   },
+   {
+    "rank": 6,
+    "claimant": "FR-5 breeding children (13 seat-due, H-2486..H-2490)",
+    "source": "fr5_breeding_seatdue.json"
+   }
+  ],
+  "morning_line": "FLEET CAP (HZ-B1 ONE-IN-ONE-OUT): 32 seats / HZ cap 32 frozen 2026-12-23 (physical cap 454, physical free 422); freed seats available for births: 0; status BLOCKED-BY-CAP; claimants in standing order: H-2416 CCI-DOGE; H-2417 Donchian SOL; H-2431 NEWLIST; RANGEEXP-RATIO APT + XRP (PASS, SEAT-DUE parked 2026-12-12); FR-5 widening park order (39 passers, fitted-expectancy order); FR-5 breeding children (13 seat-due, H-2486..H-2490)",
+  "line": "FLEET CAP (HZ-B1 ONE-IN-ONE-OUT): 32 seats / HZ cap 32 frozen 2026-12-23 (physical cap 454, physical free 422); freed seats available for births: 0; status BLOCKED-BY-CAP; claimants in standing order: H-2416 CCI-DOGE; H-2417 Donchian SOL; H-2431 NEWLIST; RANGEEXP-RATIO APT + XRP (PASS, SEAT-DUE parked 2026-12-12); FR-5 widening park order (39 passers, fitted-expectancy order); FR-5 breeding children (13 seat-due, H-2486..H-2490)",
+  "source": "loop_artefacts/hz_b1_fleet_cap.json",
+  "source_age_h": 0.0,
   "stale_gt_24h": false
  },
  "sx2_paired_counts": {
@@ -8884,7 +9059,7 @@
   "read_landed": [],
   "morning_line": "SX SECOND-READ ROSTER (PI-4): SX-2 ACCRUING paired 1/20 (builder sx-2, reader second-read-sx2); SX-3 ACCRUING paired 1/20 (builder sx-3, reader second-read-sx3); SX-4 ACCRUING paired 0/20 (builder sx-4, reader second-read-sx4)",
   "source": "loop_artefacts/pi4_second_read_roster.json",
-  "source_age_h": 1.8,
+  "source_age_h": 1.9,
   "stale_gt_24h": false
  },
  "pi5_tape_coverage": {
@@ -9006,7 +9181,7 @@
   "standing_rule": "HOLDS \u2014 no new live arming / no size expansion until the SX-7 re-measurement reports (SX-7's print is what lifts or holds it)",
   "morning_line": "SX-7 READINESS (PI-6): NOT READY \u2014 SX-7 cannot judge the SA-1 0.5s line on any leg \u2014 signal (SX-2) paired 1/20, Second-Read ACCRUING, 19 to minimum; entry (SX-3) paired 1/20, Second-Read ACCRUING, 19 to minimum; exit (SX-4) paired 0/20, Second-Read ACCRUING, 20 to minimum; wire 277ms median = 55.4% of the 0.5s budget (relay budget-enabling, not a current-path cure; seq 497 A1 relay path DATA-GAP, must measure itself before any go claim); standing speed-before-size rule HOLDS (no new live arming / size expansion until SX-7 re-measurement reports)",
   "source": "loop_artefacts/pi6_sx7_readiness.json",
-  "source_age_h": 1.5,
+  "source_age_h": 1.6,
   "stale_gt_24h": false
  },
  "update_period_watch": {
@@ -9042,7 +9217,7 @@
   },
   "morning_line": "TIE-OUT (UW-1): site $1,022.79 = wallet $1,022.79 = ledger $1,022.79 (ALL-IN NET $-0.16 = realised $0.90 + open marks $-1.06 on base $1,034.62) \u2014 three-way tie OK | ARMED-ROSTER INTEGRITY (UW-2): armed count 14 (expected 14); 6 ALARM [FR5-HMSTR, FR5-HMSTR-1M, FR5-HMSTR-5M, FR5-NOT, FR5-POPCAT, FR5-TNSR-5M]; 8 OK [CASCADE-C500, FL-LIQ-FLUSH-V2, FR5-SUPER-5M, FR5L90-HMSTR, GEO4HTRAIL, SPL-05, SPL-06, ST-SF1-B50T10-P05]; open positions AGREE (bridge 4 = executor 4, helper checked 0.0 min ago, refreshed by UW-2) | LANE-HOLD SWEEP (UW-3): LANE HELD \u2014 BUILD: LANE HELD by dc1069t3 for 0.5 min \u2014 purpose: Cycle 1069 Tranche 3 items 11-15 | DATA: DATA LANE HELD by cs7-1361 for 0.6 min \u2014 purpose: CS-7-scout-sweep-1361 \u2014 named here every morning until released | LANDING READ-BACK RULE (UW-4): no act prints 'landed' in any report unless its named consumer's read-back is in its outcomes file; the overseer initiative pass audits a sample of each day's landings against this rule and names any landing that fails it. audit hook: sampled 5 landing-claiming outcomes file(s) from the last 36h, all 5 carry a consumer read-back \u2014 PASS | PROOF-PIPELINE ACCRUAL (UW-5): (1) TF-1 climax tally 7 (toward >=90, ETA 2026-12-26; no UW baseline yet (first print)), (2) GRAV-BIG-DOM forward-seat closes 12 (no UW baseline yet (first print)), (3) era-lane seats holding first closes 3 of 32 (no UW baseline yet (first print)) | H-403 + SPEED GAUGES (UW-6): H-403 measure $-287.18 over 345 wallets, Line-1 distance $38.57 (KILL-LINE APPROACHING \u2014 inside $50, printed daily until it clears $50); speed_honest medians entry 12.781s / exit 18.597s vs <5s target (Speed-First producer, consumed \u2014 no new measurement)",
   "source": "loop_artefacts/update_period_watch.json",
-  "source_age_h": 0.0,
+  "source_age_h": 0.1,
   "stale_gt_24h": false
  },
  "seat_eviction": {
@@ -9469,7 +9644,7 @@
   },
   "generated_utc": "2026-12-23T11:50:00Z",
   "source": "loop_artefacts/hb_two_screen.json",
-  "source_age_h": 5.6,
+  "source_age_h": 5.7,
   "stale_gt_24h": false
  },
  "overseer_journal": {
@@ -9506,22 +9681,22 @@
   },
   "generated_utc": "2026-12-23T11:50:00Z",
   "source": "loop_artefacts/overseer_journal.json",
-  "source_age_h": 5.6,
+  "source_age_h": 5.7,
   "stale_gt_24h": false
  },
  "antidesk": {
-  "morning_line": "ANTI-DESK (EX-2, control): 10717 mirrored closes since 2026-12-17 \u2014 desk gross exp 0.029874/close vs anti-desk net exp -0.047081/close (mirror balance $-404.57); alarm off.",
+  "morning_line": "ANTI-DESK (EX-2, control): 10727 mirrored closes since 2026-12-17 \u2014 desk gross exp 0.029932/close vs anti-desk net exp -0.047138/close (mirror balance $-405.65); alarm off.",
   "wallet": {
    "start": 100.0,
-   "balance": -404.5671,
-   "closes": 10717,
+   "balance": -405.6474,
+   "closes": 10727,
    "wins": 2529,
-   "losses": 8188
+   "losses": 8198
   },
   "alarm": false,
-  "generated_utc": "2026-12-23T17:20:00Z",
+  "generated_utc": "2026-12-23T17:30:00Z",
   "source": "loop_artefacts/antidesk.json",
-  "source_age_h": 0.1,
+  "source_age_h": 0.0,
   "stale_gt_24h": false
  },
  "antidesk_seating": {
@@ -9534,7 +9709,7 @@
  },
  "anti_desk_w37": {
   "portfolio_morning_line": "ANTI-DESK PORTFOLIO (W41-2, full-size paper control): 4443 live-accruing closes \u2014 desk -0.0009/tr vs anti -0.0665/tr trailing 7d (10647 closes); anti net $-303.1848 vs desk net $2.9033 live-accruing. Control only \u2014 never a candidate.",
-  "morning_line": "ANTI-DESK (W37-4, shadow): 45666 closes (41223 backfilled / 4443 live-accruing) \u2014 desk exp -0.978569/trade (win 0.5343) vs anti exp 0.936251/trade (win 0.3572); anti net sum $42754.816 vs desk net sum $-44687.3475; inverted-information alarm ON. Trailing-7d (current fleet): desk exp -0.000914/trade vs anti exp -0.066484/trade on 10647 closes \u2014 all-history alarm is PREDMOM-concentrated (see top_books_by_abs_desk_net).",
+  "morning_line": "ANTI-DESK (W37-4, shadow): 45670 closes (41223 backfilled / 4447 live-accruing) \u2014 desk exp -0.978481/trade (win 0.5343) vs anti exp 0.936155/trade (win 0.3571); anti net sum $42754.1974 vs desk net sum $-44687.233; inverted-information alarm ON. Trailing-7d (current fleet): desk exp -0.000923/trade vs anti exp -0.066512/trade on 10643 closes \u2014 all-history alarm is PREDMOM-concentrated (see top_books_by_abs_desk_net).",
   "morning_line_trailing_7d": "ANTI-DESK TRIPWIRE (W40-23, trailing 7d, same closes): desk exp -0.0009/trade vs anti exp -0.0665/trade on 10647 closes - desk leads; tripwire 0/2 consecutive anti wins (not tripped)",
   "tripwire": {
    "consecutive_anti_wins": 0,
@@ -9546,36 +9721,36 @@
    "state_source": "loop_artefacts/anti_desk_tripwire.json"
   },
   "comparison_all": {
-   "closes": 45666,
-   "desk_net_sum": -44687.3475,
-   "anti_net_sum": 42754.816,
-   "desk_exp_per_trade": -0.978569,
-   "anti_exp_per_trade": 0.936251,
+   "closes": 45670,
+   "desk_net_sum": -44687.233,
+   "anti_net_sum": 42754.1974,
+   "desk_exp_per_trade": -0.978481,
+   "anti_exp_per_trade": 0.936155,
    "desk_win_rate": 0.5343,
-   "anti_win_rate": 0.3572
+   "anti_win_rate": 0.3571
   },
   "comparison_live_accruing": {
-   "closes": 4443,
-   "desk_net_sum": 2.9033,
-   "anti_net_sum": -303.1848,
-   "desk_exp_per_trade": 0.000653,
-   "anti_exp_per_trade": -0.068239,
-   "desk_win_rate": 0.5312,
-   "anti_win_rate": 0.2962
+   "closes": 4447,
+   "desk_net_sum": 3.0178,
+   "anti_net_sum": -303.8035,
+   "desk_exp_per_trade": 0.000679,
+   "anti_exp_per_trade": -0.068317,
+   "desk_win_rate": 0.5316,
+   "anti_win_rate": 0.2959
   },
   "comparison_trailing_7d": {
-   "closes": 10647,
-   "desk_net_sum": -9.7325,
-   "anti_net_sum": -707.8566,
-   "desk_exp_per_trade": -0.000914,
-   "anti_exp_per_trade": -0.066484,
-   "desk_win_rate": 0.5762,
-   "anti_win_rate": 0.2477
+   "closes": 10643,
+   "desk_net_sum": -9.8198,
+   "anti_net_sum": -707.8846,
+   "desk_exp_per_trade": -0.000923,
+   "anti_exp_per_trade": -0.066512,
+   "desk_win_rate": 0.5761,
+   "anti_win_rate": 0.2478
   },
   "alarm": true,
-  "generated_utc": "2026-12-23T17:20:06Z",
+  "generated_utc": "2026-12-23T17:30:11Z",
   "source": "loop_artefacts/anti_desk.json",
-  "source_age_h": 0.1,
+  "source_age_h": 0.0,
   "stale_gt_24h": false
  },
  "early_evidence": {
@@ -9590,7 +9765,7 @@
   "source_age_hours": null,
   "board_generated_ms": 1798046403593,
   "source": "loop_artefacts/early_evidence_board.json",
-  "source_age_h": 0.1,
+  "source_age_h": 0.2,
   "stale_gt_24h": false
  },
  "forced_flow": {
@@ -9766,7 +9941,7 @@
   "stale_gt_24h": false
  },
  "exit_autopsy": {
-  "morning_line": "EXIT AUTOPSY (W34-1): 12 counted closes, net +1.133038 \u2014 benchmarked 10: entry-alpha +1.122007, exit-alpha -1.586287, toll 0.229034; desk-run net -0.665668; owner-manual net +1.798706 (UNBENCHMARKED, twins still open) [STALE: source artefact 82.0h old (>24h) \u2014 W56-6]",
+  "morning_line": "EXIT AUTOPSY (W34-1): 12 counted closes, net +1.133038 \u2014 benchmarked 10: entry-alpha +1.122007, exit-alpha -1.586287, toll 0.229034; desk-run net -0.665668; owner-manual net +1.798706 (UNBENCHMARKED, twins still open) [STALE: source artefact 82.1h old (>24h) \u2014 W56-6]",
   "n_closes": 12,
   "entry_alpha_usd": "1.122007",
   "exit_alpha_usd": "-1.586287",
@@ -9774,7 +9949,7 @@
   "net_usd": "1.133037999999999906",
   "generated_ms": 1797751680322,
   "source": "loop_artefacts/exit_autopsy.json",
-  "source_age_h": 82.0,
+  "source_age_h": 82.1,
   "stale_gt_24h": true
  },
  "loss_cause": {
@@ -9879,16 +10054,16 @@
   "stale_gt_24h": true
  },
  "toll_gauge": {
-  "morning_line": "LIVE TOLL GAUGE (W37-28): live pooled 38.92 bps vs MCD-2 pooled 26.3322 bps \u2014 HMSTR 110.16 bps (4.18x pooled); NOT 46.02 bps (1.75x pooled); POPCAT 20.78 bps (0.79x pooled); SUPER 21.86 bps (0.83x pooled); TNSR 23.44 bps (0.89x pooled); kPEPE 11.23 bps (0.43x pooled); uncovered books: CASCADE-C500, FL-LIQ-FLUSH-V2, GEO4HTRAIL, ST-SF1-B50T10-P05; source loop_artefacts/toll_gauge.json.",
-  "gauge_pooled_bps": 38.916,
+  "morning_line": "LIVE TOLL GAUGE (W37-28): live pooled 38.93 bps vs MCD-2 pooled 26.3322 bps \u2014 HMSTR 110.16 bps (4.18x pooled); NOT 46.02 bps (1.75x pooled); POPCAT 20.79 bps (0.79x pooled); SUPER 21.96 bps (0.83x pooled); TNSR 23.44 bps (0.89x pooled); kPEPE 11.23 bps (0.43x pooled); uncovered books: CASCADE-C500, FL-LIQ-FLUSH-V2, GEO4HTRAIL, ST-SF1-B50T10-P05; source loop_artefacts/toll_gauge.json.",
+  "gauge_pooled_bps": 38.9349,
   "mcd2_pooled_taker_bps": 26.3322,
   "per_coin": {
    "HMSTR": {
     "source": "bbo_bank:subminute",
     "bank_day": "2026-12-23",
-    "last_row_ts": 1798046882571,
-    "last_row_age_s": 18.5,
-    "window_rows": 45,
+    "last_row_ts": 1798047078132,
+    "last_row_age_s": 3.1,
+    "window_rows": 53,
     "spread_bps_median_10m": 101.5228,
     "toll_bps": 110.1628,
     "half_spread_bps": 50.7614,
@@ -9908,9 +10083,9 @@
    "NOT": {
     "source": "bbo_bank:subminute",
     "bank_day": "2026-12-23",
-    "last_row_ts": 1798046885463,
-    "last_row_age_s": 15.6,
-    "window_rows": 114,
+    "last_row_ts": 1798047005338,
+    "last_row_age_s": 75.9,
+    "window_rows": 91,
     "spread_bps_median_10m": 37.3832,
     "toll_bps": 46.0232,
     "half_spread_bps": 18.6916,
@@ -9927,18 +10102,18 @@
    "POPCAT": {
     "source": "bbo_bank:subminute",
     "bank_day": "2026-12-23",
-    "last_row_ts": 1798046896568,
-    "last_row_age_s": 4.5,
-    "window_rows": 266,
-    "spread_bps_median_10m": 12.1407,
-    "toll_bps": 20.7807,
-    "half_spread_bps": 6.0703,
+    "last_row_ts": 1798047076090,
+    "last_row_age_s": 5.2,
+    "window_rows": 269,
+    "spread_bps_median_10m": 12.147,
+    "toll_bps": 20.787,
+    "half_spread_bps": 6.0735,
     "fee_rt_bps": 8.64,
-    "last_row_toll_bps": 22.9663,
-    "last_row_mid": 0.0230345,
-    "vs_pooled_bps": -5.5515,
+    "last_row_toll_bps": 20.3738,
+    "last_row_mid": 0.0230105,
+    "vs_pooled_bps": -5.5452,
     "x_pooled": 0.789,
-    "bar_3x_toll_bps": 62.3421,
+    "bar_3x_toll_bps": 62.361,
     "books": [
      "FR5-POPCAT"
     ]
@@ -9946,18 +10121,18 @@
    "SUPER": {
     "source": "bbo_bank:subminute",
     "bank_day": "2026-12-23",
-    "last_row_ts": 1798046896568,
-    "last_row_age_s": 4.5,
-    "window_rows": 355,
-    "spread_bps_median_10m": 13.2165,
-    "toll_bps": 21.8565,
-    "half_spread_bps": 6.6082,
+    "last_row_ts": 1798047078745,
+    "last_row_age_s": 2.5,
+    "window_rows": 436,
+    "spread_bps_median_10m": 13.3237,
+    "toll_bps": 21.9637,
+    "half_spread_bps": 6.6618,
     "fee_rt_bps": 8.64,
-    "last_row_toll_bps": 21.1723,
-    "last_row_mid": 0.0869755,
-    "vs_pooled_bps": -4.4757,
-    "x_pooled": 0.83,
-    "bar_3x_toll_bps": 65.5695,
+    "last_row_toll_bps": 21.1775,
+    "last_row_mid": 0.0869395,
+    "vs_pooled_bps": -4.3685,
+    "x_pooled": 0.834,
+    "bar_3x_toll_bps": 65.8911,
     "books": [
      "FR5-SUPER-5M"
     ]
@@ -9965,15 +10140,15 @@
    "TNSR": {
     "source": "bbo_bank:subminute",
     "bank_day": "2026-12-23",
-    "last_row_ts": 1798046892136,
-    "last_row_age_s": 8.9,
-    "window_rows": 65,
+    "last_row_ts": 1798047077598,
+    "last_row_age_s": 3.6,
+    "window_rows": 84,
     "spread_bps_median_10m": 14.8038,
     "toll_bps": 23.4438,
     "half_spread_bps": 7.4019,
     "fee_rt_bps": 8.64,
-    "last_row_toll_bps": 16.0556,
-    "last_row_mid": 0.013485,
+    "last_row_toll_bps": 23.4658,
+    "last_row_mid": 0.01349,
     "vs_pooled_bps": -2.8884,
     "x_pooled": 0.89,
     "bar_3x_toll_bps": 70.3314,
@@ -9984,15 +10159,15 @@
    "kPEPE": {
     "source": "bbo_bank:subminute",
     "bank_day": "2026-12-23",
-    "last_row_ts": 1798046898601,
-    "last_row_age_s": 2.5,
-    "window_rows": 588,
+    "last_row_ts": 1798047079143,
+    "last_row_age_s": 2.1,
+    "window_rows": 636,
     "spread_bps_median_10m": 2.589,
     "toll_bps": 11.229,
     "half_spread_bps": 1.2945,
     "fee_rt_bps": 8.64,
-    "last_row_toll_bps": 11.2303,
-    "last_row_mid": 0.0038605,
+    "last_row_toll_bps": 11.2297,
+    "last_row_mid": 0.0038615,
     "vs_pooled_bps": -15.1032,
     "x_pooled": 0.426,
     "bar_3x_toll_bps": 33.687,
@@ -10008,7 +10183,7 @@
    "GEO4HTRAIL": "multi-coin book \u2014 no single BBO; gauge prints no per-coin toll rather than inventing one",
    "ST-SF1-B50T10-P05": "multi-coin book \u2014 no single BBO; gauge prints no per-coin toll rather than inventing one"
   },
-  "generated_ms": 1798046901073,
+  "generated_ms": 1798047081246,
   "source": "loop_artefacts/toll_gauge.json",
   "source_age_h": 0.0,
   "stale_gt_24h": false
@@ -10072,7 +10247,7 @@
   "closes_no_gauge": 10253,
   "generated_ms": 1798045354920,
   "source": "loop_artefacts/reality_twin.json",
-  "source_age_h": 0.4,
+  "source_age_h": 0.5,
   "stale_gt_24h": false
  },
  "calm_chop_paths": {
@@ -10239,7 +10414,7 @@
    }
   ],
   "source": "loop_artefacts/calm_chop_path_verdicts.json",
-  "source_age_h": 0.0,
+  "source_age_h": 0.1,
   "stale_gt_24h": false
  },
  "silence_taxonomy": {
@@ -10421,7 +10596,7 @@
    }
   ],
   "source": "loop_artefacts/armed_silence_taxonomy.json",
-  "source_age_h": 0.0,
+  "source_age_h": 0.1,
   "stale_gt_24h": false
  },
  "dual_universe": {
@@ -11733,7 +11908,7 @@
   },
   "churn_tax_named": false,
   "source": "loop_artefacts/attention_budget.json",
-  "source_age_h": 5.6,
+  "source_age_h": 5.7,
   "stale_gt_24h": false
  },
  "tail_grading": {
@@ -11794,7 +11969,7 @@
   ],
   "books_graded_n_ge_10": 468,
   "source": "loop_artefacts/tail_grading.json",
-  "source_age_h": 5.6,
+  "source_age_h": 5.7,
   "stale_gt_24h": false
  },
  "detection_lag": {
@@ -11856,14 +12031,14 @@
    "goals_module": "desk_goals.py NOT edited (hard-coded module): the detection-lag ladder is filed as a module amendment proposal in WAVE45_LANED_OUTCOMES.md for an owner-word act"
   },
   "source": "loop_artefacts/detection_lag.json",
-  "source_age_h": 5.6,
+  "source_age_h": 5.7,
   "stale_gt_24h": false
  },
  "twin_ladders": {
-  "morning_line": "TWIN LADDERS (Twin Ladders Act, 2026-12-20): MONEY: measured real $0.17/day (one_number hero) vs $8.00/day rung -- NOT REACHED (gap $7.83/day); GO TARGET $14.00/day (W40-32: overhead + $8.00 profit rung) -- NOT REACHED. FREQUENCY (T-1): 3.68 live closes/day lifetime since the stamp (n=19); trailing-7d average 3.68/day (PROVISIONAL -- window incomplete, no rung certifies); trailing-24h closes 0 -- DECAY FLAG: the last 24h ran below the average; rung 6/day NOT CERTIFIED (gap 2.3206 closes/day). COVERAGE (T-2): 73.21% of the trailing 168 hours held a live fire, a live close, or an open live position (span-measured) (123/168 h); rungs reached: 25%, 50%; next rung 75% (gap 1.79 pts); dead-hours 03:00-08:00 UTC coverage 91.43% (32/35 h) -- the T-3 programme's ground. ACCURACY (T-4): 6W/13L, win rate 31.58%, expectancy +0.0474/close (95% CI [-0.0927, +0.1875]); desk-run-only expectancy -0.0528/close (n=17); BREAKEVEN rung NOT CERTIFIED (certifies at >= 90 fresh closes with the CI wholly above the floor). GOALS MODULE (H-2): desk-goals/v1 sha256 a1fa8b9e9351428d22c027c7b506c6173b5886472d89b5736d5f568bc75537e4 -- owner-act stamp AGREE.",
+  "morning_line": "TWIN LADDERS (Twin Ladders Act, 2026-12-20): MONEY: measured real $0.17/day (one_number hero) vs $8.00/day rung -- NOT REACHED (gap $7.83/day); GO TARGET $14.00/day (W40-32: overhead + $8.00 profit rung) -- NOT REACHED. FREQUENCY (T-1): 3.68 live closes/day lifetime since the stamp (n=19); trailing-7d average 3.68/day (PROVISIONAL -- window incomplete, no rung certifies); trailing-24h closes 0 -- DECAY FLAG: the last 24h ran below the average; rung 6/day NOT CERTIFIED (gap 2.3218 closes/day). COVERAGE (T-2): 73.21% of the trailing 168 hours held a live fire, a live close, or an open live position (span-measured) (123/168 h); rungs reached: 25%, 50%; next rung 75% (gap 1.79 pts); dead-hours 03:00-08:00 UTC coverage 91.43% (32/35 h) -- the T-3 programme's ground. ACCURACY (T-4): 6W/13L, win rate 31.58%, expectancy +0.0474/close (95% CI [-0.0927, +0.1875]); desk-run-only expectancy -0.0528/close (n=17); BREAKEVEN rung NOT CERTIFIED (certifies at >= 90 fresh closes with the CI wholly above the floor). GOALS MODULE (H-2): desk-goals/v1 sha256 a1fa8b9e9351428d22c027c7b506c6173b5886472d89b5736d5f568bc75537e4 -- owner-act stamp AGREE.",
   "lines": [
    "MONEY: measured real $0.17/day (one_number hero) vs $8.00/day rung -- NOT REACHED (gap $7.83/day); GO TARGET $14.00/day (W40-32: overhead + $8.00 profit rung) -- NOT REACHED.",
-   "FREQUENCY (T-1): 3.68 live closes/day lifetime since the stamp (n=19); trailing-7d average 3.68/day (PROVISIONAL -- window incomplete, no rung certifies); trailing-24h closes 0 -- DECAY FLAG: the last 24h ran below the average; rung 6/day NOT CERTIFIED (gap 2.3206 closes/day).",
+   "FREQUENCY (T-1): 3.68 live closes/day lifetime since the stamp (n=19); trailing-7d average 3.68/day (PROVISIONAL -- window incomplete, no rung certifies); trailing-24h closes 0 -- DECAY FLAG: the last 24h ran below the average; rung 6/day NOT CERTIFIED (gap 2.3218 closes/day).",
    "COVERAGE (T-2): 73.21% of the trailing 168 hours held a live fire, a live close, or an open live position (span-measured) (123/168 h); rungs reached: 25%, 50%; next rung 75% (gap 1.79 pts); dead-hours 03:00-08:00 UTC coverage 91.43% (32/35 h) -- the T-3 programme's ground.",
    "ACCURACY (T-4): 6W/13L, win rate 31.58%, expectancy +0.0474/close (95% CI [-0.0927, +0.1875]); desk-run-only expectancy -0.0528/close (n=17); BREAKEVEN rung NOT CERTIFIED (certifies at >= 90 fresh closes with the CI wholly above the floor).",
    "GOALS MODULE (H-2): desk-goals/v1 sha256 a1fa8b9e9351428d22c027c7b506c6173b5886472d89b5736d5f568bc75537e4 -- owner-act stamp AGREE."
@@ -11926,12 +12101,12 @@
   },
   "frequency": {
    "closes_n": 19,
-   "elapsed_days_since_stamp": 5.1639,
-   "lifetime_closes_per_day": 3.6794,
+   "elapsed_days_since_stamp": 5.1656,
+   "lifetime_closes_per_day": 3.6782,
    "trailing_7d_closes": 19,
-   "avg_7d_closes_per_day": 3.6794,
+   "avg_7d_closes_per_day": 3.6782,
    "avg_7d_window_complete": false,
-   "avg_7d_basis": "PROVISIONAL -- only 5.16 days of counted history exist; no rung certifies until the window completes",
+   "avg_7d_basis": "PROVISIONAL -- only 5.17 days of counted history exist; no rung certifies until the window completes",
    "trailing_24h_closes": 0,
    "last_close_ms": 1797952518822,
    "certified_rung": null,
@@ -11940,27 +12115,27 @@
     {
      "rung": 6.0,
      "reached": false,
-     "gap": 2.3206
+     "gap": 2.3218
     },
     {
      "rung": 12.0,
      "reached": false,
-     "gap": 8.3206
+     "gap": 8.3218
     },
     {
      "rung": 24.0,
      "reached": false,
-     "gap": 20.3206
+     "gap": 20.3218
     },
     {
      "rung": 48.0,
      "reached": false,
-     "gap": 44.3206
+     "gap": 44.3218
     },
     {
      "rung": 96.0,
      "reached": false,
-     "gap": 92.3206
+     "gap": 92.3218
     }
    ],
    "cert_rule": "a rung certifies only on a full 7-day measured average at or above it, independently recomputed"
@@ -12153,7 +12328,7 @@
   "stale_gt_24h": false
  },
  "offence_ledger": {
-  "morning_line": "OFFENCE LEDGER (W46-10, trailing 7d): authored 57 -> gauntlet-graded 196 -> forward-seated 35 -> first closes 0 (closes in window 0); DEFENCE refutations 32; offence:defence = 35:32 (ratio 1.094) [STALE: source artefact 71.2h old (>24h) \u2014 W56-6]",
+  "morning_line": "OFFENCE LEDGER (W46-10, trailing 7d): authored 57 -> gauntlet-graded 196 -> forward-seated 35 -> first closes 0 (closes in window 0); DEFENCE refutations 32; offence:defence = 35:32 (ratio 1.094) [STALE: source artefact 71.3h old (>24h) \u2014 W56-6]",
   "counts": {
    "authored": 57,
    "gauntlet_graded": 196,
@@ -12165,7 +12340,7 @@
   "offence_defence_ratio": 1.094,
   "generated_ms": 1797790459569,
   "source": "loop_artefacts/offence_ledger.json (W46-10) via morning_report_inputs.py",
-  "source_age_h": 71.2,
+  "source_age_h": 71.3,
   "stale_gt_24h": true
  },
  "fleet_funding": {
@@ -13603,7 +13778,7 @@
   },
   "generated_ms": 1798046883481,
   "source": "loop_artefacts/first_close_watch.json (W49-C2) via morning_report_inputs.py",
-  "source_age_h": 0.0,
+  "source_age_h": 0.1,
   "stale_gt_24h": false
  },
  "holiday_board": {
@@ -13680,7 +13855,7 @@
   "stale_gt_24h": true
  },
  "subscription_burn": {
-  "morning_line": "SUBSCRIPTION BURN (W55-8): usage 46% of weekly limit, 54% remaining; weekly reset Dec 23 at 7:20 AM CST; W40-28 envelope 35/40/15 + 10% reserve into the 2027-01-06 reset; per-act split UNMEASURED (aggregate meter only). -- GAUGE STALE (read 66h old; refresh subscription_burn_gauge.py on the Muse VM) [STALE: source artefact 65.7h old (>24h) \u2014 W56-6]",
+  "morning_line": "SUBSCRIPTION BURN (W55-8): usage 46% of weekly limit, 54% remaining; weekly reset Dec 23 at 7:20 AM CST; W40-28 envelope 35/40/15 + 10% reserve into the 2027-01-06 reset; per-act split UNMEASURED (aggregate meter only). -- GAUGE STALE (read 66h old; refresh subscription_burn_gauge.py on the Muse VM) [STALE: source artefact 65.8h old (>24h) \u2014 W56-6]",
   "status": "MEASURED-AGGREGATE",
   "usage_pct_of_weekly_limit": 46.0,
   "remaining_pct_of_weekly_limit": 54.0,
@@ -13689,11 +13864,11 @@
   "reserve_read": "Aggregate headroom 54.0% of the weekly limit remains, above the envelope's 10% RESERVE-STOP floor at this read; per-act reserve compliance is UNMEASURED (see per_act_attribution).",
   "generated_ms": 1797810297765,
   "source": "loop_artefacts/subscription_burn_gauge.json (W55-8) via morning_report_inputs.py",
-  "source_age_h": 65.7,
+  "source_age_h": 65.8,
   "stale_gt_24h": true
  },
  "capital_time": {
-  "morning_line": "CAPITAL-TIME (FULL FIELD Lane D): 74 non-retired books; 31 with a capital-time figure, 43 DATA-GAP. By class $/day-of-capital: SCALP 0.12645605 (n=6, cap-time $7.0763); SHORT -0.21755876 (n=1, cap-time $4.2118); MEDIUM 0.00418719 (n=3, cap-time $158.3333); LONG -0.00113813 (n=2, cap-time $466.7); SWING 0.00038684 (n=19, cap-time $4572.7666). Worst capital-time offender: TRENDRIDE-POOL (leg $100.0 x hold 43.0 d = $4300.0/trade). [STALE: source artefact 66.6h old (>24h) \u2014 W56-6]",
+  "morning_line": "CAPITAL-TIME (FULL FIELD Lane D): 74 non-retired books; 31 with a capital-time figure, 43 DATA-GAP. By class $/day-of-capital: SCALP 0.12645605 (n=6, cap-time $7.0763); SHORT -0.21755876 (n=1, cap-time $4.2118); MEDIUM 0.00418719 (n=3, cap-time $158.3333); LONG -0.00113813 (n=2, cap-time $466.7); SWING 0.00038684 (n=19, cap-time $4572.7666). Worst capital-time offender: TRENDRIDE-POOL (leg $100.0 x hold 43.0 d = $4300.0/trade). [STALE: source artefact 66.7h old (>24h) \u2014 W56-6]",
   "books_total": 74,
   "data_gap_count": 43,
   "data_gap_books": [
@@ -15168,7 +15343,7 @@
   ],
   "generated_ms": 1797807031357,
   "source": "loop_artefacts/capital_time_accounting.json (FULL FIELD Lane D) via morning_report_inputs.py",
-  "source_age_h": 66.6,
+  "source_age_h": 66.7,
   "stale_gt_24h": true
  },
  "proof_accel": {
@@ -15323,7 +15498,7 @@
   ],
   "generated_ms": 1798044301113,
   "source": "loop_artefacts/w55_profit_recycling.json (W55-4, w55_lane_a.py) via morning_report_inputs.py",
-  "source_age_h": 0.7,
+  "source_age_h": 0.8,
   "stale_gt_24h": false
  },
  "cleanroom_w60": {
@@ -15496,7 +15671,7 @@
   "stale_gt_24h": true
  },
  "time_ledger": {
-  "morning_line": "DAYS TO NEXT VERDICT (W68-13): Cascade Sniper (W62-6) \u2014 887 days (2029-05-26 Calgary); all other accruing families print NO-FINITE-DATE at current close rates (time ledger: loop_artefacts/w68_time_ledger.json) [STALE: source artefact 51.7h old (>24h) \u2014 W56-6]",
+  "morning_line": "DAYS TO NEXT VERDICT (W68-13): Cascade Sniper (W62-6) \u2014 887 days (2029-05-26 Calgary); all other accruing families print NO-FINITE-DATE at current close rates (time ledger: loop_artefacts/w68_time_ledger.json) [STALE: source artefact 51.8h old (>24h) \u2014 W56-6]",
   "nearest_verdict": {
    "family": "cascade_sniper",
    "label": "Cascade Sniper (W62-6)",
@@ -15612,7 +15787,7 @@
   ],
   "generated_ms": 1797860700199,
   "source": "loop_artefacts/w68_time_ledger.json (W68-13, w68_time_ledger.py, weekly Mon 13:45 UTC) via morning_report_inputs.py",
-  "source_age_h": 51.7,
+  "source_age_h": 51.8,
   "stale_gt_24h": true
  },
  "owners_clock": {
@@ -15741,7 +15916,7 @@
   },
   "generated_ms": 1798024800240,
   "source": "loop_artefacts/living_map.json",
-  "source_age_h": 6.1,
+  "source_age_h": 6.2,
   "stale_gt_24h": false
  },
  "connection_census": {
@@ -15754,7 +15929,7 @@
   },
   "total": 539,
   "connected_share_pct": 58.26,
-  "census_age_h": 6.4,
+  "census_age_h": 6.44,
   "stale": false,
   "trend_7": [
    {
@@ -15787,7 +15962,7 @@
   "stale_gt_24h": false
  },
  "autonomy_census": {
-  "morning_line": "AUTONOMY CENSUS (W55-11): 12 human-in-the-loop steps in the daily machine (gate decisions excluded as governance) - 5 permanently human (phone-close, succession signature, stop word, accounts/money/legal, owner's own manual exits), 2 dated (retention disposition; general failed-act re-dispatch), 5 automated or doctrine-delegated (incl. W55-9 bounded unit restarts). 0 further steps were trivially safe to automate in-act; none touching live money/accounts was automated. [STALE: source artefact 65.7h old (>24h) \u2014 W56-6]",
+  "morning_line": "AUTONOMY CENSUS (W55-11): 12 human-in-the-loop steps in the daily machine (gate decisions excluded as governance) - 5 permanently human (phone-close, succession signature, stop word, accounts/money/legal, owner's own manual exits), 2 dated (retention disposition; general failed-act re-dispatch), 5 automated or doctrine-delegated (incl. W55-9 bounded unit restarts). 0 further steps were trivially safe to automate in-act; none touching live money/accounts was automated. [STALE: source artefact 65.8h old (>24h) \u2014 W56-6]",
   "counts": {
    "steps": 12,
    "permanently_human": 5,
@@ -15858,11 +16033,11 @@
    }
   ],
   "source": "loop_artefacts/autonomy_census.json",
-  "source_age_h": 65.7,
+  "source_age_h": 65.8,
   "stale_gt_24h": true
  },
  "q1_campaign_board": {
-  "morning_line": "Q1 CAMPAIGN BOARD (W55-12): measured real $0.4803/day (13 closes, +$1.163545) -> $8 rung -> $14 go-line. Dated path: SF1 trial first close (trigger: venue-confirmed paired close) - Dec-23 gate (trigger: pack regenerated from staging table + 20 clean closes for MCD re-fit; 13/20) - Dec-24 tape retirement (trigger: 14-day rule + manifest) - Dec-26 frequency print (trigger: 7-day window completes Dec-25) - Dec-27 seat-sweep + index print - Dec-28 (trigger: DV-021 re-fit at 20 closes, not a date). W55-1 solver + W55-2 sizing ladder LANDED 2026-12-20T23:44:47Z (w55_lane_a.py hourly; $8.1380/day and $14.0219/day fitted portfolios, damage $3.0488/$5.2559; ladder 77 fitted-stream Tier-A + 63 PROVEN at $50/$100/$250 legs) -- both DATA-GAPs closed by W56-1 verification 2026-12-21. Every step fires on its evidence trigger, not its date. [STALE: source artefact 64.8h old (>24h) \u2014 W56-6]",
+  "morning_line": "Q1 CAMPAIGN BOARD (W55-12): measured real $0.4803/day (13 closes, +$1.163545) -> $8 rung -> $14 go-line. Dated path: SF1 trial first close (trigger: venue-confirmed paired close) - Dec-23 gate (trigger: pack regenerated from staging table + 20 clean closes for MCD re-fit; 13/20) - Dec-24 tape retirement (trigger: 14-day rule + manifest) - Dec-26 frequency print (trigger: 7-day window completes Dec-25) - Dec-27 seat-sweep + index print - Dec-28 (trigger: DV-021 re-fit at 20 closes, not a date). W55-1 solver + W55-2 sizing ladder LANDED 2026-12-20T23:44:47Z (w55_lane_a.py hourly; $8.1380/day and $14.0219/day fitted portfolios, damage $3.0488/$5.2559; ladder 77 fitted-stream Tier-A + 63 PROVEN at $50/$100/$250 legs) -- both DATA-GAPs closed by W56-1 verification 2026-12-21. Every step fires on its evidence trigger, not its date. [STALE: source artefact 64.9h old (>24h) \u2014 W56-6]",
   "basis_now": {
    "hero_usd_per_day": 0.4803,
    "counted_closes": 13,
@@ -15932,18 +16107,18 @@
    }
   ],
   "source": "loop_artefacts/q1_campaign_board.json",
-  "source_age_h": 64.8,
+  "source_age_h": 64.9,
   "stale_gt_24h": true
  },
  "chop_portfolio": {
-  "morning_line": "CHOP PORTFOLIO (W79-29 filled, Full Connection Act Item 3): FILLED \u2014 2 books seated on PAPER accrual: EXIT-BASIS-T0M1 (CHOP stamps n=192, gross +$6.25, exp +$0.0326), EXIT-BASIS-T0M2 (CHOP stamps n=190, gross +$6.79, exp +$0.0357) \u00b7 forward closes since seating: 590 (net +$26.6260) \u00b7 gross-positive in-weather only \u2014 after reachable toll NOT claimed (fleet CHOP after toll is negative); paper only, no live money, no proof stamp.",
+  "morning_line": "CHOP PORTFOLIO (W79-29 filled, Full Connection Act Item 3): FILLED \u2014 2 books seated on PAPER accrual: EXIT-BASIS-T0M1 (CHOP stamps n=192, gross +$6.25, exp +$0.0326), EXIT-BASIS-T0M2 (CHOP stamps n=190, gross +$6.79, exp +$0.0357) \u00b7 forward closes since seating: 594 (net +$26.7404) \u00b7 gross-positive in-weather only \u2014 after reachable toll NOT claimed (fleet CHOP after toll is negative); paper only, no live money, no proof stamp.",
   "members": [
    "EXIT-BASIS-T0M1",
    "EXIT-BASIS-T0M2"
   ],
   "verdict_after": "FILLED \u2014 members seated on PAPER accrual",
   "source": "loop_artefacts/chop_portfolio.json",
-  "source_age_h": 0.2,
+  "source_age_h": 0.0,
   "stale_gt_24h": false
  },
  "exit_late": {
@@ -16094,7 +16269,7 @@
    }
   ],
   "source": "loop_artefacts/data_purity_quarantine.json",
-  "source_age_h": 1.9,
+  "source_age_h": 2.0,
   "stale_gt_24h": false
  },
  "mirror_adversary_w60_13": {
@@ -16428,7 +16603,7 @@
   "source": "loop_artefacts/second_read_chair.json"
  },
  "parallel_hunts": {
-  "morning_line": "PARALLEL HUNTS: PH-1 ph_velocity closes 19/90 (open 0, overlay shadow exits 17, stamp 2027-01-17) | PH-8 ph_vpin gated closes 0/90 vs ungated twins 0 (open pairs 0, stamp 2027-01-24) \u2014 paper only, records from zero || PARALLEL HUNTS (Lane B): PH-2 ph_hyperdash closes 0/90 (open 0, stamp None) | PH-6 ph_deribit closes 0/90 (open 0, stamp 2027-01-24) | PH-7 ph_hip3 closes 0/90 (open 0, stamp None) - paper only, records from zero || PARALLEL HUNTS (Lane C): PH-3 ph_calm closes 84 (open 42, STOOD-DOWN (hunt seat registry), stamp 2027-01-24) | PH-4 event_book closes 0 (open 0, ACCRUING, stamp 2027-01-10) | PH-5 ph_xvenue closes 178 (open 61, STOOD-DOWN (hunt seat registry), stamp 2027-01-17) | PH-9 ph_fundingx closes 11 (open 5, ACCRUING, stamp 2027-01-31) - paper only, records from zero",
+  "morning_line": "PARALLEL HUNTS: PH-1 ph_velocity closes 19/90 (open 0, overlay shadow exits 17, stamp 2027-01-17) | PH-8 ph_vpin gated closes 0/90 vs ungated twins 0 (open pairs 0, stamp 2027-01-24) \u2014 paper only, records from zero || PARALLEL HUNTS (Lane B): PH-2 ph_hyperdash closes 0/90 (open 0, stamp None) | PH-6 ph_deribit closes 0/90 (open 0, stamp 2027-01-24) | PH-7 ph_hip3 closes 0/90 (open 0, stamp None) - paper only, records from zero || PARALLEL HUNTS (Lane C): PH-3 ph_calm closes 84 (open 42, STOOD-DOWN (hunt seat registry), stamp 2027-01-24) | PH-4 event_book closes 0 (open 0, ACCRUING, stamp 2027-01-10) | PH-5 ph_xvenue closes 178 (open 61, STOOD-DOWN (hunt seat registry), stamp 2027-01-17) | PH-9 ph_fundingx closes 12 (open 6, ACCRUING, stamp 2027-01-31) - paper only, records from zero",
   "lanes": {
    "PH-1": {
     "family": "ph_velocity",
@@ -16661,15 +16836,15 @@
     "family": "ph_fundingx",
     "stamp": "2027-01-31",
     "status": "ACCRUING",
-    "opens": 5,
-    "closes": 11,
-    "mean_net_bps": -71.616,
+    "opens": 6,
+    "closes": 12,
+    "mean_net_bps": -47.6945,
     "ci95": [
-     -203.7399,
-     60.5079
+     -177.0993,
+     81.7103
     ],
-    "win_rate": 0.2727,
-    "events_seen": 75
+    "win_rate": 0.3333,
+    "events_seen": 77
    }
   },
   "source": "loop_artefacts/parallel_hunts_lanes.json + parallel_hunts_laneB.json + parallel_hunts_laneC.json"
@@ -16968,8 +17143,8 @@
    "THIN": 12
   },
   "n_tests": 22,
-  "joined_lag_s": 197.4,
-  "joined_head_bar_ms": 1798046580000,
+  "joined_lag_s": 149.9,
+  "joined_head_bar_ms": 1798046760000,
   "generated_ms": 1797917823794,
   "source": "loop_artefacts/pattern_weaver.json + joined_view_latest.json"
  },
@@ -17121,11 +17296,11 @@
   "source": "loop_artefacts/completion_board_fc1.json"
  },
  "weather_window_accrual_fc2": {
-  "morning_line": "WEATHER-WINDOW ACCRUAL (FC-2, seq 487): 110 accruing/native paper books scheduled by home-weather window \u00b7 pooled window-hit 23.6% (in-window 924 / stamped 3913 closes) \u00b7 TREND-UP natives hit 0.0% (in 0/6); TREND-DOWN natives hit n/a (in 0/0); CHOP natives hit 15.8% (in 542/3421); CALM natives hit 16.7% (in 5/30); VIOLENT natives hit 82.7% (in 377/456) \u00b7 current window: VIOLENT (MEASURED) \u2014 directives now: 35 FIRE-IN-WINDOW / 64 STAND-DOWN \u00b7 KL-2 input: loop_artefacts/weather_window_accrual_fc2.json",
+  "morning_line": "WEATHER-WINDOW ACCRUAL (FC-2, seq 487): 110 accruing/native paper books scheduled by home-weather window \u00b7 pooled window-hit 23.7% (in-window 929 / stamped 3918 closes) \u00b7 TREND-UP natives hit 0.0% (in 0/6); TREND-DOWN natives hit n/a (in 0/0); CHOP natives hit 16.0% (in 547/3426); CALM natives hit 16.7% (in 5/30); VIOLENT natives hit 82.7% (in 377/456) \u00b7 current window: VIOLENT (MEASURED) \u2014 directives now: 35 FIRE-IN-WINDOW / 64 STAND-DOWN \u00b7 KL-2 input: loop_artefacts/weather_window_accrual_fc2.json",
   "pooled": {
-   "closes_in_window": 924,
-   "closes_stamped_mapped": 3913,
-   "window_hit_rate": 0.2361
+   "closes_in_window": 929,
+   "closes_stamped_mapped": 3918,
+   "window_hit_rate": 0.2371
   },
   "by_home_weather": {
    "CALM": {
@@ -17136,9 +17311,9 @@
    },
    "CHOP": {
     "books": 6,
-    "in": 542,
-    "tot": 3421,
-    "window_hit_rate": 0.1584
+    "in": 547,
+    "tot": 3426,
+    "window_hit_rate": 0.1597
    },
    "VIOLENT": {
     "books": 35,
@@ -17161,7 +17336,7 @@
   },
   "current_window": "VIOLENT",
   "kl2_input_location": "loop_artefacts/weather_window_accrual_fc2.json (rows[].book / home_weather / window_hit_rate / window_hit_rate_7d / directive_now)",
-  "generated_ms": 1798046100437,
+  "generated_ms": 1798047000687,
   "source": "loop_artefacts/weather_window_accrual_fc2.json"
  },
  "hunt_shapes": {
@@ -17187,7 +17362,7 @@
   "source": "loop_artefacts/speed_honest_grades.json"
  },
  "era_lanes": {
-  "morning_line": "ERA-LANE SCOREBOARD (EL-9): EL-2 closes 25 exp -62.5449 CI [-89.9413, -35.1485] seats 5 | EL-3 closes 0 exp None CI [None, None] seats 4 | EL-4 closes 0 exp None CI [None, None] seats 5 | EL-5 closes 0 exp None CI [None, None] seats 5 | EL-6 closes 0 exp None CI [None, None] seats 4 | EL-7 closes 5 exp -90.0177 CI [-109.2006, -70.8347] seats 6 | EL-8 closes 0 exp None CI [None, None] seats 3 | ERA-1 closes 292 exp -31.6262 CI [-63.2303, -0.0221] seats 9",
+  "morning_line": "ERA-LANE SCOREBOARD (EL-9): EL-2 closes 25 exp -62.5449 CI [-89.9413, -35.1485] seats 5 | EL-3 closes 0 exp None CI [None, None] seats 4 | EL-4 closes 0 exp None CI [None, None] seats 5 | EL-5 closes 0 exp None CI [None, None] seats 5 | EL-6 closes 0 exp None CI [None, None] seats 4 | EL-7 closes 5 exp -90.0177 CI [-109.2006, -70.8347] seats 6 | EL-8 closes 0 exp None CI [None, None] seats 3 | ERA-1 closes 293 exp -31.5182 CI [-63.0145, -0.022] seats 9",
   "rows": [
    {
     "lane": "EL-2",
@@ -17284,18 +17459,18 @@
     "lane": "ERA-1",
     "name": "ERA-1 SHAPE BASELINE (Parallel Hunts PH-1..PH-9 pooled)",
     "seats": 9,
-    "closes": 292,
-    "expectancy_bps_after_reachable_tolls": -31.6262,
+    "closes": 293,
+    "expectancy_bps_after_reachable_tolls": -31.5182,
     "ci95": [
-     -63.2303,
-     -0.0221
+     -63.0145,
+     -0.022
     ],
     "ci_note": "n-weighted lane CIs (approx, pooled from standing PH artefacts)",
     "stamp_first_grade": "\u2014",
     "status": "BASELINE"
    }
   ],
-  "generated_ms": 1798046937542,
+  "generated_ms": 1798047032766,
   "source": "loop_artefacts/era_lane_scoreboard.json",
   "fha3_silent_seat_activation_audit": {
    "item": "FHA-3 ERA-LANE SILENT-SEAT ACTIVATION AUDIT (seq 485 era lanes; UW-5 leg 3 first print 3 of 32 holding first closes)",
