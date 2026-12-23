@@ -1,8 +1,75 @@
 {
  "artefact": "recon_isolation",
- "cases_this_cycle": [],
- "cases_total": 1747,
- "generated_ms": 1798005605869,
+ "cases_this_cycle": [
+  {
+   "case_key": "1798006247201|era.artefact.seat.closes: stats_era vs era ledger slice as-of its generation",
+   "cased_ms": 1798006502009,
+   "check": "era.artefact.seat.closes: stats_era vs era ledger slice as-of its generation",
+   "detail": "published 125 vs recomputed 316",
+   "evidence": "count delta +191 with no close in +/-1 h of the artefact stamp (1798006180893) whose net matches the sibling net diff (2.098); the explaining row is not in the surviving ledger",
+   "hypothesis": "H-885",
+   "recon_generated_ms": 1798006247201,
+   "verdict": "UNISOLABLE",
+   "wallet": "seat"
+  },
+  {
+   "case_key": "1798006247201|era.artefact.seat.net: stats_era vs era ledger slice as-of its generation",
+   "cased_ms": 1798006502010,
+   "check": "era.artefact.seat.net: stats_era vs era ledger slice as-of its generation",
+   "detail": "published 0.7753 vs recomputed -1.3226 (diff +2.0980)",
+   "evidence": "no single close or pair in the 24 h before the reconciliation stamp sums to the residual (2.098) in the surviving ledger for this wallet; see the sweep block for the fleet walk",
+   "hypothesis": "H-885",
+   "recon_generated_ms": 1798006247201,
+   "verdict": "UNISOLABLE",
+   "wallet": "seat"
+  },
+  {
+   "case_key": "sweep|1798006247201|SLOWREFLEX",
+   "cased_ms": 1798006502451,
+   "check": "sweep.ledger-vs-history",
+   "detail": "history delta -28.2339 vs ledger sum None (residual None)",
+   "evidence": "trailing-24h ledger-vs-history walk with normalised book names (H-885)",
+   "hypothesis": "H-885",
+   "trades": [],
+   "verdict": "LEDGER-MISSING",
+   "wallet": "SLOWREFLEX"
+  },
+  {
+   "case_key": "sweep|1798006247201|FR5-HMSTR-1M",
+   "cased_ms": 1798006502463,
+   "check": "sweep.ledger-vs-history",
+   "detail": "history delta 1.9699 vs ledger sum None (residual None)",
+   "evidence": "trailing-24h ledger-vs-history walk with normalised book names (H-885)",
+   "hypothesis": "H-885",
+   "trades": [],
+   "verdict": "LEDGER-MISSING",
+   "wallet": "FR5-HMSTR-1M"
+  },
+  {
+   "case_key": "sweep|1798006247201|FR5-HMSTR-1M-T25",
+   "cased_ms": 1798006502463,
+   "check": "sweep.ledger-vs-history",
+   "detail": "history delta 3.2832 vs ledger sum None (residual None)",
+   "evidence": "trailing-24h ledger-vs-history walk with normalised book names (H-885)",
+   "hypothesis": "H-885",
+   "trades": [],
+   "verdict": "LEDGER-MISSING",
+   "wallet": "FR5-HMSTR-1M-T25"
+  },
+  {
+   "case_key": "sweep|1798006247201|FR5-ZETACD8-1M",
+   "cased_ms": 1798006502463,
+   "check": "sweep.ledger-vs-history",
+   "detail": "history delta 1.4096 vs ledger sum None (residual None)",
+   "evidence": "trailing-24h ledger-vs-history walk with normalised book names (H-885)",
+   "hypothesis": "H-885",
+   "trades": [],
+   "verdict": "LEDGER-MISSING",
+   "wallet": "FR5-ZETACD8-1M"
+  }
+ ],
+ "cases_total": 1753,
+ "generated_ms": 1798006502480,
  "hypothesis": "H-885",
  "known_cases": [
   {
@@ -12,7 +79,7 @@
   }
  ],
  "open_differences": 2,
- "recon_generated_ms": 1797919828413,
+ "recon_generated_ms": 1798006247201,
  "rule": "every reconciliation difference is isolated to the exact trade (or named timing / missing record) the same night it appears; a clean night publishes CLEAN with zero isolations",
  "sweep": {
   "books_walked": 555,
@@ -37,27 +104,27 @@
    },
    {
     "book": "FR5-ZETACD8-1M",
-    "history_delta": 1.5095,
+    "history_delta": 1.4096,
     "ledger": null,
     "verdict": "LEDGER-MISSING"
    }
   ],
   "largest_residuals": [
    {
-    "book": "SEAT",
-    "residual": 0.0319
+    "book": "WGRID-F60-H12",
+    "residual": -0.0315
    },
    {
     "book": "WGRID-F60-H24",
-    "residual": 0.0316
-   },
-   {
-    "book": "WGRID-F60-H12",
-    "residual": 0.0001
+    "residual": -0.0
    },
    {
     "book": "PREDCOIN",
     "residual": -0.0
+   },
+   {
+    "book": "SEAT",
+    "residual": 0.0
    },
    {
     "book": "XVENUE",
@@ -73,8 +140,8 @@
   ],
   "status": "ok",
   "window": [
-   1797919201917,
-   1798005601917
+   1797920100372,
+   1798006500372
   ]
  },
  "verdict": "DIFFERENCES-CASED"
