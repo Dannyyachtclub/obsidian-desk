@@ -1,7 +1,7 @@
 {
  "artefact": "era_equity_history",
  "law": "The real pool's equity, from the executor's own record only: the era's opening balance, stepped at every real close by that close's realised amount. No venue balance read is mixed in; a point that cannot be sourced from the chain does not exist. The PODIUM and SWARM shadow chains follow the same rule on their own ledgers (podium_ledger.jsonl / swarm_ledger.jsonl), rebuilt in the same publish. The REAL chain then bridges to the venue total at publish time: its final point IS the balance, with the reconciling steps named in bridge_items.",
- "generated_ms": 1798085653900,
+ "generated_ms": 1798085729072,
  "era": 1,
  "era_started_ms": 1797448020752,
  "seam": {
@@ -10,54 +10,49 @@
   "era": 1
  },
  "capital_base_usd": 1034.61848073,
- "closes": 20,
+ "closes": 21,
  "closes_basis": "Era-1 counted record: pair closes at or after the recount stamp in real_era.json (gauntlet_recount.counting_from_ms) step this chain -- the same basis as real_stats. Closes before the stamp stay preserved in the ledger and the recount artefact; they do not step this chain.",
  "recount_from_ms": 1797600778000,
- "era_realised_usd": 0.842185,
- "chain_end_usd": 1035.460666,
- "venue_total_real_usd": 1023.016389,
+ "era_realised_usd": 0.857382,
+ "chain_end_usd": 1035.475863,
+ "venue_total_real_usd": 1023.100556,
  "bridge_items": [
   {
    "step": "open_position_marks",
-   "amount_usd": -0.929996,
+   "amount_usd": -0.949585,
    "positions": [
     {
      "book": "SPL-06",
      "symbol": "WLDUSDT",
-     "upnl_usd": -0.330835
+     "upnl_usd": -0.318135
     },
     {
      "book": "ST-SF1-B50T10-P05",
      "symbol": "STRKUSDT",
-     "upnl_usd": 0.051205
+     "upnl_usd": 0.04655
     },
     {
      "book": "ST-SF1-B50T10-P05",
      "symbol": "BNBUSDT",
-     "upnl_usd": -0.34506
+     "upnl_usd": -0.34344
     },
     {
      "book": "ST-SF1-B50T10-P05",
      "symbol": "DOGEUSDT",
-     "upnl_usd": -0.3444
-    },
-    {
-     "book": "FR5-TNSR-5M",
-     "symbol": "TNSRUSDT",
-     "upnl_usd": 0.039094
+     "upnl_usd": -0.33456
     }
    ],
    "note": "unrealised P&L of the open live pairs at this publish, from open_live_trades_section -- the same figures the tab's open-positions line prints"
   },
   {
    "step": "pre_basis_ledger_rows_and_venue_residual",
-   "amount_usd": -11.514281,
+   "amount_usd": -11.425722,
    "note": "ledger money rows that predate the era's counting basis (preserved in the ledger and the recount artefact; they do not step the counted chain) plus non-ledger venue items: Hyperliquid funding and Kraken dust marks. Full decomposition in the internal reconciliation record."
   }
  ],
  "balance_gap": null,
  "balance_basis": "series last point = venue total at publish, bridged from the counted closes chain by bridge_items",
- "cum_realised_usd": -40.749847009999996,
+ "cum_realised_usd": -40.734650009999996,
  "cum_realised_at_anchor_usd": -41.592032,
  "points": [
   {
@@ -145,8 +140,12 @@
    "equity_usd": 1035.460666
   },
   {
-   "ms": 1798085653900,
-   "equity_usd": 1023.016389,
+   "ms": 1798085720778,
+   "equity_usd": 1035.475863
+  },
+  {
+   "ms": 1798085729072,
+   "equity_usd": 1023.100556,
    "bridge_point": true
   }
  ],
@@ -240,8 +239,12 @@
      "equity_usd": 1035.460666
     },
     {
-     "ms": 1798085653900,
-     "equity_usd": 1023.016389,
+     "ms": 1798085720778,
+     "equity_usd": 1035.475863
+    },
+    {
+     "ms": 1798085729072,
+     "equity_usd": 1023.100556,
      "bridge_point": true
     }
    ]
