@@ -1,7 +1,7 @@
 {
  "artefact": "era_equity_history",
  "law": "The real pool's equity, from the executor's own record only: the era's opening balance, stepped at every real close by that close's realised amount. No venue balance read is mixed in; a point that cannot be sourced from the chain does not exist. The PODIUM and SWARM shadow chains follow the same rule on their own ledgers (podium_ledger.jsonl / swarm_ledger.jsonl), rebuilt in the same publish. The REAL chain then bridges to the venue total at publish time: its final point IS the balance, with the reconciling steps named in bridge_items.",
- "generated_ms": 1798141494946,
+ "generated_ms": 1798141603416,
  "era": 1,
  "era_started_ms": 1797448020752,
  "seam": {
@@ -15,11 +15,11 @@
  "recount_from_ms": 1797600778000,
  "era_realised_usd": 5.053589,
  "chain_end_usd": 1039.67207,
- "venue_total_real_usd": 1027.100865,
+ "venue_total_real_usd": 1027.084588,
  "bridge_items": [
   {
    "step": "open_position_marks",
-   "amount_usd": -1.009915,
+   "amount_usd": -1.086603,
    "positions": [
     {
      "book": "SPL-06",
@@ -35,13 +35,18 @@
      "book": "ST-SF1-B50T10-P05",
      "symbol": "DOGEUSDT",
      "upnl_usd": -0.67404
+    },
+    {
+     "book": "FR5-TNSR-5M",
+     "symbol": "TNSRUSDT",
+     "upnl_usd": -0.076688
     }
    ],
    "note": "unrealised P&L of the open live pairs at this publish, from open_live_trades_section -- the same figures the tab's open-positions line prints"
   },
   {
    "step": "pre_basis_ledger_rows_and_venue_residual",
-   "amount_usd": -11.56129,
+   "amount_usd": -11.500879,
    "note": "ledger money rows that predate the era's counting basis (preserved in the ledger and the recount artefact; they do not step the counted chain) plus non-ledger venue items: Hyperliquid funding and Kraken dust marks. Full decomposition in the internal reconciliation record."
   }
  ],
@@ -155,8 +160,8 @@
    "equity_usd": 1039.67207
   },
   {
-   "ms": 1798141494946,
-   "equity_usd": 1027.100865,
+   "ms": 1798141603416,
+   "equity_usd": 1027.084588,
    "bridge_point": true
   }
  ],
@@ -270,8 +275,8 @@
      "equity_usd": 1039.67207
     },
     {
-     "ms": 1798141494946,
-     "equity_usd": 1027.100865,
+     "ms": 1798141603416,
+     "equity_usd": 1027.084588,
      "bridge_point": true
     }
    ]
