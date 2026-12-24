@@ -1,8 +1,42 @@
 {
  "artefact": "recon_isolation",
- "cases_this_cycle": [],
- "cases_total": 1756,
- "generated_ms": 1798092004857,
+ "cases_this_cycle": [
+  {
+   "case_key": "1798092641549|era.artefact.seat.closes: stats_era vs era ledger slice as-of its generation",
+   "cased_ms": 1798092902502,
+   "check": "era.artefact.seat.closes: stats_era vs era ledger slice as-of its generation",
+   "detail": "published 109 vs recomputed 347",
+   "evidence": "count delta +238 with no close in +/-1 h of the artefact stamp (1798092611558) whose net matches the sibling net diff (1.7779); the explaining row is not in the surviving ledger",
+   "hypothesis": "H-885",
+   "recon_generated_ms": 1798092641549,
+   "verdict": "UNISOLABLE",
+   "wallet": "seat"
+  },
+  {
+   "case_key": "1798092641549|era.artefact.seat.net: stats_era vs era ledger slice as-of its generation",
+   "cased_ms": 1798092902509,
+   "check": "era.artefact.seat.net: stats_era vs era ledger slice as-of its generation",
+   "detail": "published 0.8882 vs recomputed -0.8897 (diff +1.7779)",
+   "evidence": "no single close or pair in the 24 h before the reconciliation stamp sums to the residual (1.7779) in the surviving ledger for this wallet; see the sweep block for the fleet walk",
+   "hypothesis": "H-885",
+   "recon_generated_ms": 1798092641549,
+   "verdict": "UNISOLABLE",
+   "wallet": "seat"
+  },
+  {
+   "case_key": "sweep|1798092641549|SLOWREFLEX",
+   "cased_ms": 1798092902890,
+   "check": "sweep.ledger-vs-history",
+   "detail": "history delta 29.3961 vs ledger sum None (residual None)",
+   "evidence": "trailing-24h ledger-vs-history walk with normalised book names (H-885)",
+   "hypothesis": "H-885",
+   "trades": [],
+   "verdict": "LEDGER-MISSING",
+   "wallet": "SLOWREFLEX"
+  }
+ ],
+ "cases_total": 1759,
+ "generated_ms": 1798092902918,
  "hypothesis": "H-885",
  "known_cases": [
   {
@@ -12,31 +46,38 @@
   }
  ],
  "open_differences": 2,
- "recon_generated_ms": 1798006247201,
+ "recon_generated_ms": 1798092641549,
  "rule": "every reconciliation difference is isolated to the exact trade (or named timing / missing record) the same night it appears; a clean night publishes CLEAN with zero isolations",
  "sweep": {
   "books_walked": 564,
-  "flagged": [],
+  "flagged": [
+   {
+    "book": "SLOWREFLEX",
+    "history_delta": 29.3961,
+    "ledger": null,
+    "verdict": "LEDGER-MISSING"
+   }
+  ],
   "largest_residuals": [
    {
     "book": "WGRID-F60-H24",
-    "residual": -0.1574
+    "residual": 0.0315
    },
    {
     "book": "WGRID-F60-H12",
-    "residual": -0.1574
-   },
-   {
-    "book": "SEAT",
-    "residual": -0.0225
+    "residual": 0.0315
    },
    {
     "book": "TREND2H",
     "residual": 0.0082
    },
    {
-    "book": "PREDCOIN",
+    "book": "SEAT",
     "residual": 0.0001
+   },
+   {
+    "book": "PREDCOIN",
+    "residual": 0.0
    }
   ],
   "mtm_excluded": [
@@ -48,8 +89,8 @@
   ],
   "status": "ok",
   "window": [
-   1798005601583,
-   1798092001583
+   1798006500375,
+   1798092900375
   ]
  },
  "verdict": "DIFFERENCES-CASED"
