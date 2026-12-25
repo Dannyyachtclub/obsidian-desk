@@ -1,10 +1,29 @@
 {
- "updated_ms": 1798203193325,
+ "updated_ms": 1798210394930,
  "item": "W19-22",
  "threshold_pct": 0.3,
  "consecutive_needed": 3,
- "source_snapshot_ms": 1798203066757,
+ "source_snapshot_ms": 1798210264928,
  "disputed": [
+  {
+   "symbol": "GALAUSDT",
+   "since_ms": 1798208464973,
+   "opened_at_breach_count": 3,
+   "disagreement_pct": 0.4062,
+   "prices": {
+    "bybit": 0.000909,
+    "okx": 0.0009127,
+    "gate": 0.000912
+   },
+   "feed_source": "bybit",
+   "disagreement_pct_now": 0.4615,
+   "prices_now": {
+    "bybit": 0.000908,
+    "okx": 0.0009122,
+    "gate": 0.000911
+   },
+   "breach_count_now": 9
+  },
   {
    "symbol": "SAMSUNGUSDT",
    "since_ms": 1798117248106,
@@ -16,32 +35,27 @@
     "gate": 137.71
    },
    "feed_source": "bybit",
-   "disagreement_pct_now": 0.979,
+   "disagreement_pct_now": 1.1191,
    "prices_now": {
-    "bybit": 136.88,
-    "okx": 136.2,
-    "gate": 137.54
+    "bybit": 135.92,
+    "okx": 135.06,
+    "gate": 136.58
    },
-   "breach_count_now": 289
+   "breach_count_now": 313
   }
  ],
- "disputed_count": 1,
+ "disputed_count": 2,
  "episodes_closed_total_recent": 50,
  "grading_windows": [
+  {
+   "symbol": "GALAUSDT",
+   "since_ms": 1798208464973,
+   "until_ms": null
+  },
   {
    "symbol": "SAMSUNGUSDT",
    "since_ms": 1798117248106,
    "until_ms": null
-  },
-  {
-   "symbol": "STXUSDT",
-   "since_ms": 1797978617298,
-   "until_ms": 1797978617298
-  },
-  {
-   "symbol": "SAHARAUSDT",
-   "since_ms": 1797980115733,
-   "until_ms": 1797980716109
   },
   {
    "symbol": "GRASSUSDT",
@@ -282,6 +296,16 @@
    "symbol": "GALAUSDT",
    "since_ms": 1798199165069,
    "until_ms": 1798199464138
+  },
+  {
+   "symbol": "GALAUSDT",
+   "since_ms": 1798203964190,
+   "until_ms": 1798205165054
+  },
+  {
+   "symbol": "GALAUSDT",
+   "since_ms": 1798206664809,
+   "until_ms": 1798207566182
   }
  ],
  "note": "DISPUTED = price sources disagreed >0.30% for >=3 consecutive H-194 checks. Grading: any close whose [signal_ms, exit_ms] overlaps a grading window for its symbol is flagged DISPUTED-WINDOW, not silently trusted. Entry fence on DISPUTED symbols is filed rehearsal-queued (W19-22 outcomes), NOT wired here."
