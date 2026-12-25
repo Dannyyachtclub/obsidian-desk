@@ -1,53 +1,8 @@
 {
  "artefact": "recon_isolation",
- "cases_this_cycle": [
-  {
-   "case_key": "1798179027945|verdicts.proven: counts vs recount",
-   "cased_ms": 1798179301344,
-   "check": "verdicts.proven: counts vs recount",
-   "detail": "published 0 vs recomputed None",
-   "evidence": "no single close or pair in the 24 h before the reconciliation stamp sums to the residual (None) in the surviving ledger for this wallet; see the sweep block for the fleet walk",
-   "hypothesis": "H-885",
-   "recon_generated_ms": 1798179027945,
-   "verdict": "UNISOLABLE",
-   "wallet": null
-  },
-  {
-   "case_key": "1798179027945|era.artefact.seat.closes: stats_era vs era ledger slice as-of its generation",
-   "cased_ms": 1798179301345,
-   "check": "era.artefact.seat.closes: stats_era vs era ledger slice as-of its generation",
-   "detail": "published 140 vs recomputed 421",
-   "evidence": "count delta +281 with no close in +/-1 h of the artefact stamp (1798178972907) whose net matches the sibling net diff (1.3865); the explaining row is not in the surviving ledger",
-   "hypothesis": "H-885",
-   "recon_generated_ms": 1798179027945,
-   "verdict": "UNISOLABLE",
-   "wallet": "seat"
-  },
-  {
-   "case_key": "1798179027945|era.artefact.seat.net: stats_era vs era ledger slice as-of its generation",
-   "cased_ms": 1798179301345,
-   "check": "era.artefact.seat.net: stats_era vs era ledger slice as-of its generation",
-   "detail": "published 0.0794 vs recomputed -1.3071 (diff +1.3865)",
-   "evidence": "no single close or pair in the 24 h before the reconciliation stamp sums to the residual (1.3865) in the surviving ledger for this wallet; see the sweep block for the fleet walk",
-   "hypothesis": "H-885",
-   "recon_generated_ms": 1798179027945,
-   "verdict": "UNISOLABLE",
-   "wallet": "seat"
-  },
-  {
-   "case_key": "sweep|1798179027945|FR5-HMSTR-1M",
-   "cased_ms": 1798179301615,
-   "check": "sweep.ledger-vs-history",
-   "detail": "history delta 1.8605 vs ledger sum None (residual None)",
-   "evidence": "trailing-24h ledger-vs-history walk with normalised book names (H-885)",
-   "hypothesis": "H-885",
-   "trades": [],
-   "verdict": "LEDGER-MISSING",
-   "wallet": "FR5-HMSTR-1M"
-  }
- ],
+ "cases_this_cycle": [],
  "cases_total": 1766,
- "generated_ms": 1798179301654,
+ "generated_ms": 1798181102501,
  "hypothesis": "H-885",
  "known_cases": [
   {
@@ -71,16 +26,16 @@
   ],
   "largest_residuals": [
    {
-    "book": "WGRID-F60-H24",
-    "residual": -0.0434
+    "book": "SEAT",
+    "residual": 0.047
    },
    {
     "book": "WGRID-F60-H12",
-    "residual": -0.0433
+    "residual": 0.0205
    },
    {
-    "book": "SEAT",
-    "residual": -0.0351
+    "book": "WGRID-F60-H24",
+    "residual": 0.0204
    },
    {
     "book": "PREDCOIN",
@@ -100,8 +55,8 @@
   ],
   "status": "ok",
   "window": [
-   1798092900406,
-   1798179300406
+   1798094700300,
+   1798181100300
   ]
  },
  "verdict": "DIFFERENCES-CASED"
