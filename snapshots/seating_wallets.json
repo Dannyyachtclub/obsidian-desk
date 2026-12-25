@@ -26,14 +26,14 @@
     "watermark_utc": "2026-12-17T14:37:15Z"
    },
    "closes": 320,
-   "entries": 320,
+   "entries": 321,
    "family": "CANARY \u2014 inverted FR-5 mirror of FR5-HMSTR-1M (proof-system canary; deliberately poisoned, paper only)",
    "hypothesis": "Existence W11-4 (canary)",
    "live": true,
    "losses": 320,
    "market": "crypto",
    "name": "CANARY-HMSTR-1M",
-   "open_positions": 0,
+   "open_positions": 1,
    "realfee": {
     "closes": 320,
     "nursery": "H-1314",
@@ -55,7 +55,7 @@
    },
    "retired": false,
    "source": "seating wiring CANARY runner (Existence Wave 11 item 4 act, 2026-12-17)",
-   "updated_ms": 1798196010581,
+   "updated_ms": 1798199130739,
    "wins": 0
   },
   "CCI-DOGE": {
@@ -326,6 +326,84 @@
    },
    "source": "seating wiring CLOSEPCT runner (H-2552, H-782 pattern)",
    "updated_ms": 1797269055657,
+   "wins": 0
+  },
+  "CURVEFLY": {
+   "balance": 100.0,
+   "closes": 0,
+   "curvefly": {
+    "bars_meta": {
+     "BTC": {
+      "bars": 4035,
+      "continuation_ref_bars": 165,
+      "gauntlet_perp_end_ms": 1797598800000,
+      "gauntlet_perp_end_utc": "2026-12-18T13:00:00Z",
+      "last_bar_ms": 1798192800000,
+      "last_bar_utc": "2026-12-25T10:00:00Z"
+     },
+     "ETH": {
+      "bars": 4035,
+      "continuation_ref_bars": 165,
+      "gauntlet_perp_end_ms": 1797598800000,
+      "gauntlet_perp_end_utc": "2026-12-18T13:00:00Z",
+      "last_bar_ms": 1798192800000,
+      "last_bar_utc": "2026-12-25T10:00:00Z"
+     }
+    },
+    "data_deviation": "NAMED: frozen reference (gauntlet perp 1h) ends 2026-12-18T13:00Z and datedbasis ends 2026-12-24T04:00Z; forward bars after those ends use tape/fundterm_live continuation (contract prints value-identical to datedbasis on overlap; perp print live-sampled, median 2.6 bps from gauntlet closes on overlap). Rules unchanged.",
+    "fitted_reference": {
+     "closes_per_week": 10.263,
+     "median_hold_h": 3.0,
+     "n": 192,
+     "net_per_close": 0.16119,
+     "win_rate_pct": 68.2
+    },
+    "gate_grade": "FITTED screen PASS (CURVEFLY_SCREEN_FITTED.json) + birth_gate PASS - never proof; proves from zero at the standing judging bar",
+    "leg_usd": 25.0,
+    "max_hold_h": 720,
+    "open": [],
+    "status": "armed",
+    "toll_rt_usd": 0.15885,
+    "trailing_h": 720,
+    "underlyings": [
+     "BTC",
+     "ETH"
+    ],
+    "watermark_ms": 1798178159578,
+    "watermark_utc": "2026-12-25T05:55:59Z",
+    "z_exit": 0.5,
+    "z_fire": 2.0
+   },
+   "entries": 0,
+   "family": "dated-curve curvature convergence",
+   "hypothesis": "H-2816 CURVEFLY: dated-curve 3-tenor curvature (near - 2*belly + far, annualised) convergence on BTC/ETH dated futures; |z|>=2.0 vs trailing-720h fires, exit |z|<0.5 or 720h, $25 butterfly leg, reachable toll $0.15885/RT. FITTED screen PASS (CURVEFLY_SCREEN_FITTED.json, n=192, +$0.16119/close) - never proof; this book proves from zero forward.",
+   "live": true,
+   "losses": 0,
+   "market": "crypto",
+   "name": "CURVEFLY",
+   "open_positions": 0,
+   "realfee": {
+    "closes": 0,
+    "nursery": "H-1314",
+    "paper_ci_hi": null,
+    "paper_ci_lo": null,
+    "paper_exp": null,
+    "rates": {
+     "gap_ledger_generated_ms": 1797711600440,
+     "hyperliquid_perp_maker_pct": 0.0144,
+     "kraken_spot_maker_pct": 0.4,
+     "paper_fee_per_close_added_back": 0.033,
+     "prediction_venue_fee_per_close": 0.0,
+     "real_fee_per_close": 0.18432
+    },
+    "realfee_ci_hi": null,
+    "realfee_ci_lo": null,
+    "realfee_dead": false,
+    "realfee_exp": null
+   },
+   "retired": false,
+   "source": "seating wiring CURVEFLY runner (H-2816, queue seq 833)",
+   "updated_ms": 1798199068605,
    "wins": 0
   },
   "DDDEPTH-DOGE": {
@@ -859,9 +937,9 @@
    "wins": 3
   },
   "EXIT-BASIS-T0M1": {
-   "balance": 121.0406,
-   "closes": 3133,
-   "entries": 3162,
+   "balance": 121.0184,
+   "closes": 3135,
+   "entries": 3163,
    "exitchild": {
     "bar_closes": 60,
     "bar_rule": "profitable after real fees, 95% CI wholly above zero, at 60 fresh closes (standing law; 60 = child of a proven parent/family)",
@@ -882,16 +960,16 @@
    "family": "basis clan (pooled)",
    "hypothesis": "EX35W3-01-R1 EXIT CHILD \u2014 parent entry rule unchanged, registered changed exit only; designed in EX35W3_01R1_OUTCOMES.md, seated by the EXIT CHILDREN SEATING act (2026-12-13 FULL-SEND FOUR #3)",
    "live": false,
-   "losses": 819,
+   "losses": 821,
    "market": "crypto",
    "name": "EXIT-BASIS-T0M1",
-   "open_positions": 4,
+   "open_positions": 3,
    "realfee": {
-    "closes": 3133,
+    "closes": 3135,
     "nursery": "H-1314",
-    "paper_ci_hi": 0.052059,
-    "paper_ci_lo": -0.009528,
-    "paper_exp": 0.021265,
+    "paper_ci_hi": 0.052019,
+    "paper_ci_lo": -0.009529,
+    "paper_exp": 0.021245,
     "rates": {
      "gap_ledger_generated_ms": 1797711600440,
      "hyperliquid_perp_maker_pct": 0.0144,
@@ -900,10 +978,10 @@
      "prediction_venue_fee_per_close": 0.0,
      "real_fee_per_close": 0.18432
     },
-    "realfee_ci_hi": -0.099092,
-    "realfee_ci_lo": -0.160679,
+    "realfee_ci_hi": -0.099132,
+    "realfee_ci_lo": -0.16068,
     "realfee_dead": true,
-    "realfee_exp": -0.129885
+    "realfee_exp": -0.129906
    },
    "retired": true,
    "source": "seating wiring EXIT CHILDREN twin runner (EX35W3-01-R1 registrations, H-782 pattern)",
@@ -913,13 +991,13 @@
     "ts_ms": 1798152729049
    },
    "tombstoned": true,
-   "updated_ms": 1798196014565,
+   "updated_ms": 1798199115635,
    "wins": 2314
   },
   "EXIT-BASIS-T0M1-CAPX": {
-   "balance": 121.3918,
-   "closes": 919,
-   "entries": 924,
+   "balance": 121.3654,
+   "closes": 921,
+   "entries": 925,
    "exitchild": {
     "bar_closes": 90,
     "bar_rule": "profitable after real fees, 95% CI wholly above zero, at 90 fresh closes (standing law; 90 = ordinary bar)",
@@ -942,16 +1020,16 @@
    "family": "basis clan (pooled)",
    "hypothesis": "CV-6 CAPX TWIN of EXIT-BASIS-T0M1 \u2014 identical adopted entries, identical T0 leg; only the CAP leg re-fit (cap exit priced at the first basis-tape print at/after the cap). Designed in CV6_EXIT_TOLL_SURGERY_OUTCOMES.md (2026-12-16); built and seated 2026-12-17 by the CV-6 CAPX act under the QUEUE_GRADING_OUTCOMES.md promotion (Q-04). Paper nursery under H-1314 (parent fee load held constant); no live wiring.",
    "live": false,
-   "losses": 299,
+   "losses": 301,
    "market": "crypto",
    "name": "EXIT-BASIS-T0M1-CAPX",
-   "open_positions": 4,
+   "open_positions": 3,
    "realfee": {
-    "closes": 919,
+    "closes": 921,
     "nursery": "H-1314",
-    "paper_ci_hi": 0.066122,
-    "paper_ci_lo": 0.013601,
-    "paper_exp": 0.039862,
+    "paper_ci_hi": 0.065951,
+    "paper_ci_lo": 0.013542,
+    "paper_exp": 0.039746,
     "rates": {
      "gap_ledger_generated_ms": 1797711600440,
      "hyperliquid_perp_maker_pct": 0.0144,
@@ -960,10 +1038,10 @@
      "prediction_venue_fee_per_close": 0.0,
      "real_fee_per_close": 0.18432
     },
-    "realfee_ci_hi": -0.085198,
-    "realfee_ci_lo": -0.137719,
+    "realfee_ci_hi": -0.085369,
+    "realfee_ci_lo": -0.137778,
     "realfee_dead": true,
-    "realfee_exp": -0.111458
+    "realfee_exp": -0.111574
    },
    "retired": true,
    "source": "seating wiring EXIT CHILDREN twin runner (EX35W3-01-R1 registrations, H-782 pattern)",
@@ -973,13 +1051,13 @@
     "ts_ms": 1798152729049
    },
    "tombstoned": true,
-   "updated_ms": 1798196014565,
+   "updated_ms": 1798199115635,
    "wins": 620
   },
   "EXIT-BASIS-T0M2": {
-   "balance": 122.6044,
-   "closes": 3132,
-   "entries": 3162,
+   "balance": 122.5642,
+   "closes": 3134,
+   "entries": 3163,
    "exitchild": {
     "bar_closes": 60,
     "bar_rule": "profitable after real fees, 95% CI wholly above zero, at 60 fresh closes (standing law; 60 = child of a proven parent/family)",
@@ -1000,16 +1078,16 @@
    "family": "basis clan (pooled)",
    "hypothesis": "EX35W3-01-R1 EXIT CHILD \u2014 parent entry rule unchanged, registered changed exit only; designed in EX35W3_01R1_OUTCOMES.md, seated by the EXIT CHILDREN SEATING act (2026-12-13 FULL-SEND FOUR #3)",
    "live": false,
-   "losses": 744,
+   "losses": 746,
    "market": "crypto",
    "name": "EXIT-BASIS-T0M2",
-   "open_positions": 5,
+   "open_positions": 4,
    "realfee": {
-    "closes": 3132,
+    "closes": 3134,
     "nursery": "H-1314",
-    "paper_ci_hi": 0.055378,
-    "paper_ci_lo": -0.00624,
-    "paper_exp": 0.024569,
+    "paper_ci_hi": 0.05533,
+    "paper_ci_lo": -0.006248,
+    "paper_exp": 0.024541,
     "rates": {
      "gap_ledger_generated_ms": 1797711600440,
      "hyperliquid_perp_maker_pct": 0.0144,
@@ -1018,10 +1096,10 @@
      "prediction_venue_fee_per_close": 0.0,
      "real_fee_per_close": 0.18432
     },
-    "realfee_ci_hi": -0.095773,
-    "realfee_ci_lo": -0.15739,
+    "realfee_ci_hi": -0.095822,
+    "realfee_ci_lo": -0.157399,
     "realfee_dead": true,
-    "realfee_exp": -0.126582
+    "realfee_exp": -0.12661
    },
    "retired": true,
    "source": "seating wiring EXIT CHILDREN twin runner (EX35W3-01-R1 registrations, H-782 pattern)",
@@ -1031,13 +1109,13 @@
     "ts_ms": 1798152729049
    },
    "tombstoned": true,
-   "updated_ms": 1798196014565,
+   "updated_ms": 1798199115635,
    "wins": 2388
   },
   "EXIT-BASIS-T0M2-CAPX": {
-   "balance": 122.8964,
-   "closes": 918,
-   "entries": 924,
+   "balance": 122.8784,
+   "closes": 920,
+   "entries": 925,
    "exitchild": {
     "bar_closes": 90,
     "bar_rule": "profitable after real fees, 95% CI wholly above zero, at 90 fresh closes (standing law; 90 = ordinary bar)",
@@ -1060,16 +1138,16 @@
    "family": "basis clan (pooled)",
    "hypothesis": "CV-6 CAPX TWIN of EXIT-BASIS-T0M2 \u2014 identical adopted entries, identical T0 leg; only the CAP leg re-fit (cap exit priced at the first basis-tape print at/after the cap). Designed in CV6_EXIT_TOLL_SURGERY_OUTCOMES.md (2026-12-16); built and seated 2026-12-17 by the CV-6 CAPX act under the QUEUE_GRADING_OUTCOMES.md promotion (Q-04). Paper nursery under H-1314 (parent fee load held constant); no live wiring.",
    "live": false,
-   "losses": 266,
+   "losses": 268,
    "market": "crypto",
    "name": "EXIT-BASIS-T0M2-CAPX",
-   "open_positions": 5,
+   "open_positions": 4,
    "realfee": {
-    "closes": 918,
+    "closes": 920,
     "nursery": "H-1314",
-    "paper_ci_hi": 0.068516,
-    "paper_ci_lo": 0.015909,
-    "paper_exp": 0.042212,
+    "paper_ci_hi": 0.068348,
+    "paper_ci_lo": 0.015854,
+    "paper_exp": 0.042101,
     "rates": {
      "gap_ledger_generated_ms": 1797711600440,
      "hyperliquid_perp_maker_pct": 0.0144,
@@ -1078,10 +1156,10 @@
      "prediction_venue_fee_per_close": 0.0,
      "real_fee_per_close": 0.18432
     },
-    "realfee_ci_hi": -0.082804,
-    "realfee_ci_lo": -0.135411,
+    "realfee_ci_hi": -0.082972,
+    "realfee_ci_lo": -0.135466,
     "realfee_dead": true,
-    "realfee_exp": -0.109108
+    "realfee_exp": -0.109219
    },
    "retired": true,
    "source": "seating wiring EXIT CHILDREN twin runner (EX35W3-01-R1 registrations, H-782 pattern)",
@@ -1091,7 +1169,7 @@
     "ts_ms": 1798152729049
    },
    "tombstoned": true,
-   "updated_ms": 1798196014565,
+   "updated_ms": 1798199115635,
    "wins": 652
   },
   "EXIT-BPAIRS-SL5": {
@@ -1151,7 +1229,7 @@
     "ts_ms": 1797955463349
    },
    "tombstoned": true,
-   "updated_ms": 1798196014565,
+   "updated_ms": 1798199115635,
    "wins": 0
   },
   "EXIT-FLOW-TP10TR": {
@@ -1214,7 +1292,7 @@
     "ts_ms": 1797898927940
    },
    "tombstoned": true,
-   "updated_ms": 1798196014565,
+   "updated_ms": 1798199115635,
    "wins": 0
   },
   "EXIT-MOM-TP25": {
@@ -1274,7 +1352,7 @@
     "ts_ms": 1797898927940
    },
    "tombstoned": true,
-   "updated_ms": 1798196014565,
+   "updated_ms": 1798199115635,
    "wins": 0
   },
   "FADE30-SUI-EUROPE": {
@@ -6257,7 +6335,7 @@
     "feed_errors": 0,
     "gate_fitted_exp": 0.2093,
     "gate_grade": "FITTED gate PASS (Cycle 39 Tranche 3) \u2014 never proof; this book proves from zero at the ordinary 90-close bar",
-    "last_bar_utc": "2026-12-25T10:30:00Z",
+    "last_bar_utc": "2026-12-25T11:30:00Z",
     "open_position": null,
     "paired_bars_banked": 3130,
     "seating_order": 1,
@@ -6293,13 +6371,13 @@
    },
    "retired": false,
    "source": "seating wiring FR5 runner (H-2354, H-782 pattern)",
-   "updated_ms": 1798196071423,
+   "updated_ms": 1798199149394,
    "wins": 7
   },
   "FR5-HMSTR-1M": {
    "balance": 134.136064,
    "closes": 496,
-   "entries": 496,
+   "entries": 497,
    "family": "cross-venue dislocation",
    "fr5": {
     "clone_grain": "1m",
@@ -6307,9 +6385,14 @@
     "feed_errors": 2,
     "gate_fitted_exp": 0.16503,
     "gate_grade": "FITTED clone screen PASS (cross-timeframe clones act, taker-net bar) + L1-74 PROMOTE \u2014 never proof; this book proves from zero at the ordinary 90-close bar",
-    "last_bar_utc": "2026-12-25T10:52:00Z",
-    "open_position": null,
-    "paired_bars_banked": 3009,
+    "last_bar_utc": "2026-12-25T11:44:00Z",
+    "open_position": {
+     "bars_held": 6,
+     "d_entry_bps": 198.21,
+     "direction": -1,
+     "entry_utc": "2026-12-25T11:38:00Z"
+    },
+    "paired_bars_banked": 3016,
     "seating_order": 1,
     "status": "armed",
     "trailing_window_bars": 2016,
@@ -6321,7 +6404,7 @@
    "losses": 61,
    "market": "crypto",
    "name": "FR5-HMSTR-1M",
-   "open_positions": 0,
+   "open_positions": 1,
    "realfee": {
     "closes": 496,
     "nursery": "H-1314",
@@ -6349,7 +6432,7 @@
     "ts_ms": 1798181100142
    },
    "tombstoned": true,
-   "updated_ms": 1798195996577,
+   "updated_ms": 1798199120899,
    "wins": 435
   },
   "FR5-HMSTR-1M-UG": {
@@ -6420,7 +6503,7 @@
     "feed_errors": 0,
     "gate_fitted_exp": 0.21161,
     "gate_grade": "FITTED clone screen PASS (cross-timeframe clones act, taker-net bar) + L1-74 PROMOTE \u2014 never proof; this book proves from zero at the ordinary 90-close bar",
-    "last_bar_utc": "2026-12-25T10:45:00Z",
+    "last_bar_utc": "2026-12-25T11:40:00Z",
     "open_position": null,
     "paired_bars_banked": 3399,
     "seating_order": 1,
@@ -6456,7 +6539,7 @@
    },
    "retired": false,
    "source": "seating wiring FR5TF clone runner (cross-timeframe clones act, H-782 pattern)",
-   "updated_ms": 1798196023406,
+   "updated_ms": 1798199155502,
    "wins": 59
   },
   "FR5-HMSTR-5M-UG": {
@@ -6559,7 +6642,7 @@
     "instrument": "CV-2 gated/ungated paper pair (2026-12-17)",
     "pair_born_ms": 1797530230879
    },
-   "updated_ms": 1798196071423,
+   "updated_ms": 1798199149394,
    "wins": 4
   },
   "FR5-HYPER": {
@@ -9696,7 +9779,7 @@
     "feed_errors": 1,
     "gate_fitted_exp": 0.1671,
     "gate_grade": "FITTED gate PASS (Cycle 39 Tranche 3) \u2014 never proof; this book proves from zero at the ordinary 90-close bar",
-    "last_bar_utc": "2026-12-25T10:30:00Z",
+    "last_bar_utc": "2026-12-25T11:30:00Z",
     "open_position": null,
     "paired_bars_banked": 3185,
     "seating_order": 2,
@@ -9732,7 +9815,7 @@
    },
    "retired": false,
    "source": "seating wiring FR5 runner (H-2354, H-782 pattern)",
-   "updated_ms": 1798196071713,
+   "updated_ms": 1798199149683,
    "wins": 5
   },
   "FR5-NOT-1M": {
@@ -11401,7 +11484,7 @@
     "feed_errors": 0,
     "gate_fitted_exp": 0.0585,
     "gate_grade": "FITTED gate PASS (Cycle 39 Tranche 3) \u2014 never proof; this book proves from zero at the ordinary 90-close bar",
-    "last_bar_utc": "2026-12-25T10:30:00Z",
+    "last_bar_utc": "2026-12-25T11:30:00Z",
     "open_position": null,
     "paired_bars_banked": 2110,
     "seating_order": 5,
@@ -11437,7 +11520,7 @@
    },
    "retired": false,
    "source": "seating wiring FR5 runner (H-2354, H-782 pattern)",
-   "updated_ms": 1798196071990,
+   "updated_ms": 1798199149964,
    "wins": 5
   },
   "FR5-POPCAT-1M": {
@@ -12413,7 +12496,7 @@
     "feed_errors": 0,
     "gate_fitted_exp": 0.1525,
     "gate_grade": "FITTED gate PASS (Cycle 39 Tranche 3) \u2014 never proof; this book proves from zero at the ordinary 90-close bar",
-    "last_bar_utc": "2026-12-25T10:30:00Z",
+    "last_bar_utc": "2026-12-25T11:15:00Z",
     "open_position": null,
     "paired_bars_banked": 3204,
     "seating_order": 4,
@@ -12455,7 +12538,7 @@
     "ts_ms": 1797955463349
    },
    "tombstoned": true,
-   "updated_ms": 1798195925484,
+   "updated_ms": 1798199077697,
    "wins": 0
   },
   "FR5-SAGA-1M": {
@@ -13073,8 +13156,8 @@
    "wins": 53
   },
   "FR5-SUPER-5M": {
-   "balance": 100.157015,
-   "closes": 45,
+   "balance": 100.736917,
+   "closes": 46,
    "entries": 46,
    "family": "cross-venue dislocation",
    "fr5": {
@@ -13083,13 +13166,8 @@
     "feed_errors": 1,
     "gate_fitted_exp": 0.05948,
     "gate_grade": "FITTED clone screen PASS (cross-timeframe clones act, taker-net bar) + L1-74 PROMOTE \u2014 never proof; this book proves from zero at the ordinary 90-close bar",
-    "last_bar_utc": "2026-12-25T10:45:00Z",
-    "open_position": {
-     "bars_held": 8,
-     "d_entry_bps": 48.01,
-     "direction": -1,
-     "entry_utc": "2026-12-25T10:05:00Z"
-    },
+    "last_bar_utc": "2026-12-25T11:40:00Z",
+    "open_position": null,
     "paired_bars_banked": 3399,
     "seating_order": 3,
     "status": "armed",
@@ -13102,13 +13180,13 @@
    "losses": 9,
    "market": "crypto",
    "name": "FR5-SUPER-5M",
-   "open_positions": 1,
+   "open_positions": 0,
    "realfee": {
-    "closes": 45,
+    "closes": 46,
     "nursery": "H-1314",
-    "paper_ci_hi": 0.102381,
-    "paper_ci_lo": 0.016128,
-    "paper_exp": 0.059254,
+    "paper_ci_hi": 0.11823,
+    "paper_ci_lo": 0.022916,
+    "paper_exp": 0.070573,
     "rates": {
      "gap_ledger_generated_ms": 1797711600440,
      "hyperliquid_perp_maker_pct": 0.0144,
@@ -13117,10 +13195,10 @@
      "prediction_venue_fee_per_close": 0.0,
      "real_fee_per_close": 0.18432
     },
-    "realfee_ci_hi": -0.048939,
-    "realfee_ci_lo": -0.135192,
+    "realfee_ci_hi": -0.03309,
+    "realfee_ci_lo": -0.128404,
     "realfee_dead": true,
-    "realfee_exp": -0.092066
+    "realfee_exp": -0.080747
    },
    "retired": true,
    "source": "seating wiring FR5TF clone runner (cross-timeframe clones act, H-782 pattern)",
@@ -13130,8 +13208,8 @@
     "ts_ms": 1798181100142
    },
    "tombstoned": true,
-   "updated_ms": 1798196023406,
-   "wins": 36
+   "updated_ms": 1798199155502,
+   "wins": 37
   },
   "FR5-SUPER-5M-UG": {
    "balance": 100.29409,
@@ -13415,7 +13493,7 @@
     "feed_errors": 0,
     "gate_fitted_exp": 0.1502,
     "gate_grade": "FITTED gate PASS (Cycle 39 Tranche 3) \u2014 never proof; this book proves from zero at the ordinary 90-close bar",
-    "last_bar_utc": "2026-12-25T10:30:00Z",
+    "last_bar_utc": "2026-12-25T11:15:00Z",
     "open_position": null,
     "paired_bars_banked": 3115,
     "seating_order": 3,
@@ -13457,7 +13535,7 @@
     "ts_ms": 1797955463349
    },
    "tombstoned": true,
-   "updated_ms": 1798195925484,
+   "updated_ms": 1798199077697,
    "wins": 1
   },
   "FR5-TNSR-5M": {
@@ -13471,7 +13549,7 @@
     "feed_errors": 0,
     "gate_fitted_exp": 0.19237,
     "gate_grade": "FITTED clone screen PASS (cross-timeframe clones act, taker-net bar) + L1-74 PROMOTE \u2014 never proof; this book proves from zero at the ordinary 90-close bar",
-    "last_bar_utc": "2026-12-25T10:45:00Z",
+    "last_bar_utc": "2026-12-25T11:40:00Z",
     "open_position": null,
     "paired_bars_banked": 3399,
     "seating_order": 2,
@@ -13507,7 +13585,7 @@
    },
    "retired": false,
    "source": "seating wiring FR5TF clone runner (cross-timeframe clones act, H-782 pattern)",
-   "updated_ms": 1798196023406,
+   "updated_ms": 1798199155502,
    "wins": 54
   },
   "FR5-TNSR-5M-UG": {
@@ -15677,9 +15755,9 @@
     ],
     "gate_fitted_taker_exp": 0.78482,
     "gate_grade": "FITTED on the parent's single banked episode (ZETA paired 1m, 3.35 days ending 2026-12-09; episode-concentrated: top-5 trades 70.2% of gross) \u2014 never proof; this child proves from zero at the 60-fresh-close child bar",
-    "last_bar_utc": "2026-12-25T10:53:00Z",
+    "last_bar_utc": "2026-12-25T11:41:00Z",
     "open_position": null,
-    "paired_bars_banked": 3009,
+    "paired_bars_banked": 3015,
     "parent_bar_statement": "THE PARENT (FR5-ZETA-1M) IS NOT YET PROVEN UNDER THE STANDING BAR; IT IS ARMED BY THE OWNER'S 2026-12-14 OVERRIDE. This child proves from zero at the 60-fresh-close child bar on its own record (profitable after real fees, 95% CI wholly above zero). PAPER ONLY \u2014 live trading paused by owner order 2026-12-14; this book is not armed live.",
     "parent_book": "FR5-ZETA-1M",
     "parent_hypothesis": "H-2741",
@@ -15722,7 +15800,7 @@
     "ts_ms": 1797990310868
    },
    "tombstoned": true,
-   "updated_ms": 1798196067387,
+   "updated_ms": 1798198961901,
    "wins": 147
   },
   "FR5-ZETA99-1M-UG": {
@@ -15768,7 +15846,7 @@
     "ts_ms": 1797705748690
    },
    "tombstoned": true,
-   "updated_ms": 1798196067387,
+   "updated_ms": 1798198961901,
    "wins": 19
   },
   "FR5-ZETA995-1M": {
@@ -15862,9 +15940,9 @@
     ],
     "gate_fitted_taker_exp": 0.39676,
     "gate_grade": "FITTED on the parent's single banked episode (ZETA paired 1m, 3.35 days ending 2026-12-09; episode-concentrated: top-5 trades 70.2% of gross) \u2014 never proof; this child proves from zero at the 60-fresh-close child bar",
-    "last_bar_utc": "2026-12-25T10:53:00Z",
+    "last_bar_utc": "2026-12-25T11:41:00Z",
     "open_position": null,
-    "paired_bars_banked": 3009,
+    "paired_bars_banked": 3015,
     "parent_bar_statement": "THE PARENT (FR5-ZETA-1M) IS NOT YET PROVEN UNDER THE STANDING BAR; IT IS ARMED BY THE OWNER'S 2026-12-14 OVERRIDE. This child proves from zero at the 60-fresh-close child bar on its own record (profitable after real fees, 95% CI wholly above zero). PAPER ONLY \u2014 live trading paused by owner order 2026-12-14; this book is not armed live.",
     "parent_book": "FR5-ZETA-1M",
     "parent_hypothesis": "H-2741",
@@ -15907,7 +15985,7 @@
     "ts_ms": 1797990310868
    },
    "tombstoned": true,
-   "updated_ms": 1798196067387,
+   "updated_ms": 1798198961901,
    "wins": 256
   },
   "FR5-ZETACD8-1M-UG": {
@@ -15953,7 +16031,7 @@
     "ts_ms": 1797705748690
    },
    "tombstoned": true,
-   "updated_ms": 1798196067387,
+   "updated_ms": 1798198961901,
    "wins": 29
   },
   "FR5-ZETAH144-1M": {
@@ -17138,7 +17216,7 @@
     "gate_fitted_exp": 0.209,
     "gate_fitted_n": 62,
     "gate_grade": "FITTED breeding-gate PASS (FR-5 BREEDING PROGRAMME) \u2014 never proof; this child proves from zero at the 60-fresh-close child bar",
-    "last_bar_utc": "2026-12-25T10:30:00Z",
+    "last_bar_utc": "2026-12-25T11:15:00Z",
     "open_position": null,
     "paired_bars_banked": 2550,
     "parent_book": "FR5-HMSTR",
@@ -17182,7 +17260,7 @@
     "ts_ms": 1797955463349
    },
    "tombstoned": true,
-   "updated_ms": 1798195866742,
+   "updated_ms": 1798198922382,
    "wins": 1
   },
   "FR5C1-HMSTR": {
@@ -17202,7 +17280,7 @@
     "gate_fitted_exp": 0.209,
     "gate_fitted_n": 62,
     "gate_grade": "FITTED breeding-gate PASS (FR-5 BREEDING PROGRAMME) \u2014 never proof; this child proves from zero at the 60-fresh-close child bar",
-    "last_bar_utc": "2026-12-25T10:30:00Z",
+    "last_bar_utc": "2026-12-25T11:15:00Z",
     "open_position": null,
     "paired_bars_banked": 2550,
     "parent_book": "FR5-HMSTR",
@@ -17246,7 +17324,7 @@
     "ts_ms": 1797955463349
    },
    "tombstoned": true,
-   "updated_ms": 1798195866742,
+   "updated_ms": 1798198922382,
    "wins": 1
   },
   "FR5C12-HMSTR": {
@@ -17266,7 +17344,7 @@
     "gate_fitted_exp": 0.2392,
     "gate_fitted_n": 48,
     "gate_grade": "FITTED breeding-gate PASS (FR-5 BREEDING PROGRAMME) \u2014 never proof; this child proves from zero at the 60-fresh-close child bar",
-    "last_bar_utc": "2026-12-25T10:30:00Z",
+    "last_bar_utc": "2026-12-25T11:15:00Z",
     "open_position": null,
     "paired_bars_banked": 2550,
     "parent_book": "FR5-HMSTR",
@@ -17310,7 +17388,7 @@
     "ts_ms": 1797955463349
    },
    "tombstoned": true,
-   "updated_ms": 1798195866742,
+   "updated_ms": 1798198922382,
    "wins": 1
   },
   "FR5C2-HMSTR": {
@@ -17330,7 +17408,7 @@
     "gate_fitted_exp": 0.2231,
     "gate_fitted_n": 58,
     "gate_grade": "FITTED breeding-gate PASS (FR-5 BREEDING PROGRAMME) \u2014 never proof; this child proves from zero at the 60-fresh-close child bar",
-    "last_bar_utc": "2026-12-25T10:30:00Z",
+    "last_bar_utc": "2026-12-25T11:15:00Z",
     "open_position": null,
     "paired_bars_banked": 2550,
     "parent_book": "FR5-HMSTR",
@@ -17374,7 +17452,7 @@
     "ts_ms": 1797955463349
    },
    "tombstoned": true,
-   "updated_ms": 1798195866742,
+   "updated_ms": 1798198922382,
    "wins": 1
   },
   "FR5C20-HMSTR": {
@@ -17394,7 +17472,7 @@
     "gate_fitted_exp": 0.2173,
     "gate_fitted_n": 41,
     "gate_grade": "FITTED breeding-gate PASS (FR-5 BREEDING PROGRAMME) \u2014 never proof; this child proves from zero at the 60-fresh-close child bar",
-    "last_bar_utc": "2026-12-25T10:30:00Z",
+    "last_bar_utc": "2026-12-25T11:15:00Z",
     "open_position": null,
     "paired_bars_banked": 2550,
     "parent_book": "FR5-HMSTR",
@@ -17438,7 +17516,7 @@
     "ts_ms": 1797955463349
    },
    "tombstoned": true,
-   "updated_ms": 1798195866742,
+   "updated_ms": 1798198922382,
    "wins": 1
   },
   "FR5C28-HMSTR": {
@@ -17458,7 +17536,7 @@
     "gate_fitted_exp": 0.2275,
     "gate_fitted_n": 35,
     "gate_grade": "FITTED breeding-gate PASS (FR-5 BREEDING PROGRAMME) \u2014 never proof; this child proves from zero at the 60-fresh-close child bar",
-    "last_bar_utc": "2026-12-25T10:30:00Z",
+    "last_bar_utc": "2026-12-25T11:15:00Z",
     "open_position": null,
     "paired_bars_banked": 2550,
     "parent_book": "FR5-HMSTR",
@@ -17502,7 +17580,7 @@
     "ts_ms": 1797955463349
    },
    "tombstoned": true,
-   "updated_ms": 1798195866742,
+   "updated_ms": 1798198922382,
    "wins": 1
   },
   "FR5C4-HMSTR": {
@@ -17522,7 +17600,7 @@
     "gate_fitted_exp": 0.2253,
     "gate_fitted_n": 56,
     "gate_grade": "FITTED breeding-gate PASS (FR-5 BREEDING PROGRAMME) \u2014 never proof; this child proves from zero at the 60-fresh-close child bar",
-    "last_bar_utc": "2026-12-25T10:30:00Z",
+    "last_bar_utc": "2026-12-25T11:15:00Z",
     "open_position": null,
     "paired_bars_banked": 2550,
     "parent_book": "FR5-HMSTR",
@@ -17566,7 +17644,7 @@
     "ts_ms": 1797955463349
    },
    "tombstoned": true,
-   "updated_ms": 1798195866742,
+   "updated_ms": 1798198922382,
    "wins": 1
   },
   "FR5C8-HMSTR": {
@@ -17586,7 +17664,7 @@
     "gate_fitted_exp": 0.2385,
     "gate_fitted_n": 49,
     "gate_grade": "FITTED breeding-gate PASS (FR-5 BREEDING PROGRAMME) \u2014 never proof; this child proves from zero at the 60-fresh-close child bar",
-    "last_bar_utc": "2026-12-25T10:30:00Z",
+    "last_bar_utc": "2026-12-25T11:15:00Z",
     "open_position": null,
     "paired_bars_banked": 2550,
     "parent_book": "FR5-HMSTR",
@@ -17633,7 +17711,7 @@
     "ts_ms": 1797955463349
    },
    "tombstoned": true,
-   "updated_ms": 1798195866742,
+   "updated_ms": 1798198922382,
    "wins": 1
   },
   "FR5C8-IMX": {
@@ -18043,7 +18121,7 @@
     "gate_fitted_exp": 0.1298,
     "gate_fitted_n": 71,
     "gate_grade": "FITTED breeding-gate PASS (FR-5 BREEDING PROGRAMME) \u2014 never proof; this child proves from zero at the 60-fresh-close child bar",
-    "last_bar_utc": "2026-12-25T10:30:00Z",
+    "last_bar_utc": "2026-12-25T11:15:00Z",
     "open_position": null,
     "paired_bars_banked": 2583,
     "parent_book": "FR5-SAGA",
@@ -18090,7 +18168,7 @@
     "ts_ms": 1797955463349
    },
    "tombstoned": true,
-   "updated_ms": 1798195866742,
+   "updated_ms": 1798198922382,
    "wins": 0
   },
   "FR5C8-TNSR": {
@@ -18188,7 +18266,7 @@
     "gate_fitted_exp": 0.0975,
     "gate_fitted_n": 105,
     "gate_grade": "FITTED breeding-gate PASS (FR-5 BREEDING PROGRAMME) \u2014 never proof; this child proves from zero at the 60-fresh-close child bar",
-    "last_bar_utc": "2026-12-25T10:30:00Z",
+    "last_bar_utc": "2026-12-25T11:15:00Z",
     "open_position": null,
     "paired_bars_banked": 2590,
     "parent_book": "FR5-XAI",
@@ -18235,7 +18313,7 @@
     "ts_ms": 1797955463349
    },
    "tombstoned": true,
-   "updated_ms": 1798195866742,
+   "updated_ms": 1798198922382,
    "wins": 0
   },
   "FR5E90-HMSTR": {
@@ -19190,7 +19268,7 @@
     "gate_fitted_exp": 0.1956,
     "gate_fitted_n": 47,
     "gate_grade": "FITTED breeding-gate PASS (FR-5 BREEDING PROGRAMME) \u2014 never proof; this child proves from zero at the 60-fresh-close child bar",
-    "last_bar_utc": "2026-12-25T10:30:00Z",
+    "last_bar_utc": "2026-12-25T11:15:00Z",
     "open_position": null,
     "paired_bars_banked": 2550,
     "parent_book": "FR5-HMSTR",
@@ -19234,7 +19312,7 @@
     "ts_ms": 1797955463349
    },
    "tombstoned": true,
-   "updated_ms": 1798195866742,
+   "updated_ms": 1798198922382,
    "wins": 1
   },
   "FR5E9875-HMSTR": {
@@ -19254,7 +19332,7 @@
     "gate_fitted_exp": 0.2459,
     "gate_fitted_n": 32,
     "gate_grade": "FITTED breeding-gate PASS (FR-5 BREEDING PROGRAMME) \u2014 never proof; this child proves from zero at the 60-fresh-close child bar",
-    "last_bar_utc": "2026-12-25T10:30:00Z",
+    "last_bar_utc": "2026-12-25T11:15:00Z",
     "open_position": null,
     "paired_bars_banked": 2550,
     "parent_book": "FR5-HMSTR",
@@ -19298,7 +19376,7 @@
     "ts_ms": 1797955463349
    },
    "tombstoned": true,
-   "updated_ms": 1798195866742,
+   "updated_ms": 1798198922382,
    "wins": 0
   },
   "FR5E9875-TNSR": {
@@ -19318,7 +19396,7 @@
     "gate_fitted_exp": 0.1912,
     "gate_fitted_n": 36,
     "gate_grade": "FITTED breeding-gate PASS (FR-5 BREEDING PROGRAMME) \u2014 never proof; this child proves from zero at the 60-fresh-close child bar",
-    "last_bar_utc": "2026-12-25T10:30:00Z",
+    "last_bar_utc": "2026-12-25T11:15:00Z",
     "open_position": null,
     "paired_bars_banked": 2552,
     "parent_book": "FR5-TNSR",
@@ -19362,7 +19440,7 @@
     "ts_ms": 1797955463349
    },
    "tombstoned": true,
-   "updated_ms": 1798195866742,
+   "updated_ms": 1798198922382,
    "wins": 0
   },
   "FR5E99-HMSTR": {
@@ -19382,7 +19460,7 @@
     "gate_fitted_exp": 0.2521,
     "gate_fitted_n": 30,
     "gate_grade": "FITTED breeding-gate PASS (FR-5 BREEDING PROGRAMME) \u2014 never proof; this child proves from zero at the 60-fresh-close child bar",
-    "last_bar_utc": "2026-12-25T10:30:00Z",
+    "last_bar_utc": "2026-12-25T11:15:00Z",
     "open_position": null,
     "paired_bars_banked": 2550,
     "parent_book": "FR5-HMSTR",
@@ -19429,7 +19507,7 @@
     "ts_ms": 1797955463349
    },
    "tombstoned": true,
-   "updated_ms": 1798195866742,
+   "updated_ms": 1798198922382,
    "wins": 0
   },
   "FR5E99-IMX": {
@@ -19605,7 +19683,7 @@
     "gate_fitted_exp": 0.1756,
     "gate_fitted_n": 36,
     "gate_grade": "FITTED breeding-gate PASS (FR-5 BREEDING PROGRAMME) \u2014 never proof; this child proves from zero at the 60-fresh-close child bar",
-    "last_bar_utc": "2026-12-25T10:30:00Z",
+    "last_bar_utc": "2026-12-25T11:15:00Z",
     "open_position": null,
     "paired_bars_banked": 1460,
     "parent_book": "FR5-RESOLV",
@@ -19646,7 +19724,7 @@
    "shadow_rule": "Rule D regime-fit rotation at the weekly sweep (Rule E)",
    "shadow_since_ms": 1797702446383,
    "source": "seating wiring FR5BREED runner (FR5-BREED-R, H-782 pattern)",
-   "updated_ms": 1798195866742,
+   "updated_ms": 1798198922382,
    "wins": 2
   },
   "FR5E99-SAGA": {
@@ -19666,7 +19744,7 @@
     "gate_fitted_exp": 0.1812,
     "gate_fitted_n": 39,
     "gate_grade": "FITTED breeding-gate PASS (FR-5 BREEDING PROGRAMME) \u2014 never proof; this child proves from zero at the 60-fresh-close child bar",
-    "last_bar_utc": "2026-12-25T10:30:00Z",
+    "last_bar_utc": "2026-12-25T11:15:00Z",
     "open_position": null,
     "paired_bars_banked": 2583,
     "parent_book": "FR5-SAGA",
@@ -19713,7 +19791,7 @@
     "ts_ms": 1797955463349
    },
    "tombstoned": true,
-   "updated_ms": 1798195866742,
+   "updated_ms": 1798198922382,
    "wins": 0
   },
   "FR5E99-XAI": {
@@ -19733,7 +19811,7 @@
     "gate_fitted_exp": 0.1164,
     "gate_fitted_n": 50,
     "gate_grade": "FITTED breeding-gate PASS (FR-5 BREEDING PROGRAMME) \u2014 never proof; this child proves from zero at the 60-fresh-close child bar",
-    "last_bar_utc": "2026-12-25T10:30:00Z",
+    "last_bar_utc": "2026-12-25T11:15:00Z",
     "open_position": null,
     "paired_bars_banked": 2590,
     "parent_book": "FR5-XAI",
@@ -19780,7 +19858,7 @@
     "ts_ms": 1797955463349
    },
    "tombstoned": true,
-   "updated_ms": 1798195866742,
+   "updated_ms": 1798198922382,
    "wins": 0
   },
   "FR5L90-0G": {
@@ -20802,9 +20880,9 @@
    "family": "cross-venue dislocation",
    "fr5": {
     "feed_errors": 0,
-    "last_bar_utc": "2026-12-25T10:30:00Z",
+    "last_bar_utc": "2026-12-25T11:30:00Z",
     "open_position": null,
-    "paired_bars_banked": 2550,
+    "paired_bars_banked": 2551,
     "status": "armed",
     "trailing_window_bars": 2016,
     "warmup_bars_required": 500,
@@ -20851,7 +20929,7 @@
    },
    "retired": false,
    "source": "seating wiring FR5 LADDER runner (H-2354 threshold variant, FULL-SEND act 2026-12-12)",
-   "updated_ms": 1798196082605,
+   "updated_ms": 1798199134091,
    "wins": 17
   },
   "FR5L90-HMSTR-UG": {
@@ -20891,7 +20969,7 @@
     "instrument": "CV-2 gated/ungated paper pair (2026-12-17)",
     "pair_born_ms": 1797530230879
    },
-   "updated_ms": 1798196082605,
+   "updated_ms": 1798199134091,
    "wins": 6
   },
   "FR5L90-HYPER": {
@@ -26317,7 +26395,7 @@
    "family": "cross-venue dislocation",
    "fr5": {
     "feed_errors": 0,
-    "last_bar_utc": "2026-12-25T10:30:00Z",
+    "last_bar_utc": "2026-12-25T11:15:00Z",
     "open_position": null,
     "paired_bars_banked": 2697,
     "status": "armed",
@@ -26375,7 +26453,7 @@
     "ts_ms": 1797955463349
    },
    "tombstoned": true,
-   "updated_ms": 1798196052044,
+   "updated_ms": 1798198953451,
    "wins": 0
   },
   "FR5L95-ZORA": {
@@ -26701,7 +26779,7 @@
     "gate_fitted_exp": 0.2569,
     "gate_fitted_n": 38,
     "gate_grade": "FITTED breeding-gate PASS (FR-5 BREEDING PROGRAMME) \u2014 never proof; this child proves from zero at the 60-fresh-close child bar",
-    "last_bar_utc": "2026-12-25T10:30:00Z",
+    "last_bar_utc": "2026-12-25T11:15:00Z",
     "open_position": null,
     "paired_bars_banked": 2552,
     "parent_book": "FR5-TNSR",
@@ -26745,7 +26823,7 @@
     "ts_ms": 1797955463349
    },
    "tombstoned": true,
-   "updated_ms": 1798195866742,
+   "updated_ms": 1798198922382,
    "wins": 1
   },
   "FR5X0-XAI": {
@@ -26765,7 +26843,7 @@
     "gate_fitted_exp": 0.1797,
     "gate_fitted_n": 49,
     "gate_grade": "FITTED breeding-gate PASS (FR-5 BREEDING PROGRAMME) \u2014 never proof; this child proves from zero at the 60-fresh-close child bar",
-    "last_bar_utc": "2026-12-25T10:30:00Z",
+    "last_bar_utc": "2026-12-25T11:15:00Z",
     "open_position": null,
     "paired_bars_banked": 2590,
     "parent_book": "FR5-XAI",
@@ -26809,7 +26887,7 @@
     "ts_ms": 1797955463349
    },
    "tombstoned": true,
-   "updated_ms": 1798195866742,
+   "updated_ms": 1798198922382,
    "wins": 0
   },
   "FR5X10-HMSTR": {
@@ -26829,9 +26907,9 @@
     "gate_fitted_exp": 0.3247,
     "gate_fitted_n": 34,
     "gate_grade": "FITTED breeding-gate PASS (FR-5 BREEDING PROGRAMME) \u2014 never proof; this child proves from zero at the 60-fresh-close child bar",
-    "last_bar_utc": "2026-12-25T10:30:00Z",
+    "last_bar_utc": "2026-12-25T11:15:00Z",
     "open_position": {
-     "bars_held": 41,
+     "bars_held": 44,
      "d_entry_bps": 148.15,
      "direction": -1,
      "entry_utc": "2026-12-25T00:15:00Z"
@@ -26878,7 +26956,7 @@
     "ts_ms": 1797955463349
    },
    "tombstoned": true,
-   "updated_ms": 1798195866742,
+   "updated_ms": 1798198922382,
    "wins": 0
   },
   "FR5X10-TNSR": {
@@ -26898,7 +26976,7 @@
     "gate_fitted_exp": 0.2569,
     "gate_fitted_n": 38,
     "gate_grade": "FITTED breeding-gate PASS (FR-5 BREEDING PROGRAMME) \u2014 never proof; this child proves from zero at the 60-fresh-close child bar",
-    "last_bar_utc": "2026-12-25T10:30:00Z",
+    "last_bar_utc": "2026-12-25T11:15:00Z",
     "open_position": null,
     "paired_bars_banked": 2552,
     "parent_book": "FR5-TNSR",
@@ -26942,7 +27020,7 @@
     "ts_ms": 1797955463349
    },
    "tombstoned": true,
-   "updated_ms": 1798195866742,
+   "updated_ms": 1798198922382,
    "wins": 1
   },
   "FR5X10-XAI": {
@@ -26962,7 +27040,7 @@
     "gate_fitted_exp": 0.1821,
     "gate_fitted_n": 55,
     "gate_grade": "FITTED breeding-gate PASS (FR-5 BREEDING PROGRAMME) \u2014 never proof; this child proves from zero at the 60-fresh-close child bar",
-    "last_bar_utc": "2026-12-25T10:30:00Z",
+    "last_bar_utc": "2026-12-25T11:15:00Z",
     "open_position": null,
     "paired_bars_banked": 2590,
     "parent_book": "FR5-XAI",
@@ -27006,7 +27084,7 @@
     "ts_ms": 1797955463349
    },
    "tombstoned": true,
-   "updated_ms": 1798195866742,
+   "updated_ms": 1798198922382,
    "wins": 0
   },
   "FR5X20-HMSTR": {
@@ -27026,7 +27104,7 @@
     "gate_fitted_exp": 0.2665,
     "gate_fitted_n": 38,
     "gate_grade": "FITTED breeding-gate PASS (FR-5 BREEDING PROGRAMME) \u2014 never proof; this child proves from zero at the 60-fresh-close child bar",
-    "last_bar_utc": "2026-12-25T10:30:00Z",
+    "last_bar_utc": "2026-12-25T11:15:00Z",
     "open_position": null,
     "paired_bars_banked": 2550,
     "parent_book": "FR5-HMSTR",
@@ -27070,7 +27148,7 @@
     "ts_ms": 1797955463349
    },
    "tombstoned": true,
-   "updated_ms": 1798195866742,
+   "updated_ms": 1798198922382,
    "wins": 0
   },
   "FR5X20-NOT": {
@@ -27165,7 +27243,7 @@
     "gate_fitted_exp": 0.2119,
     "gate_fitted_n": 44,
     "gate_grade": "FITTED breeding-gate PASS (FR-5 BREEDING PROGRAMME) \u2014 never proof; this child proves from zero at the 60-fresh-close child bar",
-    "last_bar_utc": "2026-12-25T10:30:00Z",
+    "last_bar_utc": "2026-12-25T11:15:00Z",
     "open_position": null,
     "paired_bars_banked": 2552,
     "parent_book": "FR5-TNSR",
@@ -27209,7 +27287,7 @@
     "ts_ms": 1797955463349
    },
    "tombstoned": true,
-   "updated_ms": 1798195866742,
+   "updated_ms": 1798198922382,
    "wins": 1
   },
   "FR5X30-HMSTR": {
@@ -27229,7 +27307,7 @@
     "gate_fitted_exp": 0.2684,
     "gate_fitted_n": 40,
     "gate_grade": "FITTED breeding-gate PASS (FR-5 BREEDING PROGRAMME) \u2014 never proof; this child proves from zero at the 60-fresh-close child bar",
-    "last_bar_utc": "2026-12-25T10:30:00Z",
+    "last_bar_utc": "2026-12-25T11:15:00Z",
     "open_position": null,
     "paired_bars_banked": 2550,
     "parent_book": "FR5-HMSTR",
@@ -27273,7 +27351,7 @@
     "ts_ms": 1797955463349
    },
    "tombstoned": true,
-   "updated_ms": 1798195866742,
+   "updated_ms": 1798198922382,
    "wins": 0
   },
   "FR5X40-HMSTR": {
@@ -27293,7 +27371,7 @@
     "gate_fitted_exp": 0.2204,
     "gate_fitted_n": 43,
     "gate_grade": "FITTED breeding-gate PASS (FR-5 BREEDING PROGRAMME) \u2014 never proof; this child proves from zero at the 60-fresh-close child bar",
-    "last_bar_utc": "2026-12-25T10:30:00Z",
+    "last_bar_utc": "2026-12-25T11:15:00Z",
     "open_position": null,
     "paired_bars_banked": 2550,
     "parent_book": "FR5-HMSTR",
@@ -27340,7 +27418,7 @@
     "ts_ms": 1797955463349
    },
    "tombstoned": true,
-   "updated_ms": 1798195866742,
+   "updated_ms": 1798198922382,
    "wins": 1
   },
   "FR5X40-IMX": {
@@ -27753,7 +27831,7 @@
     "gate_fitted_exp": 0.1408,
     "gate_fitted_n": 53,
     "gate_grade": "FITTED breeding-gate PASS (FR-5 BREEDING PROGRAMME) \u2014 never proof; this child proves from zero at the 60-fresh-close child bar",
-    "last_bar_utc": "2026-12-25T10:30:00Z",
+    "last_bar_utc": "2026-12-25T11:15:00Z",
     "open_position": null,
     "paired_bars_banked": 2583,
     "parent_book": "FR5-SAGA",
@@ -27800,7 +27878,7 @@
     "ts_ms": 1797955463349
    },
    "tombstoned": true,
-   "updated_ms": 1798195866742,
+   "updated_ms": 1798198922382,
    "wins": 0
   },
   "FR5X40-TNSR": {
@@ -27898,7 +27976,7 @@
     "gate_fitted_exp": 0.0933,
     "gate_fitted_n": 80,
     "gate_grade": "FITTED breeding-gate PASS (FR-5 BREEDING PROGRAMME) \u2014 never proof; this child proves from zero at the 60-fresh-close child bar",
-    "last_bar_utc": "2026-12-25T10:30:00Z",
+    "last_bar_utc": "2026-12-25T11:15:00Z",
     "open_position": null,
     "paired_bars_banked": 2590,
     "parent_book": "FR5-XAI",
@@ -27945,7 +28023,7 @@
     "ts_ms": 1797955463349
    },
    "tombstoned": true,
-   "updated_ms": 1798195866742,
+   "updated_ms": 1798198922382,
    "wins": 0
   },
   "FR5X60-HMSTR": {
@@ -27965,7 +28043,7 @@
     "gate_fitted_exp": 0.1768,
     "gate_fitted_n": 45,
     "gate_grade": "FITTED breeding-gate PASS (FR-5 BREEDING PROGRAMME) \u2014 never proof; this child proves from zero at the 60-fresh-close child bar",
-    "last_bar_utc": "2026-12-25T10:30:00Z",
+    "last_bar_utc": "2026-12-25T11:15:00Z",
     "open_position": null,
     "paired_bars_banked": 2550,
     "parent_book": "FR5-HMSTR",
@@ -28012,7 +28090,7 @@
     "ts_ms": 1797955463349
    },
    "tombstoned": true,
-   "updated_ms": 1798195866742,
+   "updated_ms": 1798198922382,
    "wins": 1
   },
   "FR5X60-IMX": {
@@ -28503,7 +28581,7 @@
     "gate_fitted_exp": 0.1529,
     "gate_fitted_n": 57,
     "gate_grade": "FITTED breeding-gate PASS (FR-5 BREEDING PROGRAMME) \u2014 never proof; this child proves from zero at the 60-fresh-close child bar",
-    "last_bar_utc": "2026-12-25T10:30:00Z",
+    "last_bar_utc": "2026-12-25T11:15:00Z",
     "open_position": null,
     "paired_bars_banked": 2583,
     "parent_book": "FR5-SAGA",
@@ -28550,7 +28628,7 @@
     "ts_ms": 1797955463349
    },
    "tombstoned": true,
-   "updated_ms": 1798195866742,
+   "updated_ms": 1798198922382,
    "wins": 0
   },
   "FR5X60-TNSR": {
@@ -28648,7 +28726,7 @@
     "gate_fitted_exp": 0.0923,
     "gate_fitted_n": 80,
     "gate_grade": "FITTED breeding-gate PASS (FR-5 BREEDING PROGRAMME) \u2014 never proof; this child proves from zero at the 60-fresh-close child bar",
-    "last_bar_utc": "2026-12-25T10:30:00Z",
+    "last_bar_utc": "2026-12-25T11:15:00Z",
     "open_position": null,
     "paired_bars_banked": 2590,
     "parent_book": "FR5-XAI",
@@ -28695,7 +28773,7 @@
     "ts_ms": 1797955463349
    },
    "tombstoned": true,
-   "updated_ms": 1798195866742,
+   "updated_ms": 1798198922382,
    "wins": 0
   },
   "FUNDFADE-WLFI": {
@@ -29541,7 +29619,7 @@
    "entries": 2,
    "family": "hl-internal basis",
    "hlbasis": {
-    "bars_held": 3681,
+    "bars_held": 3691,
     "coin": "NEAR",
     "entry_bar_bps": 26.67,
     "friction_rt_bps": 17.78,
@@ -29552,7 +29630,7 @@
     "gate_fitted_exp": 0.016,
     "gate_grade": "FITTED screen thin PASS (EX35W2-01 re-screen on the full banked record, 2026-12-13) - never proof; this book proves from zero at the ordinary 90-close bar",
     "gate_n": 1,
-    "last_bar_ms": 1798195774419,
+    "last_bar_ms": 1798198883731,
     "pair": "@496",
     "status": "armed",
     "watermark_ms": 1797202966648
@@ -29584,7 +29662,7 @@
    },
    "retired": false,
    "source": "seating wiring HLBASIS runner (EX35W2-01 screen, H-782 pattern)",
-   "updated_ms": 1798196058990,
+   "updated_ms": 1798198965756,
    "wins": 2
   },
   "HLBASIS-PURR": {
@@ -29593,7 +29671,7 @@
    "entries": 19,
    "family": "hl-internal basis",
    "hlbasis": {
-    "bars_held": 3951,
+    "bars_held": 3961,
     "coin": "PURR",
     "entry_bar_bps": 32.2,
     "friction_rt_bps": 21.47,
@@ -29604,7 +29682,7 @@
     "gate_fitted_exp": 0.0279,
     "gate_grade": "FITTED screen PASS (HL_INTERNAL_BASIS, 2026-12-12) \u2014 never proof; this book proves from zero at the ordinary 90-close bar",
     "gate_n": 13,
-    "last_bar_ms": 1798195774419,
+    "last_bar_ms": 1798198883731,
     "pair": "PURR/USDC",
     "status": "armed",
     "watermark_ms": 1797072886312
@@ -29636,7 +29714,7 @@
    },
    "retired": false,
    "source": "seating wiring HLBASIS runner (FULL-SEND #8 screen, H-782 pattern)",
-   "updated_ms": 1798196058990,
+   "updated_ms": 1798198965756,
    "wins": 18
   },
   "HLBASIS-ZEC": {
@@ -34876,6 +34954,411 @@
    "updated_ms": 1797702024257,
    "wins": 0
   },
+  "SNP-CASCADE-FOLLOW": {
+   "balance": 100.0,
+   "closes": 0,
+   "entries": 0,
+   "family": "sniper event \u2014 3h cascade follow (W46-9 SNIPER)",
+   "hypothesis": "SNP-CASCADE-FOLLOW \u2014 under-positioned funds forced to chase a >=6% 3h cascade after it starts. Frozen W46-9 spec (w46_lane_a.py): 1h bars, coins XRP/SOL/HYPE/BTC/ZEC/DOGE/BNB, entry next-bar open, 24h hard exit, non-overlapping, $25 leg. FITTED (never proof): n=91, +$1.0172/close at fitted 8.8 bps toll, +$0.8804/close after reachable 63.54 bps toll. Forward closes charge the reachable toll $0.15885. DISTINCTNESS CAVEAT: same cascade event family as armed CASCADE-C500, OPPOSITE (follow) side. ZEC HEAVY: ZEC = 53/91 fitted trades, $91.49 of $92.57 fitted net.",
+   "live": true,
+   "losses": 0,
+   "market": "crypto",
+   "name": "SNP-CASCADE-FOLLOW",
+   "open_positions": 0,
+   "realfee": {
+    "closes": 0,
+    "nursery": "H-1314",
+    "paper_ci_hi": null,
+    "paper_ci_lo": null,
+    "paper_exp": null,
+    "rates": {
+     "gap_ledger_generated_ms": 1797711600440,
+     "hyperliquid_perp_maker_pct": 0.0144,
+     "kraken_spot_maker_pct": 0.4,
+     "paper_fee_per_close_added_back": 0.033,
+     "prediction_venue_fee_per_close": 0.0,
+     "real_fee_per_close": 0.18432
+    },
+    "realfee_ci_hi": null,
+    "realfee_ci_lo": null,
+    "realfee_dead": false,
+    "realfee_exp": null
+   },
+   "retired": false,
+   "snp": {
+    "bars_meta": {
+     "BNB": {
+      "api_bars": 166,
+      "bars": 5375,
+      "gauntlet_end_ms": 1797598800000,
+      "gauntlet_end_utc": "2026-12-18T13:00:00Z",
+      "last_bar_ms": 1798196400000,
+      "last_bar_utc": "2026-12-25T11:00:00Z"
+     },
+     "BTC": {
+      "api_bars": 166,
+      "bars": 5375,
+      "gauntlet_end_ms": 1797598800000,
+      "gauntlet_end_utc": "2026-12-18T13:00:00Z",
+      "last_bar_ms": 1798196400000,
+      "last_bar_utc": "2026-12-25T11:00:00Z"
+     },
+     "DOGE": {
+      "api_bars": 166,
+      "bars": 5374,
+      "gauntlet_end_ms": 1797598800000,
+      "gauntlet_end_utc": "2026-12-18T13:00:00Z",
+      "last_bar_ms": 1798196400000,
+      "last_bar_utc": "2026-12-25T11:00:00Z"
+     },
+     "HYPE": {
+      "api_bars": 166,
+      "bars": 5963,
+      "gauntlet_end_ms": 1797598800000,
+      "gauntlet_end_utc": "2026-12-18T13:00:00Z",
+      "last_bar_ms": 1798196400000,
+      "last_bar_utc": "2026-12-25T11:00:00Z"
+     },
+     "SOL": {
+      "api_bars": 166,
+      "bars": 5375,
+      "gauntlet_end_ms": 1797598800000,
+      "gauntlet_end_utc": "2026-12-18T13:00:00Z",
+      "last_bar_ms": 1798196400000,
+      "last_bar_utc": "2026-12-25T11:00:00Z"
+     },
+     "XRP": {
+      "api_bars": 166,
+      "bars": 5374,
+      "gauntlet_end_ms": 1797598800000,
+      "gauntlet_end_utc": "2026-12-18T13:00:00Z",
+      "last_bar_ms": 1798196400000,
+      "last_bar_utc": "2026-12-25T11:00:00Z"
+     },
+     "ZEC": {
+      "api_bars": 166,
+      "bars": 6360,
+      "gauntlet_end_ms": 1797598800000,
+      "gauntlet_end_utc": "2026-12-18T13:00:00Z",
+      "last_bar_ms": 1798196400000,
+      "last_bar_utc": "2026-12-25T11:00:00Z"
+     }
+    },
+    "caveat": "DISTINCTNESS CAVEAT: same cascade event family as armed CASCADE-C500, OPPOSITE (follow) side. ZEC HEAVY: ZEC = 53/91 fitted trades, $91.49 of $92.57 fitted net.",
+    "coins": [
+     "XRP",
+     "SOL",
+     "HYPE",
+     "BTC",
+     "ZEC",
+     "DOGE",
+     "BNB"
+    ],
+    "data_continuation": "HL candleSnapshot 1h API after the gauntlet end 2026-12-18T13:00Z; verified value-identical to the gauntlet on a 100-bar overlap for all 7 coins (max diff 0.0). 429 = hard stop for the pass.",
+    "fitted_reference": {
+     "gross_ppc": 1.039232,
+     "net_usd": 92.5681,
+     "ppc_fitted": 1.017232,
+     "ppc_reach": 0.8804,
+     "trades": 91,
+     "win_rate_pct": 47.25
+    },
+    "hold_h": 24,
+    "judging_clock": {
+     "bar": "30 forward closes, profitable after reachable toll (UNCHANGED)",
+     "fitted_pace_per_wk": 2.09,
+     "seated_utc": "2026-12-25T11:24:06Z",
+     "verdict_due_ms": 1811244246471,
+     "verdict_due_utc": "2027-05-25T11:24:06Z",
+     "window_days": 151
+    },
+    "leg_usd": 25.0,
+    "open": [],
+    "status": "seated-paper",
+    "toll_fitted_usd": 0.022,
+    "toll_reach_usd": 0.15885,
+    "watchdog": {
+     "max_stale_h": 36,
+     "owner": "dormancy_watch.py RUNNERS (DW-1)",
+     "wake": "obsidian-dormancywatch.timer every 30 min"
+    },
+    "watermark_ms": 1798197846471,
+    "watermark_utc": "2026-12-25T11:24:06Z"
+   },
+   "source": "seating wiring SNP runner (R-2 enrolment, 2026-12-25)",
+   "updated_ms": 1798197846471,
+   "wins": 0
+  },
+  "SNP-DOUBLECASCADE": {
+   "balance": 100.0,
+   "closes": 0,
+   "entries": 0,
+   "family": "sniper event \u2014 two-stage cascade follow (W46-9 SNIPER)",
+   "hypothesis": "SNP-DOUBLECASCADE \u2014 two-stage cascades: second liquidation leg triggered by the first, chased by breakout funds. Frozen W46-9 spec (w46_lane_a.py): 1h bars, coins XRP/SOL/HYPE/BTC/ZEC/DOGE/BNB, entry next-bar open, 24h hard exit, non-overlapping, $25 leg. FITTED (never proof): n=73, +$1.6267/close at fitted 8.8 bps toll, +$1.4899/close after reachable 63.54 bps toll. Forward closes charge the reachable toll $0.15885. ZEC HEAVY: ZEC = 36/73 fitted trades, $104.94 of $118.75 fitted net.",
+   "live": true,
+   "losses": 0,
+   "market": "crypto",
+   "name": "SNP-DOUBLECASCADE",
+   "open_positions": 0,
+   "realfee": {
+    "closes": 0,
+    "nursery": "H-1314",
+    "paper_ci_hi": null,
+    "paper_ci_lo": null,
+    "paper_exp": null,
+    "rates": {
+     "gap_ledger_generated_ms": 1797711600440,
+     "hyperliquid_perp_maker_pct": 0.0144,
+     "kraken_spot_maker_pct": 0.4,
+     "paper_fee_per_close_added_back": 0.033,
+     "prediction_venue_fee_per_close": 0.0,
+     "real_fee_per_close": 0.18432
+    },
+    "realfee_ci_hi": null,
+    "realfee_ci_lo": null,
+    "realfee_dead": false,
+    "realfee_exp": null
+   },
+   "retired": false,
+   "snp": {
+    "bars_meta": {
+     "BNB": {
+      "api_bars": 166,
+      "bars": 5375,
+      "gauntlet_end_ms": 1797598800000,
+      "gauntlet_end_utc": "2026-12-18T13:00:00Z",
+      "last_bar_ms": 1798196400000,
+      "last_bar_utc": "2026-12-25T11:00:00Z"
+     },
+     "BTC": {
+      "api_bars": 166,
+      "bars": 5375,
+      "gauntlet_end_ms": 1797598800000,
+      "gauntlet_end_utc": "2026-12-18T13:00:00Z",
+      "last_bar_ms": 1798196400000,
+      "last_bar_utc": "2026-12-25T11:00:00Z"
+     },
+     "DOGE": {
+      "api_bars": 166,
+      "bars": 5374,
+      "gauntlet_end_ms": 1797598800000,
+      "gauntlet_end_utc": "2026-12-18T13:00:00Z",
+      "last_bar_ms": 1798196400000,
+      "last_bar_utc": "2026-12-25T11:00:00Z"
+     },
+     "HYPE": {
+      "api_bars": 166,
+      "bars": 5963,
+      "gauntlet_end_ms": 1797598800000,
+      "gauntlet_end_utc": "2026-12-18T13:00:00Z",
+      "last_bar_ms": 1798196400000,
+      "last_bar_utc": "2026-12-25T11:00:00Z"
+     },
+     "SOL": {
+      "api_bars": 166,
+      "bars": 5375,
+      "gauntlet_end_ms": 1797598800000,
+      "gauntlet_end_utc": "2026-12-18T13:00:00Z",
+      "last_bar_ms": 1798196400000,
+      "last_bar_utc": "2026-12-25T11:00:00Z"
+     },
+     "XRP": {
+      "api_bars": 166,
+      "bars": 5374,
+      "gauntlet_end_ms": 1797598800000,
+      "gauntlet_end_utc": "2026-12-18T13:00:00Z",
+      "last_bar_ms": 1798196400000,
+      "last_bar_utc": "2026-12-25T11:00:00Z"
+     },
+     "ZEC": {
+      "api_bars": 166,
+      "bars": 6360,
+      "gauntlet_end_ms": 1797598800000,
+      "gauntlet_end_utc": "2026-12-18T13:00:00Z",
+      "last_bar_ms": 1798196400000,
+      "last_bar_utc": "2026-12-25T11:00:00Z"
+     }
+    },
+    "caveat": "ZEC HEAVY: ZEC = 36/73 fitted trades, $104.94 of $118.75 fitted net.",
+    "coins": [
+     "XRP",
+     "SOL",
+     "HYPE",
+     "BTC",
+     "ZEC",
+     "DOGE",
+     "BNB"
+    ],
+    "data_continuation": "HL candleSnapshot 1h API after the gauntlet end 2026-12-18T13:00Z; verified value-identical to the gauntlet on a 100-bar overlap for all 7 coins (max diff 0.0). 429 = hard stop for the pass.",
+    "fitted_reference": {
+     "gross_ppc": 1.648714,
+     "net_usd": 118.7501,
+     "ppc_fitted": 1.626714,
+     "ppc_reach": 1.4899,
+     "trades": 73,
+     "win_rate_pct": 47.95
+    },
+    "hold_h": 24,
+    "judging_clock": {
+     "bar": "30 forward closes, profitable after reachable toll (UNCHANGED)",
+     "fitted_pace_per_wk": 1.67,
+     "seated_utc": "2026-12-25T11:18:13Z",
+     "verdict_due_ms": 1814527093522,
+     "verdict_due_utc": "2027-07-02T11:18:13Z",
+     "window_days": 189
+    },
+    "leg_usd": 25.0,
+    "open": [],
+    "status": "seated-paper",
+    "toll_fitted_usd": 0.022,
+    "toll_reach_usd": 0.15885,
+    "watchdog": {
+     "max_stale_h": 36,
+     "owner": "dormancy_watch.py RUNNERS (DW-1)",
+     "wake": "obsidian-dormancywatch.timer every 30 min"
+    },
+    "watermark_ms": 1798197493522,
+    "watermark_utc": "2026-12-25T11:18:13Z"
+   },
+   "source": "seating wiring SNP runner (R-2 enrolment, 2026-12-25)",
+   "updated_ms": 1798197829504,
+   "wins": 0
+  },
+  "SNP-LIQWICK": {
+   "balance": 100.0,
+   "closes": 0,
+   "entries": 0,
+   "family": "sniper event \u2014 1h wick rejection (W46-9 SNIPER)",
+   "hypothesis": "SNP-LIQWICK \u2014 stop-hunt wicks: books swept beyond fair, paid back on the rejection. Frozen W46-9 spec (w46_lane_a.py): 1h bars, coins XRP/SOL/HYPE/BTC/ZEC/DOGE/BNB, entry next-bar open, 24h hard exit, non-overlapping, $25 leg. FITTED (never proof): n=77, +$1.5266/close at fitted 8.8 bps toll, +$1.3897/close after reachable 63.54 bps toll. Forward closes charge the reachable toll $0.15885. ZEC CONCENTRATION: ZEC = 40/77 fitted trades, $108.18 of $117.55 fitted net.",
+   "live": true,
+   "losses": 0,
+   "market": "crypto",
+   "name": "SNP-LIQWICK",
+   "open_positions": 0,
+   "realfee": {
+    "closes": 0,
+    "nursery": "H-1314",
+    "paper_ci_hi": null,
+    "paper_ci_lo": null,
+    "paper_exp": null,
+    "rates": {
+     "gap_ledger_generated_ms": 1797711600440,
+     "hyperliquid_perp_maker_pct": 0.0144,
+     "kraken_spot_maker_pct": 0.4,
+     "paper_fee_per_close_added_back": 0.033,
+     "prediction_venue_fee_per_close": 0.0,
+     "real_fee_per_close": 0.18432
+    },
+    "realfee_ci_hi": null,
+    "realfee_ci_lo": null,
+    "realfee_dead": false,
+    "realfee_exp": null
+   },
+   "retired": false,
+   "snp": {
+    "bars_meta": {
+     "BNB": {
+      "api_bars": 166,
+      "bars": 5375,
+      "gauntlet_end_ms": 1797598800000,
+      "gauntlet_end_utc": "2026-12-18T13:00:00Z",
+      "last_bar_ms": 1798196400000,
+      "last_bar_utc": "2026-12-25T11:00:00Z"
+     },
+     "BTC": {
+      "api_bars": 166,
+      "bars": 5375,
+      "gauntlet_end_ms": 1797598800000,
+      "gauntlet_end_utc": "2026-12-18T13:00:00Z",
+      "last_bar_ms": 1798196400000,
+      "last_bar_utc": "2026-12-25T11:00:00Z"
+     },
+     "DOGE": {
+      "api_bars": 166,
+      "bars": 5374,
+      "gauntlet_end_ms": 1797598800000,
+      "gauntlet_end_utc": "2026-12-18T13:00:00Z",
+      "last_bar_ms": 1798196400000,
+      "last_bar_utc": "2026-12-25T11:00:00Z"
+     },
+     "HYPE": {
+      "api_bars": 166,
+      "bars": 5963,
+      "gauntlet_end_ms": 1797598800000,
+      "gauntlet_end_utc": "2026-12-18T13:00:00Z",
+      "last_bar_ms": 1798196400000,
+      "last_bar_utc": "2026-12-25T11:00:00Z"
+     },
+     "SOL": {
+      "api_bars": 166,
+      "bars": 5375,
+      "gauntlet_end_ms": 1797598800000,
+      "gauntlet_end_utc": "2026-12-18T13:00:00Z",
+      "last_bar_ms": 1798196400000,
+      "last_bar_utc": "2026-12-25T11:00:00Z"
+     },
+     "XRP": {
+      "api_bars": 166,
+      "bars": 5374,
+      "gauntlet_end_ms": 1797598800000,
+      "gauntlet_end_utc": "2026-12-18T13:00:00Z",
+      "last_bar_ms": 1798196400000,
+      "last_bar_utc": "2026-12-25T11:00:00Z"
+     },
+     "ZEC": {
+      "api_bars": 166,
+      "bars": 6360,
+      "gauntlet_end_ms": 1797598800000,
+      "gauntlet_end_utc": "2026-12-18T13:00:00Z",
+      "last_bar_ms": 1798196400000,
+      "last_bar_utc": "2026-12-25T11:00:00Z"
+     }
+    },
+    "caveat": "ZEC CONCENTRATION: ZEC = 40/77 fitted trades, $108.18 of $117.55 fitted net.",
+    "coins": [
+     "XRP",
+     "SOL",
+     "HYPE",
+     "BTC",
+     "ZEC",
+     "DOGE",
+     "BNB"
+    ],
+    "data_continuation": "HL candleSnapshot 1h API after the gauntlet end 2026-12-18T13:00Z; verified value-identical to the gauntlet on a 100-bar overlap for all 7 coins (max diff 0.0). 429 = hard stop for the pass.",
+    "fitted_reference": {
+     "gross_ppc": 1.548585,
+     "net_usd": 117.5471,
+     "ppc_fitted": 1.526585,
+     "ppc_reach": 1.3897,
+     "trades": 77,
+     "win_rate_pct": 57.14
+    },
+    "hold_h": 24,
+    "judging_clock": {
+     "bar": "30 forward closes, profitable after reachable toll (UNCHANGED)",
+     "fitted_pace_per_wk": 1.77,
+     "seated_utc": "2026-12-25T11:16:37Z",
+     "verdict_due_ms": 1813576597235,
+     "verdict_due_utc": "2027-06-21T11:16:37Z",
+     "window_days": 178
+    },
+    "leg_usd": 25.0,
+    "open": [],
+    "status": "seated-paper",
+    "toll_fitted_usd": 0.022,
+    "toll_reach_usd": 0.15885,
+    "watchdog": {
+     "max_stale_h": 36,
+     "owner": "dormancy_watch.py RUNNERS (DW-1)",
+     "wake": "obsidian-dormancywatch.timer every 30 min"
+    },
+    "watermark_ms": 1798197397235,
+    "watermark_utc": "2026-12-25T11:16:37Z"
+   },
+   "source": "seating wiring SNP runner (R-2 enrolment, 2026-12-25)",
+   "updated_ms": 1798197476981,
+   "wins": 0
+  },
   "SPL-05": {
    "balance": 97.9889198106,
    "closes": 3,
@@ -35178,7 +35661,7 @@
      "kPEPE": "2026-12-09T00:00:00Z"
     }
    },
-   "updated_ms": 1798196092953,
+   "updated_ms": 1798199129558,
    "wins": 0
   },
   "SPL-06": {
@@ -35572,7 +36055,7 @@
      "kPEPE": "2026-12-09T00:00:00Z"
     }
    },
-   "updated_ms": 1798196092953,
+   "updated_ms": 1798199129558,
    "wins": 0
   },
   "SRQAUTO-COMP": {
@@ -37607,6 +38090,135 @@
    "updated_ms": 1797702156389,
    "wins": 0
   },
+  "X48-VOLSHOCK-24": {
+   "balance": 100.0,
+   "closes": 0,
+   "entries": 0,
+   "family": "1h range-shock follow (MEDIUM band)",
+   "hypothesis": "X48-VOLSHOCK-24 (W46-1): 1h range >= 3x median 1h range of prior 72h, body-direction follow, entry next 1h open, HARD 24h time-exit, non-overlapping, $25 leg, screen toll 8.8 bps RT. FITTED screen (X48-VOLSHOCK-24_SCREEN_FITTED.json, n=556, +$0.2682/close after screen toll; reachable-toll recompute +$0.1314/close) - never proof; this book proves from zero forward. CONCENTRATION: ZEC 81/556 trades but $119.94 of $149.12 fitted net. Admitted under owner ruling 2026-12-25 (frequency floor may not refuse an edge-clearing book).",
+   "live": true,
+   "losses": 0,
+   "market": "crypto",
+   "name": "X48-VOLSHOCK-24",
+   "open_positions": 0,
+   "realfee": {
+    "closes": 0,
+    "nursery": "H-1314",
+    "paper_ci_hi": null,
+    "paper_ci_lo": null,
+    "paper_exp": null,
+    "rates": {
+     "gap_ledger_generated_ms": 1797711600440,
+     "hyperliquid_perp_maker_pct": 0.0144,
+     "kraken_spot_maker_pct": 0.4,
+     "paper_fee_per_close_added_back": 0.033,
+     "prediction_venue_fee_per_close": 0.0,
+     "real_fee_per_close": 0.18432
+    },
+    "realfee_ci_hi": null,
+    "realfee_ci_lo": null,
+    "realfee_dead": false,
+    "realfee_exp": null
+   },
+   "retired": false,
+   "source": "seating wiring X48-VOLSHOCK-24 runner (R-1 enrolment, 2026-12-25)",
+   "updated_ms": 1798199064613,
+   "volshock": {
+    "band": "MEDIUM",
+    "bars_meta": {
+     "BNB": {
+      "bars": 5375,
+      "gauntlet_end_ms": 1797598800000,
+      "gauntlet_end_utc": "2026-12-18T13:00:00Z",
+      "last_bar_ms": 1798196400000,
+      "last_bar_utc": "2026-12-25T11:00:00Z",
+      "live_bars": 166
+     },
+     "BTC": {
+      "bars": 5375,
+      "gauntlet_end_ms": 1797598800000,
+      "gauntlet_end_utc": "2026-12-18T13:00:00Z",
+      "last_bar_ms": 1798196400000,
+      "last_bar_utc": "2026-12-25T11:00:00Z",
+      "live_bars": 166
+     },
+     "DOGE": {
+      "bars": 5374,
+      "gauntlet_end_ms": 1797598800000,
+      "gauntlet_end_utc": "2026-12-18T13:00:00Z",
+      "last_bar_ms": 1798196400000,
+      "last_bar_utc": "2026-12-25T11:00:00Z",
+      "live_bars": 166
+     },
+     "HYPE": {
+      "bars": 5963,
+      "gauntlet_end_ms": 1797598800000,
+      "gauntlet_end_utc": "2026-12-18T13:00:00Z",
+      "last_bar_ms": 1798196400000,
+      "last_bar_utc": "2026-12-25T11:00:00Z",
+      "live_bars": 166
+     },
+     "SOL": {
+      "bars": 5375,
+      "gauntlet_end_ms": 1797598800000,
+      "gauntlet_end_utc": "2026-12-18T13:00:00Z",
+      "last_bar_ms": 1798196400000,
+      "last_bar_utc": "2026-12-25T11:00:00Z",
+      "live_bars": 166
+     },
+     "XRP": {
+      "bars": 5374,
+      "gauntlet_end_ms": 1797598800000,
+      "gauntlet_end_utc": "2026-12-18T13:00:00Z",
+      "last_bar_ms": 1798196400000,
+      "last_bar_utc": "2026-12-25T11:00:00Z",
+      "live_bars": 166
+     },
+     "ZEC": {
+      "bars": 6360,
+      "gauntlet_end_ms": 1797598800000,
+      "gauntlet_end_utc": "2026-12-18T13:00:00Z",
+      "last_bar_ms": 1798196400000,
+      "last_bar_utc": "2026-12-25T11:00:00Z",
+      "live_bars": 166
+     }
+    },
+    "coins": [
+     "XRP",
+     "SOL",
+     "HYPE",
+     "BTC",
+     "ZEC",
+     "DOGE",
+     "BNB"
+    ],
+    "data_deviation": "NAMED: frozen gauntlet candles_perp_1h end 2026-12-18T13:00Z; forward hourly bars after that end are built from tape/datalib hl_perp.jsonl mark prints (open=first, high=max, low=min, close=last mark in the hour). Rules unchanged.",
+    "fitted_reference": {
+     "closes_per_week": 12.75,
+     "fires_per_day": 1.8224,
+     "n": 556,
+     "net_per_close": 0.2682,
+     "net_usd": 149.1191,
+     "reachable_net_per_close": 0.1314,
+     "span_days_pooled": 305.1,
+     "win_rate_pct": 52.16,
+     "zec": {
+      "net_usd": 119.9355,
+      "trades": 81
+     }
+    },
+    "gate_grade": "FITTED screen (W46-1) + owner ruling 2026-12-25 lifting the $1/day frequency floor - never proof; proves from zero on a 21-day clock, 30-close judging bar",
+    "hold_h": 24,
+    "leg_usd": 25.0,
+    "open": [],
+    "status": "armed",
+    "toll_bps": 8.8,
+    "toll_rt_usd": 0.022000000000000002,
+    "watermark_ms": 1798197339328,
+    "watermark_utc": "2026-12-25T11:15:39Z"
+   },
+   "wins": 0
+  },
   "XBR1-NOT": {
    "balance": 100.403843,
    "closes": 4,
@@ -38301,5 +38913,5 @@
   "SRQAUTO-COMP"
  ],
  "source": "seating_runner.py standalone runners (H-782 pattern), published by seating_publish.py",
- "updated_ms": 1798196093692
+ "updated_ms": 1798199158685
 }
