@@ -1,8 +1,20 @@
 {
  "artefact": "recon_isolation",
- "cases_this_cycle": [],
- "cases_total": 1767,
- "generated_ms": 1798184702297,
+ "cases_this_cycle": [
+  {
+   "case_key": "sweep|1798179027945|T5232-2",
+   "cased_ms": 1798188301301,
+   "check": "sweep.ledger-vs-history",
+   "detail": "history delta -1.4916 vs ledger sum -0.2539 (residual -1.2377)",
+   "evidence": "trailing-24h ledger-vs-history walk with normalised book names (H-885)",
+   "hypothesis": "H-885",
+   "trades": [],
+   "verdict": "UNISOLABLE",
+   "wallet": "T5232-2"
+  }
+ ],
+ "cases_total": 1768,
+ "generated_ms": 1798188301324,
  "hypothesis": "H-885",
  "known_cases": [
   {
@@ -18,16 +30,24 @@
   "books_walked": 582,
   "flagged": [
    {
+    "book": "T5232-2",
+    "history_delta": -1.4916,
+    "ledger_sum": -0.2539,
+    "residual": -1.2377,
+    "trades": [],
+    "verdict": "UNISOLABLE"
+   },
+   {
     "book": "PREDCOIN",
-    "history_delta": 3.1328,
-    "ledger_sum": 11.9828,
-    "residual": -8.85,
+    "history_delta": 1.0417,
+    "ledger_sum": 9.3998,
+    "residual": -8.3581,
     "trades": [],
     "verdict": "UNISOLABLE"
    },
    {
     "book": "FR5-HMSTR-1M",
-    "history_delta": 1.7074,
+    "history_delta": 1.5602,
     "ledger": null,
     "verdict": "LEDGER-MISSING"
    }
@@ -35,23 +55,23 @@
   "largest_residuals": [
    {
     "book": "PREDCOIN",
-    "residual": -8.85
+    "residual": -8.3581
    },
    {
     "book": "T5232-2",
-    "residual": -0.4218
+    "residual": -1.2377
    },
    {
-    "book": "T5232-4",
-    "residual": -0.1606
+    "book": "T5232-5",
+    "residual": -0.396
    },
    {
-    "book": "T5232-6",
-    "residual": -0.1118
+    "book": "T5232-3",
+    "residual": -0.3915
    },
    {
-    "book": "WGRID-F60-H24",
-    "residual": -0.1032
+    "book": "T5233-3",
+    "residual": -0.3604
    }
   ],
   "mtm_excluded": [
@@ -63,8 +83,8 @@
   ],
   "status": "ok",
   "window": [
-   1798098300550,
-   1798184700550
+   1798101900241,
+   1798188300241
   ]
  },
  "verdict": "DIFFERENCES-CASED"
