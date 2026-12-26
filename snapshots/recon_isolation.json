@@ -1,8 +1,20 @@
 {
  "artefact": "recon_isolation",
- "cases_this_cycle": [],
- "cases_total": 1774,
- "generated_ms": 1798267658610,
+ "cases_this_cycle": [
+  {
+   "case_key": "sweep|1798265657849|PREDCOIN",
+   "cased_ms": 1798268905944,
+   "check": "sweep.ledger-vs-history",
+   "detail": "history delta 80.4588 vs ledger sum 12.0569 (residual 68.4019)",
+   "evidence": "trailing-24h ledger-vs-history walk with normalised book names (H-885)",
+   "hypothesis": "H-885",
+   "trades": [],
+   "verdict": "UNISOLABLE",
+   "wallet": "PREDCOIN"
+  }
+ ],
+ "cases_total": 1775,
+ "generated_ms": 1798268905951,
  "hypothesis": "H-885",
  "known_cases": [
   {
@@ -15,11 +27,19 @@
  "recon_generated_ms": 1798265657849,
  "rule": "every reconciliation difference is isolated to the exact trade (or named timing / missing record) the same night it appears; a clean night publishes CLEAN with zero isolations",
  "sweep": {
-  "books_walked": 582,
+  "books_walked": 591,
   "flagged": [
    {
+    "book": "PREDCOIN",
+    "history_delta": 80.4588,
+    "ledger_sum": 12.0569,
+    "residual": 68.4019,
+    "trades": [],
+    "verdict": "UNISOLABLE"
+   },
+   {
     "book": "FR5-HMSTR-1M",
-    "history_delta": 3.0294,
+    "history_delta": 3.0295,
     "ledger": null,
     "verdict": "LEDGER-MISSING"
    },
@@ -32,24 +52,24 @@
   ],
   "largest_residuals": [
    {
-    "book": "WGRID-F60-H12",
-    "residual": -0.0829
-   },
-   {
-    "book": "WGRID-F60-H24",
-    "residual": -0.0828
-   },
-   {
-    "book": "TRENDUNIVERSE",
-    "residual": 0.0083
-   },
-   {
-    "book": "SEAT",
-    "residual": 0.0021
-   },
-   {
     "book": "PREDCOIN",
-    "residual": -0.0
+    "residual": 68.4019
+   },
+   {
+    "book": "T5234-5",
+    "residual": -0.2499
+   },
+   {
+    "book": "T5235-1",
+    "residual": -0.2333
+   },
+   {
+    "book": "T5235-2",
+    "residual": -0.1569
+   },
+   {
+    "book": "T5234-4",
+    "residual": -0.1371
    }
   ],
   "mtm_excluded": [
@@ -61,8 +81,8 @@
   ],
   "status": "ok",
   "window": [
-   1798181257953,
-   1798267657953
+   1798182505338,
+   1798268905338
   ]
  },
  "verdict": "DIFFERENCES-CASED"
