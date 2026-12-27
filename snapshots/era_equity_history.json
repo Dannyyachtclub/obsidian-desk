@@ -1,7 +1,7 @@
 {
  "artefact": "era_equity_history",
  "law": "The real pool's equity, from the executor's own record only: the era's opening balance, stepped at every real close by that close's realised amount. No venue balance read is mixed in; a point that cannot be sourced from the chain does not exist. The PODIUM and SWARM shadow chains follow the same rule on their own ledgers (podium_ledger.jsonl / swarm_ledger.jsonl), rebuilt in the same publish. The REAL chain then bridges to the venue total at publish time: its final point IS the balance, with the reconciling steps named in bridge_items.",
- "generated_ms": 1798378957586,
+ "generated_ms": 1798379579787,
  "era": 1,
  "era_started_ms": 1798159846262,
  "seam": {
@@ -10,16 +10,16 @@
   "era": 1
  },
  "capital_base_usd": 1027.59894811,
- "closes": 6,
+ "closes": 7,
  "closes_basis": "Era-1 counted record: pair closes at or after the recount stamp in real_era.json (gauntlet_recount.counting_from_ms) step this chain -- the same basis as real_stats. Closes before the stamp stay preserved in the ledger and the recount artefact; they do not step this chain.",
  "recount_from_ms": 1798159846262,
- "era_realised_usd": 1.164412,
- "chain_end_usd": 1028.76336,
- "venue_total_real_usd": 1021.73385,
+ "era_realised_usd": 1.15467,
+ "chain_end_usd": 1028.753618,
+ "venue_total_real_usd": 1021.741974,
  "bridge_items": [
   {
    "step": "open_position_marks",
-   "amount_usd": -5.941593,
+   "amount_usd": -5.711225,
    "positions": [
     {
      "book": "SPL-06",
@@ -29,25 +29,20 @@
     {
      "book": "CASCADE-C500",
      "symbol": "INITUSDT",
-     "upnl_usd": -5.25824
-    },
-    {
-     "book": "FR5-TNSR-5M",
-     "symbol": "TNSRUSDT",
-     "upnl_usd": 0.034832
+     "upnl_usd": -4.99304
     }
    ],
    "note": "unrealised P&L of the open live pairs at this publish, from open_live_trades_section -- the same figures the tab's open-positions line prints"
   },
   {
    "step": "pre_basis_ledger_rows_and_venue_residual",
-   "amount_usd": -1.087917,
+   "amount_usd": -1.300419,
    "note": "ledger money rows that predate the era's counting basis (preserved in the ledger and the recount artefact; they do not step the counted chain) plus non-ledger venue items: Hyperliquid funding and Kraken dust marks. Full decomposition in the internal reconciliation record."
   }
  ],
  "balance_gap": null,
  "balance_basis": "series last point = venue total at publish, bridged from the counted closes chain by bridge_items",
- "cum_realised_usd": -35.52834901,
+ "cum_realised_usd": -35.53809101,
  "cum_realised_at_anchor_usd": -36.692761,
  "points": [
   {
@@ -79,8 +74,12 @@
    "equity_usd": 1028.76336
   },
   {
-   "ms": 1798378957586,
-   "equity_usd": 1021.73385,
+   "ms": 1798379415636,
+   "equity_usd": 1028.753618
+  },
+  {
+   "ms": 1798379579787,
+   "equity_usd": 1021.741974,
    "bridge_point": true
   }
  ],
@@ -118,8 +117,12 @@
      "equity_usd": 1028.76336
     },
     {
-     "ms": 1798378957586,
-     "equity_usd": 1021.73385,
+     "ms": 1798379415636,
+     "equity_usd": 1028.753618
+    },
+    {
+     "ms": 1798379579787,
+     "equity_usd": 1021.741974,
      "bridge_point": true
     }
    ]
