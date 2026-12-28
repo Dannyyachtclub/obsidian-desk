@@ -22,43 +22,43 @@ h1{color:#c792ff;font-size:26px;margin:4px 0 2px} h2{color:#c792ff;font-size:19p
 <div class="muted">Source: loop_artefacts/w93_sweep_status.json era_anchor_ms+era_base_usd; repo/snapshots/one_number.json stamp_ms; repo/snapshots/morning_report_inputs.json era</div></div>
 
 <h2>Banked Real</h2>
-<div class="card"><div class="num">$-3.09</div>
-<div class="desc">Desk-run realised profit banked since the restart, over 10 desk-run closes. Owner exits: $-1.12 &mdash; EXCLUDED, never counted as desk-run profit.</div>
-<div class="desc">Profit-sweep fence: fenced $0.00 &middot; next rung $25.00 ($28.09 to go), fenced inside the same Hyperliquid account when crossed.</div>
+<div class="card"><div class="num">$-3.68</div>
+<div class="desc">Desk-run realised profit banked since the restart, over 17 desk-run closes. Owner exits: $-1.12 &mdash; EXCLUDED, never counted as desk-run profit.</div>
+<div class="desc">Profit-sweep fence: fenced $0.00 &middot; next rung $25.00 ($28.68 to go), fenced inside the same Hyperliquid account when crossed.</div>
 <div class="muted">Source: loop_artefacts/w93_sweep_status.json (W9-3 sweep detector)</div></div>
 
 <h2>Proven Profitable Strategies</h2>
 <div class="card"><div class="num">0</div>
 <div class="desc">Strategies proven profitable at the standing bar: standing bar: >=90 fresh forward closes, profitable after real (reachable) fees, 95% CI wholly above zero (60 closes for proven-parent children)</div>
-<div class="muted">Source: repo/snapshots/verdicts.json verdict=='PROVEN' count over 1526 books; cross-check morning_report_inputs.json eight_dollar_path.components.proven_count</div></div>
+<div class="muted">Source: repo/snapshots/verdicts.json verdict=='PROVEN' count over 1840 books; cross-check morning_report_inputs.json eight_dollar_path.components.proven_count</div></div>
 
 <h2>Desk-Run Live Closes Since Restart</h2>
-<div class="card"><div class="num">11</div>
-<div class="desc">Counted net $-4.20</div>
+<div class="card"><div class="num">18</div>
+<div class="desc">Counted net $-4.80</div>
 <div class="muted">Source: repo/snapshots/one_number.json counted_closes; cross-checks w93_sweep_status.json + morning_report_inputs.json era</div></div>
 
 <h2>Open Positions &mdash; Marks, Not Banked</h2>
-<div class="card"><div class="num">0 open &middot; MISSING in marks</div>
+<div class="card"><div class="num">1 open &middot; $1.83 in marks</div>
 <div class="desc">MARKS NOT BANKED &mdash; open-position marks move with price and are not realised profit.</div>
 <div class="muted">Source: repo/snapshots/real_money.json venues[hyperliquid].open_positions (venue read)</div></div>
-<div class="card"><div class="num">MISSING</div></div>
+<div class="card"><div class="num">BANANA $1.83</div><div class="desc">size -9.1 &middot; entry 2.74 &middot; position value $23.10672</div></div>
 
 <h2>Fleet State &mdash; Current State, Not a Result</h2>
-<div class="card"><div class="num">439 of 418 seats fishing &middot; -21 beached</div>
-<div class="desc">Ocean covered: 14 of 63 grounds fishing &middot; 46 inventing &middot; 3 proven fishless &middot; median 12.5 boats per fishing ground &middot; 20 research lines standing</div>
-<div class="desc">Armed live: 609 &middot; open positions: 0. State figures only &mdash; not banked money, not a fitted claim, not proof.</div>
+<div class="card"><div class="num">439 of 732 seats fishing &middot; 293 beached</div>
+<div class="desc">Ocean covered: MISSING of MISSING grounds fishing &middot; MISSING inventing &middot; MISSING proven fishless &middot; median MISSING boats per fishing ground &middot; MISSING research lines standing</div>
+<div class="desc">Armed live: 923 &middot; open positions: 1. State figures only &mdash; not banked money, not a fitted claim, not proof.</div>
 <div class="muted">Source: repo/snapshots/desk_upgrades.json fleet + coverage (governing morning blocks, SITE CURRENCY snapshot)</div></div>
 
 <h2>The $8/Day Ladder</h2>
-<div class="card"><div class="num">$-1.29/day measured real</div>
-<div class="desc">Gap to the $8.00/day rung: $8.97/day &middot; gap to the $14.00/day go target (rent + $8 profit): $14.97/day</div>
+<div class="card"><div class="num">$-1.24/day measured real</div>
+<div class="desc">Gap to the $8.00/day rung: $8.89/day &middot; gap to the $14.00/day go target (rent + $8 profit): $14.89/day</div>
 <div class="bar"><div class="fill" style="width:0.0%"></div></div>
 <div class="desc">Rent (overhead $6.00/day): <b>NOT COVERED</b></div>
 <div class="muted">Source: repo/snapshots/one_number.json hero + morning_report_inputs.json rung_zero + eight_dollar_path</div></div>
 
 <h2>Fitted &mdash; Not Proven</h2>
 <div class="sub">A separate section on purpose. These are fitted/frontier candidates, not proven strategies and not banked money.</div>
-<div class="card"><div class="num">TRENDRIDE-POOL</div><div class="desc">FITTED net per close $1.40 &middot; n=17 &middot; CI [-0.9350218930963916, 3.7417858930963916]</div><div class="desc">Basis: verdicts.json booked-close basis, forward paper, n=17</div><div class="stamp">FITTED &mdash; NOT PROVEN</div></div><div class="card"><div class="num">HLBASIS-PURR</div><div class="desc">FITTED net per close $0.04 &middot; n=18 &middot; CI [0.026639093093573787, 0.04370335135087064]</div><div class="desc">Basis: verdicts.json booked-close basis, forward paper, n=18</div><div class="stamp">FITTED &mdash; NOT PROVEN</div></div>
+
 <div class="card"><div class="desc">Fitted/frontier figures below are screen/backtest-basis candidates from the $8-path frontier. None is proven at the standing bar; the desk-run live close count for the restarted era is printed in section (d).</div><div class="muted">Source: repo/snapshots/morning_report_inputs.json eight_dollar_path.frontier (basis strings carried verbatim)</div></div>
 
 <div class="muted">Built by track_record_build.py from governing artefacts only; a figure with no governing source prints MISSING. PUBLISHED: true &mdash; live at dannyyachtclub.github.io/obsidian-desk/track_record.html (owner go-live word 2026-12-25 7:16 PM Calgary; refreshed 2026-12-28).</div>
