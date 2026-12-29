@@ -1,12 +1,12 @@
 {
  "artefact": "bridge_activity",
- "generated_ms": 1798504202000,
- "generated_at": "2026-12-29T00:30:02Z",
+ "generated_ms": 1798504257926,
+ "generated_at": "2026-12-29T00:30:57Z",
  "last_updated_calgary": "Dec 28, 2026 \u00b7 6:30 PM Calgary",
  "cadence": "This feed updates every push cycle \u2014 about once a minute. The page refreshes itself; nothing here is faster than the last update stamp above.",
  "law": "Real and paper never share a figure. Paper activity is labelled paper; real-money entries are live venue activity through the bridge and the executor, and the bridge's one-off proof trade is labelled as a proof and never counted as a book trade. This artefact is read-only display: it places no trade and sends no order.",
  "any_connected": true,
- "total_real_usd": 1022.860256835456,
+ "total_real_usd": 1022.8748159300591,
  "stage": "START WORD GIVEN \u2014 AN ACCOUNT IS CONNECTED. The pilot's authority state is read from this ledger and real_money.json; stage movement still needs its registered stage-gate conditions, printed above.",
  "balances_per_venue": [
   {
@@ -14,7 +14,7 @@
    "name": "Kraken Canada",
    "state_label": "TRADING",
    "connected": true,
-   "balance_usd": 0.057823835456
+   "balance_usd": 0.057822930059
   },
   {
    "venue": "coinbase",
@@ -49,10 +49,24 @@
    "name": "Hyperliquid",
    "state_label": "TRADING",
    "connected": true,
-   "balance_usd": 1022.802433
+   "balance_usd": 1022.816993
   }
  ],
  "entries": [
+  {
+   "ts_ms": 1798504268928,
+   "calgary": "Dec 28, 2026 \u00b7 6:31 PM Calgary",
+   "kind": "executor_fenced",
+   "source": "pilot executor (live)",
+   "book": "BASISXWIDE",
+   "coin": "HYPER",
+   "symbol": "HYPERUSDT",
+   "reason": "cheap_side_no_short_spot",
+   "text": "Fenced \u2014 BASISXWIDE held off HYPERUSDT: the cheap side needs a short spot leg \u2014 Kraken Canada has no margin, so this half sits out \u00b7 \u00d735 today.",
+   "folded_count": 35,
+   "first_ts_ms": 1798479548061,
+   "line": "BASISXWIDE held off HYPERUSDT \u2014 the cheap side needs a short spot leg \u2014 Kraken Canada has no margin, so this half sits out \u00b7 \u00d735 today."
+  },
   {
    "ts_ms": 1798503668276,
    "calgary": "Dec 28, 2026 \u00b7 6:21 PM Calgary",
@@ -97,20 +111,6 @@
    "text": "Paper trade closed \u2014 TD-001-V6-TRIAGE closed a short on ZECUSDT at 819.42.",
    "coin": "ZEC",
    "line": "Paper trade closed \u2014 TD-001-V6-TRIAGE closed a short on ZECUSDT at 819.42."
-  },
-  {
-   "ts_ms": 1798503135565,
-   "calgary": "Dec 28, 2026 \u00b7 6:12 PM Calgary",
-   "kind": "executor_fenced",
-   "source": "pilot executor (live)",
-   "book": "BASISXWIDE",
-   "coin": "STX",
-   "symbol": "STXUSDT",
-   "reason": "cheap_side_no_short_spot",
-   "text": "Fenced \u2014 BASISXWIDE held off STXUSDT: the cheap side needs a short spot leg \u2014 Kraken Canada has no margin, so this half sits out \u00b7 \u00d734 today.",
-   "folded_count": 34,
-   "first_ts_ms": 1798479548061,
-   "line": "BASISXWIDE held off STXUSDT \u2014 the cheap side needs a short spot leg \u2014 Kraken Canada has no margin, so this half sits out \u00b7 \u00d734 today."
   },
   {
    "ts_ms": 1798502978886,
@@ -617,15 +617,15 @@
   }
  ],
  "executor": {
-  "last_run_ms": 1798504223229,
-  "last_run_acts": 386875,
+  "last_run_ms": 1798504280047,
+  "last_run_acts": 386925,
   "halted": false,
   "halt_level": null,
   "carried": 40,
   "queued": 0,
   "committed_usd": 932.5430989600001,
-  "fences_total": 8450,
-  "last_fence_ms": 1798503135565,
+  "fences_total": 8451,
+  "last_fence_ms": 1798504268928,
   "roster_carried": [
    {
     "book": "WIDEFENCE50-OVX",
@@ -4585,7 +4585,7 @@
     "closes": 2,
     "state": "fenced",
     "fence_reason": "cheap_side_no_short_spot",
-    "last_ms": 1798503135565,
+    "last_ms": 1798504268928,
     "open": null
    },
    {
@@ -4765,12 +4765,13 @@
    "hl_qty": 9.1,
    "hl_fee_usd": 0.00359,
    "fees_usd": 0.00359,
-   "mark": 2.5143,
-   "mark_src": "hyperliquid",
-   "mark_ms": 1798504230105,
-   "hl_upnl_usd": 2.05387,
-   "upnl_usd": 2.05387,
-   "upnl_pct": 8.2155,
+   "mark": 2.51275,
+   "mark_src": "last published",
+   "mark_ms": 1798504264195,
+   "mark_stale": true,
+   "hl_upnl_usd": 2.067975,
+   "upnl_usd": 2.067975,
+   "upnl_pct": 8.2719,
    "waiting_for": {
     "rule": "paper_twin_close",
     "text": "the paper version of this trade to close \u2014 this real pair exits when it does"
@@ -4780,7 +4781,7 @@
  "day_flow": {
   "day_calgary": "2026-12-28",
   "rich": 11,
-  "cheap": 34,
+  "cheap": 35,
   "basis": "executor ledger (bridge_events.jsonl), distinct pairs, Calgary day",
   "history": [
    {
@@ -5009,9 +5010,14 @@
     "cheap": 34
    },
    {
-    "ms": 1798504202000,
+    "ms": 1798504268928,
     "rich": 11,
-    "cheap": 34
+    "cheap": 35
+   },
+   {
+    "ms": 1798504257926,
+    "rich": 11,
+    "cheap": 35
    }
   ]
  },
@@ -5392,14 +5398,14 @@
    },
    {
     "ms": 1798504200000,
-    "acts": 31,
-    "fences": 0,
-    "events": 0
+    "acts": 81,
+    "fences": 1,
+    "events": 1
    }
   ]
  },
  "funnel": {
-  "judged": 45,
+  "judged": 46,
   "rich": 11,
   "attempted": 10,
   "legs_filled": 10,
@@ -5407,22 +5413,22 @@
   "closed": 9
  },
  "fences_today": {
-  "total": 35,
+  "total": 36,
   "by_reason": [
    {
     "reason": "cheap_side_no_short_spot",
-    "count": 34,
+    "count": 35,
     "top_coins": [
      {
       "coin": "ALGO",
       "count": 3
      },
      {
-      "coin": "ETC",
+      "coin": "HYPER",
       "count": 3
      },
      {
-      "coin": "ATOM",
+      "coin": "ETC",
       "count": 3
      }
     ]
@@ -5534,7 +5540,7 @@
   ]
  },
  "live_fleet": {
-  "generated_ms": 1798503381133,
+  "generated_ms": 1798504279983,
   "watch_generated_ms": 1798503647821,
   "books": [
    {
@@ -22519,16 +22525,16 @@
   }
  },
  "equity_now": {
-  "snapshot_ms": 1798504202000,
-  "rm_snapshot_ms": 1798504215891,
-  "cash_total_usd": 1020.81,
-  "venue_total_usd": 1022.86,
-  "open_upnl_usd": 2.05,
-  "governing_equity_usd": 1022.86,
+  "snapshot_ms": 1798504257926,
+  "rm_snapshot_ms": 1798504269194,
+  "cash_total_usd": 1020.8,
+  "venue_total_usd": 1022.87,
+  "open_upnl_usd": 2.07,
+  "governing_equity_usd": 1022.87,
   "era_base_usd": 1027.59894811,
   "realised_usd": -4.820392000000001,
-  "roi_pct": -0.46116708456310523,
-  "venue_upnl_usd": 2.05205,
+  "roi_pct": -0.4601939422668443,
+  "venue_upnl_usd": 2.06661,
   "basis": "governing equity = the venue total (real_money total copied this edition), which on this unified account already carries the open positions' unrealised PnL; cash_total_usd = TRUE cash = venue total - open unrealised (rows rounded to cents then summed), so cash + open = equity with no mark counted twice; roi = governing equity vs era base \u2014 the one roi every LIVE\u00b7REAL card reads (__numtie1; decomposition cured __eqdc1, 2026-12-27)"
  }
 }
