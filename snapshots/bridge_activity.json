@@ -1,8 +1,8 @@
 {
  "artefact": "bridge_activity",
- "generated_ms": 1798513974776,
- "generated_at": "2026-12-29T03:12:54Z",
- "last_updated_calgary": "Dec 28, 2026 \u00b7 9:12 PM Calgary",
+ "generated_ms": 1798514018116,
+ "generated_at": "2026-12-29T03:13:38Z",
+ "last_updated_calgary": "Dec 28, 2026 \u00b7 9:13 PM Calgary",
  "cadence": "This feed updates every push cycle \u2014 about once a minute. The page refreshes itself; nothing here is faster than the last update stamp above.",
  "law": "Real and paper never share a figure. Paper activity is labelled paper; real-money entries are live venue activity through the bridge and the executor, and the bridge's one-off proof trade is labelled as a proof and never counted as a book trade. This artefact is read-only display: it places no trade and sends no order.",
  "any_connected": true,
@@ -54,6 +54,20 @@
  ],
  "entries": [
   {
+   "ts_ms": 1798513997066,
+   "calgary": "Dec 28, 2026 \u00b7 9:13 PM Calgary",
+   "kind": "executor_fenced",
+   "source": "pilot executor (live)",
+   "book": "BASISXWIDE",
+   "coin": "PENGU",
+   "symbol": "PENGUUSDT",
+   "reason": "cheap_side_no_short_spot",
+   "text": "Fenced \u2014 BASISXWIDE held off PENGUUSDT: the cheap side needs a short spot leg \u2014 Kraken Canada has no margin, so this half sits out \u00b7 \u00d740 today.",
+   "folded_count": 40,
+   "first_ts_ms": 1798479548061,
+   "line": "BASISXWIDE held off PENGUUSDT \u2014 the cheap side needs a short spot leg \u2014 Kraken Canada has no margin, so this half sits out \u00b7 \u00d740 today."
+  },
+  {
    "ts_ms": 1798513631664,
    "calgary": "Dec 28, 2026 \u00b7 9:07 PM Calgary",
    "kind": "close",
@@ -61,20 +75,6 @@
    "text": "Paper trade closed \u2014 TD-001-V6-TRIAGE closed a short on LINKUSDT at 7.608.",
    "coin": "LINK",
    "line": "Paper trade closed \u2014 TD-001-V6-TRIAGE closed a short on LINKUSDT at 7.608."
-  },
-  {
-   "ts_ms": 1798513412329,
-   "calgary": "Dec 28, 2026 \u00b7 9:03 PM Calgary",
-   "kind": "executor_fenced",
-   "source": "pilot executor (live)",
-   "book": "BASISXWIDE",
-   "coin": "WLD",
-   "symbol": "WLDUSDT",
-   "reason": "cheap_side_no_short_spot",
-   "text": "Fenced \u2014 BASISXWIDE held off WLDUSDT: the cheap side needs a short spot leg \u2014 Kraken Canada has no margin, so this half sits out \u00b7 \u00d739 today.",
-   "folded_count": 39,
-   "first_ts_ms": 1798479548061,
-   "line": "BASISXWIDE held off WLDUSDT \u2014 the cheap side needs a short spot leg \u2014 Kraken Canada has no margin, so this half sits out \u00b7 \u00d739 today."
   },
   {
    "ts_ms": 1798512026867,
@@ -616,15 +616,15 @@
   }
  ],
  "executor": {
-  "last_run_ms": 1798513959334,
-  "last_run_acts": 439019,
+  "last_run_ms": 1798514028698,
+  "last_run_acts": 439379,
   "halted": false,
   "halt_level": null,
   "carried": 40,
   "queued": 0,
   "committed_usd": 932.5430989600001,
-  "fences_total": 8456,
-  "last_fence_ms": 1798513412329,
+  "fences_total": 8457,
+  "last_fence_ms": 1798513997066,
   "roster_carried": [
    {
     "book": "WIDEFENCE50-OVX",
@@ -4610,7 +4610,7 @@
     "closes": 2,
     "state": "fenced",
     "fence_reason": "cheap_side_no_short_spot",
-    "last_ms": 1798513412329,
+    "last_ms": 1798513997066,
     "open": null
    },
    {
@@ -4775,7 +4775,7 @@
  "day_flow": {
   "day_calgary": "2026-12-28",
   "rich": 13,
-  "cheap": 39,
+  "cheap": 40,
   "basis": "executor ledger (bridge_events.jsonl), distinct pairs, Calgary day",
   "history": [
    {
@@ -5039,9 +5039,14 @@
     "cheap": 39
    },
    {
-    "ms": 1798513974776,
+    "ms": 1798513997066,
     "rich": 13,
-    "cheap": 39
+    "cheap": 40
+   },
+   {
+    "ms": 1798514018116,
+    "rich": 13,
+    "cheap": 40
    }
   ]
  },
@@ -5422,14 +5427,14 @@
    },
    {
     "ms": 1798513920000,
-    "acts": 493,
-    "fences": 0,
-    "events": 0
+    "acts": 853,
+    "fences": 1,
+    "events": 1
    }
   ]
  },
  "funnel": {
-  "judged": 52,
+  "judged": 53,
   "rich": 13,
   "attempted": 11,
   "legs_filled": 11,
@@ -5437,11 +5442,11 @@
   "closed": 11
  },
  "fences_today": {
-  "total": 41,
+  "total": 42,
   "by_reason": [
    {
     "reason": "cheap_side_no_short_spot",
-    "count": 39,
+    "count": 40,
     "top_coins": [
      {
       "coin": "ATOM",
@@ -22567,8 +22572,8 @@
   }
  },
  "equity_now": {
-  "snapshot_ms": 1798513974776,
-  "rm_snapshot_ms": 1798513978896,
+  "snapshot_ms": 1798514018116,
+  "rm_snapshot_ms": 1798513994485,
   "cash_total_usd": 1022.07,
   "venue_total_usd": 1022.07,
   "open_upnl_usd": 0.0,
