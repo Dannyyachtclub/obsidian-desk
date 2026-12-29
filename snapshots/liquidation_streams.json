@@ -1,7 +1,7 @@
 {
  "recorder": "liq_streams_recorder.py (H-889)",
- "updated_ms": 1798561278201,
- "started_ms": 1798268664279,
+ "updated_ms": 1798575743553,
+ "started_ms": 1798575712305,
  "venues": {
   "okx": {
    "status": "BANKING (existing, H-869 datalib_recorder, untouched)",
@@ -26,15 +26,15 @@
    "source": "Bybit v5 public websocket allLiquidation",
    "connected": true,
    "subscribe_ack": true,
-   "events_this_process": 7596,
-   "last_event_ms": 1798561059209,
-   "last_ping_ms": 1798561258173,
-   "reconnects": 16
+   "events_this_process": 0,
+   "last_event_ms": null,
+   "last_ping_ms": 1798575734605,
+   "reconnects": 0
   },
   "bybit_existing_all_symbols": {
    "status": "BANKING (existing, obsidian-recorder, untouched)",
    "file": "tape/liq-YYYY-MM-DD.jsonl",
-   "rows_today": 4310,
+   "rows_today": 4319,
    "note": "all symbols in symbols.json; overlaps the normalised majors tape by design (named, not hidden)"
   },
   "gate": {
@@ -48,9 +48,10 @@
    ],
    "source": "Gate futures liquidated_orders REST + futures.liquidates websocket \u2014 BOTH require authentication (probed 2026-12-07)",
    "probe": {
-    "ts_ms": 1798268664667,
-    "rest_status": null,
-    "verdict": "probe error: <urlopen error [Errno -3] Temporary failure in name resolution>"
+    "ts_ms": 1798575713403,
+    "rest_status": 400,
+    "body": "{\"label\":\"MISSING_REQUIRED_HEADER\",\"message\":\"Missing required header: Timestamp\"}\n",
+    "verdict": "PARKED \u2014 signed auth required (MISSING_REQUIRED_HEADER); websocket futures.liquidates also returned error code 4 authentication required at registration probe"
    },
    "re_entry": "Gate serves liquidations on a genuinely public unauthenticated stream/REST, or the owner opens a Gate account himself (venue accounts are the owner's, never the loop's)"
   }
