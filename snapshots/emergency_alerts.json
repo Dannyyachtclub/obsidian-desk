@@ -1,6 +1,17 @@
 {
  "active": [
   {
+   "cls": "brake",
+   "detail": "paper/shadow desk loss-streak brake halted (state.json engine.py brake; day 2026-12-30, day_net -1.583168525103686453892646561, loss_streak 5) \u2014 NOT a live executor halt; the executor's own state governs the halt line \u2014 CURE LAUNCHED: SEAM-AC-HEALTH-DESK-NUMBER",
+   "key": "brake:paper-desk",
+   "ps_cure": {
+    "kind": "launched",
+    "ref": "SEAM-AC-HEALTH-DESK-NUMBER"
+   },
+   "severity": "standard",
+   "since_ms": 1798665459091
+  },
+  {
    "band": 0,
    "cls": "disk",
    "detail": "root filesystem 90.1% used (>= 90% line) \u2014 CURE LAUNCHED: SEAM-AC-HEALTH-DISK-CAPACITY",
@@ -11,17 +22,6 @@
    },
    "severity": "standard",
    "since_ms": 1798665325915
-  },
-  {
-   "cls": "halt",
-   "detail": "state brake halted; open positions: 175 \u2014 CURE LAUNCHED: HALT-RECON-20261230-DUP-EXIT-SEND",
-   "key": "halt:active",
-   "ps_cure": {
-    "kind": "launched",
-    "ref": "HALT-RECON-20261230-DUP-EXIT-SEND"
-   },
-   "severity": "grave",
-   "since_ms": 1798664729351
   },
   {
    "cls": "recon",
@@ -1341,18 +1341,34 @@
    },
    "severity": "standard",
    "type": "new"
+  },
+  {
+   "cls": "brake",
+   "detail": "paper/shadow desk loss-streak brake halted (state.json engine.py brake; day 2026-12-30, day_net -1.583168525103686453892646561, loss_streak 5) \u2014 NOT a live executor halt; the executor's own state governs the halt line",
+   "id": "brake:paper-desk|1798665459091|new",
+   "key": "brake:paper-desk",
+   "ms": 1798665459091,
+   "ps_cure": {
+    "kind": "launched",
+    "ref": "SEAM-AC-HEALTH-DESK-NUMBER"
+   },
+   "severity": "standard",
+   "type": "new"
+  },
+  {
+   "cls": "halt",
+   "detail": "incident stood down: halt:active",
+   "id": "halt:active|1798665459091|resolved",
+   "key": "halt:active",
+   "ms": 1798665459091,
+   "severity": "grave",
+   "type": "resolved"
   }
  ],
- "generated_ms": 1798665325915,
+ "generated_ms": 1798665459091,
  "healthy": false,
  "hypothesis": "H-436",
  "resolved_recent": [
-  {
-   "cls": "feed",
-   "key": "feed:stale",
-   "ms": 1798403442141,
-   "severity": "standard"
-  },
   {
    "cls": "feed",
    "key": "feed:stale",
@@ -1646,6 +1662,12 @@
    "key": "disk:root",
    "ms": 1798664729351,
    "severity": "standard"
+  },
+  {
+   "cls": "halt",
+   "key": "halt:active",
+   "ms": 1798665459091,
+   "severity": "grave"
   }
  ]
 }
