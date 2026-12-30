@@ -1,12 +1,12 @@
 {
  "artefact": "bridge_activity",
- "generated_ms": 1798663564506,
- "generated_at": "2026-12-30T20:46:04Z",
- "last_updated_calgary": "Dec 30, 2026 \u00b7 2:46 PM Calgary",
+ "generated_ms": 1798663624667,
+ "generated_at": "2026-12-30T20:47:04Z",
+ "last_updated_calgary": "Dec 30, 2026 \u00b7 2:47 PM Calgary",
  "cadence": "This feed updates every push cycle \u2014 about once a minute. The page refreshes itself; nothing here is faster than the last update stamp above.",
  "law": "Real and paper never share a figure. Paper activity is labelled paper; real-money entries are live venue activity through the bridge and the executor, and the bridge's one-off proof trade is labelled as a proof and never counted as a book trade. This artefact is read-only display: it places no trade and sends no order.",
  "any_connected": true,
- "total_real_usd": 1032.109741723303,
+ "total_real_usd": 1032.2848509329801,
  "stage": "START WORD GIVEN \u2014 AN ACCOUNT IS CONNECTED. The pilot's authority state is read from this ledger and real_money.json; stage movement still needs its registered stage-gate conditions, printed above.",
  "balances_per_venue": [
   {
@@ -14,7 +14,7 @@
    "name": "Kraken Canada",
    "state_label": "TRADING",
    "connected": true,
-   "balance_usd": 0.061089723303
+   "balance_usd": 0.06105593297999999
   },
   {
    "venue": "coinbase",
@@ -49,10 +49,33 @@
    "name": "Hyperliquid",
    "state_label": "TRADING",
    "connected": true,
-   "balance_usd": 1032.048652
+   "balance_usd": 1032.223795
   }
  ],
  "entries": [
+  {
+   "ts_ms": 1798663632330,
+   "calgary": "Dec 30, 2026 \u00b7 2:47 PM Calgary",
+   "kind": "executor_fenced",
+   "source": "pilot executor (live)",
+   "book": "BASISXWIDE",
+   "coin": "FIL",
+   "symbol": "FILUSDT",
+   "reason": "cheap_side_no_short_spot",
+   "text": "Fenced \u2014 BASISXWIDE held off FILUSDT: the cheap side needs a short spot leg \u2014 Kraken Canada has no margin, so this half sits out \u00b7 \u00d760 today.",
+   "folded_count": 60,
+   "first_ts_ms": 1798611849004,
+   "line": "BASISXWIDE held off FILUSDT \u2014 the cheap side needs a short spot leg \u2014 Kraken Canada has no margin, so this half sits out \u00b7 \u00d760 today."
+  },
+  {
+   "ts_ms": 1798663576354,
+   "calgary": "Dec 30, 2026 \u00b7 2:46 PM Calgary",
+   "kind": "close",
+   "source": "paper desk",
+   "text": "Paper trade closed \u2014 TD-001-V6-TRIAGE closed a short on SPCXUSDT at 150.84.",
+   "coin": "SPCX",
+   "line": "Paper trade closed \u2014 TD-001-V6-TRIAGE closed a short on SPCXUSDT at 150.84."
+  },
   {
    "ts_ms": 1798663540997,
    "calgary": "Dec 30, 2026 \u00b7 2:45 PM Calgary",
@@ -97,20 +120,6 @@
    "text": "Paper trade closed \u2014 TD-001-V6-TRIAGE closed a short on CRWVUSDT at 53.78.",
    "coin": "CRWV",
    "line": "Paper trade closed \u2014 TD-001-V6-TRIAGE closed a short on CRWVUSDT at 53.78."
-  },
-  {
-   "ts_ms": 1798663038856,
-   "calgary": "Dec 30, 2026 \u00b7 2:37 PM Calgary",
-   "kind": "executor_fenced",
-   "source": "pilot executor (live)",
-   "book": "BASISXWIDE",
-   "coin": "APT",
-   "symbol": "APTUSDT",
-   "reason": "cheap_side_no_short_spot",
-   "text": "Fenced \u2014 BASISXWIDE held off APTUSDT: the cheap side needs a short spot leg \u2014 Kraken Canada has no margin, so this half sits out \u00b7 \u00d759 today.",
-   "folded_count": 59,
-   "first_ts_ms": 1798611849004,
-   "line": "BASISXWIDE held off APTUSDT \u2014 the cheap side needs a short spot leg \u2014 Kraken Canada has no margin, so this half sits out \u00b7 \u00d759 today."
   },
   {
    "ts_ms": 1798662807097,
@@ -601,15 +610,6 @@
    "line": "Paper trade closed \u2014 TD-001-V6-TRIAGE closed a short on ETHUSDT at 1556.91."
   },
   {
-   "ts_ms": 1798654709310,
-   "calgary": "Dec 30, 2026 \u00b7 12:18 PM Calgary",
-   "kind": "fill",
-   "source": "paper desk",
-   "text": "Paper trade opened \u2014 TD-001-V6-TRIAGE opened a long on ZECUSDT at 938.87.",
-   "coin": "ZEC",
-   "line": "Paper trade opened \u2014 TD-001-V6-TRIAGE opened a long on ZECUSDT at 938.87."
-  },
-  {
    "ts_ms": 1798651343154,
    "calgary": "Dec 30, 2026 \u00b7 11:22 AM Calgary",
    "kind": "executor_fenced",
@@ -683,15 +683,15 @@
   }
  ],
  "executor": {
-  "last_run_ms": 1798663572681,
-  "last_run_acts": 17981,
+  "last_run_ms": 1798663632693,
+  "last_run_acts": 18126,
   "halted": false,
   "halt_level": null,
   "carried": 40,
   "queued": 0,
   "committed_usd": 974.3514718,
-  "fences_total": 8860,
-  "last_fence_ms": 1798663038856,
+  "fences_total": 8861,
+  "last_fence_ms": 1798663632330,
   "roster_carried": [
    {
     "book": "WIDEFENCE50-OVX",
@@ -5159,7 +5159,7 @@
     "closes": 2,
     "state": "fenced",
     "fence_reason": "cheap_side_no_short_spot",
-    "last_ms": 1798663038856,
+    "last_ms": 1798663632330,
     "open": null
    },
    {
@@ -5317,7 +5317,7 @@
     "open": null
    }
   ],
-  "working_capital_usd": 538.1732857999998,
+  "working_capital_usd": 538.1732858,
   "cum_realised_usd": -39.07943101000002
  },
  "open_live_trades": [
@@ -5339,12 +5339,12 @@
    "hl_qty": 0.03,
    "hl_fee_usd": 0.012084,
    "fees_usd": 0.012084,
-   "mark": 951.43,
+   "mark": 952.01,
    "mark_src": "desk feed",
-   "mark_ms": 1798663575278,
-   "hl_upnl_usd": 0.5694,
-   "upnl_usd": 0.5694,
-   "upnl_pct": 2.2776,
+   "mark_ms": 1798663635405,
+   "hl_upnl_usd": 0.5868,
+   "upnl_usd": 0.5868,
+   "upnl_pct": 2.3472,
    "waiting_for": {
     "rule": "paper_twin_close",
     "text": "the paper version of this trade to close \u2014 this real pair exits when it does"
@@ -5368,12 +5368,12 @@
    "hl_qty": 73.6,
    "hl_fee_usd": 0.010797,
    "fees_usd": 0.010797,
-   "mark": 0.31731,
+   "mark": 0.31718,
    "mark_src": "desk feed",
-   "mark_ms": 1798663575278,
-   "hl_upnl_usd": 1.639808,
-   "upnl_usd": 1.639808,
-   "upnl_pct": 6.5592,
+   "mark_ms": 1798663635405,
+   "hl_upnl_usd": 1.649376,
+   "upnl_usd": 1.649376,
+   "upnl_pct": 6.5975,
    "waiting_for": {
     "rule": "paper_twin_close",
     "text": "the paper version of this trade to close \u2014 this real pair exits when it does"
@@ -5397,12 +5397,12 @@
    "hl_qty": 885.0,
    "hl_fee_usd": 0.010796,
    "fees_usd": 0.010796,
-   "mark": 0.02804,
+   "mark": 0.02801,
    "mark_src": "desk feed",
-   "mark_ms": 1798663575278,
-   "hl_upnl_usd": -0.177,
-   "upnl_usd": -0.177,
-   "upnl_pct": -0.708,
+   "mark_ms": 1798663635405,
+   "hl_upnl_usd": -0.20355,
+   "upnl_usd": -0.20355,
+   "upnl_pct": -0.8142,
    "waiting_for": {
     "rule": "paper_twin_close",
     "text": "the paper version of this trade to close \u2014 this real pair exits when it does"
@@ -5426,12 +5426,12 @@
    "hl_qty": 743.0,
    "hl_fee_usd": 0.010794,
    "fees_usd": 0.010794,
-   "mark": 0.03259,
+   "mark": 0.03258,
    "mark_src": "desk feed",
-   "mark_ms": 1798663575278,
-   "hl_upnl_usd": 0.773463,
-   "upnl_usd": 0.773463,
-   "upnl_pct": 3.0939,
+   "mark_ms": 1798663635405,
+   "hl_upnl_usd": 0.780893,
+   "upnl_usd": 0.780893,
+   "upnl_pct": 3.1236,
    "waiting_for": {
     "rule": "paper_twin_close",
     "text": "the paper version of this trade to close \u2014 this real pair exits when it does"
@@ -5455,12 +5455,12 @@
    "hl_qty": 979.0,
    "hl_fee_usd": 0.010801999999999999,
    "fees_usd": 0.010802,
-   "mark": 0.02433,
+   "mark": 0.02423,
    "mark_src": "desk feed",
-   "mark_ms": 1798663575278,
-   "hl_upnl_usd": 1.189612,
-   "upnl_usd": 1.189612,
-   "upnl_pct": 4.7584,
+   "mark_ms": 1798663635405,
+   "hl_upnl_usd": 1.287512,
+   "upnl_usd": 1.287512,
+   "upnl_pct": 5.15,
    "waiting_for": {
     "rule": "paper_twin_close",
     "text": "the paper version of this trade to close \u2014 this real pair exits when it does"
@@ -5484,12 +5484,12 @@
    "hl_qty": 199.0,
    "hl_fee_usd": 0.010805,
    "fees_usd": 0.010805,
-   "mark": 0.12170500000000001,
+   "mark": 0.12147,
    "mark_src": "hyperliquid",
-   "mark_ms": 1798663575702,
-   "hl_upnl_usd": 0.793015,
-   "upnl_usd": 0.793015,
-   "upnl_pct": 3.1721,
+   "mark_ms": 1798663636056,
+   "hl_upnl_usd": 0.83978,
+   "upnl_usd": 0.83978,
+   "upnl_pct": 3.3591,
    "waiting_for": {
     "rule": "paper_twin_close",
     "text": "the paper version of this trade to close \u2014 this real pair exits when it does"
@@ -5513,12 +5513,12 @@
    "hl_qty": 0.03,
    "hl_fee_usd": 0.012373,
    "fees_usd": 0.012373,
-   "mark": 951.43,
+   "mark": 952.01,
    "mark_src": "desk feed",
-   "mark_ms": 1798663575702,
-   "hl_upnl_usd": -0.0984,
-   "upnl_usd": -0.0984,
-   "upnl_pct": -0.3936,
+   "mark_ms": 1798663636056,
+   "hl_upnl_usd": -0.081,
+   "upnl_usd": -0.081,
+   "upnl_pct": -0.324,
    "waiting_for": {
     "rule": "paper_twin_close",
     "text": "the paper version of this trade to close \u2014 this real pair exits when it does"
@@ -5542,12 +5542,12 @@
    "hl_qty": 200.0,
    "hl_fee_usd": 0.010813,
    "fees_usd": 0.010813,
-   "mark": 0.1229,
+   "mark": 0.1227,
    "mark_src": "desk feed",
-   "mark_ms": 1798663575702,
-   "hl_upnl_usd": 0.452,
-   "upnl_usd": 0.452,
-   "upnl_pct": 1.808,
+   "mark_ms": 1798663636056,
+   "hl_upnl_usd": 0.492,
+   "upnl_usd": 0.492,
+   "upnl_pct": 1.968,
    "waiting_for": {
     "rule": "paper_twin_close",
     "text": "the paper version of this trade to close \u2014 this real pair exits when it does"
@@ -5571,12 +5571,12 @@
    "hl_qty": 534.0,
    "hl_fee_usd": 0.010806,
    "fees_usd": 0.010806,
-   "mark": 0.04577,
+   "mark": 0.04573,
    "mark_src": "desk feed",
-   "mark_ms": 1798663575702,
-   "hl_upnl_usd": 0.574584,
-   "upnl_usd": 0.574584,
-   "upnl_pct": 2.2983,
+   "mark_ms": 1798663636058,
+   "hl_upnl_usd": 0.595944,
+   "upnl_usd": 0.595944,
+   "upnl_pct": 2.3838,
    "waiting_for": {
     "rule": "paper_twin_close",
     "text": "the paper version of this trade to close \u2014 this real pair exits when it does"
@@ -5600,12 +5600,12 @@
    "hl_qty": 20.0,
    "hl_fee_usd": 0.004651,
    "fees_usd": 0.004651,
-   "mark": 0.523,
+   "mark": 0.5221,
    "mark_src": "desk feed",
-   "mark_ms": 1798663575702,
-   "hl_upnl_usd": 0.3082,
-   "upnl_usd": 0.3082,
-   "upnl_pct": 1.2328,
+   "mark_ms": 1798663636060,
+   "hl_upnl_usd": 0.3262,
+   "upnl_usd": 0.3262,
+   "upnl_pct": 1.3048,
    "waiting_for": {
     "rule": "paper_twin_close",
     "text": "the paper version of this trade to close \u2014 this real pair exits when it does"
@@ -5629,12 +5629,12 @@
    "hl_qty": 0.63,
    "hl_fee_usd": 0.01084,
    "fees_usd": 0.01084,
-   "mark": 39.31,
+   "mark": 39.29,
    "mark_src": "desk feed",
-   "mark_ms": 1798663575702,
-   "hl_upnl_usd": -0.32886,
-   "upnl_usd": -0.32886,
-   "upnl_pct": -1.3154,
+   "mark_ms": 1798663636061,
+   "hl_upnl_usd": -0.34146,
+   "upnl_usd": -0.34146,
+   "upnl_pct": -1.3658,
    "waiting_for": {
     "rule": "paper_twin_close",
     "text": "the paper version of this trade to close \u2014 this real pair exits when it does"
@@ -5658,12 +5658,12 @@
    "hl_qty": 3805.0,
    "hl_fee_usd": 0.010799,
    "fees_usd": 0.010799,
-   "mark": 0.00655,
+   "mark": 0.00654,
    "mark_src": "desk feed",
-   "mark_ms": 1798663575702,
-   "hl_upnl_usd": 0.0761,
-   "upnl_usd": 0.0761,
-   "upnl_pct": 0.3044,
+   "mark_ms": 1798663636061,
+   "hl_upnl_usd": 0.11415,
+   "upnl_usd": 0.11415,
+   "upnl_pct": 0.4566,
    "waiting_for": {
     "rule": "paper_twin_close",
     "text": "the paper version of this trade to close \u2014 this real pair exits when it does"
@@ -5687,12 +5687,12 @@
    "hl_qty": 73.7,
    "hl_fee_usd": 0.010795,
    "fees_usd": 0.010795,
-   "mark": 0.31731,
+   "mark": 0.31718,
    "mark_src": "desk feed",
-   "mark_ms": 1798663575702,
-   "hl_upnl_usd": 1.604449,
-   "upnl_usd": 1.604449,
-   "upnl_pct": 6.4178,
+   "mark_ms": 1798663636061,
+   "hl_upnl_usd": 1.61403,
+   "upnl_usd": 1.61403,
+   "upnl_pct": 6.4561,
    "waiting_for": {
     "rule": "paper_twin_close",
     "text": "the paper version of this trade to close \u2014 this real pair exits when it does"
@@ -5716,12 +5716,12 @@
    "hl_qty": 41.9,
    "hl_fee_usd": 0.006137,
    "fees_usd": 0.006137,
-   "mark": 0.31731,
+   "mark": 0.31718,
    "mark_src": "desk feed",
-   "mark_ms": 1798663575702,
-   "hl_upnl_usd": 0.912163,
-   "upnl_usd": 0.912163,
-   "upnl_pct": 3.6487,
+   "mark_ms": 1798663636061,
+   "hl_upnl_usd": 0.91761,
+   "upnl_usd": 0.91761,
+   "upnl_pct": 3.6704,
    "waiting_for": {
     "rule": "paper_twin_close",
     "text": "the paper version of this trade to close \u2014 this real pair exits when it does"
@@ -5745,12 +5745,12 @@
    "hl_qty": 695.0,
    "hl_fee_usd": 0.007666,
    "fees_usd": 0.007666,
-   "mark": 0.02433,
+   "mark": 0.02423,
    "mark_src": "desk feed",
-   "mark_ms": 1798663575702,
-   "hl_upnl_usd": 0.83678,
-   "upnl_usd": 0.83678,
-   "upnl_pct": 3.3471,
+   "mark_ms": 1798663636061,
+   "hl_upnl_usd": 0.90628,
+   "upnl_usd": 0.90628,
+   "upnl_pct": 3.6251,
    "waiting_for": {
     "rule": "paper_twin_close",
     "text": "the paper version of this trade to close \u2014 this real pair exits when it does"
@@ -5774,12 +5774,12 @@
    "hl_qty": 46.4,
    "hl_fee_usd": 0.010792,
    "fees_usd": 0.010792,
-   "mark": 0.523,
+   "mark": 0.5221,
    "mark_src": "desk feed",
-   "mark_ms": 1798663575702,
-   "hl_upnl_usd": -0.71456,
-   "upnl_usd": -0.71456,
-   "upnl_pct": -2.8582,
+   "mark_ms": 1798663636061,
+   "hl_upnl_usd": -0.75632,
+   "upnl_usd": -0.75632,
+   "upnl_pct": -3.0253,
    "waiting_for": {
     "rule": "paper_twin_close",
     "text": "the paper version of this trade to close \u2014 this real pair exits when it does"
@@ -5803,12 +5803,12 @@
    "hl_qty": 2942.0,
    "hl_fee_usd": 0.010796,
    "fees_usd": 0.010796,
-   "mark": 0.0081925,
+   "mark": 0.0081795,
    "mark_src": "hyperliquid",
-   "mark_ms": 1798663575987,
-   "hl_upnl_usd": 0.889955,
-   "upnl_usd": 0.889955,
-   "upnl_pct": 3.5598,
+   "mark_ms": 1798663636331,
+   "hl_upnl_usd": 0.928201,
+   "upnl_usd": 0.928201,
+   "upnl_pct": 3.7128,
    "waiting_for": {
     "rule": "paper_twin_close",
     "text": "the paper version of this trade to close \u2014 this real pair exits when it does"
@@ -5832,12 +5832,12 @@
    "hl_qty": 257.2,
    "hl_fee_usd": 0.010801,
    "fees_usd": 0.010801,
-   "mark": 0.09445,
+   "mark": 0.09424,
    "mark_src": "desk feed",
-   "mark_ms": 1798663575277,
-   "hl_upnl_usd": -0.709872,
-   "upnl_usd": -0.709872,
-   "upnl_pct": -2.8395,
+   "mark_ms": 1798663635405,
+   "hl_upnl_usd": -0.763884,
+   "upnl_usd": -0.763884,
+   "upnl_pct": -3.0555,
    "waiting_for": {
     "rule": "paper_twin_close",
     "text": "the paper version of this trade to close \u2014 this real pair exits when it does"
@@ -5861,12 +5861,12 @@
    "hl_qty": 3810.0,
    "hl_fee_usd": 0.003605,
    "fees_usd": 0.003605,
-   "mark": 0.00655,
+   "mark": 0.00654,
    "mark_src": "desk feed",
-   "mark_ms": 1798663575702,
-   "hl_upnl_usd": 0.08001,
-   "upnl_usd": 0.08001,
-   "upnl_pct": 0.32,
+   "mark_ms": 1798663636056,
+   "hl_upnl_usd": 0.11811,
+   "upnl_usd": 0.11811,
+   "upnl_pct": 0.4724,
    "waiting_for": {
     "rule": "paper_twin_close",
     "text": "the paper version of this trade to close \u2014 this real pair exits when it does"
@@ -5890,12 +5890,12 @@
    "hl_qty": 743.0,
    "hl_fee_usd": 0.003601,
    "fees_usd": 0.003601,
-   "mark": 0.03259,
+   "mark": 0.03258,
    "mark_src": "desk feed",
-   "mark_ms": 1798663575278,
-   "hl_upnl_usd": 0.795753,
-   "upnl_usd": 0.795753,
-   "upnl_pct": 3.183,
+   "mark_ms": 1798663635405,
+   "hl_upnl_usd": 0.803183,
+   "upnl_usd": 0.803183,
+   "upnl_pct": 3.2127,
    "waiting_for": {
     "rule": "paper_twin_close",
     "text": "the paper version of this trade to close \u2014 this real pair exits when it does"
@@ -5919,12 +5919,12 @@
    "hl_qty": 0.38,
    "hl_fee_usd": 0.010666,
    "fees_usd": 0.010666,
-   "mark": 64.754,
+   "mark": 64.751,
    "mark_src": "desk feed",
-   "mark_ms": 1798663575278,
-   "hl_upnl_usd": -0.08512,
-   "upnl_usd": -0.08512,
-   "upnl_pct": -0.3405,
+   "mark_ms": 1798663635405,
+   "hl_upnl_usd": -0.08626,
+   "upnl_usd": -0.08626,
+   "upnl_pct": -0.345,
    "waiting_for": {
     "rule": "paper_twin_close",
     "text": "the paper version of this trade to close \u2014 this real pair exits when it does"
@@ -5948,12 +5948,12 @@
    "hl_qty": 0.137,
    "hl_fee_usd": 0.010817,
    "fees_usd": 0.010817,
-   "mark": 180.13,
+   "mark": 179.84,
    "mark_src": "desk feed",
-   "mark_ms": 1798663575278,
-   "hl_upnl_usd": -0.36168,
-   "upnl_usd": -0.36168,
-   "upnl_pct": -1.4467,
+   "mark_ms": 1798663635405,
+   "hl_upnl_usd": -0.40141,
+   "upnl_usd": -0.40141,
+   "upnl_pct": -1.6056,
    "waiting_for": {
     "rule": "paper_twin_close",
     "text": "the paper version of this trade to close \u2014 this real pair exits when it does"
@@ -5963,7 +5963,7 @@
  "day_flow": {
   "day_calgary": "2026-12-30",
   "rich": 41,
-  "cheap": 59,
+  "cheap": 60,
   "basis": "executor ledger (bridge_events.jsonl), distinct pairs, Calgary day",
   "history": [
    {
@@ -6217,14 +6217,14 @@
     "cheap": 58
    },
    {
-    "ms": 1798663038856,
+    "ms": 1798663632330,
     "rich": 41,
-    "cheap": 59
+    "cheap": 60
    },
    {
-    "ms": 1798663564506,
+    "ms": 1798663624667,
     "rich": 41,
-    "cheap": 59
+    "cheap": 60
    }
   ]
  },
@@ -6605,14 +6605,14 @@
    },
    {
     "ms": 1798663560000,
-    "acts": 42,
-    "fences": 0,
-    "events": 0
+    "acts": 187,
+    "fences": 1,
+    "events": 1
    }
   ]
  },
  "funnel": {
-  "judged": 100,
+  "judged": 101,
   "rich": 41,
   "attempted": 24,
   "legs_filled": 23,
@@ -6620,7 +6620,7 @@
   "closed": 1
  },
  "fences_today": {
-  "total": 323,
+  "total": 324,
   "by_reason": [
    {
     "reason": "pool_insufficient",
@@ -6638,7 +6638,7 @@
    },
    {
     "reason": "cheap_side_no_short_spot",
-    "count": 59,
+    "count": 60,
     "top_coins": [
      {
       "coin": "APT",
@@ -6718,7 +6718,7 @@
   ]
  },
  "live_fleet": {
-  "generated_ms": 1798663572515,
+  "generated_ms": 1798663639447,
   "watch_generated_ms": 1798660987734,
   "books": [
    {
@@ -23820,16 +23820,16 @@
   }
  },
  "equity_now": {
-  "snapshot_ms": 1798663564506,
-  "rm_snapshot_ms": 1798663558260,
-  "cash_total_usd": 1023.1,
-  "venue_total_usd": 1032.11,
-  "open_upnl_usd": 9.01,
-  "governing_equity_usd": 1032.11,
+  "snapshot_ms": 1798663624667,
+  "rm_snapshot_ms": 1798663607576,
+  "cash_total_usd": 1022.94,
+  "venue_total_usd": 1032.28,
+  "open_upnl_usd": 9.34,
+  "governing_equity_usd": 1032.28,
   "era_base_usd": 1027.59894811,
   "realised_usd": -3.4436250000000004,
-  "roi_pct": 0.4389895394790706,
-  "venue_upnl_usd": 9.968035,
+  "roi_pct": 0.45553295851552866,
+  "venue_upnl_usd": 10.143178000000002,
   "basis": "governing equity = the venue total (real_money total copied this edition), which on this unified account already carries the open positions' unrealised PnL; cash_total_usd = TRUE cash = venue total - open unrealised (rows rounded to cents then summed), so cash + open = equity with no mark counted twice; roi = governing equity vs era base \u2014 the one roi every LIVE\u00b7REAL card reads (__numtie1; decomposition cured __eqdc1, 2026-12-27)"
  }
 }
