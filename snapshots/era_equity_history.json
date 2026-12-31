@@ -1,7 +1,7 @@
 {
  "artefact": "era_equity_history",
  "law": "The real pool's equity, from the executor's own record only: the era's opening balance, stepped at every real close by that close's realised amount. No venue balance read is mixed in; a point that cannot be sourced from the chain does not exist. The PODIUM and SWARM shadow chains follow the same rule on their own ledgers (podium_ledger.jsonl / swarm_ledger.jsonl), rebuilt in the same publish. The REAL chain then bridges to the venue total at publish time: its final point IS the balance, with the reconciling steps named in bridge_items.",
- "generated_ms": 1798688131898,
+ "generated_ms": 1798688227741,
  "era": 1,
  "era_started_ms": 1798159846262,
  "seam": {
@@ -15,21 +15,21 @@
  "recount_from_ms": 1798159846262,
  "era_realised_usd": -2.168872,
  "chain_end_usd": 1025.430076,
- "venue_total_real_usd": 1022.185044,
+ "venue_total_real_usd": 1022.05967,
  "bridge_items": [
   {
    "step": "open_position_marks",
-   "amount_usd": 0.074026,
+   "amount_usd": -0.400439,
    "positions": [
     {
      "book": "SNP-CASCADE-FOLLOW",
      "symbol": "ZECUSDT",
-     "upnl_usd": 1.6833
+     "upnl_usd": 1.6764
     },
     {
      "book": "TS-BASIS-FADE-GRASS-24H-35672d",
      "symbol": "GRASSUSDT",
-     "upnl_usd": -0.044896
+     "upnl_usd": -0.030176
     },
     {
      "book": "TS-BASIS-FOLLOW-SAND-24H-35672d",
@@ -39,77 +39,77 @@
     {
      "book": "TS-CASCADE-FADE-HYPER-24H-d14dc5",
      "symbol": "HYPERUSDT",
-     "upnl_usd": -0.155287
+     "upnl_usd": -0.251877
     },
     {
      "book": "TS-CASCADE-FADE-XPL-4H-f5e3c3",
      "symbol": "XPLUSDT",
-     "upnl_usd": -0.504058
+     "upnl_usd": -0.513848
     },
     {
      "book": "TS-MOM-DOT-24H-812f09",
      "symbol": "DOTUSDT",
-     "upnl_usd": -0.2378
+     "upnl_usd": -0.2398
     },
     {
      "book": "TS-MOM-WLFI-24H-f10e9c",
      "symbol": "WLFIUSDT",
-     "upnl_usd": -1.0654
+     "upnl_usd": -1.10345
     },
     {
      "book": "TS-MR-GRASS-24H-835f67",
      "symbol": "GRASSUSDT",
-     "upnl_usd": -0.082544
+     "upnl_usd": -0.067804
     },
     {
      "book": "TS-MR-GRASS-24H-955c1d",
      "symbol": "GRASSUSDT",
-     "upnl_usd": -0.046928
+     "upnl_usd": -0.038548
     },
     {
      "book": "TS-MR-XPL-4H-13ae20",
      "symbol": "XPLUSDT",
-     "upnl_usd": -0.36557
+     "upnl_usd": -0.37252
     },
     {
      "book": "TS-WICK-DOWN-DOT-24H-b162e4",
      "symbol": "DOTUSDT",
-     "upnl_usd": 0.55216
+     "upnl_usd": 0.5568
     },
     {
      "book": "TS-WICK-UP-AZTEC-24H-c1cfe6",
      "symbol": "AZTECUSDT",
-     "upnl_usd": -0.938498
+     "upnl_usd": -0.992925
     },
     {
      "book": "PR-ARB-HYPER-24H-cc6b07",
      "symbol": "ARBUSDT",
-     "upnl_usd": 0.936208
+     "upnl_usd": 0.949068
     },
     {
      "book": "TS-CASCADE-FOLLOW-WLFI-24H-75f1c3",
      "symbol": "WLFIUSDT",
-     "upnl_usd": -1.06299
+     "upnl_usd": -1.10109
     },
     {
      "book": "PR-ARB-HYPER-24H-cc6b07",
      "symbol": "HYPERUSDT",
-     "upnl_usd": -0.132997
+     "upnl_usd": -0.229587
     },
     {
      "book": "TS-CASCADE-FADE-HYPE-24H-8fc410",
      "symbol": "HYPEUSDT",
-     "upnl_usd": 1.58992
+     "upnl_usd": 1.57586
     },
     {
      "book": "TS-CASCADE-FADE-AZTEC-4H-7122ae",
      "symbol": "AZTECUSDT",
-     "upnl_usd": -0.283536
+     "upnl_usd": -0.33652
     },
     {
      "book": "TS-CASCADE-FADE-AZTEC-4H-bc1506",
      "symbol": "AZTECUSDT",
-     "upnl_usd": -0.303796
+     "upnl_usd": -0.356817
     },
     {
      "book": "TS-CASCADE-FADE-USUAL-24H-f5e3c3",
@@ -119,19 +119,19 @@
     {
      "book": "TS-VOLSHOCK-FADE-AZTEC-4H-ebddeb",
      "symbol": "AZTECUSDT",
-     "upnl_usd": -0.385652
+     "upnl_usd": -0.438895
     },
     {
      "book": "TS-VOLSHOCK-FOLLOW-DASH-24H-8a7724",
      "symbol": "DASHUSDT",
-     "upnl_usd": 0.48919
+     "upnl_usd": 0.48209
     }
    ],
    "note": "unrealised P&L of the open live pairs at this publish, from open_live_trades_section -- the same figures the tab's open-positions line prints"
   },
   {
    "step": "pre_basis_ledger_rows_and_venue_residual",
-   "amount_usd": -3.319058,
+   "amount_usd": -2.969967,
    "note": "ledger money rows that predate the era's counting basis (preserved in the ledger and the recount artefact; they do not step the counted chain) plus non-ledger venue items: Hyperliquid funding and Kraken dust marks. Full decomposition in the internal reconciliation record."
   }
  ],
@@ -325,8 +325,8 @@
    "equity_usd": 1025.430076
   },
   {
-   "ms": 1798688131898,
-   "equity_usd": 1022.185044,
+   "ms": 1798688227741,
+   "equity_usd": 1022.05967,
    "bridge_point": true
   }
  ],
@@ -520,8 +520,8 @@
      "equity_usd": 1025.430076
     },
     {
-     "ms": 1798688131898,
-     "equity_usd": 1022.185044,
+     "ms": 1798688227741,
+     "equity_usd": 1022.05967,
      "bridge_point": true
     }
    ]
