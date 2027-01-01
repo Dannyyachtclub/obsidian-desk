@@ -1,8 +1,8 @@
 {
  "version": 1,
- "generated_ms": 1798830526849,
- "closes_counted": 221,
- "completed_closes_counted": 197,
+ "generated_ms": 1798830803738,
+ "closes_counted": 222,
+ "completed_closes_counted": 198,
  "entry_aborts": {
   "n_closes": 24,
   "n_executions": 4,
@@ -36,7 +36,7 @@
   ],
   "note": "deadline-gate one-legged entry aborts (live.unwound) -- excluded from the rolling capture/hold medians; their round-trip cost is carried here as its own class"
  },
- "execution_records": 192,
+ "execution_records": 193,
  "slippage_ledger": {
   "schema": "l1-9/v1",
   "coins": {
@@ -652,6 +652,23 @@
     "slippage_share_of_edge": null,
     "eats_edge": false,
     "watch": false
+   },
+   "DASH": {
+    "n_executions": 1,
+    "n_with_pair_slippage": 0,
+    "total_slippage_usd": 0.0,
+    "twin_edge_usd": 0.0,
+    "quoted_absent_legs": 2,
+    "legs_seen": 4,
+    "median_entry_gap_bps": null,
+    "median_exit_gap_bps": null,
+    "leg_median_adverse_bps": {
+     "hl_entry": 1.92,
+     "exit_hl": 6.7
+    },
+    "slippage_share_of_edge": null,
+    "eats_edge": false,
+    "watch": false
    }
   },
   "eats_edge_coins": [
@@ -668,10 +685,10 @@
  "leg_latency_s": {
   "hl_perp": {
    "prior_median_s": 56,
-   "n": 182,
-   "measured_median_s": 8.402000000000001,
+   "n": 183,
+   "measured_median_s": 8.451,
    "n0": 5,
-   "blended_median_s": 8.402,
+   "blended_median_s": 8.451,
    "measured_weight": 1.0,
    "measured_dominant": true,
    "takeover": true
@@ -717,8 +734,8 @@
    "takeover": false
   },
   "hl_native": {
-   "n": 177,
-   "measured_median_bps": 8.47,
+   "n": 178,
+   "measured_median_bps": 8.41,
    "n0": 5,
    "measured_weight": 1.0,
    "measured_dominant": true,
@@ -1091,6 +1108,12 @@
    "live_net_sum": 0.714848,
    "median_capture": null,
    "capture_negative_flag": false
+  },
+  "TS-CASCADE-FOLLOW-DASH-24H-7122ae": {
+   "n_closes": 1,
+   "live_net_sum": -1.04855,
+   "median_capture": null,
+   "capture_negative_flag": false
   }
  },
  "flags": [
@@ -1188,217 +1211,6 @@
  ],
  "blend_rule": "blended = (N0*prior + n*measured)/(N0+n); N0=5 measured-anchored legs + fee drag, N0=10 pure priors; measured_dominant at weight >= 0.8; L1-95 TAKEOVER: at n >= 4*N0 the measured value takes over fully (weight 1.0, assumption weight 0)",
  "latest_records": [
-  {
-   "version": 1,
-   "kind": "pair",
-   "recorded_ms": 1798762914171,
-   "pair_key": "TS-BASIS-FADE-CC-4H-5516c1|CCUSDT|1798689600000",
-   "book": "TS-BASIS-FADE-CC-4H-5516c1",
-   "symbol": "CCUSDT",
-   "coin": "CC",
-   "route": "hl_native",
-   "group_id": null,
-   "signal_ms": 1798689600000,
-   "exit_refusals": [],
-   "exit_refusal_recovered": false,
-   "sub_min_hold": null,
-   "sub_min_recovered": false,
-   "twin": null,
-   "live": {
-    "realised_usd": 0.9798050000000001,
-    "hl_pnl": 0.9798050000000001,
-    "kr_pnl": 0.0,
-    "capital_hl_leg_usd": 25.0,
-    "kr_leg_usd": 0.0,
-    "unwound": false,
-    "closed_ms": 1798761381992
-   },
-   "capture": {
-    "live_return": 0.0391922,
-    "twin_return": null,
-    "capture_rate": null,
-    "capture_case": "twin_missing",
-    "excess_return": null,
-    "divergence_raw_usd": null,
-    "divergence_size_matched_usd": null
-   },
-   "hold": {
-    "twin_s": null,
-    "live_signal_to_closed_s": 71781.992,
-    "live_open_to_closed_s": 65524.386,
-    "hold_ratio": null
-   },
-   "stamps_ms": {
-    "signal": 1798689600000,
-    "hl_staged": 1798695819228,
-    "hl_filled": 1798695857605,
-    "conv_in_filled": null,
-    "kr_filled": null,
-    "pair_open": 1798695857606,
-    "paper_exit": null,
-    "exit_act": 1798761369723,
-    "exit_kr_filled": null,
-    "exit_hl_filled": 1798761381990,
-    "conv_out_filled": null,
-    "pair_closed": 1798761381992
-   },
-   "entry_lag": {
-    "signal_to_hl_staged_s": 6219.228,
-    "hl_staged_to_filled_s": 38.377,
-    "signal_to_conv_in_filled_s": null,
-    "conv_in_filled_to_kr_filled_s": null,
-    "hl_filled_to_pair_open_s": 0.001,
-    "signal_to_pair_open_s": 6257.606,
-    "kr_reprices": 0
-   },
-   "exit_lag": {
-    "exit_latency_s": null,
-    "executable_latency_s": null,
-    "act_to_exit_kr_filled_s": null,
-    "act_to_exit_hl_filled_s": 12.267,
-    "last_fill_to_closed_s": 0.002,
-    "close_latency_s": null
-   },
-   "exit_stages": [
-    {
-     "stage": "signal->hl_staged",
-     "start_ms": 1798689600000,
-     "end_ms": 1798695819228,
-     "seconds": 6219.228
-    },
-    {
-     "stage": "hl_staged->hl_filled",
-     "start_ms": 1798695819228,
-     "end_ms": 1798695857605,
-     "seconds": 38.377
-    },
-    {
-     "stage": "hl_filled->pair_open",
-     "start_ms": 1798695857605,
-     "end_ms": 1798695857606,
-     "seconds": 0.001
-    },
-    {
-     "stage": "pair_open->exit_act",
-     "start_ms": 1798695857606,
-     "end_ms": 1798761369723,
-     "seconds": 65512.117
-    },
-    {
-     "stage": "exit_act->exit_hl_filled",
-     "start_ms": 1798761369723,
-     "end_ms": 1798761381990,
-     "seconds": 12.267
-    },
-    {
-     "stage": "exit_hl_filled->pair_closed",
-     "start_ms": 1798761381990,
-     "end_ms": 1798761381992,
-     "seconds": 0.002
-    }
-   ],
-   "executor_exit_timeline_ms": {
-    "reaction_ms": 65512131,
-    "open_to_closed_ms": 65524386,
-    "capital_free_ms": 1798761381992,
-    "exit_hl_ms": 11734,
-    "exit_fill_ms": 1798761381471
-   },
-   "fees": {
-    "hl_entry": 0.010821,
-    "hl_exit": 0.011254,
-    "kr_entry": null,
-    "kr_exit": null,
-    "conv_in": null,
-    "conv_out": null,
-    "total": 0.022075,
-    "complete": true,
-    "unpriced_roles": []
-   },
-   "fees_source": "venue_fills",
-   "fee_drag_bps": 8.83,
-   "slippage": {
-    "per_leg": null,
-    "basis_level": null
-   },
-   "slippage_ledger": {
-    "schema": "l1-9/v1",
-    "coin": "CC",
-    "route": "hl_native",
-    "legs": {
-     "hl_entry": {
-      "venue_leg": "hl",
-      "side": "long",
-      "quoted_px": 0.10349,
-      "quoted_px_initial": 0.10349,
-      "quoted_source": "order_sent.mid_at_send",
-      "fill_px": 0.10351,
-      "fill_ts_ms": 1798695857605,
-      "size": 242.0,
-      "slippage_bps_raw": 1.93,
-      "adverse_bps": 1.93,
-      "adverse_usd": 0.004835
-     },
-     "kr_entry": {
-      "venue_leg": "kr",
-      "side": null,
-      "quoted_px": null,
-      "quoted_px_initial": null,
-      "quoted_source": null,
-      "fill_px": null,
-      "fill_ts_ms": null,
-      "size": null,
-      "slippage_bps_raw": null,
-      "adverse_bps": null,
-      "adverse_usd": null
-     },
-     "exit_hl": {
-      "venue_leg": "exit_hl",
-      "side": "short",
-      "quoted_px": 0.107605,
-      "quoted_px_initial": 0.107605,
-      "quoted_source": "order_sent.mid_at_send",
-      "fill_px": 0.10765,
-      "fill_ts_ms": 1798761381990,
-      "size": null,
-      "slippage_bps_raw": 4.18,
-      "adverse_bps": -4.18,
-      "adverse_usd": null
-     },
-     "exit_kr": {
-      "venue_leg": "exit_kr",
-      "side": null,
-      "quoted_px": null,
-      "quoted_px_initial": null,
-      "quoted_source": null,
-      "fill_px": null,
-      "fill_ts_ms": null,
-      "size": null,
-      "slippage_bps_raw": null,
-      "adverse_bps": null,
-      "adverse_usd": null
-     }
-    },
-    "pair": {
-     "entry_basis_gap_bps": null,
-     "exit_basis_gap_bps": null,
-     "entry_slippage_usd": null,
-     "exit_slippage_usd": null,
-     "total_slippage_usd": null,
-     "attribution_crosscheck_usd": null,
-     "notional_usd": 25.04942,
-     "twin_edge_bps": null,
-     "twin_edge_usd": null,
-     "slippage_share_of_edge": null,
-     "eats_edge": null
-    },
-    "note": "positive = cost to the desk. Leg adverse_usd is the standalone leg view and does not sum to the pair total (hedged pair); pair.total_slippage_usd is the basis-gap cost vs the twin. Null fields were never recorded \u2014 absent, not zero."
-   },
-   "attribution": null,
-   "slow_components": [],
-   "twin_note": "twin_missing_after_grace_1500s",
-   "instance_id": "hl:646364727411"
-  },
   {
    "version": 1,
    "kind": "pair",
@@ -4141,6 +3953,448 @@
    ],
    "twin_note": "twin_missing_after_grace_1500s",
    "instance_id": "hl:646243289881"
+  },
+  {
+   "version": 1,
+   "kind": "pair",
+   "recorded_ms": 1798830803680,
+   "pair_key": "TS-CASCADE-FOLLOW-DASH-24H-7122ae|DASHUSDT|1798675200000",
+   "book": "TS-CASCADE-FOLLOW-DASH-24H-7122ae",
+   "symbol": "DASHUSDT",
+   "coin": "DASH",
+   "route": "hl_native",
+   "group_id": null,
+   "signal_ms": 1798675200000,
+   "exit_refusals": [
+    {
+     "leg": "exit_hl",
+     "error": "(429, None, 'null', None, {'Content-Type': 'application/json', 'Content-Length': '4', 'Connection': 'keep-alive', 'Server': 'nginx/1.30.6', 'Date': 'Fri, 01 Jan",
+     "min_size": null,
+     "refusals": 1,
+     "ts_ms": 1798828293807,
+     "kind": "executor_leg_failed"
+    },
+    {
+     "leg": "exit_hl",
+     "error": "(429, None, 'null', None, {'Content-Type': 'application/json', 'Content-Length': '4', 'Connection': 'keep-alive', 'Server': 'nginx/1.30.6', 'Date': 'Fri, 01 Jan",
+     "min_size": false,
+     "refusals": 1,
+     "ts_ms": 1798828293807,
+     "kind": "executor_exit_refused"
+    },
+    {
+     "leg": "exit_hl",
+     "error": "one-net guard held exit for TS-CASCADE-FOLLOW-DASH-24H-7122ae|DASHUSDT|1798675200000 on DASH: net ledger authorises 0 of 0.68",
+     "min_size": null,
+     "refusals": 2,
+     "ts_ms": 1798828349025,
+     "kind": "executor_leg_failed"
+    },
+    {
+     "leg": "exit_hl",
+     "error": "one-net guard held exit for TS-CASCADE-FOLLOW-DASH-24H-7122ae|DASHUSDT|1798675200000 on DASH: net ledger authorises 0 of 0.68",
+     "min_size": false,
+     "refusals": 2,
+     "ts_ms": 1798828349025,
+     "kind": "executor_exit_refused"
+    },
+    {
+     "leg": "exit_hl",
+     "error": "one-net guard held exit for TS-CASCADE-FOLLOW-DASH-24H-7122ae|DASHUSDT|1798675200000 on DASH: net ledger authorises 0 of 0.68",
+     "min_size": null,
+     "refusals": 3,
+     "ts_ms": 1798828349611,
+     "kind": "executor_leg_failed"
+    },
+    {
+     "leg": "exit_hl",
+     "error": "one-net guard held exit for TS-CASCADE-FOLLOW-DASH-24H-7122ae|DASHUSDT|1798675200000 on DASH: net ledger authorises 0 of 0.68",
+     "min_size": false,
+     "refusals": 3,
+     "ts_ms": 1798828349612,
+     "kind": "executor_exit_refused"
+    },
+    {
+     "leg": "exit_hl",
+     "error": "(429, None, 'null', None, {'Content-Type': 'application/json', 'Content-Length': '4', 'Connection': 'keep-alive', 'Server': 'nginx/1.30.6', 'Date': 'Fri, 01 Jan",
+     "min_size": null,
+     "refusals": 4,
+     "ts_ms": 1798828546484,
+     "kind": "executor_leg_failed"
+    },
+    {
+     "leg": "exit_hl",
+     "error": "(429, None, 'null', None, {'Content-Type': 'application/json', 'Content-Length': '4', 'Connection': 'keep-alive', 'Server': 'nginx/1.30.6', 'Date': 'Fri, 01 Jan",
+     "min_size": false,
+     "refusals": 4,
+     "ts_ms": 1798828546484,
+     "kind": "executor_exit_refused"
+    },
+    {
+     "leg": "exit_hl",
+     "error": "(429, None, 'null', None, {'Content-Type': 'application/json', 'Content-Length': '4', 'Connection': 'keep-alive', 'Server': 'nginx/1.30.6', 'Date': 'Fri, 01 Jan",
+     "min_size": null,
+     "refusals": 5,
+     "ts_ms": 1798828547044,
+     "kind": "executor_leg_failed"
+    },
+    {
+     "leg": "exit_hl",
+     "error": "(429, None, 'null', None, {'Content-Type': 'application/json', 'Content-Length': '4', 'Connection': 'keep-alive', 'Server': 'nginx/1.30.6', 'Date': 'Fri, 01 Jan",
+     "min_size": false,
+     "refusals": 5,
+     "ts_ms": 1798828547049,
+     "kind": "executor_exit_refused"
+    },
+    {
+     "leg": "exit_hl",
+     "error": "one-net guard held exit for TS-CASCADE-FOLLOW-DASH-24H-7122ae|DASHUSDT|1798675200000 on DASH: net ledger authorises 0 of 0.68",
+     "min_size": null,
+     "refusals": 6,
+     "ts_ms": 1798828699787,
+     "kind": "executor_leg_failed"
+    },
+    {
+     "leg": "exit_hl",
+     "error": "one-net guard held exit for TS-CASCADE-FOLLOW-DASH-24H-7122ae|DASHUSDT|1798675200000 on DASH: net ledger authorises 0 of 0.68",
+     "min_size": false,
+     "refusals": 6,
+     "ts_ms": 1798828699787,
+     "kind": "executor_exit_refused"
+    },
+    {
+     "leg": "exit_hl",
+     "error": "one-net guard held exit for TS-CASCADE-FOLLOW-DASH-24H-7122ae|DASHUSDT|1798675200000 on DASH: net ledger authorises 0 of 0.68",
+     "min_size": null,
+     "refusals": 7,
+     "ts_ms": 1798828700332,
+     "kind": "executor_leg_failed"
+    },
+    {
+     "leg": "exit_hl",
+     "error": "one-net guard held exit for TS-CASCADE-FOLLOW-DASH-24H-7122ae|DASHUSDT|1798675200000 on DASH: net ledger authorises 0 of 0.68",
+     "min_size": false,
+     "refusals": 7,
+     "ts_ms": 1798828700332,
+     "kind": "executor_exit_refused"
+    },
+    {
+     "leg": "exit_hl",
+     "error": "one-net guard held exit for TS-CASCADE-FOLLOW-DASH-24H-7122ae|DASHUSDT|1798675200000 on DASH: net ledger authorises 0 of 0.68",
+     "min_size": null,
+     "refusals": 8,
+     "ts_ms": 1798828845331,
+     "kind": "executor_leg_failed"
+    },
+    {
+     "leg": "exit_hl",
+     "error": "one-net guard held exit for TS-CASCADE-FOLLOW-DASH-24H-7122ae|DASHUSDT|1798675200000 on DASH: net ledger authorises 0 of 0.68",
+     "min_size": false,
+     "refusals": 8,
+     "ts_ms": 1798828845331,
+     "kind": "executor_exit_refused"
+    },
+    {
+     "leg": "exit_hl",
+     "error": "(429, None, 'null', None, {'Content-Type': 'application/json', 'Content-Length': '4', 'Connection': 'keep-alive', 'Server': 'nginx/1.30.6', 'Date': 'Fri, 01 Jan",
+     "min_size": null,
+     "refusals": 9,
+     "ts_ms": 1798828845876,
+     "kind": "executor_leg_failed"
+    },
+    {
+     "leg": "exit_hl",
+     "error": "(429, None, 'null', None, {'Content-Type': 'application/json', 'Content-Length': '4', 'Connection': 'keep-alive', 'Server': 'nginx/1.30.6', 'Date': 'Fri, 01 Jan",
+     "min_size": false,
+     "refusals": 9,
+     "ts_ms": 1798828845876,
+     "kind": "executor_exit_refused"
+    },
+    {
+     "leg": "exit_hl",
+     "error": "(429, None, 'null', None, {'Content-Type': 'application/json', 'Content-Length': '4', 'Connection': 'keep-alive', 'Server': 'nginx/1.30.6', 'Date': 'Fri, 01 Jan",
+     "min_size": null,
+     "refusals": 10,
+     "ts_ms": 1798828966196,
+     "kind": "executor_leg_failed"
+    },
+    {
+     "leg": "exit_hl",
+     "error": "(429, None, 'null', None, {'Content-Type': 'application/json', 'Content-Length': '4', 'Connection': 'keep-alive', 'Server': 'nginx/1.30.6', 'Date': 'Fri, 01 Jan",
+     "min_size": false,
+     "refusals": 10,
+     "ts_ms": 1798828966196,
+     "kind": "executor_exit_refused"
+    },
+    {
+     "leg": "exit_hl",
+     "error": "(429, None, 'null', None, {'Content-Type': 'application/json', 'Content-Length': '4', 'Connection': 'keep-alive', 'Server': 'nginx/1.30.6', 'Date': 'Fri, 01 Jan",
+     "min_size": null,
+     "refusals": 11,
+     "ts_ms": 1798828966723,
+     "kind": "executor_leg_failed"
+    },
+    {
+     "leg": "exit_hl",
+     "error": "(429, None, 'null', None, {'Content-Type': 'application/json', 'Content-Length': '4', 'Connection': 'keep-alive', 'Server': 'nginx/1.30.6', 'Date': 'Fri, 01 Jan",
+     "min_size": false,
+     "refusals": 11,
+     "ts_ms": 1798828966723,
+     "kind": "executor_exit_refused"
+    },
+    {
+     "leg": "exit_hl",
+     "error": "one-net guard held exit for TS-CASCADE-FOLLOW-DASH-24H-7122ae|DASHUSDT|1798675200000 on DASH: net ledger authorises 0 of 0.68",
+     "min_size": null,
+     "refusals": 12,
+     "ts_ms": 1798829057514,
+     "kind": "executor_leg_failed"
+    },
+    {
+     "leg": "exit_hl",
+     "error": "one-net guard held exit for TS-CASCADE-FOLLOW-DASH-24H-7122ae|DASHUSDT|1798675200000 on DASH: net ledger authorises 0 of 0.68",
+     "min_size": false,
+     "refusals": 12,
+     "ts_ms": 1798829057526,
+     "kind": "executor_exit_refused"
+    },
+    {
+     "leg": "exit_hl",
+     "error": "one-net guard held exit for TS-CASCADE-FOLLOW-DASH-24H-7122ae|DASHUSDT|1798675200000 on DASH: net ledger authorises 0 of 0.68",
+     "min_size": null,
+     "refusals": 13,
+     "ts_ms": 1798829058159,
+     "kind": "executor_leg_failed"
+    },
+    {
+     "leg": "exit_hl",
+     "error": "one-net guard held exit for TS-CASCADE-FOLLOW-DASH-24H-7122ae|DASHUSDT|1798675200000 on DASH: net ledger authorises 0 of 0.68",
+     "min_size": false,
+     "refusals": 13,
+     "ts_ms": 1798829058159,
+     "kind": "executor_exit_refused"
+    },
+    {
+     "leg": "exit_hl",
+     "error": "one-net guard held exit for TS-CASCADE-FOLLOW-DASH-24H-7122ae|DASHUSDT|1798675200000 on DASH: net ledger authorises 0 of 0.68",
+     "min_size": null,
+     "refusals": 14,
+     "ts_ms": 1798829181273,
+     "kind": "executor_leg_failed"
+    },
+    {
+     "leg": "exit_hl",
+     "error": "one-net guard held exit for TS-CASCADE-FOLLOW-DASH-24H-7122ae|DASHUSDT|1798675200000 on DASH: net ledger authorises 0 of 0.68",
+     "min_size": false,
+     "refusals": 14,
+     "ts_ms": 1798829181273,
+     "kind": "executor_exit_refused"
+    }
+   ],
+   "exit_refusal_recovered": true,
+   "sub_min_hold": null,
+   "sub_min_recovered": false,
+   "twin": null,
+   "live": {
+    "realised_usd": -1.04855,
+    "hl_pnl": -1.04855,
+    "kr_pnl": 0.0,
+    "capital_hl_leg_usd": 25.0,
+    "kr_leg_usd": 0.0,
+    "unwound": false,
+    "closed_ms": 1798829282528
+   },
+   "capture": {
+    "live_return": -0.04194200000000001,
+    "twin_return": null,
+    "capture_rate": null,
+    "capture_case": "twin_missing",
+    "excess_return": null,
+    "divergence_raw_usd": null,
+    "divergence_size_matched_usd": null
+   },
+   "hold": {
+    "twin_s": null,
+    "live_signal_to_closed_s": 154082.528,
+    "live_open_to_closed_s": 133490.462,
+    "hold_ratio": null
+   },
+   "stamps_ms": {
+    "signal": 1798675200000,
+    "hl_staged": 1798695762857,
+    "hl_filled": 1798695792066,
+    "conv_in_filled": null,
+    "kr_filled": null,
+    "pair_open": 1798695792066,
+    "paper_exit": null,
+    "exit_act": 1798828276943,
+    "exit_kr_filled": null,
+    "exit_hl_filled": 1798829282515,
+    "conv_out_filled": null,
+    "pair_closed": 1798829282528
+   },
+   "entry_lag": {
+    "signal_to_hl_staged_s": 20562.857,
+    "hl_staged_to_filled_s": 29.209,
+    "signal_to_conv_in_filled_s": null,
+    "conv_in_filled_to_kr_filled_s": null,
+    "hl_filled_to_pair_open_s": 0.0,
+    "signal_to_pair_open_s": 20592.066,
+    "kr_reprices": 0
+   },
+   "exit_lag": {
+    "exit_latency_s": null,
+    "executable_latency_s": null,
+    "act_to_exit_kr_filled_s": null,
+    "act_to_exit_hl_filled_s": 1005.572,
+    "last_fill_to_closed_s": 0.013,
+    "close_latency_s": null
+   },
+   "exit_stages": [
+    {
+     "stage": "signal->hl_staged",
+     "start_ms": 1798675200000,
+     "end_ms": 1798695762857,
+     "seconds": 20562.857
+    },
+    {
+     "stage": "hl_staged->hl_filled",
+     "start_ms": 1798695762857,
+     "end_ms": 1798695792066,
+     "seconds": 29.209
+    },
+    {
+     "stage": "hl_filled->pair_open",
+     "start_ms": 1798695792066,
+     "end_ms": 1798695792066,
+     "seconds": 0.0
+    },
+    {
+     "stage": "pair_open->exit_act",
+     "start_ms": 1798695792066,
+     "end_ms": 1798828276943,
+     "seconds": 132484.877
+    },
+    {
+     "stage": "exit_act->exit_hl_filled",
+     "start_ms": 1798828276943,
+     "end_ms": 1798829282515,
+     "seconds": 1005.572
+    },
+    {
+     "stage": "exit_hl_filled->pair_closed",
+     "start_ms": 1798829282515,
+     "end_ms": 1798829282528,
+     "seconds": 0.013
+    }
+   ],
+   "executor_exit_timeline_ms": {
+    "reaction_ms": 132484877,
+    "open_to_closed_ms": 133490462,
+    "capital_free_ms": 1798829282528,
+    "exit_hl_ms": 1005299,
+    "exit_fill_ms": 1798829282242
+   },
+   "fees": {
+    "hl_entry": 0.010725,
+    "hl_exit": 0.010073,
+    "kr_entry": null,
+    "kr_exit": null,
+    "conv_in": null,
+    "conv_out": null,
+    "total": 0.020798,
+    "complete": true,
+    "unpriced_roles": []
+   },
+   "fees_source": "venue_fills",
+   "fee_drag_bps": 8.32,
+   "slippage": {
+    "per_leg": null,
+    "basis_level": null
+   },
+   "slippage_ledger": {
+    "schema": "l1-9/v1",
+    "coin": "DASH",
+    "route": "hl_native",
+    "legs": {
+     "hl_entry": {
+      "venue_leg": "hl",
+      "side": "long",
+      "quoted_px": 36.505,
+      "quoted_px_initial": 36.505,
+      "quoted_source": "order_sent.mid_at_send",
+      "fill_px": 36.512,
+      "fill_ts_ms": 1798695792066,
+      "size": 0.68,
+      "slippage_bps_raw": 1.92,
+      "adverse_bps": 1.92,
+      "adverse_usd": 0.004767
+     },
+     "kr_entry": {
+      "venue_leg": "kr",
+      "side": null,
+      "quoted_px": null,
+      "quoted_px_initial": null,
+      "quoted_source": null,
+      "fill_px": null,
+      "fill_ts_ms": null,
+      "size": null,
+      "slippage_bps_raw": null,
+      "adverse_bps": null,
+      "adverse_usd": null
+     },
+     "exit_hl": {
+      "venue_leg": "exit_hl",
+      "side": "short",
+      "quoted_px": 34.313,
+      "quoted_px_initial": 34.313,
+      "quoted_source": "order_sent.mid_at_send",
+      "fill_px": 34.29,
+      "fill_ts_ms": 1798829282515,
+      "size": null,
+      "slippage_bps_raw": -6.7,
+      "adverse_bps": 6.7,
+      "adverse_usd": null
+     },
+     "exit_kr": {
+      "venue_leg": "exit_kr",
+      "side": null,
+      "quoted_px": null,
+      "quoted_px_initial": null,
+      "quoted_source": null,
+      "fill_px": null,
+      "fill_ts_ms": null,
+      "size": null,
+      "slippage_bps_raw": null,
+      "adverse_bps": null,
+      "adverse_usd": null
+     }
+    },
+    "pair": {
+     "entry_basis_gap_bps": null,
+     "exit_basis_gap_bps": null,
+     "entry_slippage_usd": null,
+     "exit_slippage_usd": null,
+     "total_slippage_usd": null,
+     "attribution_crosscheck_usd": null,
+     "notional_usd": 24.82816,
+     "twin_edge_bps": null,
+     "twin_edge_usd": null,
+     "slippage_share_of_edge": null,
+     "eats_edge": null
+    },
+    "note": "positive = cost to the desk. Leg adverse_usd is the standalone leg view and does not sum to the pair total (hedged pair); pair.total_slippage_usd is the basis-gap cost vs the twin. Null fields were never recorded \u2014 absent, not zero."
+   },
+   "attribution": null,
+   "slow_components": [
+    {
+     "component": "exit_leg_fill_s",
+     "seconds": 1005.572,
+     "threshold_s": 300.0
+    }
+   ],
+   "twin_note": "twin_missing_after_grace_1500s",
+   "instance_id": "hl:646364341209"
   }
  ]
 }
