@@ -46430,3 +46430,193 @@ body.v15-real #paper-hero{display:none!important}
    layout or content changed. Stats: window.__smooth2Stats. */
 window.__smooth2Stats = { block: "__smooth2", landed: "2026-12-30" };
 </script>
+
+<style id="balcal-style">
+#balcal-sec{margin:0 0 14px;border:1px solid rgba(53,208,127,.45);border-radius:14px;padding:12px 10px 10px;background:linear-gradient(165deg,#101623 0%,#0a0c11 60%,#05060a 100%);font-family:inherit}
+#balcal-sec .bc-title{font-size:15px;font-weight:900;letter-spacing:.06em;color:#35d07f}
+#balcal-sec .bc-basis{font-size:11px;color:#e07b00;margin-top:2px;line-height:1.45}
+#balcal-sec .bc-nav{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin:10px 0 8px}
+#balcal-sec .bc-btn{padding:6px 9px;border-radius:8px;border:1px solid rgba(53,208,127,.4);background:rgba(53,208,127,.06);color:#e6eaf2;cursor:pointer;font-size:11px;font-weight:800;letter-spacing:.03em}
+#balcal-sec .bc-sel{padding:6px 4px;border-radius:8px;border:1px solid rgba(53,208,127,.4);background:#0d1017;color:#e6eaf2;font-size:11px;font-weight:800}
+#balcal-sec .bc-head{font-size:12.5px;font-weight:800;letter-spacing:.07em;color:#35d07f;margin:4px 2px 8px}
+#balcal-sec .bc-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+#balcal-sec .bc-dow{text-align:center;font-size:10.5px;color:#e07b00;padding:2px 0;font-weight:700}
+#balcal-sec .bc-cell{border-radius:8px;padding:5px 2px 4px;text-align:center;background:rgba(53,208,127,.04);border:1px solid rgba(53,208,127,.12);min-height:38px;color:#e07b00}
+#balcal-sec .bc-cell-d{font-size:12px;font-weight:800}
+#balcal-sec .bc-cell-v{font-size:9.5px;margin-top:1px;color:#35d07f;font-weight:700}
+#balcal-sec .bc-blank{background:transparent;border:none}
+#balcal-sec .bc-today{outline:2px solid #35d07f;outline-offset:-2px}
+#balcal-sec .bc-age{font-size:10.5px;margin-top:8px;color:#e07b00}
+#balcal-sec .bc-age.stale{color:#ff5c7a;font-weight:800}
+</style>
+<script>
+/* ===== BALANCE CALENDAR - MONEY tab day-by-day balance grid __balcal1
+   (owner ask, repeated three times before 2027-01-01: a calendar of his
+   balances, days into months into years). Append-only: builds ONE new
+   section at the TOP of the MONEY tab and touches no other section.
+   Why a new section: the old balance calendar (__realenrich2 renderCal)
+   mounted inside #v687-realtop, which FL5.7 retired - its host has been
+   gone ever since, so ensureCalendar() has returned silently and no
+   balance calendar has rendered at all. This block owns its own host.
+   Data: snapshots/balance_calendar.json (producer balance_calendar.py,
+   built from the append-only real_money daily bank), with the bank
+   itself as fallback. Re-render key = the artefact's generated_ms +
+   the Edmonton day + the selected month (CALENDAR GAP CURE lesson:
+   never key a re-render on a field the producer does not write). ===== */
+(function () {
+  "use strict";
+  if (window.__balcal1) return;
+  window.__balcal1 = true;
+  var BASES = ["https://raw.githubusercontent.com/Dannyyachtclub/obsidian-desk/main/",
+               "https://dannyyachtclub.github.io/obsidian-desk/"];
+  var MONTHS = ["JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE", "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER"];
+  var art = null;   /* balance_calendar.json (or normalised bank) */
+  var nav = null;   /* {y, mo} when stepped away from the current month */
+  var rKey = "";
+  function num(v) { var n = parseFloat(v); return isFinite(n) ? n : null; }
+  function money(v) { var n = num(v); return n === null ? "\u2014" : (n < 0 ? "-$" : "$") + Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function fetchJson(path, cb) {
+    var i = 0;
+    function next() {
+      if (i >= BASES.length) { cb(null); return; }
+      fetch(BASES[i++] + path + "?v=" + Date.now()).then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) { if (j) cb(j); else next(); }).catch(next);
+    }
+    next();
+  }
+  var dtf = new Intl.DateTimeFormat("en-US", { timeZone: "America/Edmonton", year: "numeric", month: "numeric", day: "numeric" });
+  function edmParts(ms) { var o = {}; dtf.formatToParts(new Date(ms)).forEach(function (p) { o[p.type] = p.value; }); return { y: +o.year, mo: +o.month, d: +o.day }; }
+  function hm(ms) { try { return new Intl.DateTimeFormat("en-US", { timeZone: "America/Edmonton", hour: "numeric", minute: "2-digit", hour12: true }).format(new Date(ms)); } catch (e) { return ""; } }
+  function ageText(ms) {
+    var s = Math.max(0, Math.round((Date.now() - ms) / 1000));
+    if (s < 90) return s + "s old";
+    if (s < 5400) return Math.round(s / 60) + "m old";
+    if (s < 172800) return Math.round(s / 3600) + "h old";
+    return Math.round(s / 86400) + "d old";
+  }
+  function dayVal(y, mo, d) {
+    if (!art || !art.days) return null;
+    var k = y + "-" + (mo < 10 ? "0" + mo : mo) + "-" + (d < 10 ? "0" + d : d);
+    var e = art.days[k];
+    if (!e) return null;
+    return num(e.balance_usd !== undefined ? e.balance_usd : e.total_real_usd);
+  }
+  function selMonth() {
+    var p = edmParts(Date.now());
+    return nav || { y: p.y, mo: p.mo };
+  }
+  function build() {
+    var hub = document.querySelector('[data-tabblock="money"]');
+    if (!hub) return false;
+    if (document.getElementById("balcal-sec")) return true;
+    var sec = document.createElement("section");
+    sec.id = "balcal-sec";
+    sec.innerHTML =
+      '<div class="bc-title">\uD83D\uDCC5 BALANCE CALENDAR</div>' +
+      '<div class="bc-basis">END OF DAY \u00B7 ALL MONEY \u2014 the last live read of each Calgary day. Days with no record stay blank \u2014 nothing is invented.</div>' +
+      '<div class="bc-nav">' +
+        '<button type="button" class="bc-btn" data-bc="prev">\u25C0 MONTH</button>' +
+        '<select class="bc-sel" id="balcal-mo"></select>' +
+        '<select class="bc-sel" id="balcal-yr"></select>' +
+        '<button type="button" class="bc-btn" data-bc="today">THIS MONTH</button>' +
+        '<button type="button" class="bc-btn" data-bc="next">MONTH \u25B6</button>' +
+      '</div>' +
+      '<div class="bc-head" id="balcal-head"></div>' +
+      '<div class="bc-grid" id="balcal-grid"></div>' +
+      '<div class="bc-age" id="balcal-age"></div>';
+    hub.insertBefore(sec, hub.firstChild);
+    var moSel = document.getElementById("balcal-mo");
+    MONTHS.forEach(function (m, i) { var o = document.createElement("option"); o.value = i + 1; o.textContent = m; moSel.appendChild(o); });
+    sec.addEventListener("click", function (e) {
+      var b = e.target && e.target.getAttribute ? e.target : null;
+      if (!b) return;
+      var a = b.getAttribute("data-bc");
+      if (!a) return;
+      var cm = selMonth();
+      if (a === "today") { nav = null; }
+      else {
+        var mo = cm.mo + (a === "next" ? 1 : -1), y = cm.y;
+        if (mo < 1) { mo = 12; y--; } if (mo > 12) { mo = 1; y++; }
+        var nowP = edmParts(Date.now());
+        nav = (y === nowP.y && mo === nowP.mo) ? null : { y: y, mo: mo };
+      }
+      rKey = ""; render();
+    });
+    sec.addEventListener("change", function (e) {
+      if (e.target.id !== "balcal-mo" && e.target.id !== "balcal-yr") return;
+      var y = +document.getElementById("balcal-yr").value, mo = +document.getElementById("balcal-mo").value;
+      var nowP = edmParts(Date.now());
+      nav = (y === nowP.y && mo === nowP.mo) ? null : { y: y, mo: mo };
+      rKey = ""; render();
+    });
+    rKey = "";
+    return true;
+  }
+  function render() {
+    var grid = document.getElementById("balcal-grid");
+    if (!grid) return;
+    var cm = selMonth(), nowP = edmParts(Date.now());
+    var k = (art ? art.generated_ms : 0) + "|" + cm.y + "-" + cm.mo + "|" + nowP.y + "-" + nowP.mo + "-" + nowP.d;
+    if (k === rKey) return;
+    rKey = k;
+    var head = document.getElementById("balcal-head");
+    if (head) head.textContent = "\uD83D\uDCC5 " + MONTHS[cm.mo - 1] + " " + cm.y + " \u2014 DAY BY DAY \u00B7 ALL MONEY";
+    var moSel = document.getElementById("balcal-mo"), yrSel = document.getElementById("balcal-yr");
+    if (moSel) moSel.value = cm.mo;
+    if (yrSel) {
+      var y0 = art && art.first_day ? +String(art.first_day).slice(0, 4) : 2026;
+      var y1 = Math.max(nowP.y, cm.y);
+      var cur = yrSel.value;
+      yrSel.innerHTML = "";
+      for (var y = y0; y <= y1; y++) { var o = document.createElement("option"); o.value = y; o.textContent = y; yrSel.appendChild(o); }
+      yrSel.value = cm.y;
+    }
+    var daysIn = new Date(Date.UTC(cm.y, cm.mo, 0)).getUTCDate();
+    var firstDow = new Date(Date.UTC(cm.y, cm.mo - 1, 1)).getUTCDay();
+    var h = "";
+    ["S", "M", "T", "W", "T", "F", "S"].forEach(function (d) { h += '<div class="bc-dow">' + d + "</div>"; });
+    for (var i = 0; i < firstDow; i++) h += '<div class="bc-cell bc-blank"></div>';
+    for (var d = 1; d <= daysIn; d++) {
+      var v = dayVal(cm.y, cm.mo, d);
+      var isToday = cm.y === nowP.y && cm.mo === nowP.mo && d === nowP.d;
+      h += '<div class="bc-cell' + (isToday ? " bc-today" : "") + '"><div class="bc-cell-d">' + d + '</div><div class="bc-cell-v">' + (v === null ? "\u2014" : money(v)) + "</div></div>";
+    }
+    grid.innerHTML = h;
+    var age = document.getElementById("balcal-age");
+    if (age) {
+      if (art && art.generated_ms) {
+        var stale = (Date.now() - art.generated_ms) > 36 * 3600 * 1000;
+        age.textContent = (stale ? "STALE \u2014 " : "") + "calendar data as of " + hm(art.generated_ms) + " \u00B7 " + ageText(art.generated_ms) + (art.day_count ? " \u00B7 " + art.day_count + " days banked, " + art.first_day + " \u2192 " + art.last_day : "");
+        age.className = "bc-age" + (stale ? " stale" : "");
+      } else {
+        age.textContent = "calendar data loading\u2026";
+        age.className = "bc-age";
+      }
+    }
+  }
+  function normaliseBank(b) {
+    if (!b || !b.days) return null;
+    var days = {}, gms = 0, ks = Object.keys(b.days).sort();
+    ks.forEach(function (d) { days[d] = { balance_usd: b.days[d].total_real_usd }; if (b.days[d].ms > gms) gms = b.days[d].ms; });
+    return { generated_ms: gms, days: days, day_count: ks.length, first_day: ks[0], last_day: ks[ks.length - 1] };
+  }
+  function load() {
+    fetchJson("snapshots/balance_calendar.json", function (j) {
+      if (j && j.days) { art = j; rKey = ""; render(); return; }
+      fetchJson("snapshots/real_money_daily_bank.json", function (b2) {
+        var n = normaliseBank(b2);
+        if (n) { art = n; rKey = ""; render(); }
+      });
+    });
+  }
+  var tries = 0;
+  function boot() {
+    if (!build()) { if (++tries < 240) setTimeout(boot, 500); return; }
+    load();
+    setInterval(load, 60000);
+    setInterval(function () { if (build()) render(); }, 3000);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
+})();
+</script>
+
