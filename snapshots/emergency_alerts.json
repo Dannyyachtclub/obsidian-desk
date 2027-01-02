@@ -13,14 +13,14 @@
   },
   {
    "cls": "halt",
-   "detail": "halt line UNVERIFIED \u2014 no emergency emitted: halt flag set but not a live halt: executor state not live (last_run_ms age -2 s); no coherent crosscheck stamp (no crosscheck_halt latch; crosscheck_ok_ms stale or absent) \u2014 CURE: HALT-RECON-20261230-DUP-EXIT-SEND",
-   "key": "halt:unverified",
+   "detail": "executor halted (hard): owner stop word on file; executor owner_stop set; open positions: 40 \u2014 CURE: HALT-RECON-20261230-DUP-EXIT-SEND",
+   "key": "halt:active",
    "ps_cure": {
     "kind": "implemented",
     "ref": "HALT-RECON-20261230-DUP-EXIT-SEND"
    },
-   "severity": "standard",
-   "since_ms": 1798922290950
+   "severity": "grave",
+   "since_ms": 1798922893336
   },
   {
    "cls": "recon",
@@ -36,15 +36,6 @@
  ],
  "artefact": "emergency_alerts",
  "events": [
-  {
-   "cls": "boring95",
-   "detail": "incident stood down: boring95:recon-isolation",
-   "id": "boring95:recon-isolation|1798319244636|resolved",
-   "key": "boring95:recon-isolation",
-   "ms": 1798319244636,
-   "severity": "grave",
-   "type": "resolved"
-  },
   {
    "cls": "boring95",
    "detail": "boring95: recon-isolation artefact stale 4.7 h (limit 1.0 h)",
@@ -1244,18 +1235,25 @@
    "ms": 1798922290950,
    "severity": "grave",
    "type": "resolved"
+  },
+  {
+   "cls": "halt",
+   "detail": "executor halted (hard): owner stop word on file; executor owner_stop set; open positions: 36",
+   "id": "halt:active|1798922893336|new",
+   "key": "halt:active",
+   "ms": 1798922893336,
+   "ps_cure": {
+    "kind": "implemented",
+    "ref": "HALT-RECON-20261230-DUP-EXIT-SEND"
+   },
+   "severity": "grave",
+   "type": "new"
   }
  ],
- "generated_ms": 1798922290950,
+ "generated_ms": 1798925300064,
  "healthy": false,
  "hypothesis": "H-436",
  "resolved_recent": [
-  {
-   "cls": "feed",
-   "key": "feed:stale",
-   "ms": 1798434104462,
-   "severity": "standard"
-  },
   {
    "cls": "feed",
    "key": "feed:stale",
@@ -1549,6 +1547,12 @@
    "key": "halt:active",
    "ms": 1798922290950,
    "severity": "grave"
+  },
+  {
+   "cls": "halt",
+   "key": "halt:unverified",
+   "ms": 1798922893336,
+   "severity": "standard"
   }
  ]
 }
