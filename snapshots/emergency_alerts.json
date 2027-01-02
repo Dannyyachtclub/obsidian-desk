@@ -2,14 +2,14 @@
  "active": [
   {
    "cls": "halt",
-   "detail": "halt line UNVERIFIED \u2014 no emergency emitted: halt flag set but not a live halt: no coherent crosscheck stamp (no crosscheck_halt latch; crosscheck_ok_ms stale or absent) \u2014 CURE: HALT-RECON-20261230-DUP-EXIT-SEND",
-   "key": "halt:unverified",
+   "detail": "executor halted (hard): owner stop word on file; executor owner_stop set; open positions: 34 \u2014 CURE: HALT-RECON-20261230-DUP-EXIT-SEND",
+   "key": "halt:active",
    "ps_cure": {
     "kind": "implemented",
     "ref": "HALT-RECON-20261230-DUP-EXIT-SEND"
    },
-   "severity": "standard",
-   "since_ms": 1798859106135
+   "severity": "grave",
+   "since_ms": 1798903050578
   },
   {
    "cls": "recon",
@@ -1232,18 +1232,25 @@
    },
    "severity": "standard",
    "type": "new"
+  },
+  {
+   "cls": "halt",
+   "detail": "executor halted (hard): owner stop word on file; executor owner_stop set; open positions: 34",
+   "id": "halt:active|1798903050578|new",
+   "key": "halt:active",
+   "ms": 1798903050578,
+   "ps_cure": {
+    "kind": "implemented",
+    "ref": "HALT-RECON-20261230-DUP-EXIT-SEND"
+   },
+   "severity": "grave",
+   "type": "new"
   }
  ],
- "generated_ms": 1798902433753,
+ "generated_ms": 1798903050578,
  "healthy": false,
  "hypothesis": "H-436",
  "resolved_recent": [
-  {
-   "cls": "feed",
-   "key": "feed:stale",
-   "ms": 1798428691564,
-   "severity": "standard"
-  },
   {
    "cls": "feed",
    "key": "feed:stale",
@@ -1536,6 +1543,12 @@
    "cls": "brake",
    "key": "brake:paper-desk",
    "ms": 1798869939304,
+   "severity": "standard"
+  },
+  {
+   "cls": "halt",
+   "key": "halt:unverified",
+   "ms": 1798903050578,
    "severity": "standard"
   }
  ]
