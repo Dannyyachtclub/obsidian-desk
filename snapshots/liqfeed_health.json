@@ -1,7 +1,7 @@
 {
  "feed": "L1-20 liq_feed.py",
- "updated_ms": 1798867863541,
- "started_ms": 1798575712364,
+ "updated_ms": 1798880777483,
+ "started_ms": 1798868378303,
  "status": "LIVE",
  "budget": {
   "ingest_p95_ms": 2000,
@@ -12,29 +12,29 @@
   "venue_stale_s": 900
  },
  "latency_ms": {
-  "n": 4000,
-  "p50": 562,
-  "p95": 3927,
-  "max": 4980,
+  "n": 2021,
+  "p50": 1513,
+  "p95": 4413,
+  "max": 4995,
   "within_budget": false,
   "judged_on": "connected venues, in-window prints only (SV-61)",
-  "stale_event_rows_excluded_total": 17636
+  "stale_event_rows_excluded_total": 545
  },
  "latency_by_venue": {
   "bybit": {
-   "n": 4000,
-   "p50": 410,
-   "p95": 631,
-   "max": 4696,
-   "stale_event_rows_excluded": 171,
+   "n": 605,
+   "p50": 391,
+   "p95": 609,
+   "max": 734,
+   "stale_event_rows_excluded": 0,
    "within_budget": true
   },
   "okx": {
-   "n": 4000,
-   "p50": 2226,
-   "p95": 4549,
+   "n": 1416,
+   "p50": 1983,
+   "p95": 4591,
    "max": 4995,
-   "stale_event_rows_excluded": 17465,
+   "stale_event_rows_excluded": 545,
    "within_budget": false
   }
  },
@@ -42,30 +42,28 @@
   "hyperliquid (probe only \u2014 no public liquidation stream)",
   "gate (parked, H-889)"
  ],
- "last_print_age_s": 6.6,
- "rows_written_this_process": 65274,
+ "last_print_age_s": 37.2,
+ "rows_written_this_process": 2566,
  "write_errors": 0,
  "store_today": "/opt/obsidian-engine/tape/liqfeed/liqfeed-2027-01-02.jsonl",
- "store_today_bytes": 1913053,
+ "store_today_bytes": 2590997,
  "venues": {
   "bybit": {
-   "rows": 23373,
+   "rows": 605,
    "connected": true,
-   "reconnects": 8,
-   "last_event_ms": 1798867721908,
-   "last_recv_ms": 1798867722499,
-   "last_error": "[Errno 104] Connection reset by peer",
-   "age_s": 141.0,
+   "reconnects": 0,
+   "last_event_ms": 1798880613893,
+   "last_recv_ms": 1798880614468,
+   "age_s": 163.0,
    "stale": false
   },
   "okx": {
-   "rows": 41901,
+   "rows": 1961,
    "connected": true,
-   "reconnects": 13,
-   "last_event_ms": 1798866095502,
-   "last_recv_ms": 1798867856927,
-   "last_error": "ws closed",
-   "age_s": 6.6,
+   "reconnects": 0,
+   "last_event_ms": 1798880738667,
+   "last_recv_ms": 1798880740299,
+   "age_s": 37.2,
    "stale": false
   },
   "binance": {
@@ -77,7 +75,7 @@
   }
  },
  "hyperliquid": {
-  "ts_ms": 1798856551927,
+  "ts_ms": 1798868379480,
   "response": "\ufffd~\u0000\ufffd{\"channel\":\"error\",\"data\":\"Error parsing JSON into valid websocket request: {\\\"method\\\": \\\"subscribe\\\", \\\"subscription\\\": {\\\"type\\\": \\\"liquidations\\\"}}\"}",
   "status": "PARKED \u2014 HL rejects a 'liquidations' subscription; no public all-user liquidation stream exists (userEvents is per-account only). Re-entry: HL ships a public liquidation subscription type."
  },
